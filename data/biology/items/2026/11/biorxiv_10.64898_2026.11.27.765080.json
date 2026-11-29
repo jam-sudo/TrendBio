@@ -1,0 +1,42 @@
+{
+  "abstract": "A brain-computer interface (BCI) that decodes movement must be able to add commands. The gold standard is zero calibration: a new action, learned once from existing users, works for a new user who has given no labelled data. We define this onboarding problem formally, measure it under a pre-specified protocol on four motor-imagery vocabularies, from coarse (hands, feet, tongue) to fine (individual fingers), and use what we find to build a decoder that meets it on fingers. EEG foundation models tend to fit users over actions: frozen LaBraM, CBraMod and REVE identify the person within a session with 88-99% accuracy, and the identity code survives adapters and full fine-tuning. Yet on five-finger imagery no frozen foundation model recognises a newly added finger in an unseen user above 0.60 AUROC. We reveal specific causes to this failure. Frozen pretraining loses to task-supervised training on fine vocabularies; part of the finger information sits in slow (0.3-3 Hz) activity; a softmax readout starves a new class that is outnumbered 7- to 35-fold; and users and sessions shift the embedding. We built a decoder with one component per cause: a task-trained two-band encoder, a prototype readout, and label-free per-user re-centering. On five-finger imagery the decoder reaches 0.705 AUROC in an unseen user, against 0.613 for its pre-specified comparator (8/8 users,  = 0.0078), and is ahead of every frozen foundation model in every user. Removing the slow-band pathway costs 0.080 AUROC, pointing to low-frequency activity, below the 8-32 Hz band motor-imagery decoders usually use, as a carrier of finger information that transfers between people. For neuroscience, large pretrained EEG representations are dominated by individual signatures rather than by the shared motor code. For BCI, fine-grained, calibration-free control becomes reachable once decoders are built against that structure.",
+  "authors": [
+    "Bharadwaj, T.",
+    "Parsana, U.",
+    "Venkat, G."
+  ],
+  "doi": "10.64898/2026.11.27.765080",
+  "first_seen": "2026-11-29",
+  "id": "biorxiv:10.64898/2026.11.27.765080",
+  "metadata": {
+    "abstract": "A brain-computer interface (BCI) that decodes movement must be able to add commands. The gold standard is zero calibration: a new action, learned once from existing users, works for a new user who has given no labelled data. We define this onboarding problem formally, measure it under a pre-specified protocol on four motor-imagery vocabularies, from coarse (hands, feet, tongue) to fine (individual fingers), and use what we find to build a decoder that meets it on fingers. EEG foundation models tend to fit users over actions: frozen LaBraM, CBraMod and REVE identify the person within a session with 88-99% accuracy, and the identity code survives adapters and full fine-tuning. Yet on five-finger imagery no frozen foundation model recognises a newly added finger in an unseen user above 0.60 AUROC. We reveal specific causes to this failure. Frozen pretraining loses to task-supervised training on fine vocabularies; part of the finger information sits in slow (0.3-3 Hz) activity; a softmax readout starves a new class that is outnumbered 7- to 35-fold; and users and sessions shift the embedding. We built a decoder with one component per cause: a task-trained two-band encoder, a prototype readout, and label-free per-user re-centering. On five-finger imagery the decoder reaches 0.705 AUROC in an unseen user, against 0.613 for its pre-specified comparator (8/8 users,  = 0.0078), and is ahead of every frozen foundation model in every user. Removing the slow-band pathway costs 0.080 AUROC, pointing to low-frequency activity, below the 8-32 Hz band motor-imagery decoders usually use, as a carrier of finger information that transfers between people. For neuroscience, large pretrained EEG representations are dominated by individual signatures rather than by the shared motor code. For BCI, fine-grained, calibration-free control becomes reachable once decoders are built against that structure.",
+    "author_corresponding": "Tejas Bharadwaj",
+    "author_corresponding_institution": "Carnegie Mellon University",
+    "authors": "Bharadwaj, T.; Parsana, U.; Venkat, G.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-11-28",
+    "doi": "10.64898/2026.11.27.765080",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/28/2026.11.27.765080.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Do EEG models fit users or actions? Zero-calibration BCI and limits of cross-user transfer",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Carnegie Mellon University",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-11-28",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "Tests whether pretrained EEG foundation models transfer finger motor-imagery decoding across users; they encode identity, and a task-trained two-band decoder…",
+  "title": "Do EEG models fit users or actions? Zero-calibration BCI and limits of cross-user transfer",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.27.765080"
+}

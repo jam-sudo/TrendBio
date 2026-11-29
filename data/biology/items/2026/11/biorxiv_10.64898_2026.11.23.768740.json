@@ -1,0 +1,43 @@
+{
+  "abstract": "Whole-brain connectomes of adult Drosophila now exist for several individuals, so one can ask how accurately a neurons synaptic partners can be imputed in one animal by models trained on another. We trained a separate graph neural network for each of twelve brain regions on the FlyWire female brain and tested whether it could recover the connections of masked neurons in a second female brain reconstructed by a different pipeline (BANC). Every edge of a masked neuron was hidden, but the neuron kept features computed from its complete reconstruction (neuropil innervation, synapse-position features and total in-region synapse count) together with its cell type, transmitter and class labels. Each true partner was ranked against 100 non-partners drawn in proportion to their visible degree, and performance was measured by mean reciprocal rank (MRR). Under a decision rule fixed in the projects analysis plan before the confirmation masks were scored, every regional model outperformed the best of three non-graph baselines: geometric-mean MRR ratios ran from 1.33 to 2.08, and model MRR from 0.36 to 0.60. Looking up each masked neurons partners through its matched FlyWire neuron, with no learning, reached MRR 0.18-0.48, and the regional models exceeded this lookup in all twelve regions. The comparison is conditional on inputs that carry information about the hidden edges: the passing models innervation and position features were computed from each neurons complete reconstruction, the second brains cell types were assigned by matching neurons to FlyWire, and only the graph models read the wiring of a masked neurons visible same-type neurons (a rule that only copies those neurons partners lost to the regional models on every confirmation instance). In an exploratory cross-region analysis, each regions own model outscored all eleven models trained elsewhere, but this tracked how much of the target regions cell-type vocabulary the visiting model knew, so it does not isolate region-specific wiring rules.",
+  "authors": [
+    "Hassan, A.",
+    "Ho, T.",
+    "Aslam, A."
+  ],
+  "doi": "10.64898/2026.11.23.768740",
+  "first_seen": "2026-11-29",
+  "id": "biorxiv:10.64898/2026.11.23.768740",
+  "metadata": {
+    "abstract": "Whole-brain connectomes of adult Drosophila now exist for several individuals, so one can ask how accurately a neurons synaptic partners can be imputed in one animal by models trained on another. We trained a separate graph neural network for each of twelve brain regions on the FlyWire female brain and tested whether it could recover the connections of masked neurons in a second female brain reconstructed by a different pipeline (BANC). Every edge of a masked neuron was hidden, but the neuron kept features computed from its complete reconstruction (neuropil innervation, synapse-position features and total in-region synapse count) together with its cell type, transmitter and class labels. Each true partner was ranked against 100 non-partners drawn in proportion to their visible degree, and performance was measured by mean reciprocal rank (MRR). Under a decision rule fixed in the projects analysis plan before the confirmation masks were scored, every regional model outperformed the best of three non-graph baselines: geometric-mean MRR ratios ran from 1.33 to 2.08, and model MRR from 0.36 to 0.60. Looking up each masked neurons partners through its matched FlyWire neuron, with no learning, reached MRR 0.18-0.48, and the regional models exceeded this lookup in all twelve regions. The comparison is conditional on inputs that carry information about the hidden edges: the passing models innervation and position features were computed from each neurons complete reconstruction, the second brains cell types were assigned by matching neurons to FlyWire, and only the graph models read the wiring of a masked neurons visible same-type neurons (a rule that only copies those neurons partners lost to the regional models on every confirmation instance). In an exploratory cross-region analysis, each regions own model outscored all eleven models trained elsewhere, but this tracked how much of the target regions cell-type vocabulary the visiting model knew, so it does not isolate region-specific wiring rules.",
+    "author_corresponding": "Ahmadh Hassan",
+    "author_corresponding_institution": "Rutgers University",
+    "authors": "Hassan, A.; Ho, T.; Aslam, A.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-11-27",
+    "doi": "10.64898/2026.11.23.768740",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/27/2026.11.23.768740.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Predicting the synaptic partners of masked neurons across two female Drosophila connectomes with per-region graph models",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Rutgers University",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-11-27",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative",
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "Graph neural networks trained per brain region on the FlyWire female Drosophila connectome predict masked neurons' synaptic partners in a second connectome…",
+  "title": "Predicting the synaptic partners of masked neurons across two female Drosophila connectomes with per-region graph models",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.23.768740"
+}
