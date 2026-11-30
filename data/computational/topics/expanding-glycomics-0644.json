@@ -770,7 +770,7 @@
     -0.009803333319723606,
     -0.03247920423746109
   ],
-  "headline": "Testable normalization procedures for qRT-PCR, CUT&RUN/CUT&Tag and cytometry data",
+  "headline": "Explicit, testable normalization for qRT-PCR, CUT&RUN/CUT&Tag, and cytometry data",
   "history": [
     {
       "attached_item_ids": [],
@@ -1513,6 +1513,39 @@
         "rise_ratio": 0.8571428571428571,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "epigenomics",
+      "count_7d": 3,
+      "date": "2026-11-30",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.15.766780",
+        "biorxiv:10.64898/2026.11.21.768281",
+        "pubmed:10.1093/nargab/lqag133"
+      ],
+      "rank": 40,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.026894371515833234,
+        "rise": 0.8,
+        "total": 0.5109930588008315,
+        "volume": 0.3525828687777642
+      },
+      "secondary_categories": [
+        "single-cell",
+        "tools-infra"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 0.8,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
@@ -1527,8 +1560,8 @@
     "tools-infra"
   ],
   "slug": "expanding-glycomics-0644",
-  "summary": "Normalization choices shape cross-sample comparisons, and recent releases port or extend these procedures to qPCR, chromatin profiling and cytometry.",
-  "synthesis": "The three items converge on normalization, the correction of technical variation that must precede quantitative comparison across samples. In qRT-PCR, an R package reimplements the least-squares, data-driven NORMAgene algorithm, previously available only as a VBA macro. For CUT&RUN and CUT&Tag, BASIN normalizes data against IgG-derived background anchor regions and provides quality-control tools to test the assumptions of that normalization. In massively parallel cytometry, mapfx.norm removes background noise and batch effects. The dominant thread is methodological: normalization is treated as an explicit, testable step rather than a fixed preprocessing choice. The items differ in assay modality, and the shared emphasis is on portable, checkable correction procedures rather than on a common computational platform.",
+  "summary": "Three new methods make normalization assumptions explicit and checkable across qRT-PCR, CUT&RUN/CUT&Tag, and massively parallel cytometry data.",
+  "synthesis": "The three items share a methodological thread: normalization, the correction of technical variation that must precede quantitative comparison across samples, is presented as an explicit and checkable step. For qRT-PCR, an R package reimplements the least-squares, data-driven NORMAgene algorithm, previously available only as a VBA macro, making the procedure portable. For CUT&RUN and CUT&Tag, BASIN normalizes data against IgG-derived background anchor regions and adds quality-control tools to test the assumptions underlying that normalization. In massively parallel cytometry, mapfx.norm removes background noise and batch effects. The modalities differ, and the items do not share a common computational platform; the shared emphasis is on verifiable correction procedures.",
   "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-11-29"
+  "synthesized_on": "2026-11-30"
 }

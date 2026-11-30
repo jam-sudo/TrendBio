@@ -1,0 +1,32 @@
+{
+  "abstract": "Querying the counts of individual k-mers is an essential step of assembly evaluation and metagenomic classification. Disk-based counters such as KMC 3 count in bounded memory but write sorted lists that are slow to query, whereas hash-based counters such as Hackgap hold large in-memory tables for all distinct k-mers. In this paper, we propose an exact canonical k-mer counter called MKC for k <= 32, which builds a static hash table of counts in the manner of a disk-based counter. MKC distributes the k-mers into bins by minimizer and counts each bin by sorting the hashes of its k-mers in cache. Subsequently, it assembles a two-choice cuckoo table of 64-byte buckets, in which each record stores a quotient of an invertible hash and a count field of variable width, and buckets of mostly unique k-mers store their quotients via Elias-Fano coding. We apply MKC on ten genomes and read sets. The results show that the index of a human genome takes 37.4-42.5 bits per distinct 31-mer, counts included, and that most lookups read one cache line. With 16 threads, MKC builds its index 1.6-8.0 times faster than KMC 3 and 5.6-42.4 times faster than Hackgap, indexes a human genome in 8.9 s with a peak resident set size of 1.0 GiB, and writes the smallest index of the compared counters. At equal page size, it answers random queries 5.0-11.7 times faster than KMC 3 and 1.8-3.3 times faster than Hackgap. For k-mers in sequence order, its batch interface is 1.6-8.5 times faster than Hackgap.",
+  "authors": [
+    "Kamila Szewczyk"
+  ],
+  "doi": null,
+  "first_seen": "2026-11-30",
+  "id": "arxiv:2611.37221",
+  "metadata": {
+    "arxiv_primary_category": "cs.DS",
+    "categories": [
+      "cs.DS",
+      "cs.PF",
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.37221v1</ns0:id>\n    <ns0:title>MKC: Exact k-mer Counting into a Compact Cache-Line Cuckoo Index</ns0:title>\n    <ns0:updated>2026-11-27T10:39:36Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.37221v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.37221v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Querying the counts of individual k-mers is an essential step of assembly evaluation and metagenomic classification. Disk-based counters such as KMC 3 count in bounded memory but write sorted lists that are slow to query, whereas hash-based counters such as Hackgap hold large in-memory tables for all distinct k-mers. In this paper, we propose an exact canonical k-mer counter called MKC for k &lt;= 32, which builds a static hash table of counts in the manner of a disk-based counter. MKC distributes the k-mers into bins by minimizer and counts each bin by sorting the hashes of its k-mers in cache. Subsequently, it assembles a two-choice cuckoo table of 64-byte buckets, in which each record stores a quotient of an invertible hash and a count field of variable width, and buckets of mostly unique k-mers store their quotients via Elias-Fano coding. We apply MKC on ten genomes and read sets. The results show that the index of a human genome takes 37.4-42.5 bits per distinct 31-mer, counts included, and that most lookups read one cache line. With 16 threads, MKC builds its index 1.6-8.0 times faster than KMC 3 and 5.6-42.4 times faster than Hackgap, indexes a human genome in 8.9 s with a peak resident set size of 1.0 GiB, and writes the smallest index of the compared counters. At equal page size, it answers random queries 5.0-11.7 times faster than KMC 3 and 1.8-3.3 times faster than Hackgap. For k-mers in sequence order, its batch interface is 1.6-8.5 times faster than Hackgap.</ns0:summary>\n    <ns0:category term=\"cs.DS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.PF\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-27T10:39:36Z</ns0:published>\n    <ns1:primary_category term=\"cs.DS\" />\n    <ns0:author>\n      <ns0:name>Kamila Szewczyk</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-11-27",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "arxiv",
+  "summary": "MKC is an exact canonical k-mer counter (k<=32) that builds a compact cache-line cuckoo index with Elias-Fano coding, faster to build and query than KMC 3 and…",
+  "title": "MKC: Exact k-mer Counting into a Compact Cache-Line Cuckoo Index",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.37221v1"
+}

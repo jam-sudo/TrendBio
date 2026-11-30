@@ -770,7 +770,7 @@
     0.003243920858949423,
     -0.04915028437972069
   ],
-  "headline": "Split design and evaluation setting increasingly determine how biomolecular predictors are ranked",
+  "headline": "Holdout design alters molecular representation rankings in drug interaction prediction",
   "history": [
     {
       "attached_item_ids": [],
@@ -1372,10 +1372,44 @@
         "rise_ratio": 2.0,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 8,
+      "date": "2026-11-30",
+      "item_ids": [
+        "arxiv:2611.32371",
+        "biorxiv:10.64898/2026.11.17.767226",
+        "pubmed:10.1021/acs.jcim.6c01629",
+        "pubmed:10.1021/acs.jcim.6c01669",
+        "pubmed:10.1021/acs.jcim.6c02144",
+        "pubmed:10.1021/acs.jcim.6c02365",
+        "pubmed:10.1021/acs.jcim.6c02897",
+        "pubmed:10.1186/s12859-026-06746-z"
+      ],
+      "rank": 8,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05544122969057084,
+        "rise": 2.0,
+        "total": 1.0533833641208459,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 6,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.0,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Biomolecular Model Validation Practices",
+  "label": "Split Dependent Molecular Model Evaluation",
   "related": [
     "brain-neural-4873",
     "learning-alignment-spatial-a810",
@@ -1383,8 +1417,8 @@
   ],
   "secondary_categories": [],
   "slug": "report-technical-4b00",
-  "summary": "A DrugBank DDI benchmark shows representation rankings change with chemical-overlap splits, while new predictors report results under varied evaluation settings.",
-  "synthesis": "The dominant thread is how evaluation protocol shapes conclusions about predictive models in molecular tasks. The DrugBank-derived DDI preprint defines four chemical-overlap holdout regimes and reports that molecular representation rankings depend on the split, so a single setting can misrank methods. The MeSH and knowledge-graph DDI study similarly reports different performance by setting: AUROC 0.988 transductive and 0.937 in a second regime. Other items are mostly model-development reports: hdADMET, HyperDFI, DeepMolVir, PriMPT, RAVEN and Distill-Mol propose new representations or architectures for ADMET, drug-food interaction, virus-inhibitor activity, CRISPR off-target cleavage, binding affinity and multimodal molecular learning. They do not all address validation directly. What is new is the explicit, benchmark-level treatment of split dependence for DDI representations, which frames how the accompanying method results should be read.",
+  "summary": "A DrugBank DDI benchmark with four chemical-overlap holdouts shows rankings shift by split, a caveat for the concurrent molecular prediction models.",
+  "synthesis": "The clearest shared thread is that evaluation setting determines conclusions about molecular predictors. The DrugBank-derived DDI benchmark defines four chemical-overlap holdout regimes and reports that molecular representation rankings change with the split. The MeSH and knowledge-graph DDI study likewise reports different performance by setting, with AUROC 0.988 transductive and 0.937 in a second regime. The remaining items are method reports spanning ADMET (hdADMET), drug-food interaction (HyperDFI), virus-inhibitor activity (DeepMolVir), CRISPR/Cas9 off-target cleavage (PriMPT), binding affinity (RAVEN) and multimodal representation learning (Distill-Mol); the summaries do not describe split-sensitivity analyses for them. The new element is benchmark-level treatment of split dependence in DDI representation comparison, which bears on how reported rankings should be interpreted.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-11-29"
+  "synthesized_on": "2026-11-30"
 }
