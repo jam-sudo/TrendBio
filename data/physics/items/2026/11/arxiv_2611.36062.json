@@ -1,0 +1,34 @@
+{
+  "abstract": "The construction of the Fock matrix from electron repulsion integrals dominates the cost of Hartree--Fock calculations and limits the performance of the self-consistent field (SCF) step of density functional and post-Hartree--Fock methods. This work discusses opt-UM and opt-Brc, two integral schemes of Palethorpe et al.\\ for graphics processing units (GPUs), based on the McMurchie--Davidson and Head-Gordon--Pople algorithms and defined from recurrence graphs. Whereas the original implementation uses CUDA, the schemes are expressed here in Fortran with compiler directives, so that one source builds with OpenACC for NVIDIA and AMD GPUs and with OpenMP for multicore CPUs. They are adapted to the directive model and to GPUs with smaller caches, and a mixed scheme is introduced that builds the Coulomb matrix with opt-UM and the exchange matrix with opt-Brc. The resulting code, ForSCF, can also serve as the Fock-build engine of other quantum chemistry programs. At a matched per-build error below $10^{-5} E_h$, for polyglycine chains and water clusters on one V100 GPU, ForSCF builds the Fock matrix on average 2.4-3.3 times as fast as GPU4PySCF with STO-3G and the Pople basis sets and 1.2-1-6 times as fast with cc-pVDZ and cc-pVTZ, although GPU4PySCF is faster for the larger water clusters with the latter two. At the largest systems that NWChem completed, ForSCF on one GPU converges RHF calculations 22-207 times as fast as NWChem, PySCF and ORCA on all 32 CPU cores of the same node, and as the Fock-build engine of NWChem it makes direct SCF calculations 13-35 times faster.",
+  "authors": [
+    "Miguel Alonso Mediavilla",
+    "Mark Nicholas Jones",
+    "Stephan P. A. Sauer"
+  ],
+  "doi": null,
+  "first_seen": "2026-11-30",
+  "id": "arxiv:2611.36062",
+  "metadata": {
+    "arxiv_primary_category": "physics.comp-ph",
+    "categories": [
+      "physics.comp-ph",
+      "physics.chem-ph",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.36062v1</ns0:id>\n    <ns0:title>ForSCF: Portable Multicore and Multi-GPU Fock Builds for Electronic Structure Calculations</ns0:title>\n    <ns0:updated>2026-11-26T13:15:40Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.36062v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.36062v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>The construction of the Fock matrix from electron repulsion integrals dominates the cost of Hartree--Fock calculations and limits the performance of the self-consistent field (SCF) step of density functional and post-Hartree--Fock methods. This work discusses opt-UM and opt-Brc, two integral schemes of Palethorpe et al.\\ for graphics processing units (GPUs), based on the McMurchie--Davidson and Head-Gordon--Pople algorithms and defined from recurrence graphs. Whereas the original implementation uses CUDA, the schemes are expressed here in Fortran with compiler directives, so that one source builds with OpenACC for NVIDIA and AMD GPUs and with OpenMP for multicore CPUs. They are adapted to the directive model and to GPUs with smaller caches, and a mixed scheme is introduced that builds the Coulomb matrix with opt-UM and the exchange matrix with opt-Brc. The resulting code, ForSCF, can also serve as the Fock-build engine of other quantum chemistry programs. At a matched per-build error below $10^{-5} E_h$, for polyglycine chains and water clusters on one V100 GPU, ForSCF builds the Fock matrix on average 2.4-3.3 times as fast as GPU4PySCF with STO-3G and the Pople basis sets and 1.2-1-6 times as fast with cc-pVDZ and cc-pVTZ, although GPU4PySCF is faster for the larger water clusters with the latter two. At the largest systems that NWChem completed, ForSCF on one GPU converges RHF calculations 22-207 times as fast as NWChem, PySCF and ORCA on all 32 CPU cores of the same node, and as the Fock-build engine of NWChem it makes direct SCF calculations 13-35 times faster.</ns0:summary>\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.chem-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-26T13:15:40Z</ns0:published>\n    <ns1:comment>48 pages, 14 figures, 9 tables</ns1:comment>\n    <ns1:primary_category term=\"physics.comp-ph\" />\n    <ns0:author>\n      <ns0:name>Miguel Alonso Mediavilla</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mark Nicholas Jones</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Stephan P. A. Sauer</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "other-physics",
+  "published_at": "2026-11-26",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantum"
+  ],
+  "source": "arxiv",
+  "summary": "ForSCF: a portable Fortran code with OpenACC/OpenMP directives for multicore and multi-GPU Fock matrix builds, based on McMurchie-Davidson and…",
+  "title": "ForSCF: Portable Multicore and Multi-GPU Fock Builds for Electronic Structure Calculations",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.36062v1"
+}
