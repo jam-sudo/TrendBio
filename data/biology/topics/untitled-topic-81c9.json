@@ -770,7 +770,7 @@
     0.015615411102771759,
     -0.0419420450925827
   ],
-  "headline": "Algorithmic redesigns cut memory and runtime across alignment, assembly, placement and RNA search",
+  "headline": "Algorithmic redesign lowers memory and runtime in alignment, assembly, placement and RNA structure search",
   "history": [
     {
       "attached_item_ids": [],
@@ -928,19 +928,51 @@
         "rise_ratio": 1.5,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 6,
+      "date": "2026-11-30",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.19.767779",
+        "biorxiv:10.64898/2026.11.23.768163",
+        "biorxiv:10.64898/2026.11.23.768503",
+        "biorxiv:10.64898/2026.11.23.768714",
+        "biorxiv:10.64898/2026.11.23.768743",
+        "biorxiv:10.64898/2026.11.24.768864"
+      ],
+      "rank": 14,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.04058684469536168,
+        "rise": 1.5,
+        "total": 0.7711500492118719,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.5,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
   "label": "Memory Efficient Sequence Analysis",
   "related": [
-    "protein-model-93eb",
     "pangenome-reference-d002",
-    "variant-foundation-90f7"
+    "variant-foundation-90f7",
+    "untitled-topic-b83f"
   ],
   "secondary_categories": [],
   "slug": "untitled-topic-81c9",
-  "summary": "Six preprints report lower memory and faster runtimes for mapping, assembly, alignment, placement and RNA structure search while retaining compatibility with existing tools.",
-  "synthesis": "The preprints share an emphasis on bounding memory and compute in sequence analysis through algorithmic redesign. CubaTrie combines a compressed radix trie with a k-mer index to map reads to ultra-short references, such as CRISPR libraries, faster and with less memory than conventional tools. Gallifrey uses locally consistent de Bruijn graphs for PacBio HiFi draft assembly, reported as over six times faster than rust-mdbg with half the memory. Local wavefront alignment (lWFA) and bidirectional lBiWFA provide exact local alignment, lowering memory use while keeping O(sN) time. gPlace gives placements identical to pplacer under bounded memory. RFoldSearch (a learned 80-state structural alphabet) and RNAhub2 (prefiltering, parallelized searches, NAF compression) extend this to scalable RNA structure search. Common features are retained exactness or sensitivity and drop-in compatibility.",
+  "summary": "Six preprints report tools that cut memory and time across mapping, assembly, alignment, phylogenetic placement and RNA search while retaining accuracy or compatibility.",
+  "synthesis": "The preprints address memory and compute limits in sequence analysis through data-structure and algorithmic changes, not through approximation of the underlying task. CubaTrie pairs a compressed radix trie with a k-mer index for ultra-short references such as CRISPR libraries. Gallifrey applies locally consistent de Bruijn graphs to PacBio HiFi draft assembly, reported as over 6x faster than rust-mdbg with half the memory. Local wavefront alignment (lWFA, lBiWFA) gives exact local alignment with reduced memory at O(sN) time. gPlace bounds memory while reproducing pplacer placements. RFoldSearch uses a learned 80-state structural alphabet, and RNAhub2 adds prefiltering, parallelized searches and NAF compression for structure-based RNA discovery. Retained exactness, sensitivity or drop-in compatibility recurs across several of these tools.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-11-29"
+  "synthesized_on": "2026-11-30"
 }
