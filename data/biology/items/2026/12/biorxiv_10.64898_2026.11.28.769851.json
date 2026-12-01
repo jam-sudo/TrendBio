@@ -1,0 +1,42 @@
+{
+  "abstract": "Background: DNA methylation (DNAm), mRNA and microRNA (miRNA) profiles each carry tissue-of-origin information, but it is unclear when integrating them makes cancer classifiers more reliable in independent cohorts. We benchmarked a framework in which modality-specific variational autoencoders (VAEs) with a classification head produce frozen representations for separately fitted classifiers, against integrated VAEs, other integration methods and regularized linear models on raw features. Results: We used 10,313 matched profiles from The Cancer Genome Atlas (TCGA; 32 cancer types and tumor-adjacent normal tissue) and evaluated transfer to 993 matched tumors of seven types from the Clinical Proteomic Tumor Analysis Consortium (CPTAC-3) and 13 Gene Expression Omnibus cohorts. Within TCGA, decoupled models of all layers and combinations reached macro F1-scores of 0.93-0.96, or about 0.86-0.90 when entire tissue source sites were held out. Across five patient-grouped partitions, DNAm + RNA and triple-omics models reached CPTAC-3 macro F1-scores of 0.925 {+/-} 0.021 and 0.928 {+/-} 0.017, against 0.811 {+/-} 0.096 for RNA VAE models. Across ten seeds, RNA VAE models had nearly identical internal scores (0.937-0.944) but external scores of 0.661-0.936. Adding DNAm to RNA raised the external score in 18 of 20 retrained runs (mean 0.112), whereas adding miRNA to DNAm + RNA raised it in 10 of 20 (mean 0.000). A regularized logistic regression on raw RNA features reached similar external scores on patient-grouped partitions (0.929 {+/-} 0.024), and raw-feature probability averaging reached the ten-seed triple-omics mean on the original split (0.941). Latent late fusion outperformed the evaluated early-fusion VAE of matched dimensionality (0.948 vs. 0.840), and removing the reconstruction and Kullback-Leibler terms lowered external performance to 0.770. Adding the observed miRNA shift to TCGA samples reproduced most of the miRNA performance loss. Attributions recovered lineage markers but also sex-chromosome and normal-tissue proxies. Conclusions: Combining methylation with expression stabilized external performance of the VAE representations, whereas adding miRNA gave no consistent external gain without cohort-level adjustment. The VAE representations did not outperform well-regularized linear models in mean external performance. Patient- and site-grouped evaluation, repeated training, strong linear baselines and modality-resolved external testing are needed to judge whether multi-omics integration improves cancer classification.",
+  "authors": [
+    "Vashishth, K.",
+    "Azad, R. K."
+  ],
+  "doi": "10.64898/2026.11.28.769851",
+  "first_seen": "2026-12-01",
+  "id": "biorxiv:10.64898/2026.11.28.769851",
+  "metadata": {
+    "abstract": "Background: DNA methylation (DNAm), mRNA and microRNA (miRNA) profiles each carry tissue-of-origin information, but it is unclear when integrating them makes cancer classifiers more reliable in independent cohorts. We benchmarked a framework in which modality-specific variational autoencoders (VAEs) with a classification head produce frozen representations for separately fitted classifiers, against integrated VAEs, other integration methods and regularized linear models on raw features. Results: We used 10,313 matched profiles from The Cancer Genome Atlas (TCGA; 32 cancer types and tumor-adjacent normal tissue) and evaluated transfer to 993 matched tumors of seven types from the Clinical Proteomic Tumor Analysis Consortium (CPTAC-3) and 13 Gene Expression Omnibus cohorts. Within TCGA, decoupled models of all layers and combinations reached macro F1-scores of 0.93-0.96, or about 0.86-0.90 when entire tissue source sites were held out. Across five patient-grouped partitions, DNAm + RNA and triple-omics models reached CPTAC-3 macro F1-scores of 0.925 {+/-} 0.021 and 0.928 {+/-} 0.017, against 0.811 {+/-} 0.096 for RNA VAE models. Across ten seeds, RNA VAE models had nearly identical internal scores (0.937-0.944) but external scores of 0.661-0.936. Adding DNAm to RNA raised the external score in 18 of 20 retrained runs (mean 0.112), whereas adding miRNA to DNAm + RNA raised it in 10 of 20 (mean 0.000). A regularized logistic regression on raw RNA features reached similar external scores on patient-grouped partitions (0.929 {+/-} 0.024), and raw-feature probability averaging reached the ten-seed triple-omics mean on the original split (0.941). Latent late fusion outperformed the evaluated early-fusion VAE of matched dimensionality (0.948 vs. 0.840), and removing the reconstruction and Kullback-Leibler terms lowered external performance to 0.770. Adding the observed miRNA shift to TCGA samples reproduced most of the miRNA performance loss. Attributions recovered lineage markers but also sex-chromosome and normal-tissue proxies. Conclusions: Combining methylation with expression stabilized external performance of the VAE representations, whereas adding miRNA gave no consistent external gain without cohort-level adjustment. The VAE representations did not outperform well-regularized linear models in mean external performance. Patient- and site-grouped evaluation, repeated training, strong linear baselines and modality-resolved external testing are needed to judge whether multi-omics integration improves cancer classification.",
+    "author_corresponding": "Rajeev K. Azad",
+    "author_corresponding_institution": "Department of Biological Sciences and Biodiscovery Institute, University of North Texas, Denton, Texas 76203, USA",
+    "authors": "Vashishth, K.; Azad, R. K.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-11-30",
+    "doi": "10.64898/2026.11.28.769851",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/30/2026.11.28.769851.source.xml",
+    "license": "cc_no",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Multi-Omics Cancer Detection and Classification using Machine Learning",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Department of Biological Sciences and Biodiscovery Institute, University of North Texas, Denton, Texas 76203, USA",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell",
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "Benchmarks VAE-based multi-omics (DNAm, mRNA, miRNA) cancer classifiers on TCGA with external CPTAC-3 and GEO testing; regularized linear models matched…",
+  "title": "Multi-Omics Cancer Detection and Classification using Machine Learning",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.28.769851"
+}

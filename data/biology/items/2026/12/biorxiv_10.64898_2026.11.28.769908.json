@@ -1,0 +1,41 @@
+{
+  "abstract": "Motivation: Nearly every long-read aligner follows the seed-chain-align recipe of minimap2: seed matches (anchors) between read and reference are collected from an index, anchors are chained colinearly by a dynamic programme, and base-level alignment after chaining. The chaining complexity is O(hN) for N anchors with a look-back of h predecessors. For accurate long reads the anchor pool N is too large to chain effectively. For noisy long reads, the chaining is hurt by noisier anchors that create more look-back during backtracing. Faster long-read alignment requires cheaper chaining. Results: FlashAlign is an aligner for long genomic and long spliced RNA reads that improves chaining by introducing a new stage before such a recipe. It first places each read by diagonal voting, as in minimap and GraphMap, and chains only within that placement. It replaces minimizers with closed syncmers to skip reverse-strand searching. It also optimises colinear chaining and base alignment for throughput. FlashAlign reaches around twice the throughput of minimap2 on long genomic reads. On long spliced reads, FlashAlign reaches better accuracy while achieving slightly faster throughput than minimap2. Availability and implementation: FlashAlign is implemented in C++17 with Python bindings and is available under the MIT licence at https://github.com/97YearsOldProgrammer/flashalign.",
+  "authors": [
+    "Chen, G.",
+    "Korf, I."
+  ],
+  "doi": "10.64898/2026.11.28.769908",
+  "first_seen": "2026-12-01",
+  "id": "biorxiv:10.64898/2026.11.28.769908",
+  "metadata": {
+    "abstract": "Motivation: Nearly every long-read aligner follows the seed-chain-align recipe of minimap2: seed matches (anchors) between read and reference are collected from an index, anchors are chained colinearly by a dynamic programme, and base-level alignment after chaining. The chaining complexity is O(hN) for N anchors with a look-back of h predecessors. For accurate long reads the anchor pool N is too large to chain effectively. For noisy long reads, the chaining is hurt by noisier anchors that create more look-back during backtracing. Faster long-read alignment requires cheaper chaining. Results: FlashAlign is an aligner for long genomic and long spliced RNA reads that improves chaining by introducing a new stage before such a recipe. It first places each read by diagonal voting, as in minimap and GraphMap, and chains only within that placement. It replaces minimizers with closed syncmers to skip reverse-strand searching. It also optimises colinear chaining and base alignment for throughput. FlashAlign reaches around twice the throughput of minimap2 on long genomic reads. On long spliced reads, FlashAlign reaches better accuracy while achieving slightly faster throughput than minimap2. Availability and implementation: FlashAlign is implemented in C++17 with Python bindings and is available under the MIT licence at https://github.com/97YearsOldProgrammer/flashalign.",
+    "author_corresponding": "Gong Chen",
+    "author_corresponding_institution": "Univ. of California at Davis",
+    "authors": "Chen, G.; Korf, I.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-11-30",
+    "doi": "10.64898/2026.11.28.769908",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/30/2026.11.28.769908.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "FlashAlign: Faster Long-Read Alignment with Better Chaining",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Univ. of California at Davis",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "FlashAlign is a long-read aligner that adds diagonal-voting placement before chaining, using closed syncmers, to roughly double minimap2 throughput on genomic…",
+  "title": "FlashAlign: Faster Long-Read Alignment with Better Chaining",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.28.769908"
+}
