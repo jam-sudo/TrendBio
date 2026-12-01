@@ -1,0 +1,44 @@
+{
+  "abstract": "Protein structure prediction models are tested on structures released after their training data, but at prediction time they also search a database of known structures for templates, and that database can contain the test structures themselves. We measured how often this happens for OpenFold3 0.4.2 run with its default template search through the ColabFold MMseqs2 server, and whether it changes accuracy. Of 61 X-ray structures released after the 2021-09-30 training cutoff, only the 30 released on or before 17 May 2023, the inferred date of the servers template database, could retrieve their own entry. For 16 of these 30, the default search supplied the targets own entry or an entry released the same day with at least 99.3% sequence identity. We predicted all 61 targets (monomers and protein, small-molecule and nucleic-acid complexes) with the default search, with templates limited to the cutoff, without templates, and with only own and same-day entries removed; all settings of a category ran in one job, on one graphics card, from one set of alignments and template hits. The accuracy comparison bounds an effect rather than measuring it. Limiting templates to the cutoff changed monomer accuracy by a median of 0.036 [A] (adjusted p = 0.11), and with 15 monomers only shifts of about 0.26 [A] were detectable; without the seven targets used during pipeline development the median was 0.041 [A] (unadjusted p = 0.005). Interface accuracy of complexes was equivalent within 0.05 DockQ or 0.5 [A]; templates act per protein chain, so partner placement was not tested. Under this configuration, exposure of benchmark targets to their own structures is common, and its average effect was below what this target set can detect. Date-based benchmarks should limit templates to the training cutoff and report which templates were supplied.",
+  "authors": [
+    "Soultana, M.",
+    "Odesanya, O. I.",
+    "Gaitho, M.",
+    "Richman, G."
+  ],
+  "doi": "10.64898/2026.11.24.769011",
+  "first_seen": "2026-12-01",
+  "id": "biorxiv:10.64898/2026.11.24.769011",
+  "metadata": {
+    "abstract": "Protein structure prediction models are tested on structures released after their training data, but at prediction time they also search a database of known structures for templates, and that database can contain the test structures themselves. We measured how often this happens for OpenFold3 0.4.2 run with its default template search through the ColabFold MMseqs2 server, and whether it changes accuracy. Of 61 X-ray structures released after the 2021-09-30 training cutoff, only the 30 released on or before 17 May 2023, the inferred date of the servers template database, could retrieve their own entry. For 16 of these 30, the default search supplied the targets own entry or an entry released the same day with at least 99.3% sequence identity. We predicted all 61 targets (monomers and protein, small-molecule and nucleic-acid complexes) with the default search, with templates limited to the cutoff, without templates, and with only own and same-day entries removed; all settings of a category ran in one job, on one graphics card, from one set of alignments and template hits. The accuracy comparison bounds an effect rather than measuring it. Limiting templates to the cutoff changed monomer accuracy by a median of 0.036 [A] (adjusted p = 0.11), and with 15 monomers only shifts of about 0.26 [A] were detectable; without the seven targets used during pipeline development the median was 0.041 [A] (unadjusted p = 0.005). Interface accuracy of complexes was equivalent within 0.05 DockQ or 0.5 [A]; templates act per protein chain, so partner placement was not tested. Under this configuration, exposure of benchmark targets to their own structures is common, and its average effect was below what this target set can detect. Date-based benchmarks should limit templates to the training cutoff and report which templates were supplied.",
+    "author_corresponding": "Mahdi Soultana",
+    "author_corresponding_institution": "Omic Inc.",
+    "authors": "Soultana, M.; Odesanya, O. I.; Gaitho, M.; Richman, G.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-11-30",
+    "doi": "10.64898/2026.11.24.769011",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/30/2026.11.24.769011.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Default template search through the ColabFold server supplies OpenFold3 benchmark targets with their own structures: frequency and bounds on the accuracy effect",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Omic Inc.",
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "tools-infra"
+  ],
+  "source": "biorxiv",
+  "summary": "Shows OpenFold3 default ColabFold template search can expose benchmark targets to their own structures; accuracy effect is bounded, not measured, under this…",
+  "title": "Default template search through the ColabFold server supplies OpenFold3 benchmark targets with their own structures: frequency and bounds on the accuracy effect",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.24.769011"
+}

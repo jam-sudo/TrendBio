@@ -1,0 +1,40 @@
+{
+  "abstract": "Co-folding models predict protein-ligand complexes at scale from a protein sequence and a ligand SMILES. The ligand geometry they generate, however, is largely insensitive to the chemical state of the ligand. A saturated ring may be returned with the geometry of its aromatic counterpart, and acetylacetone with the same conformation whether it is specified as keto or enol. I introduce force field (FF) steering, which runs Langevin dynamics with an all-atom ligand FF during diffusion to restore this sensitivity. At each reverse diffusion step, the network's denoised estimate is displaced with the ligand energy, perturbed by Langevin noise, and selected among parallel particles by Feynman-Kac (FK) resampling. On 15 small molecules whose conformational preferences depend on hybridization, protonation or tautomeric state, the existing models ignore these distinctions: cyclohexane is generated flat and with aromatic bond lengths, and the two acetylacetone tautomers are identical. FF steering recovers the saturated ring geometry and guides the protomer- and tautomer-dependent conformations. In a protein-ligand context, 52 FDA-approved kinase inhibitors were co-folded with their protein targets from the correct SMILES and from an adversarial SMILES in which every aromatic ring was saturated. FF steering restores the non-planar ring geometry that the adversarial SMILES demands inside the pocket, and leaves the correct ligand planar. The pose itself, however, remains governed by the learned prior. The method attaches to existing models with no retraining and no change in weights, and is demonstrated on Boltz-1, Boltz-2 and BioEmu2 with the MMFF and GAFF2 ligand force fields.",
+  "authors": [
+    "Kim, S."
+  ],
+  "doi": "10.64898/2026.11.26.769546",
+  "first_seen": "2026-12-01",
+  "id": "biorxiv:10.64898/2026.11.26.769546",
+  "metadata": {
+    "abstract": "Co-folding models predict protein-ligand complexes at scale from a protein sequence and a ligand SMILES. The ligand geometry they generate, however, is largely insensitive to the chemical state of the ligand. A saturated ring may be returned with the geometry of its aromatic counterpart, and acetylacetone with the same conformation whether it is specified as keto or enol. I introduce force field (FF) steering, which runs Langevin dynamics with an all-atom ligand FF during diffusion to restore this sensitivity. At each reverse diffusion step, the network's denoised estimate is displaced with the ligand energy, perturbed by Langevin noise, and selected among parallel particles by Feynman-Kac (FK) resampling. On 15 small molecules whose conformational preferences depend on hybridization, protonation or tautomeric state, the existing models ignore these distinctions: cyclohexane is generated flat and with aromatic bond lengths, and the two acetylacetone tautomers are identical. FF steering recovers the saturated ring geometry and guides the protomer- and tautomer-dependent conformations. In a protein-ligand context, 52 FDA-approved kinase inhibitors were co-folded with their protein targets from the correct SMILES and from an adversarial SMILES in which every aromatic ring was saturated. FF steering restores the non-planar ring geometry that the adversarial SMILES demands inside the pocket, and leaves the correct ligand planar. The pose itself, however, remains governed by the learned prior. The method attaches to existing models with no retraining and no change in weights, and is demonstrated on Boltz-1, Boltz-2 and BioEmu2 with the MMFF and GAFF2 ligand force fields.",
+    "author_corresponding": "Siyoung Kim",
+    "author_corresponding_institution": "Purdue University",
+    "authors": "Kim, S.",
+    "biorxiv_category": "biophysics",
+    "category": "biophysics",
+    "date": "2026-11-30",
+    "doi": "10.64898/2026.11.26.769546",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/11/30/2026.11.26.769546.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Force Field Steering for Ligand Geometry in Diffusion-Based Structure Prediction",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Purdue University",
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "Introduces force field steering during diffusion-based co-folding to restore ligand chemical-state sensitivity (ring saturation, tautomers) in Boltz and BioEmu…",
+  "title": "Force Field Steering for Ligand Geometry in Diffusion-Based Structure Prediction",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.26.769546"
+}
