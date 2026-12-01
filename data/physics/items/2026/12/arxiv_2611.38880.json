@@ -1,0 +1,33 @@
+{
+  "abstract": "Distributed quantum computing requires Logical Bell Pairs (LBPs) for remote operations. Preparing them, however, consumes Physical Bell Pairs (PBPs) in costly repeat-until-success processes that occupy physical qubits across repeated syndrome measurements, incurring significant spacetime costs. Entanglement Boosting (EB) uses the complementary gap, a measure of decoding confidence, for postselection after a fixed number of initial rounds. These extra rounds consume spacetime, which may introduce errors that lead to more discards, and require additional PBPs for retries. Moreover, LBP preparation under EB starts at the delivered code distance. This is problematic as distance-5 rounds use 2.9$\\times$ the spacetime of a distance-3 round, regardless of postselection.\n  We propose QLASH, a compiler pass that uses intermediate complementary gaps to choose whether to remeasure, grow, discard, or deliver an LBP at the required distance. This reduces the spacetime requirement per LBP at the required code distance while keeping the infidelity of delivered LBPs below the target. Offline, we gather circuit-level simulation data to model how remeasurement and growth affect the complementary gap and LBP infidelity. Using this model, we optimize a policy that jointly selects the initial code configuration and subsequent actions to reduce PBP consumption and spacetime per delivered LBP within the infidelity target. The policy is stored as a lookup table. Online, after each syndrome-measurement round, the controller uses the observed complementary gap to look up the table entry. Compared with EB, QLASH avoids unnecessary syndrome-measurement rounds and discards LBPs at smaller code distances before incurring the cost at the required distance. With a 2$\\times10^{-5}$ target infidelity and PBP infidelities of 2.5-6%, QLASH uses 18.8-25.2% fewer PBPs and 19.6-68.9% less spacetime per delivered LBP than EB.",
+  "authors": [
+    "Won Joon Yun",
+    "Maxwell Poster",
+    "Sayam Sethi",
+    "Jonathan Baker"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-01",
+  "id": "arxiv:2611.38880",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.38880v1</ns0:id>\n    <ns0:title>The QLASH - Should I Stay or Should I Grow? Syndrome-Adaptive Logical Bell-Pair Preparation</ns0:title>\n    <ns0:updated>2026-11-28T14:57:13Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.38880v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.38880v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Distributed quantum computing requires Logical Bell Pairs (LBPs) for remote operations. Preparing them, however, consumes Physical Bell Pairs (PBPs) in costly repeat-until-success processes that occupy physical qubits across repeated syndrome measurements, incurring significant spacetime costs. Entanglement Boosting (EB) uses the complementary gap, a measure of decoding confidence, for postselection after a fixed number of initial rounds. These extra rounds consume spacetime, which may introduce errors that lead to more discards, and require additional PBPs for retries. Moreover, LBP preparation under EB starts at the delivered code distance. This is problematic as distance-5 rounds use 2.9$\\times$ the spacetime of a distance-3 round, regardless of postselection.\n  We propose QLASH, a compiler pass that uses intermediate complementary gaps to choose whether to remeasure, grow, discard, or deliver an LBP at the required distance. This reduces the spacetime requirement per LBP at the required code distance while keeping the infidelity of delivered LBPs below the target. Offline, we gather circuit-level simulation data to model how remeasurement and growth affect the complementary gap and LBP infidelity. Using this model, we optimize a policy that jointly selects the initial code configuration and subsequent actions to reduce PBP consumption and spacetime per delivered LBP within the infidelity target. The policy is stored as a lookup table. Online, after each syndrome-measurement round, the controller uses the observed complementary gap to look up the table entry. Compared with EB, QLASH avoids unnecessary syndrome-measurement rounds and discards LBPs at smaller code distances before incurring the cost at the required distance. With a 2$\\times10^{-5}$ target infidelity and PBP infidelities of 2.5-6%, QLASH uses 18.8-25.2% fewer PBPs and 19.6-68.9% less spacetime per delivered LBP than EB.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-28T14:57:13Z</ns0:published>\n    <ns1:comment>15 pages, 21 figures, 5 tables</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Won Joon Yun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Maxwell Poster</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Sayam Sethi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jonathan Baker</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-28",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "QLASH is a syndrome-adaptive compiler policy for preparing logical Bell pairs in distributed quantum computing, using complementary gaps to decide remeasure,…",
+  "title": "The QLASH - Should I Stay or Should I Grow? Syndrome-Adaptive Logical Bell-Pair Preparation",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.38880v1"
+}

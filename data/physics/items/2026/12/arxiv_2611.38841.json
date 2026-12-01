@@ -1,0 +1,30 @@
+{
+  "abstract": "Bivariate bicycle (BB) quantum LDPC codes realize a logical qubit with about ten times fewer physical qubits than surface codes, but they must be decoded in real time on a circuit-level decoding matrix with tens of thousands of edges. The prior real-time decoder runs Relay-BP, a belief-propagation algorithm, on this matrix fully in parallel, so its hardware cost grows with every edge of the matrix. We present RingBP, an architecture for partially parallel Relay-BP decoder ASICs. Our key observation is that the decoding matrix inherits the automorphism group of the code. For the gross code, its 30k-edge Tanner graph is a free $\\mathbb{Z}_6\\times\\mathbb{Z}_{12}$ lift of a 426-edge base graph. RingBP maps the base graph onto space and sweeps the group in time over rotating check-node register tori, so every lift permutation becomes a fixed wire and a folding factor $P$ trades area for latency. The lift is found automatically from a circuit description in the Stim framework. In logic synthesis for a commercial 22 nm CMOS technology, the gross-code decoder occupies 0.36-1.02 mm$^2$ for $P$=1-12, which is 9-24% of the fully parallel design, and meets a 1.05 ns clock for every $P$. At $P=12$, one iteration takes 7.4 ns at 0.50 W, and a syndrome stream is decoded under a 32 $\\unicode{x00B5}$s deadline with no loss in logical error rate. For physical error rates up to 0.4%, the logical error rate is on par with or below that of floating-point Relay-BP on three BB codes. These results show that turning the symmetry of the code into wiring yields compact, low-power real-time decoders for BB codes.",
+  "authors": [
+    "Junichiro Kadomoto"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-01",
+  "id": "arxiv:2611.38841",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.38841v1</ns0:id>\n    <ns0:title>RingBP: Folding Code Automorphisms into Time for a Compact Real-Time Relay-BP Decoder</ns0:title>\n    <ns0:updated>2026-11-28T14:13:59Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.38841v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.38841v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Bivariate bicycle (BB) quantum LDPC codes realize a logical qubit with about ten times fewer physical qubits than surface codes, but they must be decoded in real time on a circuit-level decoding matrix with tens of thousands of edges. The prior real-time decoder runs Relay-BP, a belief-propagation algorithm, on this matrix fully in parallel, so its hardware cost grows with every edge of the matrix. We present RingBP, an architecture for partially parallel Relay-BP decoder ASICs. Our key observation is that the decoding matrix inherits the automorphism group of the code. For the gross code, its 30k-edge Tanner graph is a free $\\mathbb{Z}_6\\times\\mathbb{Z}_{12}$ lift of a 426-edge base graph. RingBP maps the base graph onto space and sweeps the group in time over rotating check-node register tori, so every lift permutation becomes a fixed wire and a folding factor $P$ trades area for latency. The lift is found automatically from a circuit description in the Stim framework. In logic synthesis for a commercial 22 nm CMOS technology, the gross-code decoder occupies 0.36-1.02 mm$^2$ for $P$=1-12, which is 9-24% of the fully parallel design, and meets a 1.05 ns clock for every $P$. At $P=12$, one iteration takes 7.4 ns at 0.50 W, and a syndrome stream is decoded under a 32 $\\unicode{x00B5}$s deadline with no loss in logical error rate. For physical error rates up to 0.4%, the logical error rate is on par with or below that of floating-point Relay-BP on three BB codes. These results show that turning the symmetry of the code into wiring yields compact, low-power real-time decoders for BB codes.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-28T14:13:59Z</ns0:published>\n    <ns1:comment>7 pages, 4 figures, 5 tables</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Junichiro Kadomoto</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-28",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "RingBP is a partially parallel Relay-BP ASIC decoder for bivariate bicycle quantum LDPC codes, exploiting code automorphisms to cut area to 9-24% at 22 nm…",
+  "title": "RingBP: Folding Code Automorphisms into Time for a Compact Real-Time Relay-BP Decoder",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.38841v1"
+}

@@ -1,0 +1,30 @@
+{
+  "abstract": "Real-time quantum error correction places a classical round trip inside the control loop: syndrome data leave the control electronics, a decoder responds, and the decision must return before the next dependent gate. NVIDIA's NVQLink demonstrated that a quantum controller could exchange a short message with a GPU over Ethernet in a few microseconds. Building on that work, we customize the controller datapath for short syndrome messages and measure how much time can be saved on a round trip. A control field-programmable gate array (FPGA) issues 64-byte CUDA-Q remote procedure calls to an NVIDIA DGX Spark by remote direct memory access (RDMA) over Converged Ethernet version 2 (RoCEv2), on a 100 Gb/s link. On the Spark side, a single polling thread calls the relay, invokes a CUDA-Q decoding session and replies with one RDMA SEND. Every round trip is timed in the FPGA. A fast path of custom transmit and receive logic on the clock of the 100 Gb/s Ethernet media access controller of the FPGA (CMAC) reduces the latency contribution of the FPGA logic from 238 ns to 12 ns. Through the decoding session, the median latencies of nine bursts of 200 calls on the fast path lie between 1.87 and 1.95 microseconds. In a like-for-like test, with the same RDMA operating as the HSB reference path, the fast path median latency of the round trip is reduced from 2.23 to 1.99 microseconds. Independent measurements attribute 285 ns of that latency to the CMAC and transceivers, and 1.44 microseconds to the port-to-port turnaround of the Spark itself, i.e., about 85% of the round trip is spent beyond the CMAC. The Spark, rather than the protocol logic of the FPGA or the host software, now limits the link.",
+  "authors": [
+    "Taiyi Quantum"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-01",
+  "id": "arxiv:2611.39462",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.39462v1</ns0:id>\n    <ns0:title>Sub-2-microseconds round trip between an FPGA and a decoding host for quantum error correction</ns0:title>\n    <ns0:updated>2026-11-29T08:56:42Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.39462v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.39462v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Real-time quantum error correction places a classical round trip inside the control loop: syndrome data leave the control electronics, a decoder responds, and the decision must return before the next dependent gate. NVIDIA's NVQLink demonstrated that a quantum controller could exchange a short message with a GPU over Ethernet in a few microseconds. Building on that work, we customize the controller datapath for short syndrome messages and measure how much time can be saved on a round trip. A control field-programmable gate array (FPGA) issues 64-byte CUDA-Q remote procedure calls to an NVIDIA DGX Spark by remote direct memory access (RDMA) over Converged Ethernet version 2 (RoCEv2), on a 100 Gb/s link. On the Spark side, a single polling thread calls the relay, invokes a CUDA-Q decoding session and replies with one RDMA SEND. Every round trip is timed in the FPGA. A fast path of custom transmit and receive logic on the clock of the 100 Gb/s Ethernet media access controller of the FPGA (CMAC) reduces the latency contribution of the FPGA logic from 238 ns to 12 ns. Through the decoding session, the median latencies of nine bursts of 200 calls on the fast path lie between 1.87 and 1.95 microseconds. In a like-for-like test, with the same RDMA operating as the HSB reference path, the fast path median latency of the round trip is reduced from 2.23 to 1.99 microseconds. Independent measurements attribute 285 ns of that latency to the CMAC and transceivers, and 1.44 microseconds to the port-to-port turnaround of the Spark itself, i.e., about 85% of the round trip is spent beyond the CMAC. The Spark, rather than the protocol logic of the FPGA or the host software, now limits the link.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-29T08:56:42Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Taiyi Quantum</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-29",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "optics"
+  ],
+  "source": "arxiv",
+  "summary": "Customizes FPGA datapath for quantum error correction, cutting FPGA-side RoCEv2 round-trip latency to 12 ns; decoder round trip to a DGX Spark median is ~1.9…",
+  "title": "Sub-2-microseconds round trip between an FPGA and a decoding host for quantum error correction",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.39462v1"
+}
