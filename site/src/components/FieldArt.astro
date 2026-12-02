@@ -5,7 +5,7 @@ const { field } = Astro.props as { field: Edition | "materials" | "energy" };
 const hues = {
   energy: 90, materials: 75, biology: 152, physics: 245, math: 305, "computer-information": 195, "earth-environment": 160,
   astronomy: 300, "physics-expanded": 32, chemistry: 205, engineering: 78,
-  "medicine-health": 18, "agriculture-food-veterinary": 112,
+  neuroscience: 282, "medicine-health": 18, "agriculture-food-veterinary": 112,
 } satisfies Record<Edition | "materials" | "energy", number>;
 
 const indices = (length: number) => Array.from({ length }, (_, i) => i);
@@ -67,6 +67,15 @@ const pulse = "M12 77 H48 Q54 77 59 72 Q65 65 71 74 Q73 77 81 77 H100 L108 83 L1
       <path d="M89 48 q8 -8 13 -2 t-2 12 q-10 8 -14 1 t3 -11Z M90 53 l4 1 0 -5 4 2" class="accent"/>
       {[[102,75],[109,81],[98,83],[162,87],[172,82],[207,54],[121,32],[227,63]].map(([cx,cy]) => <circle {cx} {cy} r="1.7" class="dot"/>)}
     </g>
+  </>}
+  {field === "neuroscience" && <>
+    <path d="M75 55 Q57 45 48 29 L30 18 M48 29 L45 12 M54 39 L28 36 L14 26 M64 52 L36 63 L18 58 M36 63 L25 78 M71 64 Q60 87 43 91 L31 106 M54 86 L54 103" />
+    <path d="M67 48 Q76 54 80 42 L86 25 Q83 47 91 53 Q97 57 109 60 Q96 63 89 68 Q80 75 78 86 Q79 70 68 67 L57 66 Q70 62 67 48Z" class="tinted" />
+    <circle cx="81" cy="60" r="3" class="solid" />
+    <path d="M104 60 C136 53 151 79 185 63 S216 48 234 54 M225 52 Q237 47 244 34 M230 53 Q243 62 246 74" />
+    <path d="M104 60 C136 53 151 79 185 63 S216 48 234 54" pathLength="100" class="vesicles" />
+    <path d="M251 30 Q244 42 248 53 Q255 64 251 78 M248 53 Q263 54 283 41 M264 50 L271 33 M266 49 L284 53" class="accent" />
+    {[[234,54],[244,34],[246,74]].map(([cx,cy]) => <circle {cx} {cy} r="2.4" class="solid" />)}
   </>}
   {field === "physics" && <>
     <defs>
