@@ -1,0 +1,41 @@
+{
+  "abstract": "Autonomous analysis of epithelial tissue depends on a segmentation step whose quality bounds everything downstream - yet segmentation is usually judged by pixel overlap (IoU) rather than by whether the recovered tissue has the right structure. We evaluate three segmentation models - a trained U-Net baseline, a trained transformer segmenter (SegFormer, MiT-B2 encoder), and a zero-shot promptable foundation model (Segment Anything, ViT-B) - across Drosophila pupal-wing epithelium (fluorescence, membrane segmentation) and two nuclei datasets, BBBC039 and the 2018 Data Science Bowl (DSB2018), both filled-object segmentation. On the epithelial task we additionally benchmark a zero-shot generalist instance segmenter (Cellpose) to test whether recovering cells directly, without an explicit membrane-segmentation step, offers a shortcut to correct topology. On the nuclei tasks U-Net and SegFormer are statistically comparable across three seeds; on the membrane task U-Net leads decisively (0.82 vs 0.56 IoU, a gap robust across seeds). Crucially, we measure the downstream consequence by extracting cell-neighbour (polygon) topology from the epithelial predictions over a held-out, pre-specified validation window: U-Net recovers the ground-truth distribution almost exactly (63.4% vs 63.8% six-sided cells; 6,812 vs 6,793 cells), and Cellpose, run zero-shot, does equally well (65.4%), whereas SegFormer collapses (13.2% hexagonal, over half its cells lost as broken membranes merge neighbours). Strikingly, Cellpose and SegFormer attain near-identical boundary overlap (membrane IoU [~] 0.56) yet opposite topology - pixel IoU does not predict downstream topology; what matters is whether cells are recovered as closed regions. Segment Anything fails on all three datasets and is two orders of magnitude slower. Architecture, not pixel accuracy, determines whether tissue topology is recoverable: for autonomous tissue analysis, a lightweight trained CNN is both accurate and structurally reliable.",
+  "authors": [
+    "Adger, J.",
+    "Naheed, N."
+  ],
+  "doi": "10.64898/2026.11.30.769759",
+  "first_seen": "2026-12-02",
+  "id": "biorxiv:10.64898/2026.11.30.769759",
+  "metadata": {
+    "abstract": "Autonomous analysis of epithelial tissue depends on a segmentation step whose quality bounds everything downstream - yet segmentation is usually judged by pixel overlap (IoU) rather than by whether the recovered tissue has the right structure. We evaluate three segmentation models - a trained U-Net baseline, a trained transformer segmenter (SegFormer, MiT-B2 encoder), and a zero-shot promptable foundation model (Segment Anything, ViT-B) - across Drosophila pupal-wing epithelium (fluorescence, membrane segmentation) and two nuclei datasets, BBBC039 and the 2018 Data Science Bowl (DSB2018), both filled-object segmentation. On the epithelial task we additionally benchmark a zero-shot generalist instance segmenter (Cellpose) to test whether recovering cells directly, without an explicit membrane-segmentation step, offers a shortcut to correct topology. On the nuclei tasks U-Net and SegFormer are statistically comparable across three seeds; on the membrane task U-Net leads decisively (0.82 vs 0.56 IoU, a gap robust across seeds). Crucially, we measure the downstream consequence by extracting cell-neighbour (polygon) topology from the epithelial predictions over a held-out, pre-specified validation window: U-Net recovers the ground-truth distribution almost exactly (63.4% vs 63.8% six-sided cells; 6,812 vs 6,793 cells), and Cellpose, run zero-shot, does equally well (65.4%), whereas SegFormer collapses (13.2% hexagonal, over half its cells lost as broken membranes merge neighbours). Strikingly, Cellpose and SegFormer attain near-identical boundary overlap (membrane IoU [~] 0.56) yet opposite topology - pixel IoU does not predict downstream topology; what matters is whether cells are recovered as closed regions. Segment Anything fails on all three datasets and is two orders of magnitude slower. Architecture, not pixel accuracy, determines whether tissue topology is recoverable: for autonomous tissue analysis, a lightweight trained CNN is both accurate and structurally reliable.",
+    "author_corresponding": "Naima Naheed",
+    "author_corresponding_institution": "Benedict College",
+    "authors": "Adger, J.; Naheed, N.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-01",
+    "doi": "10.64898/2026.11.30.769759",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/01/2026.11.30.769759.source.xml",
+    "license": "cc_no",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Segmentation Architecture, Not Pixel Accuracy, Determines Topological Recoverability in Epithelial Tissue Analysis",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Benedict College",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-01",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "development"
+  ],
+  "source": "biorxiv",
+  "summary": "Compares U-Net, SegFormer, SAM and Cellpose segmentation on epithelial and nuclei images; finds pixel IoU fails to predict cell-neighbour topology, favouring a…",
+  "title": "Segmentation Architecture, Not Pixel Accuracy, Determines Topological Recoverability in Epithelial Tissue Analysis",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.30.769759"
+}

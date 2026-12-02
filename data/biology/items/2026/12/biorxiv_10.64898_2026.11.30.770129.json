@@ -1,0 +1,41 @@
+{
+  "abstract": "Morphological profiling compares the effects of compounds on cells from fluorescence images, for example, to predict mechanisms of action. Foundation models increasingly turn images into embeddings, and a treatment's profile is the mean of its embeddings. However, identically treated cells imaged on two plates can receive different profiles, a batch effect. To reduce it, we build an image formation model based on Poisson-distributed photoelectron counts, with plate-dependent photon budget, gain, offset, read noise, blur and crosstalk, and use it to re-image JUMP Cell Painting fields as if recorded on other plates. We then fine-tune the channel-adaptive Cell-DINO model with low-rank adapters so that re-imaged tiles keep embeddings close to the original ones. On the BBBC021 test set, the fine-tuned model raised not-same-compound accuracy on raw profiles from 81.6% to 90.6%, more than fine-tuning with standard augmentations in each of three runs (p [&le;] 0.016), and carried less plate information. Tripling the tiles or using 23 plates instead of 8 changed accuracy by at most one treatment. Two further corrections act on the images and on the profiles, not on the model. First, per-plate intensity scaling barely changed the embeddings of two frozen Cell-DINO models and OpenPhenom and improved none of the four frozen models tested significantly. For the cell-specific models, the image formation model explains this result, because gain, offset and photon budget act on the expected image as per-channel affine maps, which these models already remove by standardisation. Second, the existing normalisation against control wells brought frozen and fine-tuned models to similar not-same-compound accuracy (97.1% to 98.1%), and on this dataset fine-tuning gave no significant further gain after it.",
+  "authors": [
+    "Ta, V. N.",
+    "Nguyen, T. H. M."
+  ],
+  "doi": "10.64898/2026.11.30.770129",
+  "first_seen": "2026-12-02",
+  "id": "biorxiv:10.64898/2026.11.30.770129",
+  "metadata": {
+    "abstract": "Morphological profiling compares the effects of compounds on cells from fluorescence images, for example, to predict mechanisms of action. Foundation models increasingly turn images into embeddings, and a treatment's profile is the mean of its embeddings. However, identically treated cells imaged on two plates can receive different profiles, a batch effect. To reduce it, we build an image formation model based on Poisson-distributed photoelectron counts, with plate-dependent photon budget, gain, offset, read noise, blur and crosstalk, and use it to re-image JUMP Cell Painting fields as if recorded on other plates. We then fine-tune the channel-adaptive Cell-DINO model with low-rank adapters so that re-imaged tiles keep embeddings close to the original ones. On the BBBC021 test set, the fine-tuned model raised not-same-compound accuracy on raw profiles from 81.6% to 90.6%, more than fine-tuning with standard augmentations in each of three runs (p [&le;] 0.016), and carried less plate information. Tripling the tiles or using 23 plates instead of 8 changed accuracy by at most one treatment. Two further corrections act on the images and on the profiles, not on the model. First, per-plate intensity scaling barely changed the embeddings of two frozen Cell-DINO models and OpenPhenom and improved none of the four frozen models tested significantly. For the cell-specific models, the image formation model explains this result, because gain, offset and photon budget act on the expected image as per-channel affine maps, which these models already remove by standardisation. Second, the existing normalisation against control wells brought frozen and fine-tuned models to similar not-same-compound accuracy (97.1% to 98.1%), and on this dataset fine-tuning gave no significant further gain after it.",
+    "author_corresponding": "Van Nhan Ta",
+    "author_corresponding_institution": "University of Science, Vietnam National University, Hanoi",
+    "authors": "Ta, V. N.; Nguyen, T. H. M.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-01",
+    "doi": "10.64898/2026.11.30.770129",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/01/2026.11.30.770129.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Batch-effect correction for foundation-model cell profiling with an image formation model",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Science, Vietnam National University, Hanoi",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-01",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Image formation model-based augmentation fine-tunes Cell-DINO with low-rank adapters to reduce plate batch effects in JUMP Cell Painting morphological…",
+  "title": "Batch-effect correction for foundation-model cell profiling with an image formation model",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.30.770129"
+}
