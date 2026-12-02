@@ -1,0 +1,40 @@
+{
+  "abstract": "Reference genomes are corrected and replaced, and every alignment and variant call made against an old version must then be recomputed or approximated. We present gl1-seq, which identifies each sequence version by its content and records each update as a certificate that anyone can check against the two versions' identifiers without holding the sequences. From a certificate and declared properties of a pinned aligner and caller (minimap2 2.28, and a BCFtools 1.21 build modified to call each 5-kb tile independently), gl1-seq reuses the results of the read pairs and calling tiles that satisfy its reuse rules, recomputes the others and merges the two; when those properties hold and the reads are unchanged, the result equals full recomputation record for record. Updating a 30x genome to the Genome in a Bottle masked GRCh38, it re-mapped 1.32% of read pairs, a superset of the 0.072% whose records changed, and took a median of 15.7 min against 1.96 h for full recomputation (7.51-fold). Its 39 runs, 35 of them on NA12878 (replicates, subsamples and alternative rules included), covered five donors, two assemblies, successive corrections and CRAM archives kept with gl1-seq's side files, and returned 17.2 billion alignment records and 148 million variant calls identical to full recomputation's; all 467 runs on synthetic updates built to break reuse, and all 44 targeted cases required to match, were exact as well. None of ten configurations of four published lift-over tools and a region re-mapping procedure built for this study reproduced full recomputation's output. Lift-over tools and re-mapping of the changed regions alone kept 13.6% recall at the true copies of falsely duplicated medically relevant genes in HG002, against 97.5% for full recomputation and gl1-seq. Read-lifting tools and region re-mapping widened to those copies matched that recall; an adapted AirLift did so with a different set of variants. A planner sends updates that touch most of the genome to full recomputation before any read is mapped.",
+  "authors": [
+    "Fedorov, M."
+  ],
+  "doi": "10.64898/2026.11.30.770141",
+  "first_seen": "2026-12-02",
+  "id": "biorxiv:10.64898/2026.11.30.770141",
+  "metadata": {
+    "abstract": "Reference genomes are corrected and replaced, and every alignment and variant call made against an old version must then be recomputed or approximated. We present gl1-seq, which identifies each sequence version by its content and records each update as a certificate that anyone can check against the two versions' identifiers without holding the sequences. From a certificate and declared properties of a pinned aligner and caller (minimap2 2.28, and a BCFtools 1.21 build modified to call each 5-kb tile independently), gl1-seq reuses the results of the read pairs and calling tiles that satisfy its reuse rules, recomputes the others and merges the two; when those properties hold and the reads are unchanged, the result equals full recomputation record for record. Updating a 30x genome to the Genome in a Bottle masked GRCh38, it re-mapped 1.32% of read pairs, a superset of the 0.072% whose records changed, and took a median of 15.7 min against 1.96 h for full recomputation (7.51-fold). Its 39 runs, 35 of them on NA12878 (replicates, subsamples and alternative rules included), covered five donors, two assemblies, successive corrections and CRAM archives kept with gl1-seq's side files, and returned 17.2 billion alignment records and 148 million variant calls identical to full recomputation's; all 467 runs on synthetic updates built to break reuse, and all 44 targeted cases required to match, were exact as well. None of ten configurations of four published lift-over tools and a region re-mapping procedure built for this study reproduced full recomputation's output. Lift-over tools and re-mapping of the changed regions alone kept 13.6% recall at the true copies of falsely duplicated medically relevant genes in HG002, against 97.5% for full recomputation and gl1-seq. Read-lifting tools and region re-mapping widened to those copies matched that recall; an adapted AirLift did so with a different set of variants. A planner sends updates that touch most of the genome to full recomputation before any read is mapped.",
+    "author_corresponding": "Mikhail Fedorov",
+    "author_corresponding_institution": "The Bioinformatics Company (Bioinformatics LLC)",
+    "authors": "Fedorov, M.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-02",
+    "doi": "10.64898/2026.11.30.770141",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/02/2026.11.30.770141.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Verifiable versioning of biological sequences enables exact incremental reanalysis",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "The Bioinformatics Company (Bioinformatics LLC)",
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-02",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "biorxiv",
+  "summary": "gl1-seq uses content-hash sequence IDs and checkable update certificates to reuse alignments and variant calls after reference changes, matching full…",
+  "title": "Verifiable versioning of biological sequences enables exact incremental reanalysis",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.11.30.770141"
+}

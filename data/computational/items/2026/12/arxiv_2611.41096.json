@@ -1,0 +1,30 @@
+{
+  "abstract": "Maximal exact matches (MEMs) between a pattern and a text are widely used in bioinformatics, and for tasks such as classifying reads it can be enough to know the few longest MEMs of each read. Boyer--Moore--Li (BML) finds all the MEMs of length at least a given threshold $L$ while ignoring much of the pattern, and $k$-mer based breaking (KeBaB) lets BML ignore even more, but both need $L$ to be chosen in advance. We describe adaptive BML (ABML), which is given a parameter $τ$ instead, raises $L$ as it runs and returns $τ$ longest MEMs. ABML combines naturally with KeBaB and the early-stopping rule proposed with it, which had not been implemented. ABML is simple: our implementation is a small patch to Li's {\\tt ropebwt3}. On about 580,000 Oxford Nanopore reads and an index of about 5,900 bacterial genomes, finding 5 longest MEMs of each read with KeBaB and ABML took 11 minutes on one thread of an old desktop, against 1.9 hours for finding all the MEMs of length at least 40 with BML and 8.0 hours with forward--backward.",
+  "authors": [
+    "Travis Gagie"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2611.41096",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.GN",
+    "categories": [
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.41096v1</ns0:id>\n    <ns0:title>Adaptive BML</ns0:title>\n    <ns0:updated>2026-11-30T12:53:06Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.41096v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.41096v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Maximal exact matches (MEMs) between a pattern and a text are widely used in bioinformatics, and for tasks such as classifying reads it can be enough to know the few longest MEMs of each read. Boyer--Moore--Li (BML) finds all the MEMs of length at least a given threshold $L$ while ignoring much of the pattern, and $k$-mer based breaking (KeBaB) lets BML ignore even more, but both need $L$ to be chosen in advance. We describe adaptive BML (ABML), which is given a parameter $τ$ instead, raises $L$ as it runs and returns $τ$ longest MEMs. ABML combines naturally with KeBaB and the early-stopping rule proposed with it, which had not been implemented. ABML is simple: our implementation is a small patch to Li's {\\tt ropebwt3}. On about 580,000 Oxford Nanopore reads and an index of about 5,900 bacterial genomes, finding 5 longest MEMs of each read with KeBaB and ABML took 11 minutes on one thread of an old desktop, against 1.9 hours for finding all the MEMs of length at least 40 with BML and 8.0 hours with forward--backward.</ns0:summary>\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-30T12:53:06Z</ns0:published>\n    <ns1:primary_category term=\"q-bio.GN\" />\n    <ns0:author>\n      <ns0:name>Travis Gagie</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "arxiv",
+  "summary": "Adaptive BML (ABML) raises the match-length threshold during search to return the τ longest maximal exact matches, speeding read classification against…",
+  "title": "Adaptive BML",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.41096v1"
+}

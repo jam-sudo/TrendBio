@@ -770,7 +770,7 @@
     0.003646836383268237,
     -0.028244175016880035
   ],
-  "headline": "Latent generative models link unpaired single-cell data across tissues and modalities",
+  "headline": "Generative latent models translate unpaired single-cell and bulk omics across modalities",
   "history": [
     {
       "attached_item_ids": [],
@@ -1078,13 +1078,13 @@
         "pubmed:10.1038/s41592-026-03332-2",
         "pubmed:10.1371/journal.pcbi.1014979"
       ],
-      "rank": 21,
+      "rank": 27,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
-        "penalty": 0.042359414416607,
-        "rise": 1.4285714285714286,
-        "total": 0.8048288739155329,
+        "penalty": 0.038341557273749854,
+        "rise": 1.25,
+        "total": 0.7284895882012471,
         "volume": 0.5288743031666463
       },
       "secondary_categories": [
@@ -1096,7 +1096,7 @@
         "preprint": 5,
         "published": 2,
         "rise_baseline": "field_median",
-        "rise_ratio": 1.4285714285714286,
+        "rise_ratio": 1.25,
         "star_gain_7d": 0
       }
     }
@@ -1112,8 +1112,8 @@
     "ml-ai"
   ],
   "slug": "fields-spatial-transcriptomics-d7eb",
-  "summary": "Recent preprints and publications apply latent generative models to translate unpaired single-cell and bulk expression data across organs and modalities.",
-  "synthesis": "The dominant thread is learned latent spaces that move biological measurements between modalities, tissues, or conditions without paired observations. scXOrGAN translates unpaired single-cell transcriptomes between organs of one individual using a VAE-GAN with cycle consistency, and BRIDGE uses contrastive learning to impute donor- and tissue-specific expression across GTEx tissues. scMultiSDE places unpaired multimodal single-cell data in a shared latent space and learns stochastic developmental dynamics with a latent neural SDE. Bulk2SC generates representative scRNA-seq profiles from bulk RNA-seq with a Gaussian mixture VAE, and LUNA reconstructs tissue spatial architecture from dissociated expression data using spatial priors. SUDOKU pre-trains on 49 million cells from 12 organs to model tissue organization through spatial discrete denoising. What is new is the explicit generative formulation (VAE-GAN, latent SDE, spatial discrete denoising) of cross-context mappings, not only learned embeddings. CellTouch, a 3D nuclei segmentation method, falls outside this pattern.",
+  "summary": "Unpaired multi-organ and multimodal single-cell datasets motivate generative models that map biology across tissues and modalities without paired observations.",
+  "synthesis": "The dominant thread is learned latent representations that transfer measurements across modalities, tissues, or scales without paired observations. scXOrGAN translates unpaired single-cell transcriptomes between organs of the same individual using a VAE-GAN with cycle consistency, and scMultiSDE places unpaired multimodal single-cell data in a shared latent space, learning stochastic developmental dynamics with a latent neural SDE. BRIDGE applies contrastive learning to impute donor- and tissue-specific expression across GTEx tissues. Bulk2SC generates representative scRNA-seq profiles from bulk RNA-seq through a Gaussian mixture VAE. What is new in this set is the emphasis on explicit generative formulations aimed at reconstructing tissue organization: LUNA reconstructs spatial architecture from dissociated single-cell expression using spatial priors, and SUDOKU pre-trains on 49 million cells from 12 organs to model organization through spatial discrete denoising. CellTouch, a 3D nuclei segmentation method, falls outside this thread.",
   "synthesis_model": "claude-haiku-5-5",
   "synthesized_on": "2026-12-02"
 }
