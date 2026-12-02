@@ -42,7 +42,7 @@ export function pilotCoverage(field: Edition, date: string) {
 
 interface PilotRow {
   slug: string; rank: number; title: string; summary: string; category: string; categorySlug: string;
-  paperCount: number; content: string; date: string; url: string; correction?: boolean; withdrawn?: boolean;
+  paperCount: number; content: string; date: string; url: string; tie?: string; correction?: boolean; withdrawn?: boolean;
 }
 
 export function pilotEntries(field: Edition, date: string): PilotRow[] {
@@ -65,14 +65,14 @@ export function pilotEntries(field: Edition, date: string): PilotRow[] {
     const category = nodes.find(n => attr(n, "class") === "category");
     const id = attr(row, "id");
     if (!heading || !category || !id) throw Error(`Incomplete pilot topic in ${field}/${date}`);
-    const label = words(category);
+    const [label, tiedRanks] = words(category).split(" · Tied score · ");
     const categorySlug = taxonomy.find(c => c.label.toLowerCase() === label.toLowerCase())?.slug ?? label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const summary = row.childNodes.find(n => "tagName" in n && n.tagName === "p" && n !== category);
     const paperCount = nodes.filter(n => n.tagName === "summary").map(n => /^(\d+) supporting papers?\b/i.exec(words(n)))
       .find(Boolean)?.[1];
     const rank = Number(attr(row, "value"));
     if (!Number.isInteger(rank) || rank < 1 || (!withdrawn && (!summary || !paperCount))) throw Error(`Missing rank, summary or paper count in ${field}/${date}/${id}`);
-    return [{ slug: id, rank, title: words(heading), summary: summary ? words(summary) : "", category: label, categorySlug, paperCount: Number(paperCount ?? 0),
+    return [{ slug: id, rank, title: words(heading), summary: summary ? words(summary) : "", category: label, categorySlug, tie: tiedRanks && `Tied score · ${tiedRanks}`, paperCount: Number(paperCount ?? 0),
       correction: nodes.some(n => attr(n, "class") === "correction"), withdrawn, content: words(row),
       url: `/pilots/${field}/${date}/papers/#${id}`, date }];
   });
@@ -88,7 +88,7 @@ export function pilotRows(field: Edition, date: string) {
 
 export function pilotCards(field: Edition, date: string): LeaderboardTopic[] {
   return pilotRows(field, date).map(row => ({
-    rank: row.rank, slug: row.slug, headline: row.title, summary: row.summary, category: row.categorySlug, categoryLabel: row.category,
+    rank: row.rank, tie: row.tie, slug: row.slug, headline: row.title, summary: row.summary, category: row.categorySlug, categoryLabel: row.category,
     correction: row.correction, toolNames: [], secondary_categories: [],
     stats: [{ label: "papers", value: row.paperCount, spoken: `${row.paperCount} supporting papers` }],
     url: row.url,

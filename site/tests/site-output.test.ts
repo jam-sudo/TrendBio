@@ -331,6 +331,15 @@ it("retains original ranks and paper versions in the reviewed Computer Science s
   expect(papers.every(url => /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d+v\d+$/.test(url))).toBe(true);
 });
 
+it("keeps tied pilot ranks in their original categories after editorial review", async () => {
+  await page.setContent(read("pilots/neuroscience/2026-11-15/index.html"));
+  const cards = page.locator("main article[data-rank]");
+  expect(await cards.evaluateAll(nodes => nodes.map(node => Number(node.getAttribute("data-rank"))))).toEqual([2, 3, 4, 5]);
+  const fourth = page.locator('main article[data-rank="4"]');
+  expect(await fourth.getAttribute("data-topic-cats")).toBe("neural-circuits");
+  expect(await fourth.getByText("Tied score · ranks 3–6", { exact: true }).count()).toBe(1);
+});
+
 it("uses the CompBio card layout and working category filters on every field landing and dated pilot", async () => {
   for (const field of editions) {
     const paths = [`${field}/`, ...pilotDates(field).map(date => `pilots/${field}/${date}/`)];

@@ -38,9 +38,11 @@ function subjects(slugs: string[], icon: string) {
 }
 subjects(["genetics", "evolution", "plant-breeding"], categoryIdentity.genomics.icon);
 subjects(["molecular-cell", "microbial-ecology", "basic-medicine", "life-physical"], categoryIdentity["single-cell"].icon);
-subjects(["ai-ml", "neuroscience"], categoryIdentity["ml-ai"].icon);
+subjects(["ai-ml"], categoryIdentity["ml-ai"].icon);
+subjects(["neuroscience", "neural-circuits"], fieldIcons.neuroscience);
+subjects(["perception"], '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>');
 subjects(["algorithms"], '<path d="M9 2h6v4H9Zm3 4v4M7 14l5-4 5 4-5 4Zm0 0H3v6h5m9-6h4v6h-5"/>');
-subjects(["systems", "networks", "discrete-foundations", "bioprocesses", "health-services"], categoryIdentity.systems.icon);
+subjects(["systems", "networks", "brain-networks", "discrete-foundations", "bioprocesses", "health-services"], categoryIdentity.systems.icon);
 subjects(["software", "scientific-computing", "computational-physics"], categoryIdentity["tools-infra"].icon);
 subjects(["organic", "polymer-materials", "chemical-physics"], categoryIdentity.metabolomics.icon);
 subjects(["data", "observational-data", "information"], '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>');

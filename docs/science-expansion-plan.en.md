@@ -1,6 +1,12 @@
 # TrendBio science expansion plan
 
-Reviewed November 23, 2026 (UTC). TrendBio covers formal, natural and applied sciences. Computer Science is a first-class field alongside Mathematics and Statistics. The live directory groups related fields by their scientific questions. It distinguishes daily editions from dated pilots with original ranks, paper links and editorial notes. [Science fields](https://trendbio.dev/fields/) · [Active field configuration](../config/science-fields.yaml)
+Reviewed December 2, 2026 (UTC). TrendBio covers formal, natural and applied sciences. Computer Science is a first-class field alongside Mathematics and Statistics. The live directory groups related fields by their scientific questions. It distinguishes daily editions from dated pilots with original ranks, paper links and editorial notes. [Science fields](https://trendbio.dev/fields/) · [Active field configuration](../config/science-fields.yaml)
+
+## December 2 neuroscience pilot
+
+The four weeks ending November 8, 15, 22 and 29 produced 17 candidate topics. Abstract review retained 11 with 33 supporting papers. Six groups combined studies that used similar methods to answer different questions. The dated evidence pages explain each withdrawal and preserve its rank. Three retained topics carry notes about shared authors or datasets. The four ranking runs cost USD 0.80 in total. Each started with an empty history, so growth across successive issues still needs a prospective test. [Neuroscience editions](https://trendbio.dev/neuroscience/) · [Counts, original ranks and run costs](expansion-measurements/2026-12-02/neuroscience.json)
+
+The collector retrieved 884 bioRxiv preprints and 144 journal papers indexed by PubMed. Only one of the 33 papers supporting a published rank came from a journal. In the two weeks when both daily biology editions were available, 36 and 23 collected papers respectively were absent from both stores at the end of the week. All papers supporting the ranked topics in those weeks already appeared in at least one store. The pilot gives readers a focused view of work already collected. Before scheduling it weekly, test whether the specialist journals contribute sustained evidence to the rankings and measure cost with a continuing history. [Source configuration](../config/sources/neuroscience.yaml) · [November 29 evidence](https://trendbio.dev/pilots/neuroscience/2026-11-29/papers/)
 
 ## November 23 energy collection
 
@@ -23,11 +29,12 @@ On November 21 the field directory pointed energy systems to Engineering, neuros
 | Next publication decision | Field and current coverage | What to check |
 |---|---|---|
 | Daily editions | CompBio, All Biology (beta), Physics | Track overlapping papers across the two Biology editions. The public Physics ranking covers quantum physics, optics, mesoscopic physics and cosmology. |
+| Life sciences | Neuroscience, a weekly pilot within the Biology family | Examine how often specialist journals contribute to a retained topic. Check participant and dataset overlap across studies. |
 | First candidates | **Computer Science** and **Mathematics and Statistics** | Compare the wider subject intake with the earlier narrow editions. Test whether high-volume AI and applied work crowd out theory, systems, pure mathematics or statistics. Review cross-listed papers by the contribution reported. [Computer Science](https://trendbio.dev/computer-information/) · [Mathematics and Statistics](https://trendbio.dev/math/) |
 | Physical and environmental sciences | Chemistry, Earth and Environment, and the Physics trials for astronomy and wider Physics | Compare chemical quantities, observation versus prediction, and seven- versus 28-day Earth editions. Group astronomy within the Physics family. |
 | Applied sciences | Engineering and Technology, Medicine and Health, Agriculture/Food/Veterinary Science | Check physical performance in engineering, populations and endpoints in health, and species, field conditions and food or production outcomes in agriculture. Audit concentration by journal. |
 
-Nine on-demand science pilots have a reading copy on the site. A pilot's date identifies the source window it used. Source coverage can grow after that date. The three daily editions continue on their own schedule. Select the next recurring edition from the quality and cost of its measured results.
+Ten on-demand science pilots have a reading copy on the site. A pilot's date identifies the source window it used. Source coverage can grow after that date. The three daily editions continue on their own schedule. Select the next recurring edition from the quality and cost of its measured results.
 
 ## Source coverage and routing
 
