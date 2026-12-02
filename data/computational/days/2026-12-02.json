@@ -3,34 +3,9 @@
   "domain": "computational",
   "ranked": [
     {
-      "category": "single-cell",
-      "headline": "Inferring spatial and cell-resolved expression from histology, bulk RNA and other tissues",
-      "rank": 1,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.07098998636111865,
-        "rise": 2.6666666666666665,
-        "total": 1.3488097408612543,
-        "volume": 0.6319981814824864
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 10,
-        "published": 1,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 2.6666666666666665,
-        "star_gain_7d": 0
-      },
-      "slug": "end-structural-df64",
-      "summary": "New work infers spatial or single-cell expression from H&E, bulk RNA or other organs, paired with noise-corrected metrics and accuracy bounds.",
-      "synthesis": "The dominant thread is reconstructing expression at cellular or spatial resolution from cheaper or indirect inputs, with growing attention to how reliably such predictions can be scored. On histology, Carta reconstructs morphology-conditioned expression fields from H&E. XenoType uses paired Xenium and scRNA-seq supervision to call seven molecular cell types in breast H&E. A staged contrastive pretraining scheme aligns H&E with IHC, transcriptomics and proteomics using a presence-masked loss. The proposed RSC metric splits RNA counts to separate reproducible signal from noise when benchmarking histology-to-expression models. A parallel line translates across sample types: Bulk2SC (published) generates scRNA-seq from bulk with a Gaussian mixture VAE. Closed-form bounds clarify the limits of single-cell-informed deconvolution. BRIDGE and scXOrGAN impute or translate expression across tissues and organs of the same donor. NovAST, SYNDRI and scRefine address annotation, transcript spillover and atlas integration. New here is the explicit treatment of evaluation noise and prediction ceilings. Apart from Bulk2SC, all are preprints."
-    },
-    {
       "category": "systems",
       "headline": "Spatial omics methods move from spot mapping to niche-aware dynamics and tissue geometry",
-      "rank": 2,
+      "rank": 1,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -51,6 +26,31 @@
       "slug": "coding-rnas-generates-6c5b",
       "summary": "New preprints and papers model niche-driven state transitions, communication programs and curved tissue axes rather than static spot-level mapping.",
       "synthesis": "The dominant thread is spatial transcriptomics analysis that explicitly models tissue context. Resolution recovery continues: SCATTER deconvolves spots into cell-type proportions and per-type profiles, and COMPASS reconstructs single-cell-resolved atlases via cross-omics distillation and domain-constrained optimal transport. The newer emphasis is on dynamics and geometry. Niche-FATE adds spatial neighbourhoods and ligand-receptor signalling to optimal-transport inference of cell-state transitions. ComProg groups inferred interactions into communication programs linked to receiver responses. STAVAG detects directionally and temporally variable genes. SENNA and SpLin project spots onto user-defined curve axes or linearize curled tissues. AnatoCoRe matches populations across tissue states without alignment. Functional data analysis of G-function curves links T cell clustering patterns to ovarian cancer prognosis. Mechanistic models (planar cell polarity, an ABC-SMC agent-based tumor pipeline, and a nucleus pulposus network) and the CAR T spectral study sit at the periphery."
+    },
+    {
+      "category": "ml-ai",
+      "headline": "H&E models are being tied to transcriptomic and proteomic ground truth, with noise-aware evaluation",
+      "rank": 2,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.06341329693093438,
+        "rise": 2.4761904761904763,
+        "total": 1.204852641687753,
+        "volume": 0.6098681622198213
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 10,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.4761904761904763,
+        "star_gain_7d": 0
+      },
+      "slug": "end-structural-df64",
+      "summary": "New preprints predict expression, protein signaling and molecular cell types from H&E while proposing metrics and bounds for how predictable those targets are.",
+      "synthesis": "The dominant thread is inferring molecular state from a cheaper proxy modality, mostly H&E histology, and examining how far such predictions can be trusted. Carta reconstructs morphology-conditioned gene expression fields from H&E. XenoType classifies seven molecularly informed breast cell types using paired Xenium and scRNA-seq supervision. An ABMIL study predicts RPPA DNA damage response signaling from TCGA slides (rho 0.43), and staged contrastive pretraining aligns H&E with IHC, transcriptomics and proteomics through a presence-masked loss. What is new is attention to evaluation ceilings. Reproducible-signal correlation splits RNA counts to separate reproducible signal from measurement noise when benchmarking histology-to-expression models. A bulk-deconvolution preprint derives closed-form accuracy bounds for cell-type-specific expression, which reframes the question as what is achievable rather than raw correlation. Adjacent work covers spatial transcriptomics quality (SYNDRI spillover removal), annotation (NovAST, scRefine) and a multi-omics benchmark reporting limited gains from integration. All results are preprints."
     },
     {
       "category": "transcriptomics",
@@ -503,34 +503,59 @@
       "synthesis": "The shared question is how much structural information protein representations need, and how to inject it for downstream tasks. PS-JEPA predicts masked residue embeddings without coordinate reconstruction, and a Cell Systems study reports that language model attention maps predict allosteric residue relationships from a single sequence without structure. Several works build on frozen encoders: SIMBA adds partner memory for binding affinity, AcrHolo conditions on retrieved homolog representations for anti-CRISPR classification, and PanPPI trains a cacheable ranking-loss encoder for proteome-scale interaction screening at 0.75M pairs/min on one GPU. ProtBFF instead adds biophysical descriptors to pretrained encoders for ΔΔG under leakage-controlled splits. The contrast is between coordinate-free objectives and explicit biophysical or interface-aware conditioning, evaluated on remote homology, affinity, ΔΔG and screening throughput."
     },
     {
-      "category": "ml-ai",
-      "headline": "Knowledge graphs and evidence-grounded benchmarks reshape omics prediction evaluation",
+      "category": "single-cell",
+      "headline": "Latent generative models link unpaired single-cell data across tissues and modalities",
       "rank": 21,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
+        "penalty": 0.042359414416607,
+        "rise": 1.4285714285714286,
+        "total": 0.8048288739155329,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 2,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.4285714285714286,
+        "star_gain_7d": 0
+      },
+      "slug": "fields-spatial-transcriptomics-d7eb",
+      "summary": "Recent preprints and publications apply latent generative models to translate unpaired single-cell and bulk expression data across organs and modalities.",
+      "synthesis": "The dominant thread is learned latent spaces that move biological measurements between modalities, tissues, or conditions without paired observations. scXOrGAN translates unpaired single-cell transcriptomes between organs of one individual using a VAE-GAN with cycle consistency, and BRIDGE uses contrastive learning to impute donor- and tissue-specific expression across GTEx tissues. scMultiSDE places unpaired multimodal single-cell data in a shared latent space and learns stochastic developmental dynamics with a latent neural SDE. Bulk2SC generates representative scRNA-seq profiles from bulk RNA-seq with a Gaussian mixture VAE, and LUNA reconstructs tissue spatial architecture from dissociated expression data using spatial priors. SUDOKU pre-trains on 49 million cells from 12 organs to model tissue organization through spatial discrete denoising. What is new is the explicit generative formulation (VAE-GAN, latent SDE, spatial discrete denoising) of cross-context mappings, not only learned embeddings. CellTouch, a 3D nuclei segmentation method, falls outside this pattern."
+    },
+    {
+      "category": "genomics",
+      "headline": "Inhibition of AURKB enhances duplication prime editing.",
+      "rank": 22,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
         "penalty": 0.0,
-        "rise": 1.2857142857142858,
-        "total": 0.7778083224786622,
-        "volume": 0.49491262604822334
+        "rise": 1.28,
+        "total": 0.7693560120640407,
+        "volume": 0.4557067470936043
       },
       "signals": {
         "code": 0,
         "industry": 0,
         "preprint": 4,
-        "published": 2,
+        "published": 1,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2857142857142858,
+        "rise_ratio": 1.28,
         "star_gain_7d": 0
       },
-      "slug": "ai-topic-c4ec",
-      "summary": "Current preprints and publications test how structured knowledge, histology and expert evidence can ground omics prediction evaluation.",
-      "synthesis": "The dominant thread in this set is the use of structured biological context, graphs and expert-grounded evidence to constrain or evaluate omics-derived predictions. PathGeneLink links gene expression to H&E histomorphology through literature and clinician review, framing evaluation of virtual molecular predictions around morphology. MuscleKG integrates 27 public muscle datasets into a knowledge graph with embeddings and retrieval-augmented querying, while the drug-drug interaction study fuses MeSH semantics with drug-target-protein graph topology. Graph-based modelling also appears in GPSNet, which uses KNN-attention with learnable gene queries for subcellular spatial pattern classification, and in HGNDC, which adds graph reasoning to a frozen pathology foundation model with modest F1 gains. CeLLaTe supplies an expert-annotated resource for cell type, cell line and tissue recognition in literature. What is new is treating biological structure and expert evidence as explicit inputs and evaluation targets."
+      "slug": "docking-dynamics-049f",
+      "summary": "Targeted duplication of genomic fragments by tandem duplication or amplification prime editing holds great promise for disease modeling or therapy, yet its…",
+      "synthesis": null
     },
     {
       "category": "tools-infra",
       "headline": "Faster sequence alignment and read processing for long, ancient and repetitive DNA",
-      "rank": 22,
+      "rank": 23,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -555,7 +580,7 @@
     {
       "category": "single-cell",
       "headline": "Calibrated methods isolate condition-linked molecular differences in disease datasets",
-      "rank": 23,
+      "rank": 24,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -580,7 +605,7 @@
     {
       "category": "structural",
       "headline": "Benchmarking AlphaFold2, BioEmu and MD for protein conformational ensembles",
-      "rank": 24,
+      "rank": 25,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -604,58 +629,83 @@
     },
     {
       "category": "tools-infra",
-      "headline": "Benchmark design leaves variant predictor comparisons undecided and inflates gene prioritization accuracy",
-      "rank": 25,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.0,
-        "rise": 1.2857142857142858,
-        "total": 0.7153083224786622,
-        "volume": 0.49491262604822334
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 6,
-        "published": 0,
-        "rise_baseline": "field_median",
-        "rise_ratio": 1.2857142857142858,
-        "star_gain_7d": 0
-      },
-      "slug": "benchmarking-structured-variant-7130",
-      "summary": "Recent preprints expose evaluation flaws in variant effect, gene prioritization and sequencing resources that affect reported performance.",
-      "synthesis": "The dominant thread is the reliability of evaluation and reference resources in computational genomics. A Manski sharp-bounds analysis shows that unscored variants leave many ClinVar and published benchmark comparisons of variant effect predictors undecided, and the work includes Evo 2. Fairbench, a time-restricted gene prioritization protocol, shows that standard benchmarks inflate Top-1 accuracy by 40.5–80.5 points. Other items address data provenance: read-based genotype checks estimate that 11.6% of human cell line RNA-seq studies sequence the wrong line, TCGA pipeline generations show pipeline-dependent loss of genes lacking unique exonic sequence, AneurysmDB consolidates 17 sources into vessel-bed-resolved tables, and SlideWAS applies calibrated permutation testing to whole-slide image tile patterns. The new element is quantitative: bounds, temporal splits and deposition-time checks offer ways to constrain and verify reported performance."
-    },
-    {
-      "category": "tools-infra",
-      "headline": "Reproducible software packages standardise genomic analysis across assays and platforms",
+      "headline": "Computational tools refine variant calling, haplotype phasing and long-read QC",
       "rank": 26,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
-        "penalty": 0.037360108295509724,
-        "rise": 1.2307692307692308,
-        "total": 0.7098420576146848,
+        "penalty": 0.037489284546477125,
+        "rise": 1.2121212121212122,
+        "total": 0.7122964063830654,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2121212121212122,
+        "star_gain_7d": 0
+      },
+      "slug": "learning-causation-2f3a",
+      "summary": "Consensus strategies, GPU acceleration and repeat-aware verification target accuracy and throughput limits in difficult genomic contexts.",
+      "synthesis": "The dominant thread is computational resolution of genomic variation from sequencing reads. BRISANCE accelerates somatic SNV and indel calling from tumor-normal WGS on GPUs, reporting a 20.6-fold speedup relative to DRAGEN. OvFilter verifies long-read overlaps in repetitive centromeric regions using unique k-mer chaining and a repeat penalty, outperforming RAfilter in F1. nf-hlamajority applies majority voting across four tools for HLA Class I genotyping from DNA sequencing in neoantigen workflows. The new element is reliance on consensus voting and repeat-aware verification to improve accuracy in difficult genomic contexts. Other items, including nanopore m6A and inosine filtering, therapeutic mRNA QC, liquid biopsy analysis and FASTQ preprocessing, address adjacent stages of sequencing analysis rather than this shared focus."
+    },
+    {
+      "category": "structural",
+      "headline": "Coarse-grained and fitted models resolve molecular and membrane structural dynamics",
+      "rank": 27,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.1428571428571428,
+        "total": 0.7076417263497549,
         "volume": 0.4557067470936043
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 1,
-        "published": 4,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2307692307692308,
+        "preprint": 2,
+        "published": 3,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.1428571428571428,
         "star_gain_7d": 0
       },
-      "slug": "cloud-featurecloud-aef1",
-      "summary": "Recent releases package reproducible QC and workflow steps for methylation, CRISPR off-target, viral fusion and outbreak genomic analyses.",
-      "synthesis": "The dominant thread is packaging analysis steps as reproducible, distributable software. GPSW (Python/Snakemake) provides QC metrics and optional filtering for Global Protein Stability profiling, and mETHYLotest (R) standardises DNA methylation workflows across EPIC arrays, WGBS, EM-seq and long-read data with QC checkpoints. GENETH'OFF (Snakemake) profiles CRISPR/Cas9 off-target sites from GUIDE-Seq data with support for multiplexed libraries. MIMOSA (Docker) combines allele-based genomic clustering, geospatial visualisation and configurable alerts for microbial surveillance, while INTEGRATE-VHF (C++) detects virus-host chimeric transcripts with single-nucleotide breakpoint resolution. The common emphasis is on reproducibility, workflow packaging and standardised QC rather than on quantitatively benchmarked new methods. The summaries report no quantitative benchmarks, so performance and adoption claims remain unassessed."
+      "slug": "3d-molecular-b0b7",
+      "summary": "Recent preprints and publications apply coarse-grained, MD-derived and fitting-based models to binding kinetics, cell-free synthesis and membrane structure.",
+      "synthesis": "The dominant thread is the use of reduced or data-constrained models to connect molecular-scale structure and fluctuations with observable behavior. A coarse-grained stochastic model of nonspecific DNA-protein binding in the fast diffusion regime incorporates footprint size and conformational switching and is fitted to data. A coarse-grained ODE model, tested against E. coli extract batch experiments, evaluates mechanistic hypotheses for cell-free protein synthesis. At larger scales, SQUASSH fits structural models to fluorescence microscopy data across nanometre-to-millimetre scales, while HMFF applies Helfrich Monte Carlo flexible fitting with the Mosaic software to build cell-scale membrane models from EM data. A framework infers residue conformations from MD simulations and represents them as tree-structured networks to predict allosteric communication. The items differ in system and scale; the shared element is the coupling of physics-based simulation or kinetic modelling with direct fitting to experimental imaging, kinetic, or structural data."
+    },
+    {
+      "category": "genomics",
+      "headline": "Chromosome-scale assemblies reveal structural and gene-content variation across lineages",
+      "rank": 28,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.1428571428571428,
+        "total": 0.7076417263497549,
+        "volume": 0.4557067470936043
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.1428571428571428,
+        "star_gain_7d": 0
+      },
+      "slug": "mitochondrial-resource-16ed",
+      "summary": "Recent preprints and a new cattle allele-specific expression atlas extend assembly-based comparisons to breeds, rice lineages and maize pangenomes.",
+      "synthesis": "The common thread is the use of long-read, chromosome-scale assemblies as analytical substrates for variation discovery rather than as single reference sequences. Chromosome-scale assemblies of five Hattan sake-rice lineage genomes reveal a heterogeneous genomic mosaic beyond pedigree records. A Dutch cattle pangenome built from 12 assemblies of seven traditional breeds captures breed-private structural variants and genetic clusters. In a 58-assembly maize pangenome graph, transposable elements generate complex bubbles, and selection signatures, assessed with Tajima's D, shape their frequencies. Two further items extend the scope: a machine-learning benchmark for predicting functional non-coding regions in non-model species, and an allele-specific expression atlas of 16 Bos breeds across seven tissues. What is new is the use of assemblies to resolve lineage-specific structural and gene-content features in domesticated and non-model taxa, although the machine-learning and expression items address variant interpretation rather than assembly itself."
     },
     {
       "category": "structural",
       "headline": "MD simulations resolve state-dependent dynamics in arrestins, KRas, transporters and IDPs",
-      "rank": 27,
+      "rank": 29,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -678,34 +728,9 @@
       "synthesis": "The common thread is resolving how dynamics, not only static structure, govern molecular recognition and selectivity. Millisecond coarse-grained MD shows that arrestin C-tails shape isoform-specific local and global dynamics and membrane binding of β-arr1 and β-arr2. Docking and enhanced-sampling MD, totalling 35.6 µs, inform the structure-guided design of a c-Src-inspired polypeptide targeting KRas4B-G12D. MD-based comparison of four urate-lowering drugs links transporter selectivity on URAT1, ABCG2 and OAT1 to interaction dynamics. CoupleDiff, a physics-guided generative diffusion model, addresses steric conflict and induced fit in coupled protein-ligand conformation generation and reports a 9.8% gain in cross-docking success. MARTINI 3 with ligand-water scaling extends coarse-grained modeling to small-molecule binding to intrinsically disordered proteins. Not all items involve ions or membranes; the shared element is pairing timescale-appropriate resolution with explicit attention to state-dependent interactions."
     },
     {
-      "category": "genomics",
-      "headline": "Sequence-based models predict RNA editing sites and variant effects on editing probability",
-      "rank": 28,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.0,
-        "rise": 1.28,
-        "total": 0.7068560120640407,
-        "volume": 0.4557067470936043
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 5,
-        "published": 0,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.28,
-        "star_gain_7d": 0
-      },
-      "slug": "docking-dynamics-049f",
-      "summary": "Recent preprints extend sequence-based prediction from RNA editing sites to variant-level effects and to cancer mutation and splicing inference.",
-      "synthesis": "The common thread is computational inference of molecular outcomes from sequence and structural context. EditFinder is the editing-specific item: a sequence-based model that predicts A-to-I RNA editing sites, estimates how genetic variants shift editing probability, and includes a genome-wide candidate editing analysis. The remaining items apply similar logic to other genomic readouts. SEQUENCE reweights cancer somatic mutation catalogues by local sequence context to reduce bias in mutational signature extraction. MOKCa-3D-GL classifies gain- and loss-of-function cancer missense mutations with a validation AUROC of 0.834. A CNN benchmark assesses functional non-coding region prediction across species, and an unsupervised residual over pre-trained splice predictors scores splicing epistasis. What is new is the extension of context-aware prediction to variant-level effects on RNA editing. All five items are preprints, and the summaries do not report head-to-head comparisons against established tools."
-    },
-    {
       "category": "tools-infra",
       "headline": "LLM agents and retrieval layers synthesize evidence over curated biological resources",
-      "rank": 29,
+      "rank": 30,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -730,7 +755,7 @@
     {
       "category": "systems",
       "headline": "Grid cell populations decode position and encode distance through topology and de-correlation",
-      "rank": 30,
+      "rank": 31,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -755,7 +780,7 @@
     {
       "category": "tools-infra",
       "headline": "Curated databases and web tools expand regulatory and RNA-decay resources",
-      "rank": 31,
+      "rank": 32,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -778,34 +803,34 @@
       "synthesis": "The dominant thread is reusable, uniformly processed resources and analysis interfaces built on sequencing data. GTRD 2026 expands uniformly processed ChIP-seq, ATAC-seq and other regulation data, including Codebook TF coverage and enhancers derived from CAGE and scATAC. RNAdecayCafe provides uniformly processed RNA half-life estimates from SLAM-seq and TimeLapse-seq across 11 human cell lines and 64 samples. SCapyNetworks packages scRNA-seq preprocessing, differential expression, and gene regulatory network inference into a web server and standalone tool. The sepsis preprint is more heterogeneous, as it is primarily an assembly-based discovery study: short- and long-read RNA-seq yield a catalogue of 777 novel lncRNA transcripts with neighbour co-expression analysis. What is new across these items is the pairing of uniform reprocessing at database scale with ready-to-query interfaces for regulatory and decay data."
     },
     {
-      "category": "systems",
-      "headline": "Escape and first-passage timing in gene networks under parameter heterogeneity",
-      "rank": 32,
+      "category": "tools-infra",
+      "headline": "Open tools standardize interface scoring, complex parsing and variant effect benchmarking",
+      "rank": 33,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.034190424147412184,
-        "rise": 1.263157894736842,
-        "total": 0.6496180588008315,
-        "volume": 0.3525828687777642
+        "diversity": 0.5,
+        "penalty": 0.03452002025796654,
+        "rise": 1.12,
+        "total": 0.6558803849013642,
+        "volume": 0.4093360343955374
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 3,
-        "published": 0,
+        "preprint": 1,
+        "published": 3,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.263157894736842,
+        "rise_ratio": 1.12,
         "star_gain_7d": 0
       },
-      "slug": "age-framework-b5f8",
-      "summary": "Analytical treatments of escape and first-passage timing now include quenched parameter heterogeneity and graded activation in gene circuits.",
-      "synthesis": "The dominant thread across these three unreviewed preprints is the timing of stochastic transitions in gene networks. Two studies derive analytical expressions for escape and first-passage times. One addresses bistable positive-feedback systems under quenched extrinsic parameter heterogeneity. The other treats a two-gene cascade with graded piecewise-linear activation under the burst-dilution model and characterises first-passage time noise in event onset. The third preprint applies a coarse-grained stochastic model to nonspecific DNA-protein binding in the fast diffusion regime, with footprint size and conformational switching as model features. It shares the stochastic-kinetics framing but not the gene-network focus. What is new across the set is the explicit treatment of parameter heterogeneity and timing noise alongside mechanistic network structure. These results remain provisional pending peer review."
+      "slug": "single-brings-9b39",
+      "summary": "Accessible, scriptable implementations now bring AlphaFold interface scoring and complex evaluation into standard Python and C++ workflows.",
+      "synthesis": "The common thread is the packaging of established structural analyses as open, scriptable software. ReactifpTM reimplements the actifpTM interface confidence score as a standalone Python tool that uses standard PAE and model outputs from AlphaFold 2 and 3. pdb_cpp unifies PDB parsing, interface analysis, SASA and DockQ/TM-score evaluation of docked and complex structures in a C++ library with Python bindings. The Proteingym framework (PGF) standardizes variant effect prediction datasets through the PGDATA archive, model interfaces and evaluation, enabling automated benchmarking of containerized models. MolForge applies the same reproducibility logic to RDKit-based, configurable curation of large ChEMBL molecular datasets. What is new is accessibility, integration and reproducibility rather than new algorithms. The summaries do not provide comparative performance data against the original implementations for most tools, so equivalence claims cannot be verified from these abstracts."
     },
     {
       "category": "single-cell",
       "headline": "Kinetic models infer bursting and RNA turnover from single-cell metabolic labelling",
-      "rank": 33,
+      "rank": 34,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -830,7 +855,7 @@
     {
       "category": "structural",
       "headline": "Validating structure-based virtual screening across docking, co-folding and ML scoring",
-      "rank": 34,
+      "rank": 35,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -855,7 +880,7 @@
     {
       "category": "structural",
       "headline": "Benchmark construction shapes reported accuracy of structure and variant predictors",
-      "rank": 35,
+      "rank": 36,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -878,9 +903,34 @@
       "synthesis": "The dominant thread across these preprints is that reported accuracy of structure and variant predictors depends on how the benchmark is constructed. A distance-stratified benchmark of ESM2, ThermoMPNN and structural descriptors on TEM-1 and VIM-2 beta-lactamase deep mutational scans examines how performance is distributed across stratified variant sets. For RNA-ligand complexes, PoseBusters clash failures are attributed mainly to input construction, and the study provides a dataset protocol and the rnaprep tool. For OpenFold3, default ColabFold template search can expose benchmark targets to their own structures, and the accuracy effect is bounded rather than measured. A model-free ruler built from crystal structures shows that atom placement fails for oxidised Cys and Met across 176 PTM sites despite high pLDDT, and a four-model co-folding benchmark reports distorted phosphate groups in Boltz-2 predictions. The new element is a shift toward bounded, design-dependent conclusions rather than single headline scores."
     },
     {
+      "category": "genomics",
+      "headline": "Long reads and personalized assemblies resolve somatic variants beyond linear references",
+      "rank": 37,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03216777678594497,
+        "rise": 0.975609756097561,
+        "total": 0.6111877589329544,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 0.975609756097561,
+        "star_gain_7d": 0
+      },
+      "slug": "scalable-commodity-1353",
+      "summary": "Recent preprints and publications apply long-read haplotyping and personalized assemblies to somatic variant detection in repeats and tumor genomes.",
+      "synthesis": "The dominant thread is moving somatic and haplotype-resolved variant calling beyond the limits of short reads and linear references. Donor-specific assembly yielded 1.8-fold more validated somatic structural variants than linear references in COLO829 melanoma, notably in repeat-rich regions. Pastri applies personalized long-read assemblies to haplotype-resolved short tandem repeat instability, reducing GRCh38 alignment artifacts. TRumut takes a different route, avoiding alignment and calling de novo and somatic tandem repeat mutations from pangenome-conserved k-mer pairs. LongPhase-S applies somatic haplotyping to paired tumor-normal long reads to estimate tumor DNA fraction and recalibrate variants. Together these studies treat phasing and reference representation as levers for somatic call accuracy. The remaining items, covering parent-of-origin classification, single-cell DNA method benchmarking and copy-number profiling from existing sequencing data, are adjacent rather than part of this thread."
+    },
+    {
       "category": "systems",
       "headline": "Differential and curved couplings shape neural pattern formation and collective activity",
-      "rank": 36,
+      "rank": 38,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -904,33 +954,8 @@
     },
     {
       "category": "genomics",
-      "headline": "Computational methods advance somatic calling, haplotype phasing and HLA genotyping",
-      "rank": 37,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.031485982421383854,
-        "rise": 0.9696969696969697,
-        "total": 0.5982336660062931,
-        "volume": 0.4557067470936043
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 3,
-        "published": 2,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 0.9696969696969697,
-        "star_gain_7d": 0
-      },
-      "slug": "learning-causation-2f3a",
-      "summary": "Recent preprints and publications introduce GPU, quantum, population-based and consensus approaches to difficult variant and haplotype problems.",
-      "synthesis": "The dominant thread is computational resolution of genomic variation from sequencing reads, spanning variants, haplotypes and HLA loci. BRISANCE accelerates somatic SNV and indel calling from tumor-normal whole-genome sequencing on GPUs and reports a 20.6-fold speedup relative to DRAGEN. Two haplotype phasing methods address the problem differently: Phirefly groups SNPs into phaselets through a hierarchical scheme and solves cross-phaselet phasing on quantum hardware, whereas UniPhase phases diploid long-read assemblies using population haplotypes and unitig-linked variants without Hi-C or parental data. OvFilter improves overlap verification in repetitive centromeric long-read data through unique k-mer chaining and a repeat penalty, outperforming RAfilter in F1. nf-hlamajority applies majority voting across four tools for HLA Class I genotyping in neoantigen workflows. The new element is the use of consensus strategies or population-level information to improve accuracy in difficult genomic contexts."
-    },
-    {
-      "category": "genomics",
       "headline": "Mapping noncoding variants to effector genes via expression, chromatin and perturbation",
-      "rank": 38,
+      "rank": 39,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -951,31 +976,6 @@
       "slug": "association-adjusting-2e22",
       "summary": "A GTEx v11 requantification, a 1.17M-element cortical enhancer atlas and CRISPRi Perturb-seq in ~597k neurons extend variant-to-gene mapping.",
       "synthesis": "The dominant thread is the step from genetic association to the regulatory elements, transcripts and genes that carry it. A single-nucleus atlas of 1.17M candidate cis-regulatory elements from 104k prenatal cortical nuclei maps where enhancers act, while CRISPRi Perturb-seq in about 597k human neurons and cardiomyocytes tests how transcription factor pleiotropy and shared gene programs connect neurodevelopmental and congenital heart disorders. AGENT-P applies four TWAS methods across eight brain regions to link genetically regulated expression to neuroimaging phenotypes, and the updated GTEx v11 resource adds about 17,000 lncRNA genes with lncRNA eGenes and sGenes. What is new here is the systematic, multi-method treatment of expression-based association across brain regions and the extension of QTL catalogs to lncRNAs. The autism-focused items, ProtGPS localization shifts from de novo variants and HLA and pharmacogene profiling in 40 quads, address adjacent questions rather than the same mechanism."
-    },
-    {
-      "category": "structural",
-      "headline": "Reduced-order and hybrid models probe RNA folding, allostery and cell-free synthesis",
-      "rank": 39,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 0.8571428571428571,
-        "total": 0.5636017160309503,
-        "volume": 0.3525828687777642
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 2,
-        "published": 1,
-        "rise_baseline": "field_median",
-        "rise_ratio": 0.8571428571428571,
-        "star_gain_7d": 0
-      },
-      "slug": "3d-molecular-b0b7",
-      "summary": "Coarse-grained, quantum-hybrid and MD-derived network approaches now address mechanism, structure prediction and allosteric signaling in biomolecules.",
-      "synthesis": "The dominant thread is the use of explicit, physically grounded computational models to connect molecular-level states to observable behavior. In RNA, BPQ_RNA maps nearest-neighbor free energies onto a base-pair QUBO, enabling 2D structure prediction within a hybrid quantum-classical framework that also accommodates chemical modifications. For proteins, a framework infers residue conformations from molecular dynamics simulations and represents them as tree-structured networks, identifying sparse conformational fluctuations that communicate allosteric signals. A separate preprint applies a tailored coarse-grained ODE model, tested against E. coli extract batch experiments, to evaluate mechanistic hypotheses for cell-free protein synthesis and points to rate-limiting processes. The novelty lies in coupling reduced representations with explicit parameterization and direct testing against simulation or experiment. Since the cell-free study concerns reaction kinetics rather than molecular structure, the shared element is mechanistic modeling rather than structure per se."
     },
     {
       "category": "epigenomics",
@@ -1009,9 +1009,10 @@
     ],
     "backfilled": false,
     "finished": "2026-12-02T05:44:20.182773Z",
-    "model_cost_usd": 0.34638529999999434,
+    "model_cost_usd": 0.38733769999999623,
     "notes": [
-      "enrichment-fallback:pubmed:10.1101/gr.281761.125"
+      "enrichment-fallback:pubmed:10.1101/gr.281761.125",
+      "synthesis-fallback:docking-dynamics-049f"
     ],
     "source_status": {
       "arxiv": "failed",
