@@ -8,6 +8,7 @@ from pipeline.dedupe import dedupe
 from pipeline.enrich import hints_for
 from pipeline.sources.arxiv import ArxivAdapter
 from pipeline.sources.base import load_config
+from pipeline.sources.biorxiv import BiorxivAdapter
 from pipeline.sources.crossref import CrossrefAdapter, crossref_works, full_date, plain_text, related_dois
 from pipeline.sources.drops import DropsAdapter
 from pipeline.sources.oai import OaiAdapter
@@ -15,17 +16,18 @@ from pipeline.sources.europepmc import EuropePmcAdapter
 from pipeline.sources.worldbank import WorldBankAdapter
 from pipeline.sources.thoth import ThothAdapter
 from pipeline.sources.openedition import OpenEditionAdapter
+from pipeline.sources.pubmed import PubmedAdapter
 
 
 PILOT_DOMAINS = {'earth-environment', 'math', 'chemistry', 'astronomy', 'physics-expanded', 'computer-information', 'engineering',
-                 'agriculture-food-veterinary', 'medicine-health', 'social-sciences', 'humanities-arts'}
+                 'agriculture-food-veterinary', 'medicine-health', 'neuroscience', 'social-sciences', 'humanities-arts'}
 
 
 def trial_records(domain, venues, start, end, client):
     if domain in PILOT_DOMAINS:
         config = load_config(domain)
         records = []
-        for source in (ArxivAdapter, CrossrefAdapter, DropsAdapter, OaiAdapter, EuropePmcAdapter, WorldBankAdapter, ThothAdapter, OpenEditionAdapter):
+        for source in (ArxivAdapter, BiorxivAdapter, PubmedAdapter, CrossrefAdapter, DropsAdapter, OaiAdapter, EuropePmcAdapter, WorldBankAdapter, ThothAdapter, OpenEditionAdapter):
             if source.name in config:
                 adapter = source(config)
                 records.extend(adapter.fetch(start, end, client))

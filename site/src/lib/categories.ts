@@ -18,6 +18,7 @@ const atom = '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" 
 const fieldIcons: Record<Exclude<Field, "computational"> | "materials" | "energy", string> = {
   physics: atom, "physics-expanded": atom,
   biology: categoryIdentity["single-cell"].icon,
+  neuroscience: '<path d="m2 4 5 4-1-6m1 6-5 4m5-4 3 4m3 1c3 0 3 5 6 4l3-3m-3 3 3 3"/><circle cx="11" cy="12" r="2.5"/>',
   "computer-information": categoryIdentity["tools-infra"].icon,
   math: '<path d="M4 3v17h17M6 15c4 0 4-10 8-10s3 9 7 9"/>',
   astronomy: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-30 12 12)"/>',

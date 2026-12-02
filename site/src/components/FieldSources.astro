@@ -33,6 +33,7 @@ const publisherUrls = new Map(publishers.map(journal => [journal.title, new URL(
       <ul>{biologyAudit.recovered.map(p => <li><a href={p.url}>{p.title}</a></li>)}</ul>
     </details>}
     {biology && !landing && <p class="coverage">Experimental, observational and computational biology from selected bioRxiv subjects and PubMed journals.</p>}
+    {field === "neuroscience" && <p class="coverage">Neuroscience preprints from bioRxiv and papers indexed by PubMed from <i>The Journal of Neuroscience</i> and <i>Imaging Neuroscience</i>.</p>}
     {observedVenues && observedVenues.length > 0 && <p class="coverage" data-edition-venues>Sources in this edition’s collection include <span translate="no">{observedVenues.map((name, i) => <>{i > 0 && ", "}{publisherUrls.has(name)
       ? <a href={publisherUrls.get(name)}>{name}</a>
       : name === "arxiv" ? "arXiv" : name}</>)}</span>.</p>}
