@@ -1,0 +1,32 @@
+{
+  "abstract": "Grover search against symmetric primitives is costed under a depth cap: NIST's MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind's Lean 4 formal-quantum-computation library. We add an ASAP circuit-depth and T-depth semantics, which the library lacks, and prove that disjoint parallel composition preserves both. Taking Zalka's parallel lower bound as the single cited hypothesis, we prove that parallelism never reduces total work, that a depth cap $D$ forces $m \\geq \\lceil (Sτ/D)^2 \\rceil$ parallel instances for a search of $S$ iterations of depth $τ$, and that gate cost and depth-times-width cost are at least their unconstrained values times $Sτ/D$. It follows that any constant-factor reduction in the iteration count is worth up to its square under a depth cap. Applied to recent AI-discovered parallel-search protocols, this accounting shows no gain for single-target key search, where they match the prior baseline, and at most 0.57 bits under a depth cap for their best multi-target find-any constant, 1.22x. We instantiate these bounds for AES-128 and SHA-256 with literature parameters. On the gate side we verify the Boyar-Peralta AES S-box, parsed mechanically from the published listing, against the FIPS-197 table on all 256 inputs, embed it reversibly into the library's circuit type, and derive the S-box T-count of AES-128, -192 and -256 from the FIPS-197 key schedule; this is the forward S-box layer only, not a full Grover oracle. All proofs are in Lean 4 with no sorry and are checked to depend only on standard axioms.",
+  "authors": [
+    "Konstantinos Karagiannis"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2611.41529",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.CR",
+      "cs.LO"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.41529v1</ns0:id>\n    <ns0:title>Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2</ns0:title>\n    <ns0:updated>2026-11-30T16:16:55Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.41529v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.41529v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Grover search against symmetric primitives is costed under a depth cap: NIST's MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind's Lean 4 formal-quantum-computation library. We add an ASAP circuit-depth and T-depth semantics, which the library lacks, and prove that disjoint parallel composition preserves both. Taking Zalka's parallel lower bound as the single cited hypothesis, we prove that parallelism never reduces total work, that a depth cap $D$ forces $m \\geq \\lceil (Sτ/D)^2 \\rceil$ parallel instances for a search of $S$ iterations of depth $τ$, and that gate cost and depth-times-width cost are at least their unconstrained values times $Sτ/D$. It follows that any constant-factor reduction in the iteration count is worth up to its square under a depth cap. Applied to recent AI-discovered parallel-search protocols, this accounting shows no gain for single-target key search, where they match the prior baseline, and at most 0.57 bits under a depth cap for their best multi-target find-any constant, 1.22x. We instantiate these bounds for AES-128 and SHA-256 with literature parameters. On the gate side we verify the Boyar-Peralta AES S-box, parsed mechanically from the published listing, against the FIPS-197 table on all 256 inputs, embed it reversibly into the library's circuit type, and derive the S-box T-count of AES-128, -192 and -256 from the FIPS-197 key schedule; this is the forward S-box layer only, not a full Grover oracle. All proofs are in Lean 4 with no sorry and are checked to depend only on standard axioms.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.CR\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LO\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-30T16:16:55Z</ns0:published>\n    <ns1:comment>15 pages, 4 tables. Lean 4 artifact (proofs, S-box generator, check script) in the ancillary files</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Konstantinos Karagiannis</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Machine-checked Lean 4 analysis of depth-constrained Grover search costs for AES and SHA-2, proving parallelism never reduces total work and bounding gate and…",
+  "title": "Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.41529v1"
+}

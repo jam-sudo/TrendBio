@@ -1,0 +1,38 @@
+{
+  "abstract": "The density matrix renormalization group (DMRG) is the method of choice for large active spaces in strongly correlated molecules. We present exa-dmrg, an open-source DMRG program that scales to hundreds of GPUs or thousands of CPU cores. The accuracy of DMRG is set by the bond dimension $D$, and on GPUs the largest affordable $D$ is usually limited by device memory. exa-dmrg is designed around this limit: the largest tensors are distributed across the GPUs, intermediates are formed on the fly rather than stored, and at every step the program decides which data reside on the GPUs, in host memory, or on disk. Nearly all computation is cast as batched matrix multiplications, which GPUs execute most efficiently. We demonstrate the scaling with ground-state calculations on both nitrogenase cofactors in established complete active space (CAS) models. The FeMo cofactor is treated in a (113,76) CAS with spin adaptation at $D = 10\\,000$ SU(2) multiplets; on 256 GPUs a sweep takes about an hour even with tight thresholds, so a fully converged calculation completes in under a day. The P-cluster is treated in a (114,73) CAS with U(1) symmetry at $D = 28\\,000$ on 512 GPUs, where exa-dmrg sustains 12.2 PFLOPS in the matrix-vector products and 9.6 PFLOPS over a full sweep, 12$\\times$ and 40$\\times$ the highest throughputs previously reported for DMRG (Xiang et al. 2024, https://doi.org/10.1021/acs.jctc.3c01228; Menczer et al. 2024, https://doi.org/10.1021/acs.jctc.4c00903). We also compute reactant and transition-state energies for the cytochrome P450 mediated hydroxylation of warfarin, a classic case of drug metabolism. Beyond ground states, exa-dmrg provides excited states, reduced density matrices, orbital entanglement measures, leading Slater determinants, and orbital optimization (DMRG-CASSCF), all accessible through a Python interface, directly or as an active-space solver in PySCF.",
+  "authors": [
+    "Fabian Langkabel",
+    "Fabio Tarocco",
+    "Pi A. B. Haase",
+    "Fabijan Pavošević",
+    "Stefan Knecht",
+    "Roberto Di Remigio Eikås"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2611.41837",
+  "metadata": {
+    "arxiv_primary_category": "physics.chem-ph",
+    "categories": [
+      "physics.chem-ph",
+      "cond-mat.str-el",
+      "physics.comp-ph",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2611.41837v1</ns0:id>\n    <ns0:title>exa-dmrg: Toward exascale quantum chemistry with open-source DMRG, from a single CPU core to hundreds of GPUs</ns0:title>\n    <ns0:updated>2026-11-30T18:35:17Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2611.41837v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2611.41837v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>The density matrix renormalization group (DMRG) is the method of choice for large active spaces in strongly correlated molecules. We present exa-dmrg, an open-source DMRG program that scales to hundreds of GPUs or thousands of CPU cores. The accuracy of DMRG is set by the bond dimension $D$, and on GPUs the largest affordable $D$ is usually limited by device memory. exa-dmrg is designed around this limit: the largest tensors are distributed across the GPUs, intermediates are formed on the fly rather than stored, and at every step the program decides which data reside on the GPUs, in host memory, or on disk. Nearly all computation is cast as batched matrix multiplications, which GPUs execute most efficiently. We demonstrate the scaling with ground-state calculations on both nitrogenase cofactors in established complete active space (CAS) models. The FeMo cofactor is treated in a (113,76) CAS with spin adaptation at $D = 10\\,000$ SU(2) multiplets; on 256 GPUs a sweep takes about an hour even with tight thresholds, so a fully converged calculation completes in under a day. The P-cluster is treated in a (114,73) CAS with U(1) symmetry at $D = 28\\,000$ on 512 GPUs, where exa-dmrg sustains 12.2 PFLOPS in the matrix-vector products and 9.6 PFLOPS over a full sweep, 12$\\times$ and 40$\\times$ the highest throughputs previously reported for DMRG (Xiang et al. 2024, https://doi.org/10.1021/acs.jctc.3c01228; Menczer et al. 2024, https://doi.org/10.1021/acs.jctc.4c00903). We also compute reactant and transition-state energies for the cytochrome P450 mediated hydroxylation of warfarin, a classic case of drug metabolism. Beyond ground states, exa-dmrg provides excited states, reduced density matrices, orbital entanglement measures, leading Slater determinants, and orbital optimization (DMRG-CASSCF), all accessible through a Python interface, directly or as an active-space solver in PySCF.</ns0:summary>\n    <ns0:category term=\"physics.chem-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cond-mat.str-el\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-30T18:35:17Z</ns0:published>\n    <ns1:primary_category term=\"physics.chem-ph\" />\n    <ns0:author>\n      <ns0:name>Fabian Langkabel</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Fabio Tarocco</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Pi A. B. Haase</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Fabijan Pavošević</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Stefan Knecht</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Roberto Di Remigio Eikås</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "exa-dmrg is an open-source DMRG program scaling to hundreds of GPUs, distributing tensors and streaming intermediates to enable large-bond-dimension…",
+  "title": "exa-dmrg: Toward exascale quantum chemistry with open-source DMRG, from a single CPU core to hundreds of GPUs",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2611.41837v1"
+}

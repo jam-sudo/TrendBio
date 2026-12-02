@@ -1,0 +1,36 @@
+{
+  "abstract": "Quantum error correction turns a quantum computer into a distributed real-time system: every 1.0-3.2 $μ$s round, hundreds of controllers send syndromes to a set of decoders, and at a feed-forward point the outcome must reach its patch's controllers within the round. A late outcome stalls dependent gates for whole rounds and costs up to $1.5\\times$ as many qubits. Today's transports offer speed or reach: a raw serial link fits the round between two cards, while PCIe, RDMA, NVQLink, and FPGA RoCE need 2.7-8$\\times$ lower latency.\n  Compute Express Link (CXL) 3.1 offers both: its loads and stores complete in 170-400 ns, and its switches route them peer to peer among up to 4,096 devices with no host on the path. Every piece of the loop's state has one writer at a time and a scheduled read, so posted stores suffice if reads check versions. We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding. In simulation, QCXL is the only transport that closes the loop within a 1.1 $μ$s round at scale: 0.91 $μ$s at p99.9, 2.1-9.0$\\times$ faster than PCIe, RDMA, and NVQLink, with no added runtime where they add up to 53%; it holds this reaction time from 13 to 410 controllers and rebinds decoders within a quarter round.",
+  "authors": [
+    "Emmanouil Giortamis",
+    "Nicolò Carpentieri",
+    "Anubhav Panda",
+    "Harshavardhan Unnibhavi",
+    "Pramod Bhatotia"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2612.00193",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.AR",
+      "cs.DC"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.00193v1</ns0:id>\n    <ns0:title>CXL Is All You Need for Real-Time Quantum Error Correction</ns0:title>\n    <ns0:updated>2026-11-30T19:04:21Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.00193v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.00193v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Quantum error correction turns a quantum computer into a distributed real-time system: every 1.0-3.2 $μ$s round, hundreds of controllers send syndromes to a set of decoders, and at a feed-forward point the outcome must reach its patch's controllers within the round. A late outcome stalls dependent gates for whole rounds and costs up to $1.5\\times$ as many qubits. Today's transports offer speed or reach: a raw serial link fits the round between two cards, while PCIe, RDMA, NVQLink, and FPGA RoCE need 2.7-8$\\times$ lower latency.\n  Compute Express Link (CXL) 3.1 offers both: its loads and stores complete in 170-400 ns, and its switches route them peer to peer among up to 4,096 devices with no host on the path. Every piece of the loop's state has one writer at a time and a scheduled read, so posted stores suffice if reads check versions. We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding. In simulation, QCXL is the only transport that closes the loop within a 1.1 $μ$s round at scale: 0.91 $μ$s at p99.9, 2.1-9.0$\\times$ faster than PCIe, RDMA, and NVQLink, with no added runtime where they add up to 53%; it holds this reaction time from 13 to 410 controllers and rebinds decoders within a quarter round.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.AR\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-30T19:04:21Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Emmanouil Giortamis</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Nicolò Carpentieri</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Anubhav Panda</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Harshavardhan Unnibhavi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Pramod Bhatotia</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "QCXL, a CXL 3.1-based quantum error correction control plane, closes the feed-forward loop within a 1.1 μs round via versioned records, deadline latches, and…",
+  "title": "CXL Is All You Need for Real-Time Quantum Error Correction",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.00193v1"
+}

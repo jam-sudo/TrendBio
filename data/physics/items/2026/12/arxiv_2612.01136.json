@@ -1,0 +1,53 @@
+{
+  "abstract": "A quantum circuit Born machine (QCBM) is a quantum circuit whose measurement outcomes follow a target probability distribution, so that each measurement yields one sample. Standard QCBMs fix the circuit structure by hand and tune only the rotation angles by gradient descent. The structure is therefore never optimised, and training is exposed to barren plateaus. Here we adapt the generative quantum eigensolver (GQE), in which a transformer writes a circuit as a sequence of (Pauli operator, rotation angle) tokens, from energy minimisation to distribution matching. The resulting model, G-QCBM, keeps this transformer but trains it differently. It stores the best circuits found so far in a replay buffer and learns to imitate them, weighting each circuit by how closely it matches the target distribution. We test G-QCBM on four continuous target distributions (Gaussian, bimodal, exponential, and log-normal) at 20 qubits, where every target has about one million ($2^{20}$) entries to match. Trained on the Kullback-Leibler (KL) divergence, it reaches a KL 14-300 times lower than the conventional variational QCBM trained on either KL or the maximum mean discrepancy (MMD), while using 2.2-3.1 times fewer CX gates. The advantage does not carry over to structured discrete targets (GHZ, Bars-and-Stripes, Dicke states), where the variational QCBM outperforms G-QCBM even when G-QCBM is given the target's symmetry as an inductive bias. These results suggest that GQE-style circuit generators are better suited to targets whose probability is spread smoothly over many basis states than to targets concentrated on a few symmetry-constrained states.",
+  "authors": [
+    "Yuma Nakamura",
+    "Jen-Yu Chang",
+    "Mohammad Ghazi Vakili",
+    "Kerem Berk Bozkurt",
+    "Nan Yow Chen",
+    "Austin H. Cheng",
+    "Qi Gao",
+    "Ikko Hamamura",
+    "Carlos Jimenez Zepeda",
+    "Shu Kanno",
+    "Hideaki Kawaguchi",
+    "Kimberlee Keithley",
+    "Takao Kobayashi",
+    "En-Jui Kuo",
+    "Tai-Yue Li",
+    "Shunya Minami",
+    "Yoshihiro Ogura",
+    "Manav Ramprasad",
+    "Michihiko Sugawara",
+    "Yohichi Suzuki",
+    "Shumpei Uno",
+    "Varinia Bernales",
+    "Alán Aspuru-Guzik"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2612.01136",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.LG"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.01136v1</ns0:id>\n    <ns0:title>Learning Quantum Circuit Structure for Born Machines with a Generative Transformer</ns0:title>\n    <ns0:updated>2026-12-01T07:01:06Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.01136v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.01136v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>A quantum circuit Born machine (QCBM) is a quantum circuit whose measurement outcomes follow a target probability distribution, so that each measurement yields one sample. Standard QCBMs fix the circuit structure by hand and tune only the rotation angles by gradient descent. The structure is therefore never optimised, and training is exposed to barren plateaus. Here we adapt the generative quantum eigensolver (GQE), in which a transformer writes a circuit as a sequence of (Pauli operator, rotation angle) tokens, from energy minimisation to distribution matching. The resulting model, G-QCBM, keeps this transformer but trains it differently. It stores the best circuits found so far in a replay buffer and learns to imitate them, weighting each circuit by how closely it matches the target distribution. We test G-QCBM on four continuous target distributions (Gaussian, bimodal, exponential, and log-normal) at 20 qubits, where every target has about one million ($2^{20}$) entries to match. Trained on the Kullback-Leibler (KL) divergence, it reaches a KL 14-300 times lower than the conventional variational QCBM trained on either KL or the maximum mean discrepancy (MMD), while using 2.2-3.1 times fewer CX gates. The advantage does not carry over to structured discrete targets (GHZ, Bars-and-Stripes, Dicke states), where the variational QCBM outperforms G-QCBM even when G-QCBM is given the target's symmetry as an inductive bias. These results suggest that GQE-style circuit generators are better suited to targets whose probability is spread smoothly over many basis states than to targets concentrated on a few symmetry-constrained states.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-01T07:01:06Z</ns0:published>\n    <ns1:comment>37 pages including Supplementary Information; 4 figures and 3 tables in the main text, 14 figures and 6 tables in the SI. Code: https://github.com/the-matter-lab/GQCBM</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Yuma Nakamura</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jen-Yu Chang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mohammad Ghazi Vakili</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Kerem Berk Bozkurt</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Nan Yow Chen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Austin H. Cheng</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Qi Gao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ikko Hamamura</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Carlos Jimenez Zepeda</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Shu Kanno</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Hideaki Kawaguchi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Kimberlee Keithley</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Takao Kobayashi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>En-Jui Kuo</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Tai-Yue Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Shunya Minami</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yoshihiro Ogura</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Manav Ramprasad</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Michihiko Sugawara</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yohichi Suzuki</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Shumpei Uno</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Varinia Bernales</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alán Aspuru-Guzik</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-01",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Adapts a transformer-based generative quantum eigensolver to learn quantum circuit structure for Born machines, outperforming variational QCBMs on smooth…",
+  "title": "Learning Quantum Circuit Structure for Born Machines with a Generative Transformer",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.01136v1"
+}

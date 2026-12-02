@@ -1,0 +1,32 @@
+{
+  "abstract": "Physical-layer secret key generation (SKG) from 5G NR SRS and CSI-RS gives keys whose secrecy does not rest on a computational assumption, but only when the channel supplies enough entropy and the eavesdropper's channel is decorrelated from the legitimate one. A post-quantum key encapsulation mechanism (KEM) such as ML-KEM-768 gives computational security against quantum adversaries without either condition. This paper composes the two over the in-stack SKG protocol of our companion work, in which a schedule message and three RRC messages carry reconciliation and key verification. The physical-layer key enters an HKDF combiner with its entropy-bounded length, which may be zero, and the UE returns hashes for both the hybrid key and the KEM-only key, so that the gNB selects the strongest key that both sides hold without an additional round trip. We state the composition as a theorem with a minimum over a physical-layer path and a KEM path under a dual-PRF assumption on HMAC, and show that a recovered KEM secret leaves an m-bit physical-layer key with about m/2 bits of security against Grover search. Applied to 173 recorded in-stack session outcomes, the rule yields a session key on every session: the 40 over-the-air sessions and 43 refused emulator sessions fall back to the KEM alone, and 90 sessions carry a physical-layer contribution of 46 to 462 bits, of which 73 reach 256 bits. At the security margin used by the stack, a single 72 s cycle can therefore give 128-bit post-quantum security from the channel alone, but not at a statistical distance of $2^{-128}$, which motivates the hybrid. ML-KEM adds 2,336 bytes to the session signalling and about 0.26 ms of computation with a compiled implementation, and two independent FIPS 203 implementations interoperate on all 400 cross-tests.",
+  "authors": [
+    "Sachinkumar B. Mallikarjun",
+    "Hans D. Schotten"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-02",
+  "id": "arxiv:2612.00403",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "eess.SP"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.00403v1</ns0:id>\n    <ns0:title>Hybrid Physical-Layer and ML-KEM-768 Key Establishment for 5G NR: Composing Entropy-Bounded Channel Keys with a Post-Quantum KEM over RRC</ns0:title>\n    <ns0:updated>2026-11-30T21:36:17Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.00403v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.00403v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Physical-layer secret key generation (SKG) from 5G NR SRS and CSI-RS gives keys whose secrecy does not rest on a computational assumption, but only when the channel supplies enough entropy and the eavesdropper's channel is decorrelated from the legitimate one. A post-quantum key encapsulation mechanism (KEM) such as ML-KEM-768 gives computational security against quantum adversaries without either condition. This paper composes the two over the in-stack SKG protocol of our companion work, in which a schedule message and three RRC messages carry reconciliation and key verification. The physical-layer key enters an HKDF combiner with its entropy-bounded length, which may be zero, and the UE returns hashes for both the hybrid key and the KEM-only key, so that the gNB selects the strongest key that both sides hold without an additional round trip. We state the composition as a theorem with a minimum over a physical-layer path and a KEM path under a dual-PRF assumption on HMAC, and show that a recovered KEM secret leaves an m-bit physical-layer key with about m/2 bits of security against Grover search. Applied to 173 recorded in-stack session outcomes, the rule yields a session key on every session: the 40 over-the-air sessions and 43 refused emulator sessions fall back to the KEM alone, and 90 sessions carry a physical-layer contribution of 46 to 462 bits, of which 73 reach 256 bits. At the security margin used by the stack, a single 72 s cycle can therefore give 128-bit post-quantum security from the channel alone, but not at a statistical distance of $2^{-128}$, which motivates the hybrid. ML-KEM adds 2,336 bytes to the session signalling and about 0.26 ms of computation with a compiled implementation, and two independent FIPS 203 implementations interoperate on all 400 cross-tests.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-11-30T21:36:17Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Sachinkumar B. Mallikarjun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Hans D. Schotten</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-11-30",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "condensed-matter"
+  ],
+  "source": "arxiv",
+  "summary": "Composes physical-layer key generation from 5G NR channel measurements with ML-KEM-768 post-quantum KEM over RRC via an HKDF combiner, with a security theorem…",
+  "title": "Hybrid Physical-Layer and ML-KEM-768 Key Establishment for 5G NR: Composing Entropy-Bounded Channel Keys with a Post-Quantum KEM over RRC",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.00403v1"
+}
