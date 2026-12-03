@@ -1,0 +1,41 @@
+{
+  "abstract": "Connecting DNA encoders to large language models offers a route to genome reasoners that interpret sequence in biological context. A central challenge is ensuring that predictions draw on DNA when accompanying text offers an easier route to the answer. We evaluated released BioReason checkpoints and trained BioReason-style models to examine how training text shapes DNA use and whether combining the inputs improves prediction. On the KEGG variant-to-disease benchmark, models relied strongly on gene names and showed limited DNA dependence under the benchmark's substring-match scoring. On ClinVar, models made predictions that substantially depended on DNA for genes absent from training. Yet combining DNA embeddings with text did not consistently outperform single-input baselines across the two tasks, despite an advantage over text-only LLMs on the KEGG held-out-question split. Controlled experiments linked DNA dependence to the reliability of a text hint during training: more reliable hints reduced reliance on DNA. A nearly perfect hint left useful DNA-based predictions after its removal, whereas a perfectly reliable hint left performance at chance. Written explanations provided another source of influence. When we supplied explanations generated for other examples while keeping the original inputs fixed, forced-choice answers strongly followed the inserted explanations, even after explicit label statements were removed. These findings show that combining DNA embeddings with predictive text can reduce reliance on DNA without consistently improving prediction over single-input baselines. For developers of genome reasoners, this makes it essential to test whether models use the supplied DNA, whether combining DNA with text improves predictive performance, and whether explanations are grounded in the supplied evidence.",
+  "authors": [
+    "Ramamurthy, A.",
+    "Shen, L."
+  ],
+  "doi": "10.64898/2026.12.01.770548",
+  "first_seen": "2026-12-03",
+  "id": "biorxiv:10.64898/2026.12.01.770548",
+  "metadata": {
+    "abstract": "Connecting DNA encoders to large language models offers a route to genome reasoners that interpret sequence in biological context. A central challenge is ensuring that predictions draw on DNA when accompanying text offers an easier route to the answer. We evaluated released BioReason checkpoints and trained BioReason-style models to examine how training text shapes DNA use and whether combining the inputs improves prediction. On the KEGG variant-to-disease benchmark, models relied strongly on gene names and showed limited DNA dependence under the benchmark's substring-match scoring. On ClinVar, models made predictions that substantially depended on DNA for genes absent from training. Yet combining DNA embeddings with text did not consistently outperform single-input baselines across the two tasks, despite an advantage over text-only LLMs on the KEGG held-out-question split. Controlled experiments linked DNA dependence to the reliability of a text hint during training: more reliable hints reduced reliance on DNA. A nearly perfect hint left useful DNA-based predictions after its removal, whereas a perfectly reliable hint left performance at chance. Written explanations provided another source of influence. When we supplied explanations generated for other examples while keeping the original inputs fixed, forced-choice answers strongly followed the inserted explanations, even after explicit label statements were removed. These findings show that combining DNA embeddings with predictive text can reduce reliance on DNA without consistently improving prediction over single-input baselines. For developers of genome reasoners, this makes it essential to test whether models use the supplied DNA, whether combining DNA with text improves predictive performance, and whether explanations are grounded in the supplied evidence.",
+    "author_corresponding": "Li Shen",
+    "author_corresponding_institution": "Icahn School of Medicine at Mount Sinai",
+    "authors": "Ramamurthy, A.; Shen, L.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-02",
+    "doi": "10.64898/2026.12.01.770548",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/02/2026.12.01.770548.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Training text shapes DNA dependence in BioReason-style models",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Icahn School of Medicine at Mount Sinai",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-02",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "Tests how training text hints shape DNA reliance in BioReason-style DNA-LLM models; combining DNA with text did not consistently beat single-input baselines.",
+  "title": "Training text shapes DNA dependence in BioReason-style models",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.01.770548"
+}
