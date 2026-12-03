@@ -28,12 +28,15 @@ it("builds a 404 page with the main landmark and recovery links, plus the favico
   await page.setContent(read("404.html"));
   expect(await page.title()).toBe("Page not found");
   expect(await page.locator("main#main h1").textContent()).toBe("Page not found");
+  const mark = page.getByRole("link", { name: "TrendBio", exact: true }).locator('svg[aria-hidden="true"] use');
+  expect(await mark.getAttribute("href")).toBe("/favicon.svg#trendbio-mark");
   for (const [label, href] of [["Today", "/"], ["Archive", "/archive/"], ["Map", "/map/"]]) {
     expect(await page.locator("main").getByRole("link", { name: label, exact: true }).getAttribute("href")).toBe(href);
   }
   expect(read("index.html")).toContain('<link rel="icon" type="image/svg+xml" href="/favicon.svg">');
   expect(statSync("dist/favicon.svg").size).toBeLessThan(2048);
   expect(read("favicon.svg")).toContain('viewBox="0 0 16 16"');
+  expect(read("favicon.svg")).toContain('id="trendbio-mark"');
 });
 
 it("publishes the selected materials papers and recovered biology originals at their review locations", async () => {

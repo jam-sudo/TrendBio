@@ -2,7 +2,6 @@
 import "@fontsource/inconsolata/400.css";
 import "@fontsource/inconsolata/700.css";
 import "../styles/global.css";
-import Helix from "../components/Helix.astro";
 import Hero from "../components/Hero.astro";
 import SponsorColumns from "../components/SponsorColumns.astro";
 import { truncateDescription } from "../lib/metadata";
@@ -67,7 +66,10 @@ const feedLabel = edition ? `${fieldLabel(edition)} feed` : "TrendBio RSS";
     <div class="page-shell">
     <header class:list={{ "home-header": landing }}>
       <div class="header-top">
-      <a class="wordmark" href="/">{landing && <Helix staticMark />}TrendBio</a>
+      <a class="wordmark" href="/">
+        <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="/favicon.svg#trendbio-mark" /></svg>
+        TrendBio
+      </a>
       <nav aria-label="Main navigation">
         <div class="field-bar">
           <div class="field-links" role="group" aria-label="Science field">

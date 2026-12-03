@@ -18,18 +18,17 @@ try {
     if (!field) throw Error(`Missing field art on ${path}`);
     await page.evaluate(() => {
       const hero = document.querySelector(".hero");
-      const brand = document.createElement("div");
-      brand.textContent = "TrendBio";
-      hero.prepend(brand);
+      hero.prepend(document.querySelector(".wordmark"));
       document.body.replaceChildren(hero);
     });
     await page.addStyleTag({ content: `
       body { margin:0; display:grid; place-items:center; min-height:630px; }
       .hero { width:1060px; margin:0; display:grid; justify-items:center; gap:18px; }
-      .hero > div:first-child { font-size:32px; color:var(--muted); }
+      .hero > .wordmark { font-size:32px; color:var(--muted); }
+      .wordmark svg { width:1.4em; height:1.4em; }
       .hero h1 { font-size:64px; max-width:980px; line-height:1.05; }
       .hero p { display:none; }
-      .hero .hero-art { width:530px; margin:0; }
+      .hero .hero-art { width:530px; height:212px; margin:0; }
     ` });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `public/og/${field}.png` });
