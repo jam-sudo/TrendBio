@@ -770,7 +770,7 @@
     -0.006164193153381348,
     -0.04356534034013748
   ],
-  "headline": "Homology-controlled splits and protein language models drive peptide and protein function prediction",
+  "headline": "Leakage-aware protein language models for peptide activity prediction",
   "history": [
     {
       "attached_item_ids": [],
@@ -2001,19 +2001,49 @@
         "rise_ratio": 1.5555555555555556,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-04",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.22.768079",
+        "biorxiv:10.64898/2026.11.26.769488",
+        "biorxiv:10.64898/2026.11.30.770270",
+        "pubmed:10.1093/bioinformatics/btag869"
+      ],
+      "rank": 24,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.04432002025796654,
+        "rise": 1.5555555555555556,
+        "total": 0.8420803849013642,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.5555555555555556,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
   "label": "Leakage Aware Peptide Bioactivity Prediction",
   "related": [
     "conformational-protein-8241",
-    "models-brain-b963",
-    "cryo-em-66f0"
+    "ai-topic-c4ec",
+    "models-brain-b963"
   ],
   "secondary_categories": [],
   "slug": "biomedical-cohorts-longitudinal-multi-61bd",
-  "summary": "Four new reports pair protein language model embeddings with cluster-disjoint or homology-controlled evaluation for peptide and ion channel prediction tasks.",
-  "synthesis": "The common thread is evaluation design that limits sequence-similarity leakage while protein language model features are applied to functional annotation. The leakage-aware Snakemake pipeline for antimicrobial peptide activity uses cluster-disjoint splits and reports Random Forest AUC 0.939. VGICs-pred combines ProtT5 embeddings with an MLP under cluster-aware homology control and is reported to outperform BLAST on UniProt discovery. TW-GMProt adds modeling novelty for antimicrobial peptides, fusing language model embeddings with CNNs through gated modulation and trust-weighted pseudo-labeling. pAlgPred3 is more task-focused: a peptide-specific allergenicity predictor trained on 3,694 allergenic and matched non-allergenic peptides, offered with a web server, standalone tool and motif analysis. The summaries do not state that TW-GMProt or pAlgPred3 use the same leakage controls.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-03"
+  "summary": "Several new studies pair protein language model features with homology-aware evaluation for peptide and protein function prediction.",
+  "synthesis": "The dominant thread is evaluation design that limits sequence-similarity leakage while protein language model features are applied to peptide and protein functional annotation. The reproducible Snakemake pipeline for antimicrobial peptide activity uses cluster-disjoint splits and reports Random Forest AUC 0.939. VGICs-pred combines ProtT5 embeddings with an MLP under cluster-aware homology control and is reported to outperform BLAST on UniProt discovery. TW-GMProt is new in modeling: it fuses pretrained language model embeddings with CNNs through gated modulation and trust-weighted pseudo-labeling for antimicrobial peptide activity. pAlgPred3 is more task-focused, a peptide-specific allergenicity predictor trained on 3,694 allergenic and matched non-allergenic peptides, with a web server, standalone tool and motif analysis. The summaries do not state that TW-GMProt or pAlgPred3 use the same leakage controls.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-04"
 }

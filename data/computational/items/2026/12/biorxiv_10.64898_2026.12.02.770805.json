@@ -1,0 +1,44 @@
+{
+  "abstract": "Accurate and efficient cell segmentation is a key requirement for large-scale image-based analysis of cellular populations. Segmentation accuracy directly affects image-derived measurements such as cell area and shape, as well as downstream phenotyping and classification, whereas segmentation efficiency determines whether these analyses can be performed in real time. Although large generalist deep-learning models can achieve strong segmentation performance, they are often far too computationally expensive for use in high-throughput (thousands of cells per second) workflows and are therefore commonly viewed as impractical for real-time deployment. Here, we present CytoTSeg, a teacher-student segmentation approach for generalist deep learning in real-time applications. CytoTSeg leverages a high-capacity teacher model to generate pseudo-labels for unlabeled cytometry images, with a lightweight U-Net student being trained to reproduce the teacher's segmentation behavior at a much lower computational cost. Such an approach allows the application of accurate, yet computationally demanding, segmentation models to real-time analytical problems since knowledge can be efficiently transferred to compact architectures. Across four public datasets spanning diverse cytometry modalities, acquisition settings, and disease contexts, the selected student models achieved segmentation quality that closely matched the teacher while containing only 1,284-9,672 trainable parameters, compared with 6.6 million parameters for the Cellpose Cyto2 teacher. Under identical GPU benchmarking conditions, the student models delivered more than three orders of magnitude faster inference and segmented 2,000 images in less than two seconds. Morphological features and downstream classification performance derived from student-generated masks remained closely aligned with teacher-based results. Furthermore, some smaller student models with reduced segmentation overlap still retained useful downstream classification performance, indicating that the required segmentation fidelity can depend on the downstream analytical task. Together, these results demonstrate that teacher-student distillation enables fast and scalable cell segmentation compatible with real-time cytometry workflows, with potential to support future on-the-fly morphological analysis, identification of abnormal cells, and downstream cell sorting.",
+  "authors": [
+    "Laghaee, S.",
+    "Das, S.",
+    "Stavrakis, S.",
+    "deMello, A.",
+    "Claassen, M."
+  ],
+  "doi": "10.64898/2026.12.02.770805",
+  "first_seen": "2026-12-04",
+  "id": "biorxiv:10.64898/2026.12.02.770805",
+  "metadata": {
+    "abstract": "Accurate and efficient cell segmentation is a key requirement for large-scale image-based analysis of cellular populations. Segmentation accuracy directly affects image-derived measurements such as cell area and shape, as well as downstream phenotyping and classification, whereas segmentation efficiency determines whether these analyses can be performed in real time. Although large generalist deep-learning models can achieve strong segmentation performance, they are often far too computationally expensive for use in high-throughput (thousands of cells per second) workflows and are therefore commonly viewed as impractical for real-time deployment. Here, we present CytoTSeg, a teacher-student segmentation approach for generalist deep learning in real-time applications. CytoTSeg leverages a high-capacity teacher model to generate pseudo-labels for unlabeled cytometry images, with a lightweight U-Net student being trained to reproduce the teacher's segmentation behavior at a much lower computational cost. Such an approach allows the application of accurate, yet computationally demanding, segmentation models to real-time analytical problems since knowledge can be efficiently transferred to compact architectures. Across four public datasets spanning diverse cytometry modalities, acquisition settings, and disease contexts, the selected student models achieved segmentation quality that closely matched the teacher while containing only 1,284-9,672 trainable parameters, compared with 6.6 million parameters for the Cellpose Cyto2 teacher. Under identical GPU benchmarking conditions, the student models delivered more than three orders of magnitude faster inference and segmented 2,000 images in less than two seconds. Morphological features and downstream classification performance derived from student-generated masks remained closely aligned with teacher-based results. Furthermore, some smaller student models with reduced segmentation overlap still retained useful downstream classification performance, indicating that the required segmentation fidelity can depend on the downstream analytical task. Together, these results demonstrate that teacher-student distillation enables fast and scalable cell segmentation compatible with real-time cytometry workflows, with potential to support future on-the-fly morphological analysis, identification of abnormal cells, and downstream cell sorting.",
+    "author_corresponding": "Manfred Claassen",
+    "author_corresponding_institution": "University Hospital Tuebingen",
+    "authors": "Laghaee, S.; Das, S.; Stavrakis, S.; deMello, A.; Claassen, M.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-03",
+    "doi": "10.64898/2026.12.02.770805",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/03/2026.12.02.770805.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "CytoTSeg: Efficient Segmentation for Single-Cell Imaging Cytometry via Teacher-Student Learning",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University Hospital Tuebingen",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-03",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "single-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "CytoTSeg distills a large Cellpose teacher into a tiny U-Net student for real-time cytometry cell segmentation, matching teacher quality with 1,284-9,672…",
+  "title": "CytoTSeg: Efficient Segmentation for Single-Cell Imaging Cytometry via Teacher-Student Learning",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.02.770805"
+}
