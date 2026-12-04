@@ -1,0 +1,32 @@
+{
+  "abstract": "We report an engineering case study of a randomness service that measures qubits on IBM Heron processors, conditions the readout, and seeds SP 800-90A generators with it. We follow the entropy from the qubit to the seed and state at each step what is measured, what is assumed and what it costs. IBM's record of the executed program, re-simulated exactly, explains the per-qubit bias of two 135-qubit characterization jobs. On one production channel of ibm_marrakesh, NIST's SP 800-90B tools assess 0.853 bit/sample (1,701,800 samples; ideal controls 0.857-0.867). A pre-registered assessment of all 135 channels on ibm_fez gives a median of 0.839 bit/sample on 10^6 samples per channel (controls 0.820-0.886); the hypothesis that calibration predicts per-qubit bias is not supported. Every conditioning credit is estimated on one backend and validated on held-out data of the same backend; no channel fails a pre-specified most-common-value or predictor check. For SHA-256 conditioning of 512-sample blocks, 134 of 135 channels earn a full-entropy output. Bounding the cost of the health tests and the validation gate as selection events (at most 0.15 bit) and testing channel independence on 9,045 pairs, we prove that each 384-bit seed has min-entropy of at least 383.7 bits under SP 800-90B's source model and stated independence assumptions; AES-256 CTR-DRBG needs 256. Assessed-entropy cutoffs catch faults the deployed defaults miss (1,000-trial seeded injection). Reseed and refusal invariants held in more than 24,000 requests on SQLite and Postgres, including kill -9 and database failure; four defects were found, three fixed. Signed ledgers reject any rewrite made without the keys. The bound covers the vetted path of a revised code version that is tested but not deployed, not the deployed Von Neumann path. There is no restart test, no adversary with side information, and no certification.",
+  "authors": [
+    "Hussain Billah",
+    "Nasrullah Masud",
+    "Md Murad Hossain Sarker"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-04",
+  "id": "arxiv:2612.06168",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.06168v1</ns0:id>\n    <ns0:title>From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Hardware</ns0:title>\n    <ns0:updated>2026-12-03T17:56:48Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.06168v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.06168v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>We report an engineering case study of a randomness service that measures qubits on IBM Heron processors, conditions the readout, and seeds SP 800-90A generators with it. We follow the entropy from the qubit to the seed and state at each step what is measured, what is assumed and what it costs. IBM's record of the executed program, re-simulated exactly, explains the per-qubit bias of two 135-qubit characterization jobs. On one production channel of ibm_marrakesh, NIST's SP 800-90B tools assess 0.853 bit/sample (1,701,800 samples; ideal controls 0.857-0.867). A pre-registered assessment of all 135 channels on ibm_fez gives a median of 0.839 bit/sample on 10^6 samples per channel (controls 0.820-0.886); the hypothesis that calibration predicts per-qubit bias is not supported. Every conditioning credit is estimated on one backend and validated on held-out data of the same backend; no channel fails a pre-specified most-common-value or predictor check. For SHA-256 conditioning of 512-sample blocks, 134 of 135 channels earn a full-entropy output. Bounding the cost of the health tests and the validation gate as selection events (at most 0.15 bit) and testing channel independence on 9,045 pairs, we prove that each 384-bit seed has min-entropy of at least 383.7 bits under SP 800-90B's source model and stated independence assumptions; AES-256 CTR-DRBG needs 256. Assessed-entropy cutoffs catch faults the deployed defaults miss (1,000-trial seeded injection). Reseed and refusal invariants held in more than 24,000 requests on SQLite and Postgres, including kill -9 and database failure; four defects were found, three fixed. Signed ledgers reject any rewrite made without the keys. The bound covers the vetted path of a revised code version that is tested but not deployed, not the deployed Von Neumann path. There is no restart test, no adversary with side information, and no certification.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-03T17:56:48Z</ns0:published>\n    <ns1:comment>23 pages, 8 figures, 16 tables</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Hussain Billah</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Nasrullah Masud</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Md Murad Hossain Sarker</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-03",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "condensed-matter"
+  ],
+  "source": "arxiv",
+  "summary": "Engineering case study of a cloud randomness service seeding SP 800-90A DRBGs from IBM Heron qubit readout; per-seed min-entropy bounds of 383.7 bits from…",
+  "title": "From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Hardware",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.06168v1"
+}
