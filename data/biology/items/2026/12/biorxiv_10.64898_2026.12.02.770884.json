@@ -1,0 +1,40 @@
+{
+  "abstract": "Long-read RNA sequencing analyses usually start by mapping reads to a reference genome with a spliced aligner before transcript assembly or quantification. Conventional spliced aligners compute full base-level alignments across the entire read, running expensive dynamic programming across long introns and inside exons even where seed matches already fix exon placement. We introduce spliced genome mapping in spearfish. Sparse seeds from locally consistent parsing generate anchors that position most exons without examining their interior bases. After chaining anchors across introns, spearfish inspects read sequence only where local ambiguity remains: the short stretch of bases spanning a junction between two anchors, gaps where an internal exon lacks an anchor, unanchored read ends, and competing loci for the same read. Unanchored exons are recovered from denser index structures queried strictly within a single intron, an annotation can be supplied at mapping time without rebuilding the index, and base-level exon alignments are computed on request. On simulated human reads, spearfish recovers the exact intron chain for 75.4 to 94.4% of reads without an annotation (minimap2: 72.7 to 93.6%) and 91.1 to 97.6% with one (minimap2: 85.1 to 94.4%). Across eleven experimental human and mouse ONT and PacBio datasets, spearfish yields a higher fraction of spliced reads with exclusively annotated junctions than minimap2, both without and with an annotation. Transcript abundances estimated by oarfish from spearfish mappings have lower error than those from minimap2 alignments on every simulated human and mouse set, and IsoQuant models built from spearfish alignments contain 11 to 27% fewer false novel transcripts while recovering at least as many true ones. spearfish uses 41 to 83 times less CPU time than minimap2 and 6.9 to 12 times less than bonefish on simulated reads (11 to 23 times and 3.7 to 5.1 times on experimental reads), with at most 60% of their peak memory.",
+  "authors": [
+    "Patro, R."
+  ],
+  "doi": "10.64898/2026.12.02.770884",
+  "first_seen": "2026-12-04",
+  "id": "biorxiv:10.64898/2026.12.02.770884",
+  "metadata": {
+    "abstract": "Long-read RNA sequencing analyses usually start by mapping reads to a reference genome with a spliced aligner before transcript assembly or quantification. Conventional spliced aligners compute full base-level alignments across the entire read, running expensive dynamic programming across long introns and inside exons even where seed matches already fix exon placement. We introduce spliced genome mapping in spearfish. Sparse seeds from locally consistent parsing generate anchors that position most exons without examining their interior bases. After chaining anchors across introns, spearfish inspects read sequence only where local ambiguity remains: the short stretch of bases spanning a junction between two anchors, gaps where an internal exon lacks an anchor, unanchored read ends, and competing loci for the same read. Unanchored exons are recovered from denser index structures queried strictly within a single intron, an annotation can be supplied at mapping time without rebuilding the index, and base-level exon alignments are computed on request. On simulated human reads, spearfish recovers the exact intron chain for 75.4 to 94.4% of reads without an annotation (minimap2: 72.7 to 93.6%) and 91.1 to 97.6% with one (minimap2: 85.1 to 94.4%). Across eleven experimental human and mouse ONT and PacBio datasets, spearfish yields a higher fraction of spliced reads with exclusively annotated junctions than minimap2, both without and with an annotation. Transcript abundances estimated by oarfish from spearfish mappings have lower error than those from minimap2 alignments on every simulated human and mouse set, and IsoQuant models built from spearfish alignments contain 11 to 27% fewer false novel transcripts while recovering at least as many true ones. spearfish uses 41 to 83 times less CPU time than minimap2 and 6.9 to 12 times less than bonefish on simulated reads (11 to 23 times and 3.7 to 5.1 times on experimental reads), with at most 60% of their peak memory.",
+    "author_corresponding": "Rob Patro",
+    "author_corresponding_institution": "University of Maryland",
+    "authors": "Patro, R.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-03",
+    "doi": "10.64898/2026.12.02.770884",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/03/2026.12.02.770884.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Sparse anchoring and local junction resolution enable rapid and accurate spliced mapping of long-read RNA-seq in spearfish",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Maryland",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-03",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "Introduces spearfish, a sparse-anchor spliced aligner for long-read RNA-seq that is faster and more accurate than minimap2 in simulated and experimental human…",
+  "title": "Sparse anchoring and local junction resolution enable rapid and accurate spliced mapping of long-read RNA-seq in spearfish",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.02.770884"
+}
