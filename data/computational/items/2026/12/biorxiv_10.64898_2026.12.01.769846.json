@@ -1,0 +1,41 @@
+{
+  "abstract": "Summary: MitoDrift reconstructs single cell lineage trees from somatic mitochondrial DNA mutations with a Wright-Fisher hidden Markov tree. Its tree search and phylogenetic MCMC run on CPU and need tens of gigabytes of memory for a few thousand cells. HEIRLOOM is a GPU implementation of the same model. In compatibility mode it reproduces every step of MitoDrift. On a public dataset with lentiviral barcodes (1,362 cells) and on 12 simulated datasets of 1,000 to 16,000 cells, the starting tree, the fitted parameters (relative difference below 0.000005) and the final maximum likelihood tree are identical to those of MitoDrift. A full run is 2.2 to 5.5 times faster on one GPU than MitoDrift on 10 CPU cores (51 min instead of 4.7 h on 16,000 cells), and uses 0.8 to 8.6 GB of host memory instead of 11 to 137 GB. The speed can be spent on longer analyses. An MCMC ten times longer than the default of MitoDrift gives purer clades on the lentiviral barcodes than MitoDrift and than the published tree, and a deeper search by subtree pruning and regrafting with parallel tempering recovers true clades with higher precision on simulated data. Availability and implementation: HEIRLOOM is written in Python and CUDA. Source code and documentation are available at https://bioinfolita.itb.cnr.it/gitlab/custom/heirloom under the GPL-3.0 licence. The output includes a MitoDrift R object, so downstream MitoDrift functions run unchanged.",
+  "authors": [
+    "Merelli, I."
+  ],
+  "doi": "10.64898/2026.12.01.769846",
+  "first_seen": "2026-12-06",
+  "id": "biorxiv:10.64898/2026.12.01.769846",
+  "metadata": {
+    "abstract": "Summary: MitoDrift reconstructs single cell lineage trees from somatic mitochondrial DNA mutations with a Wright-Fisher hidden Markov tree. Its tree search and phylogenetic MCMC run on CPU and need tens of gigabytes of memory for a few thousand cells. HEIRLOOM is a GPU implementation of the same model. In compatibility mode it reproduces every step of MitoDrift. On a public dataset with lentiviral barcodes (1,362 cells) and on 12 simulated datasets of 1,000 to 16,000 cells, the starting tree, the fitted parameters (relative difference below 0.000005) and the final maximum likelihood tree are identical to those of MitoDrift. A full run is 2.2 to 5.5 times faster on one GPU than MitoDrift on 10 CPU cores (51 min instead of 4.7 h on 16,000 cells), and uses 0.8 to 8.6 GB of host memory instead of 11 to 137 GB. The speed can be spent on longer analyses. An MCMC ten times longer than the default of MitoDrift gives purer clades on the lentiviral barcodes than MitoDrift and than the published tree, and a deeper search by subtree pruning and regrafting with parallel tempering recovers true clades with higher precision on simulated data. Availability and implementation: HEIRLOOM is written in Python and CUDA. Source code and documentation are available at https://bioinfolita.itb.cnr.it/gitlab/custom/heirloom under the GPL-3.0 licence. The output includes a MitoDrift R object, so downstream MitoDrift functions run unchanged.",
+    "author_corresponding": "Ivan Merelli",
+    "author_corresponding_institution": "CNR-ITB",
+    "authors": "Merelli, I.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-05",
+    "doi": "10.64898/2026.12.01.769846",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.01.769846.source.xml",
+    "license": "cc_no",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "HEIRLOOM: GPU accelerated reconstruction of single cell lineage trees from mitochondrial heteroplasmy",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "CNR-ITB",
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-05",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "single-cell",
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "HEIRLOOM is a GPU implementation of MitoDrift for reconstructing single-cell lineage trees from mtDNA heteroplasmy, matching its results with 2-5x speedup and…",
+  "title": "HEIRLOOM: GPU accelerated reconstruction of single cell lineage trees from mitochondrial heteroplasmy",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.01.769846"
+}
