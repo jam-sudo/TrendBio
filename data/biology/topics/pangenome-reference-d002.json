@@ -770,7 +770,7 @@
     -0.005613670684397221,
     -0.036681126803159714
   ],
-  "headline": "Re-analysis of public sequencing data exposes hidden confounds in expression and genomic inference",
+  "headline": "Hidden sample identity and genomic confounds distort public sequencing inference",
   "history": [
     {
       "attached_item_ids": [],
@@ -1328,10 +1328,40 @@
         "rise_ratio": 1.4736842105263157,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 4,
+      "date": "2026-12-07",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.25.769128",
+        "biorxiv:10.64898/2026.11.27.769708",
+        "biorxiv:10.64898/2026.12.01.770423",
+        "biorxiv:10.64898/2026.12.01.770668"
+      ],
+      "rank": 21,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.75,
+        "total": 0.9114004051593306,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.75,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Sequencing Data Provenance And Confounds",
+  "label": "Sequencing Data Provenance Confounds",
   "related": [
     "tumor-alpha-interferons-405f",
     "crispri-responses-25da",
@@ -1339,8 +1369,8 @@
   ],
   "secondary_categories": [],
   "slug": "pangenome-reference-d002",
-  "summary": "Seven preprints show that processing pipelines, cell line identity and karyotype shape inference from public RNA-seq and DNA data, and propose checks.",
-  "synthesis": "The dominant thread across these preprints is that inference from public sequencing data depends on upstream technical structure that is often unrecognized. In placental RNA-seq, a latent erythroid-mitochondrial, ID-prefix confound appears in severe preeclampsia. TCGA reprocessing across three generations makes genes lacking unique exonic sequence undetectable when multi-gene reads are discarded. About 11.6% of human cell line RNA-seq studies sequenced misidentified cells, and CNATrace detects chr5 amplifications in Oli-neu cells that confound chromatin assays. Pseudo-multiome partner and RNA profile reuse alter SCENIC+ networks. What is new is the pairing of such audits with tools (celltag, CNATrace) and with predictive integration, namely ExprDecay for relative RNA half-life ranking and imputation of CRISPR perturbation responses from 500 genes. The items do not address haplotype phasing directly.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-03"
+  "summary": "Preprints now pair audits of TCGA processing, cell line identity and karyotype with tools that detect these confounds at deposition.",
+  "synthesis": "The dominant thread is that inference from public sequencing data depends on upstream technical structure that is often unrecognized. Reprocessing TCGA RNA-seq across three pipeline generations shows that genes lacking unique exonic sequence become undetectable when pipelines discard multi-gene reads. About 11.6% of human cell line RNA-seq studies sequenced misidentified cells, often as full culture replacements, and CNATrace reveals chr5 amplifications in Oli-neu cells that confound Hi-C, ATAC-seq and ChIP-seq. What is new is the pairing of such audits with verification tools: celltag checks cell line identity from reads, and CNATrace extracts copy-number profiles from existing DNA sequencing data. A separate preprint shows that 500 chosen genes recover most of the transcriptome-wide CRISPR perturbation response by imputation, a predictive rather than audit-based approach.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-07"
 }
