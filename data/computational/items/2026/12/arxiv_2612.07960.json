@@ -1,0 +1,36 @@
+{
+  "abstract": "Molecular docking predicts how small molecules bind to proteins and helps prioritize compounds for experimental testing. In ultralarge virtual screening, this calculation is repeated across billions of compounds, making computational time and cost major constraints. Acceleration with graphics processing units (GPUs) has increased docking throughput, but the memory required to sustain many simultaneous searches can limit efficient use of the hardware. Here we introduce Shoal, a Python docking engine with OpenCL and CUDA backends that combines rapid pose exploration with low GPU memory use. Cooperating GPU threads refine each candidate pose with an adaptive gradient-based optimizer, using the Vina scoring function by default. Promising, geometrically distinct poses seed subsequent search rounds, while reusable receptor interaction maps and small active ligand batches limit GPU memory use. Across 102 DUD-E targets, Shoal showed mean early enrichment similar to Uni-Dock detailed, with comparable top-ranked pose recovery on CASF-2016 and Astex. In separate screening benchmarks, configurations optimized for throughput processed 5.3 to 10.1 times as many ligands per second as Uni-Dock fast, the fastest baseline at the tested settings, across three GPU models. On a single NVIDIA RTX 4090, the CUDA backend reached 463 ligands per second. Shoal also supports flexible docking by jointly optimizing ligand poses and selected receptor side chains, improving Vina-score optimization relative to QuickVina in the tested Abl1 and CDK2 systems at high receptor flexibility. Together, these results show how coordinated search and GPU execution can reduce the computational resources required for docking, creating opportunities to screen larger compound libraries and explore additional receptor conformations within a fixed computational budget.",
+  "authors": [
+    "AkshatKumar Nigam",
+    "Jeffry Setiadi",
+    "Christoph Gorgulla"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-07",
+  "id": "arxiv:2612.07960",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.BM",
+    "categories": [
+      "q-bio.BM",
+      "cs.DC",
+      "physics.chem-ph",
+      "physics.comp-ph",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.07960v1</ns0:id>\n    <ns0:title>Shoal: Hundreds of docked ligands per second on a single GPU</ns0:title>\n    <ns0:updated>2026-12-04T18:51:28Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.07960v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.07960v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Molecular docking predicts how small molecules bind to proteins and helps prioritize compounds for experimental testing. In ultralarge virtual screening, this calculation is repeated across billions of compounds, making computational time and cost major constraints. Acceleration with graphics processing units (GPUs) has increased docking throughput, but the memory required to sustain many simultaneous searches can limit efficient use of the hardware. Here we introduce Shoal, a Python docking engine with OpenCL and CUDA backends that combines rapid pose exploration with low GPU memory use. Cooperating GPU threads refine each candidate pose with an adaptive gradient-based optimizer, using the Vina scoring function by default. Promising, geometrically distinct poses seed subsequent search rounds, while reusable receptor interaction maps and small active ligand batches limit GPU memory use. Across 102 DUD-E targets, Shoal showed mean early enrichment similar to Uni-Dock detailed, with comparable top-ranked pose recovery on CASF-2016 and Astex. In separate screening benchmarks, configurations optimized for throughput processed 5.3 to 10.1 times as many ligands per second as Uni-Dock fast, the fastest baseline at the tested settings, across three GPU models. On a single NVIDIA RTX 4090, the CUDA backend reached 463 ligands per second. Shoal also supports flexible docking by jointly optimizing ligand poses and selected receptor side chains, improving Vina-score optimization relative to QuickVina in the tested Abl1 and CDK2 systems at high receptor flexibility. Together, these results show how coordinated search and GPU execution can reduce the computational resources required for docking, creating opportunities to screen larger compound libraries and explore additional receptor conformations within a fixed computational budget.</ns0:summary>\n    <ns0:category term=\"q-bio.BM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.chem-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-04T18:51:28Z</ns0:published>\n    <ns1:comment>28 pages, 11 figures, 13 tables. Code available at https://github.com/QuantumAI4Bio/Shoal</ns1:comment>\n    <ns1:primary_category term=\"q-bio.BM\" />\n    <ns0:author>\n      <ns0:name>AkshatKumar Nigam</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jeffry Setiadi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Christoph Gorgulla</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n"
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-12-04",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "tools-infra"
+  ],
+  "source": "arxiv",
+  "summary": "Shoal is a Python GPU docking engine with OpenCL and CUDA backends that reduces memory use and speeds ligand screening, matching Uni-Dock enrichment on DUD-E…",
+  "title": "Shoal: Hundreds of docked ligands per second on a single GPU",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.07960v1"
+}

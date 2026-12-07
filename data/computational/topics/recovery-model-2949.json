@@ -770,7 +770,7 @@
     -0.007703663781285286,
     -0.03535272926092148
   ],
-  "headline": "Domain-tuned models and assisted curation target errors left by generic analysis tools",
+  "headline": "Domain-specific models and assisted curation reduce manual correction in EM, cryo-ET, ephys and neuron tracing",
   "history": [
     {
       "attached_item_ids": [],
@@ -1291,22 +1291,56 @@
         "rise_ratio": 2.3333333333333335,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 4,
+      "date": "2026-12-07",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.27.769664",
+        "biorxiv:10.64898/2026.12.01.770453",
+        "pubmed:10.1038/s41592-026-03311-7",
+        "pubmed:10.1093/bioinformatics/btag900"
+      ],
+      "rank": 9,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05132002025796654,
+        "rise": 1.8666666666666667,
+        "total": 0.9750803849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "ml-ai",
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.8666666666666667,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Curation Of Neuro And Cryo",
+  "label": "Automated Curation For Neuro And",
   "related": [
-    "untitled-topic-c23e",
     "dendritic-dendrotweaks-89e8",
-    "untitled-topic-3dcd"
+    "untitled-topic-3dcd",
+    "alzheimer-disease-f0f8"
   ],
   "secondary_categories": [
     "ml-ai",
     "structural"
   ],
   "slug": "recovery-model-2949",
-  "summary": "New tools for volume EM, cryo-ET, spike sorting and neuron tracing aim to reduce manual correction when general-purpose pipelines fall short.",
-  "synthesis": "The dominant thread is reducing manual correction in structural and neural data analysis, either by domain-specific models or by machine-assisted curation. The volume EM study benchmarks pretrained segmentation tools for mitochondria, finds them insufficient, and trains custom 3D U-Nets plus a cristae model, integrated into SynapseNet. PickyMate takes a curation approach for cryo-ET. It iteratively re-ranks template-matching candidates using pretrained embeddings and user labels, and reports a 40% reduction in curation effort on EMPIAR-10988. SLAy addresses a curation bottleneck in high-density electrophysiology by automatically merging oversplit units, recovering about 97% of curator-made merges. PyTube is an open-source Python/Cython tube-fitting package for 3D neuron morphology reconstruction from fluorescence volumes, with accuracy reported to match NeuTube. Modalities and methods differ. What the tools share is validation against expert curation or an established tool, rather than a common architecture.",
-  "synthesis_model": "claude-opus-5-5",
-  "synthesized_on": "2026-12-06"
+  "summary": "New tools cut manual curation across volume EM, cryo-ET, spike sorting and neuron reconstruction, each validated against expert curation or an established tool.",
+  "synthesis": "The common thread is reducing manual correction in structural and neural data analysis, through either domain-specific models or machine-assisted curation. The volume EM study finds pretrained mitochondria segmentation tools insufficient and trains custom 3D U-Nets plus a cristae model, integrated into SynapseNet. PickyMate re-ranks cryo-ET template-matching candidates from pretrained embeddings and user labels, reducing curation effort by 40% on EMPIAR-10988. SLAy auto-merges oversplit units in high-density electrophysiology, recovering about 97% of curator merges. PyTube automates 3D neuron tube tracing from fluorescence volumes in Python/Cython, matching NeuTube accuracy. Modalities and methods differ; what the tools share is validation against expert curation or an established tool, not a common architecture.",
+  "synthesis_model": "claude-sonnet-5-5",
+  "synthesized_on": "2026-12-07"
 }

@@ -770,7 +770,7 @@
     -0.01095765084028244,
     -0.039757344871759415
   ],
-  "headline": "Perturbation response models are being calibrated and tested for cross-study and cross-cell-line transfer",
+  "headline": "Perturbation response prediction tested for transfer across studies and cell lines",
   "history": [
     {
       "attached_item_ids": [],
@@ -5260,19 +5260,52 @@
         "rise_ratio": 1.3793103448275863,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "single-cell",
+      "count_7d": 7,
+      "date": "2026-12-07",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.19.767987",
+        "biorxiv:10.64898/2026.11.24.768982",
+        "biorxiv:10.64898/2026.11.30.769898",
+        "biorxiv:10.64898/2026.11.30.770108",
+        "biorxiv:10.64898/2026.12.02.770866",
+        "biorxiv:10.64898/2026.12.03.771076",
+        "pubmed:10.1093/bioinformatics/btag819"
+      ],
+      "rank": 21,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.042359414416607,
+        "rise": 1.4285714285714286,
+        "total": 0.8048288739155329,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.4285714285714286,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Context Aware Perturbation Response Prediction",
+  "label": "Cross Context Perturbation Response Prediction",
   "related": [
+    "000-100-7630",
     "targeting-design-7b7f",
-    "annular-mean-passage-f2b7",
-    "sequencing-genome-dba8"
+    "annular-mean-passage-f2b7"
   ],
   "secondary_categories": [],
   "slug": "omics-biopsies-9eab",
-  "summary": "New preprints pair knowledge-based perturbation prediction with calibration of Perturb-seq effect sizes and analysis of where cross-study transfer fails.",
-  "synthesis": "The main thread is predicting transcriptional responses to perturbation while testing whether predictions generalize across contexts. KiPERT uses knowledge-based kernel regression to predict mean expression changes for unseen single and double gene perturbations and to transfer effects across cell lines. Two preprints address cross-study validity: SCAPE shows that Perturb-seq effect magnitudes depend on cells per perturbation and proposes sampling-calibrated normalization that improves cross-study harmonization and Virtual Cell models, and a second analysis of harmonized screens tests what transfers across studies and where transfer fails. The new element is explicit calibration and quantified limits of transfer rather than only new predictors. The systemic sclerosis drug repurposing preprint (gene-set weighting for LINCS signature reversal) is adjacent. The pseudo-multiome, RNA half-life and siRNA benchmark items address related inference and benchmarking problems, not perturbation response prediction itself.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-06"
+  "summary": "Perturb-seq effect magnitudes depend on cells per perturbation, so cross-study calibration and transfer limits now need explicit testing.",
+  "synthesis": "The dominant thread is predicting transcriptional responses to genetic perturbation while testing whether those predictions hold beyond the dataset in which they were learned. KiPERT predicts mean expression changes for unseen single and double gene perturbations using knowledge-based kernel regression and transfers effects across cell lines. Two further preprints address cross-study validity. SCAPE reports that Perturb-seq effect magnitudes depend on cells per perturbation and proposes a sampling-calibrated normalization that improves harmonization and Virtual Cell models. A separate analysis of harmonized Perturb-seq screens tests what transfers across studies and where transfer fails. What is new is explicit calibration and documented transfer limits, not only new predictors. The systemic sclerosis repurposing preprint, the pseudo-multiome and RNA half-life work, and the siRNA benchmark address adjacent inference and benchmarking problems rather than perturbation response prediction directly.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-07"
 }

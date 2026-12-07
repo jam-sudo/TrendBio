@@ -770,7 +770,7 @@
     0.009560502134263515,
     -0.04400036484003067
   ],
-  "headline": "Prior-structured models predict perturbation responses and transfer them across cell lines, organs and panels",
+  "headline": "Deep models predict drug-induced single-cell responses across cell lines and patients",
   "history": [
     {
       "attached_item_ids": [],
@@ -2574,10 +2574,43 @@
         "rise_ratio": 0.9655172413793104,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-07",
+      "item_ids": [
+        "biorxiv:10.64898/2026.11.26.769383",
+        "biorxiv:10.64898/2026.12.01.770639",
+        "biorxiv:10.64898/2026.12.04.771404",
+        "pubmed:10.1093/bioinformatics/btag897"
+      ],
+      "rank": 32,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.12,
+        "total": 0.6904004051593308,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "single-cell"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.12,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Structured Perturbation Response Prediction",
+  "label": "Perturbation Response Prediction",
   "related": [
     "variants-variant-430c",
     "cancer-drug-6e8c",
@@ -2587,8 +2620,8 @@
     "single-cell"
   ],
   "slug": "cellular-electron-economy-e434",
-  "summary": "Eight preprints use priors, frozen encoders and translation models for unseen gene and cytokine perturbations and for cross-context transfer.",
-  "synthesis": "The common thread is injecting structure into response prediction so that it generalizes to unseen conditions or contexts. KiPERT uses knowledge-based kernel regression to predict mean expression changes for unseen single and double gene perturbations and to transfer effects across cell lines. CYTAP adapts frozen foundation-model embeddings with control-referenced baselines to infer responses to 90 cytokines. scXOrGAN applies a cycle-consistent VAE-GAN to translate unpaired transcriptomes between organs of the same individual. Related work addresses transfer and robustness: a frozen encoder pretrained across 525 flow cytometry marker panels transfers to novel panels, scPrior uses a synthetic prior for few-label classification across studies and species, and an image formation model reduces plate effects in Cell Painting. HarmonyEMA and AUTOENCODIX are enabling tools for integration and representation learning, not perturbation models.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-04"
+  "summary": "Four new items model drug-induced transcriptional responses across cell lines, doses and patient single-cell data.",
+  "synthesis": "The dominant thread is predicting drug-induced molecular responses in conditions not directly profiled, by transferring learned response structure across cell lines, doses and patient-derived single-cell data. ScPertComb transfers drug response from 863 cancer cell lines to patient single-cell data to support virtual combination therapy. DIGEX-Curve models continuous doses through a Hill-slope framework, predicting drug-induced expression across drugs, cell lines and doses. A deep learning pipeline combines single-cell transcriptomics, perturbation data and small-molecule descriptors to prioritize DrugBank compounds for spermatogenesis-associated genes, while the integrated cardiac atlas links cell-type diversity to predictive signatures for disease severity and drug response. What is new is the explicit bridging of pharmacogenomic screens with patient single-cell ecosystems, and the treatment of dose as a continuous variable.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-07"
 }
