@@ -1,0 +1,33 @@
+{
+  "abstract": "We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026. From a stream of 5-second windows recorded at home with a four-electrode consumer headband, a model must state, at every window, how many seconds remain until the first epoch of N2 sleep. The score is a range-weighted mean absolute error that counts errors close to sleep onset up to ten times more than errors far from it. Our system is a streaming mixture of 74 compact causal networks in six families that read the same EEG through complementary views: raw waveforms, spectrograms and inter-electrode coherence, 413 engineered features, the stage probabilities of our own sleep stager, and ten minutes of context. The families are fused into one predictive distribution, which a time-dependent, cost-aware quantile rule turns into an answer. A calibration-free personalisation layer recognises returning users from 30 s of EEG and blends in networks fine-tuned on their earlier nights; on held-out nights it improves known users by 0.8 s per night at a cost of 0.1 s for new users. Outside data from 12 public sleep datasets (1,882 people; 4,427 countdown episodes, 991 h; 1,798 h of staged nights) entered training only after montage, spectral and amplitude harmonisation and a twin test for each model family. The final package scored 31.59 s on the sealed test set, first of 215 ranked entries, and passed the organizers' reproducibility audit.",
+  "authors": [
+    "Jesse Rong",
+    "Chen Sun"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-08",
+  "id": "arxiv:2612.09130",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "eess.SP",
+      "q-bio.NC"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.09130v1</ns0:id>\n    <ns0:title>From four electrodes to minutes-ahead forecasts: streaming, transferable and personal EEG models</ns0:title>\n    <ns0:updated>2026-12-05T19:18:33Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.09130v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.09130v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026. From a stream of 5-second windows recorded at home with a four-electrode consumer headband, a model must state, at every window, how many seconds remain until the first epoch of N2 sleep. The score is a range-weighted mean absolute error that counts errors close to sleep onset up to ten times more than errors far from it. Our system is a streaming mixture of 74 compact causal networks in six families that read the same EEG through complementary views: raw waveforms, spectrograms and inter-electrode coherence, 413 engineered features, the stage probabilities of our own sleep stager, and ten minutes of context. The families are fused into one predictive distribution, which a time-dependent, cost-aware quantile rule turns into an answer. A calibration-free personalisation layer recognises returning users from 30 s of EEG and blends in networks fine-tuned on their earlier nights; on held-out nights it improves known users by 0.8 s per night at a cost of 0.1 s for new users. Outside data from 12 public sleep datasets (1,882 people; 4,427 countdown episodes, 991 h; 1,798 h of staged nights) entered training only after montage, spectral and amplitude harmonisation and a twin test for each model family. The final package scored 31.59 s on the sealed test set, first of 215 ranked entries, and passed the organizers' reproducibility audit.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-05T19:18:33Z</ns0:published>\n    <ns1:comment>Technical report. First-place solution, Track 3 (Sleep Onset), EEG/EMG Foundation Challenge 2026, Foundation Models for the Brain and Body Workshop, NeurIPS 2026. 9 pages, 4 figures, 4 tables</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Jesse Rong</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Chen Sun</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-05",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "Winning Track 3 solution for EEG/EMG Challenge 2026: streaming mixture of causal networks forecasts seconds to sleep onset from 4-electrode EEG, with…",
+  "title": "From four electrodes to minutes-ahead forecasts: streaming, transferable and personal EEG models",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.09130v1"
+}

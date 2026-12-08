@@ -1,0 +1,32 @@
+{
+  "abstract": "Segment Anything Model 3 (SAM3) segments and tracks objects from a text prompt, but near-identical mice, occlusion and glass-wall reflections can produce false objects and identity errors. NORTH (Near-identical Object mask Recovery and Tracking Harness) combines frozen SAM3 with a training-free vision harness. Given the number of mice, the harness controls prompts, re-runs SAM3 when needed, filters masks and keeps identity records. It also links outputs across overlapping video chunks. We evaluated eight two-minute windows per view from one side-view recording of three mice and one top-view recording of five mice. Dense ground truth was made from NORTH proposals through AI-assisted editing and nonblinded human review using tail marks. A false object is an output mask with IoU below 0.1 with every ground-truth mouse. In the side view, versus SAM3, false objects fell from 43.3% to 3.8% of output masks, and frames with a false object fell from 91.1% to 10.0%. Detection accuracy increased from 49.1 to 75.1 and identity precision from 40.5% to 75.5%. A frame is fully matched when every mouse is matched one-to-one at IoU >= 0.5 with no extra output (defined post hoc). Fully matched frames increased from 7.7% to 66.1%, and from 5.5% to 42.8% when identities also had to agree. All six improvements occurred in every side-view window and were significant in both Holm-adjusted paired t and Wilcoxon tests. The cost was more missed mouse-frames (4.0% to 13.0%). Against a per-frame known-count area cap, NORTH also had a lower false-object share (3.8% vs 10.4%; both tests significant). Identity continuity (AssA, identity recall, switches) did not detectably change. No top-view contrast was significant. The area cap alone reproduced most of the detection gain (DetA 72.5 vs 75.1, n.s.).",
+  "authors": [
+    "Sunyul Kim",
+    "Sunwhi Kim"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-08",
+  "id": "arxiv:2612.09021",
+  "metadata": {
+    "arxiv_primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.09021v1</ns0:id>\n    <ns0:title>NORTH: a training-free Near-identical Object mask Recovery and Tracking Harness improves SAM3 precision on look-alike mice</ns0:title>\n    <ns0:updated>2026-12-05T16:45:09Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.09021v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.09021v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Segment Anything Model 3 (SAM3) segments and tracks objects from a text prompt, but near-identical mice, occlusion and glass-wall reflections can produce false objects and identity errors. NORTH (Near-identical Object mask Recovery and Tracking Harness) combines frozen SAM3 with a training-free vision harness. Given the number of mice, the harness controls prompts, re-runs SAM3 when needed, filters masks and keeps identity records. It also links outputs across overlapping video chunks. We evaluated eight two-minute windows per view from one side-view recording of three mice and one top-view recording of five mice. Dense ground truth was made from NORTH proposals through AI-assisted editing and nonblinded human review using tail marks. A false object is an output mask with IoU below 0.1 with every ground-truth mouse. In the side view, versus SAM3, false objects fell from 43.3% to 3.8% of output masks, and frames with a false object fell from 91.1% to 10.0%. Detection accuracy increased from 49.1 to 75.1 and identity precision from 40.5% to 75.5%. A frame is fully matched when every mouse is matched one-to-one at IoU &gt;= 0.5 with no extra output (defined post hoc). Fully matched frames increased from 7.7% to 66.1%, and from 5.5% to 42.8% when identities also had to agree. All six improvements occurred in every side-view window and were significant in both Holm-adjusted paired t and Wilcoxon tests. The cost was more missed mouse-frames (4.0% to 13.0%). Against a per-frame known-count area cap, NORTH also had a lower false-object share (3.8% vs 10.4%; both tests significant). Identity continuity (AssA, identity recall, switches) did not detectably change. No top-view contrast was significant. The area cap alone reproduced most of the detection gain (DetA 72.5 vs 75.1, n.s.).</ns0:summary>\n    <ns0:category term=\"cs.CV\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-05T16:45:09Z</ns0:published>\n    <ns1:comment>84 pages, 5 figures, 19 supplementary figures; 5 supplementary videos and Supplementary Data 1 as ancillary files. Demo: https://huggingface.co/spaces/bellmake/SAM3-NORTH-video-segmentation-tracking</ns1:comment>\n    <ns1:primary_category term=\"cs.CV\" />\n    <ns0:author>\n      <ns0:name>Sunyul Kim</ns0:name>\n      <ns1:affiliation>Department of Artificial Intelligence, Graduate School of Engineering, Yonsei University, Seoul, South Korea</ns1:affiliation>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Sunwhi Kim</ns0:name>\n      <ns1:affiliation>Department of Bio-Healthcare, Hwasung Medi-Science University, Hwaseong, South Korea</ns1:affiliation>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-05",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "NORTH wraps frozen SAM3 in a training-free harness that controls prompts, filters masks and tracks identities, cutting false mouse masks in side-view video.",
+  "title": "NORTH: a training-free Near-identical Object mask Recovery and Tracking Harness improves SAM3 precision on look-alike mice",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.09021v1"
+}

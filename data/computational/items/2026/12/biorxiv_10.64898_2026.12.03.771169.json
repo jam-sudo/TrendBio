@@ -1,0 +1,41 @@
+{
+  "abstract": "Markov models of ion channel kinetics can represent state-dependent gating behavior that simpler Hodgkin-Huxley formulations cannot, and demand for larger topologies has grown alongside new experimental measurements and models of drug binding. However, parameterizing these large models against sparse voltage-clamp datasets frequently produces overfitting, where models reproduce their training data closely but behave erratically under conditions unseen during training. To address this limitation, we present an optimization pipeline that fits a cubic interpolating spline to each voltage-clamp protocol and samples one supplemental datapoint between each pair of measured points, roughly doubling dataset density without additional experiments. We tested this approach by optimizing 11-state Markov models to two behaviorally distinct datasets, Nav1.5 sodium current (INa) recorded in Xenopus oocytes and the fast transient outward potassium current (Ito,f) recorded in human left ventricular myocytes, comparing the 20 best of 500 optimization runs trained on baseline and interpolation-supplemented versions of each dataset. Interpolation reduced average validation error by about 73% for INa and 82% for Ito,f and largely eliminated the erratic deviations seen between training points in baseline models. Interpolated models also tracked measured conductance traces more consistently, even though neither training set constrained trace shape, suggesting that their lower validation error does not arise solely from validation points informing the interpolating splines. These improvements came at the cost of about 54% to 65% longer optimization runtime. Parameter diversity was similar in both groups, suggesting that interpolation neither resolves the practical unidentifiability of these models nor artificially collapses their solution space. Together, these results indicate that dataset supplementation through interpolation suppresses overfitting in large Markov models trained on sparse data, without requiring any new experimental measurements.",
+  "authors": [
+    "Schoening, M. E.",
+    "Silva, J. R."
+  ],
+  "doi": "10.64898/2026.12.03.771169",
+  "first_seen": "2026-12-08",
+  "id": "biorxiv:10.64898/2026.12.03.771169",
+  "metadata": {
+    "abstract": "Markov models of ion channel kinetics can represent state-dependent gating behavior that simpler Hodgkin-Huxley formulations cannot, and demand for larger topologies has grown alongside new experimental measurements and models of drug binding. However, parameterizing these large models against sparse voltage-clamp datasets frequently produces overfitting, where models reproduce their training data closely but behave erratically under conditions unseen during training. To address this limitation, we present an optimization pipeline that fits a cubic interpolating spline to each voltage-clamp protocol and samples one supplemental datapoint between each pair of measured points, roughly doubling dataset density without additional experiments. We tested this approach by optimizing 11-state Markov models to two behaviorally distinct datasets, Nav1.5 sodium current (INa) recorded in Xenopus oocytes and the fast transient outward potassium current (Ito,f) recorded in human left ventricular myocytes, comparing the 20 best of 500 optimization runs trained on baseline and interpolation-supplemented versions of each dataset. Interpolation reduced average validation error by about 73% for INa and 82% for Ito,f and largely eliminated the erratic deviations seen between training points in baseline models. Interpolated models also tracked measured conductance traces more consistently, even though neither training set constrained trace shape, suggesting that their lower validation error does not arise solely from validation points informing the interpolating splines. These improvements came at the cost of about 54% to 65% longer optimization runtime. Parameter diversity was similar in both groups, suggesting that interpolation neither resolves the practical unidentifiability of these models nor artificially collapses their solution space. Together, these results indicate that dataset supplementation through interpolation suppresses overfitting in large Markov models trained on sparse data, without requiring any new experimental measurements.",
+    "author_corresponding": "Jonathan R. Silva",
+    "author_corresponding_institution": "Washington University in St. Louis",
+    "authors": "Schoening, M. E.; Silva, J. R.",
+    "biorxiv_category": "biophysics",
+    "category": "biophysics",
+    "date": "2026-12-07",
+    "doi": "10.64898/2026.12.03.771169",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/07/2026.12.03.771169.source.xml",
+    "license": "cc_by_nc",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Improved Parameterization of Ion Channel Kinetic Models with Dataset Supplementation",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Washington University in St. Louis",
+  "preprint_id": null,
+  "primary_category": "systems",
+  "published_at": "2026-12-07",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "structural"
+  ],
+  "source": "biorxiv",
+  "summary": "Interpolation-based dataset supplementation with cubic splines reduces overfitting when fitting 11-state Markov ion channel kinetic models to sparse…",
+  "title": "Improved Parameterization of Ion Channel Kinetic Models with Dataset Supplementation",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.03.771169"
+}

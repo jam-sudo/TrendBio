@@ -1,0 +1,32 @@
+{
+  "abstract": "Genomic language models add capacity by adding dense computation at every nucleotide, yet much of what they must learn, such as transcription-factor motifs, splice signals and CpG-associated patterns, consists of short sequences that recur throughout the genome and can be looked up rather than recomputed. We introduce NucEngram, to our knowledge the first bidirectional DNA encoder with conditional n-gram memory: overlapping n-grams are mapped by frozen hashes to learned lookup tables, and the retrieved rows are gated into shallow layers. We test it systematically against no-memory backbones pretrained on the same corpus, objective and length curriculum at four model sizes. The memory more than doubles the encoder's parameters while adding about 2% to its arithmetic per token. With limited labelled data, fine-tuned on 0.5-10% of the training set on most of the 18 Nucleotide Transformer tasks, NucEngram raises mean MCC by 8-15% over the no-memory backbone, and with half the labels it still exceeds that backbone. Under the published protocols, NucEngram performs competitively with larger models across three benchmark suites, including NT-v2 500M on the Nucleotide Transformer benchmark and the 2.5B-parameter Nucleotide Transformer on GUE. Ablations show that the memory sharply reduces the model's reliance on its first backbone layer and that accuracy depends on what the tables learn in pretraining. Explicit sequence memory is thus an inexpensive way to add capacity to genomic language models.",
+  "authors": [
+    "Ke Ding",
+    "Brian Parker",
+    "Jiayu Wen"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-08",
+  "id": "arxiv:2612.08990",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.GN",
+    "categories": [
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.08990v1</ns0:id>\n    <ns0:title>NucEngram: Conditional n-gram Memory for DNA Language Models</ns0:title>\n    <ns0:updated>2026-12-05T15:50:51Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.08990v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.08990v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Genomic language models add capacity by adding dense computation at every nucleotide, yet much of what they must learn, such as transcription-factor motifs, splice signals and CpG-associated patterns, consists of short sequences that recur throughout the genome and can be looked up rather than recomputed. We introduce NucEngram, to our knowledge the first bidirectional DNA encoder with conditional n-gram memory: overlapping n-grams are mapped by frozen hashes to learned lookup tables, and the retrieved rows are gated into shallow layers. We test it systematically against no-memory backbones pretrained on the same corpus, objective and length curriculum at four model sizes. The memory more than doubles the encoder's parameters while adding about 2% to its arithmetic per token. With limited labelled data, fine-tuned on 0.5-10% of the training set on most of the 18 Nucleotide Transformer tasks, NucEngram raises mean MCC by 8-15% over the no-memory backbone, and with half the labels it still exceeds that backbone. Under the published protocols, NucEngram performs competitively with larger models across three benchmark suites, including NT-v2 500M on the Nucleotide Transformer benchmark and the 2.5B-parameter Nucleotide Transformer on GUE. Ablations show that the memory sharply reduces the model's reliance on its first backbone layer and that accuracy depends on what the tables learn in pretraining. Explicit sequence memory is thus an inexpensive way to add capacity to genomic language models.</ns0:summary>\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-05T15:50:51Z</ns0:published>\n    <ns1:comment>14 pages, 8 figures, 9 tables. Code: https://github.com/FreakingPotato/NucEngram</ns1:comment>\n    <ns1:primary_category term=\"q-bio.GN\" />\n    <ns0:author>\n      <ns0:name>Ke Ding</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Brian Parker</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jiayu Wen</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-05",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "arxiv",
+  "summary": "NucEngram adds conditional n-gram lookup memory to a bidirectional DNA encoder, improving low-label fine-tuning and competing with larger genomic language…",
+  "title": "NucEngram: Conditional n-gram Memory for DNA Language Models",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.08990v1"
+}
