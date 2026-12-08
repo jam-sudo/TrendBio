@@ -1,0 +1,37 @@
+{
+  "abstract": "Quantum Vector Symbolic Architectures (QHDC) enable exponential state-space compression for neuromorphic computing, but executing Multiply-Add-Permute operations on Noisy Intermediate-Scale Quantum (NISQ) hardware remains challenging. Conventional designs rely on Linear Combination of Unitaries (LCU) for bundling, Quantum Fourier Transforms (QFT) for permutation, and multi-controlled Hadamard tests for similarity, incurring prohibitive circuit depths and ancilla overhead.\n  We redesign QHDC around Symbolic Phase Accumulation (SPA), which shifts bundling from quantum adders to classical unitary synthesis. Compiling M vectors into one diagonal operator makes bundling cost independent of M. Paired with a digital modulo-2N permutation and a control-free compute-uncompute similarity test, SPA uses only 12-14 two-qubit gates and zero ancillas on a 4-qubit register for bundles up to M=128, versus over 36,000 two-qubit gates for an LCU multiplexer at M=16.\n  Sweeping hypervector dimensionality (D) and input resolution maps the NISQ operating envelope: noise-free accuracy peaks at D=32, while noisy performance degrades monotonically with two-qubit gate count. At D=512, 1,020 two-qubit gates collapse accuracy to chance, isolating D=8 to 32 as the NISQ-viable regime.\n  This depth compression enables iterative retraining directly on quantum hardware. Closing the training loop through the noisy channel acts as intrinsic error mitigation, adapting decision boundaries to the device decoherence signature. Unlike ideal retraining, hardware-in-the-loop retraining on an IBM Heron processor recovers roughly half the accuracy lost to noise (+0.112 held-out ROC-AUC; +0.098 overall accuracy), showing quantum neuromorphing models can intrinsically compensate for hardware errors.",
+  "authors": [
+    "Fabio Cumbo",
+    "Varun Puram",
+    "Bryan Raubenolt",
+    "Jayadev Joshi",
+    "Abu Kaisar Mohammad Masum",
+    "Sercan Aygun",
+    "Daniel Blankenberg"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-08",
+  "id": "arxiv:2612.09815",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.ET"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.09815v1</ns0:id>\n    <ns0:title>Algorithmic error mitigation for Quantum Vector Symbolic Architectures through iterative retraining</ns0:title>\n    <ns0:updated>2026-12-06T15:26:21Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.09815v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.09815v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Quantum Vector Symbolic Architectures (QHDC) enable exponential state-space compression for neuromorphic computing, but executing Multiply-Add-Permute operations on Noisy Intermediate-Scale Quantum (NISQ) hardware remains challenging. Conventional designs rely on Linear Combination of Unitaries (LCU) for bundling, Quantum Fourier Transforms (QFT) for permutation, and multi-controlled Hadamard tests for similarity, incurring prohibitive circuit depths and ancilla overhead.\n  We redesign QHDC around Symbolic Phase Accumulation (SPA), which shifts bundling from quantum adders to classical unitary synthesis. Compiling M vectors into one diagonal operator makes bundling cost independent of M. Paired with a digital modulo-2N permutation and a control-free compute-uncompute similarity test, SPA uses only 12-14 two-qubit gates and zero ancillas on a 4-qubit register for bundles up to M=128, versus over 36,000 two-qubit gates for an LCU multiplexer at M=16.\n  Sweeping hypervector dimensionality (D) and input resolution maps the NISQ operating envelope: noise-free accuracy peaks at D=32, while noisy performance degrades monotonically with two-qubit gate count. At D=512, 1,020 two-qubit gates collapse accuracy to chance, isolating D=8 to 32 as the NISQ-viable regime.\n  This depth compression enables iterative retraining directly on quantum hardware. Closing the training loop through the noisy channel acts as intrinsic error mitigation, adapting decision boundaries to the device decoherence signature. Unlike ideal retraining, hardware-in-the-loop retraining on an IBM Heron processor recovers roughly half the accuracy lost to noise (+0.112 held-out ROC-AUC; +0.098 overall accuracy), showing quantum neuromorphing models can intrinsically compensate for hardware errors.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.ET\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-06T15:26:21Z</ns0:published>\n    <ns1:comment>34 pages, 5 figures</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Fabio Cumbo</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Varun Puram</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Bryan Raubenolt</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jayadev Joshi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Abu Kaisar Mohammad Masum</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Sercan Aygun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Daniel Blankenberg</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-06",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "optics"
+  ],
+  "source": "arxiv",
+  "summary": "Proposes Symbolic Phase Accumulation to compress quantum vector symbolic architecture circuits on NISQ hardware, cutting two-qubit gates, and shows…",
+  "title": "Algorithmic error mitigation for Quantum Vector Symbolic Architectures through iterative retraining",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.09815v1"
+}
