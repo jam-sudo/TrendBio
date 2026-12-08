@@ -7,7 +7,7 @@ function checked(response) {
 }
 
 try {
-  const { index } = checked(await createIndex());
+  const { index } = checked(await createIndex({ maxFragments: 4096 }));
   checked(await index.addDirectory({ path: "dist", glob: "**/topic/*/index.html" }));
   const records = JSON.parse(await readFile("dist/pilot-search.json", "utf8"));
   const archivePath = "dist/archive-search.json";
