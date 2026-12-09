@@ -1,0 +1,40 @@
+{
+  "abstract": "Sequence-based genome annotators such as SegmentNT predict regulatory elements as if they were the same in every cell, whereas the ENCODE registry classifies each candidate cis-regulatory element separately in every biosample. Here we quantify what this mismatch costs and what a cell-aware method has to beat. We built a benchmark from 162 fully classified ENCODE v4 biosamples (64 ontology terms) that combines SegmentNT's chromosome split with a paralog-based homology purge, holds out biosamples by ontology term or by organ, and uses the ontology term as the unit of statistical inference. Genome-wide, a perfect reproduction of the registry union labels would reach a term-averaged Matthews correlation coefficient (MCC) of only 0.14 for enhancer-like and 0.19 for accessible elements in an individual biosample. Predictors that never read DNA do much better. A constitutive prior reaches 0.46 and 0.58. A similarity-weighted vote over the transcriptionally nearest profiled biosamples (RNA kNN) reaches 0.56 and 0.67 when whole ontology terms are held out, an improvement over the prior of +0.10 and +0.09 (Holm-adjusted p < 0.0001 for both channels). RNA kNN also exceeds a cell-agnostic oracle bound, which approximates the best answer that can be shared by all cell states, including when whole organs are held out. Its advantage persists when biosamples from the same donor are also held out and disappears when the transcriptome similarities are permuted. As an example of use, a transcriptome-conditioned segmentation model trained at reduced compute appeared to improve on a prompt-free model, but a model trained on shuffled prompts matched it. We release the splits, labels, predictors and evaluation code, and propose that cell-aware regulatory annotators report results against RNA kNN, the cell-agnostic oracle bound and a shuffled-prompt control.",
+  "authors": [
+    "Pandey, S."
+  ],
+  "doi": "10.64898/2026.12.04.771453",
+  "first_seen": "2026-12-09",
+  "id": "biorxiv:10.64898/2026.12.04.771453",
+  "metadata": {
+    "abstract": "Sequence-based genome annotators such as SegmentNT predict regulatory elements as if they were the same in every cell, whereas the ENCODE registry classifies each candidate cis-regulatory element separately in every biosample. Here we quantify what this mismatch costs and what a cell-aware method has to beat. We built a benchmark from 162 fully classified ENCODE v4 biosamples (64 ontology terms) that combines SegmentNT's chromosome split with a paralog-based homology purge, holds out biosamples by ontology term or by organ, and uses the ontology term as the unit of statistical inference. Genome-wide, a perfect reproduction of the registry union labels would reach a term-averaged Matthews correlation coefficient (MCC) of only 0.14 for enhancer-like and 0.19 for accessible elements in an individual biosample. Predictors that never read DNA do much better. A constitutive prior reaches 0.46 and 0.58. A similarity-weighted vote over the transcriptionally nearest profiled biosamples (RNA kNN) reaches 0.56 and 0.67 when whole ontology terms are held out, an improvement over the prior of +0.10 and +0.09 (Holm-adjusted p < 0.0001 for both channels). RNA kNN also exceeds a cell-agnostic oracle bound, which approximates the best answer that can be shared by all cell states, including when whole organs are held out. Its advantage persists when biosamples from the same donor are also held out and disappears when the transcriptome similarities are permuted. As an example of use, a transcriptome-conditioned segmentation model trained at reduced compute appeared to improve on a prompt-free model, but a model trained on shuffled prompts matched it. We release the splits, labels, predictors and evaluation code, and propose that cell-aware regulatory annotators report results against RNA kNN, the cell-agnostic oracle bound and a shuffled-prompt control.",
+    "author_corresponding": "Saugat Pandey",
+    "author_corresponding_institution": "Furman University",
+    "authors": "Pandey, S.",
+    "biorxiv_category": "genomics",
+    "category": "genomics",
+    "date": "2026-12-08",
+    "doi": "10.64898/2026.12.04.771453",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/08/2026.12.04.771453.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "How much does cell state matter for regulatory genome segmentation? A leak-free benchmark with transcriptome-weighted label baselines",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Furman University",
+  "preprint_id": null,
+  "primary_category": "genetics",
+  "published_at": "2026-12-08",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "Benchmark showing cell-state specificity matters for regulatory element annotation; transcriptome-based kNN beats cell-agnostic priors across held-out ENCODE…",
+  "title": "How much does cell state matter for regulatory genome segmentation? A leak-free benchmark with transcriptome-weighted label baselines",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.04.771453"
+}
