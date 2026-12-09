@@ -1,0 +1,40 @@
+{
+  "abstract": "Pathology foundation models are accurate but large, and compact students distilled from them are usually judged only by downstream benchmarks. We asked whether weight-tied (looped) vision transformers, which reuse a few blocks across depth, retain more of a pathology foundation model per parameter than conventional students. We distilled UNI2-h (681M parameters) into looped students of 28M and 58M parameters and into untied ViTs matched in parameters or compute, using 945 TCGA kidney slides, and distilled Prov-GigaPath into a looped student for a same-teacher comparison with GigaPath-Flash. At matched parameter counts, looped students reproduced the teacher's embedding more faithfully than untied students (direct R2 0.805 vs 0.751 at about 60M parameters; 0.763 vs 0.645 at about 25M), and a 28M looped student matched an untied student with twice its parameters. On ovarian slides that no student saw, the advantage roughly doubled (+0.088 and +0.182). Retraining the 2 smallest UNI2-h students with a second seed changed their fidelity by at most 0.008 in R2. The same advantage held for the mean patch token, which in both teachers carried information beyond the class token. Against the same teacher, only the looped student retained more of GigaPath than GigaPath-Flash on ovarian tissue (ridge R2 0.598 vs 0.491). An untied student with the looped student's compute but 5.5 times its parameters remained the most faithful, so the gain is in parameters, not compute. On RCC subtyping and PBRM1 mutation prediction, all of our students matched their teachers, including with few labels, whereas GigaPath-Flash lost PBRM1 signal. Looping is a simple way to make compact pathology encoders keep more of their teacher.",
+  "authors": [
+    "Soupir, A. C."
+  ],
+  "doi": "10.64898/2026.12.03.771197",
+  "first_seen": "2026-12-09",
+  "id": "biorxiv:10.64898/2026.12.03.771197",
+  "metadata": {
+    "abstract": "Pathology foundation models are accurate but large, and compact students distilled from them are usually judged only by downstream benchmarks. We asked whether weight-tied (looped) vision transformers, which reuse a few blocks across depth, retain more of a pathology foundation model per parameter than conventional students. We distilled UNI2-h (681M parameters) into looped students of 28M and 58M parameters and into untied ViTs matched in parameters or compute, using 945 TCGA kidney slides, and distilled Prov-GigaPath into a looped student for a same-teacher comparison with GigaPath-Flash. At matched parameter counts, looped students reproduced the teacher's embedding more faithfully than untied students (direct R2 0.805 vs 0.751 at about 60M parameters; 0.763 vs 0.645 at about 25M), and a 28M looped student matched an untied student with twice its parameters. On ovarian slides that no student saw, the advantage roughly doubled (+0.088 and +0.182). Retraining the 2 smallest UNI2-h students with a second seed changed their fidelity by at most 0.008 in R2. The same advantage held for the mean patch token, which in both teachers carried information beyond the class token. Against the same teacher, only the looped student retained more of GigaPath than GigaPath-Flash on ovarian tissue (ridge R2 0.598 vs 0.491). An untied student with the looped student's compute but 5.5 times its parameters remained the most faithful, so the gain is in parameters, not compute. On RCC subtyping and PBRM1 mutation prediction, all of our students matched their teachers, including with few labels, whereas GigaPath-Flash lost PBRM1 signal. Looping is a simple way to make compact pathology encoders keep more of their teacher.",
+    "author_corresponding": "Alex C Soupir",
+    "author_corresponding_institution": "Moffitt Cancer Center",
+    "authors": "Soupir, A. C.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-07",
+    "doi": "10.64898/2026.12.03.771197",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/07/2026.12.03.771197.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Looped vision transformers retain more of a pathology foundation model per parameter",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Moffitt Cancer Center",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-07",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "structural"
+  ],
+  "source": "biorxiv",
+  "summary": "Looped (weight-tied) ViT students distilled from pathology foundation models retain more teacher embedding fidelity per parameter than untied students, tested…",
+  "title": "Looped vision transformers retain more of a pathology foundation model per parameter",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.03.771197"
+}

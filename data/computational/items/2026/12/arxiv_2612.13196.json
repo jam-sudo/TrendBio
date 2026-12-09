@@ -1,0 +1,30 @@
+{
+  "abstract": "Interpretability research has largely held that a network's concepts are distributed across populations of neurons rather than localized to single cells. These distributed concepts are produced by the connections between neurons, yet the field's dominant tools decompose a layer's activations, leaving those connections-the network's actual mechanism-unexamined. We introduce Backward Factor Tracing (BFT), a method that takes those connections as its object of analysis, decomposing a trained network's computation into interpretable circuits: trees of connectivity patterns that trace a decision from the output layer back to the input. At each layer we form an arbor matrix, with one row per stimulus, recording each weight--activation product before it is summed into a neuron's output. We factorize it with Non-negative Matrix Factorization (NMF); the resulting factors reveal recurring patterns of co-active connections, which BFT propagates backward layer by layer to yield circuits. The method requires no reference input, no gradient computation, and no architectural modification. From a small multilayer perceptron (MLP) to a pretrained SqueezeNet, the output-layer circuits are class-selective, and one layer back they resolve into subclasses the training never named: distinct digit sub-circuits inside a parity class, appearance-based groups inside a CIFAR-10 class. The SqueezeNet circuits even align with coarse super-categories the classifier was never trained to produce. We find the recovered circuits are functionally real, not factorization artifacts: pruning a circuit's weights collapses its class far faster than pruning them at random or by low factor importance, and pruning a sub-circuit degrades its own subgroup most. BFT traces a network's organization through its connections, recovering not just what each layer represents but how it is built.",
+  "authors": [
+    "Johannes Bertram",
+    "Luciano Dyballa"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-09",
+  "id": "arxiv:2612.13196",
+  "metadata": {
+    "arxiv_primary_category": "cs.AI",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.13196v1</ns0:id>\n    <ns0:title>Discovering Circuits by Factorizing Weight-Activation Products</ns0:title>\n    <ns0:updated>2026-12-08T13:47:54Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.13196v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.13196v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Interpretability research has largely held that a network's concepts are distributed across populations of neurons rather than localized to single cells. These distributed concepts are produced by the connections between neurons, yet the field's dominant tools decompose a layer's activations, leaving those connections-the network's actual mechanism-unexamined. We introduce Backward Factor Tracing (BFT), a method that takes those connections as its object of analysis, decomposing a trained network's computation into interpretable circuits: trees of connectivity patterns that trace a decision from the output layer back to the input. At each layer we form an arbor matrix, with one row per stimulus, recording each weight--activation product before it is summed into a neuron's output. We factorize it with Non-negative Matrix Factorization (NMF); the resulting factors reveal recurring patterns of co-active connections, which BFT propagates backward layer by layer to yield circuits. The method requires no reference input, no gradient computation, and no architectural modification. From a small multilayer perceptron (MLP) to a pretrained SqueezeNet, the output-layer circuits are class-selective, and one layer back they resolve into subclasses the training never named: distinct digit sub-circuits inside a parity class, appearance-based groups inside a CIFAR-10 class. The SqueezeNet circuits even align with coarse super-categories the classifier was never trained to produce. We find the recovered circuits are functionally real, not factorization artifacts: pruning a circuit's weights collapses its class far faster than pruning them at random or by low factor importance, and pruning a sub-circuit degrades its own subgroup most. BFT traces a network's organization through its connections, recovering not just what each layer represents but how it is built.</ns0:summary>\n    <ns0:category term=\"cs.AI\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-08T13:47:54Z</ns0:published>\n    <ns1:comment>AAAI 2027</ns1:comment>\n    <ns1:primary_category term=\"cs.AI\" />\n    <ns0:author>\n      <ns0:name>Johannes Bertram</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Luciano Dyballa</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-08",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "Backward Factor Tracing decomposes neural network weight-activation products via NMF into circuits linking outputs to inputs, revealing class and subclass…",
+  "title": "Discovering Circuits by Factorizing Weight-Activation Products",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.13196v1"
+}
