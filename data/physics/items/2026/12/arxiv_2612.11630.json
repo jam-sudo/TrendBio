@@ -1,0 +1,32 @@
+{
+  "abstract": "A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under circuit-level noise, the graph neural network (GNN) decoders of Lange et al. fail on 27 of 1.4 million fault pairs at d=5 and on 8 of 18.1 million at d=7, and NVIDIA's pre-decoders fail on hundreds of pairs at d=5. In direct stratified simulation, this makes the d=7 GNN worse than matching below p ~ 2.4x10^-4, about four times below the noise of today's hardware, so the requirement is forward-looking. Attacks miss such failures: on the d=5 GNN, the best of seven searches finds 81% of the failing pairs. Certified training is adversarial training whose inner maximisation is exact enumeration and whose stopping rule is the certificate. It removed every pair failure of the GNN in 5 of 5 seeds at d=5 (the full guarantee) and 3 of 3 at d=7 (pairs only; triples are not certified), and of NVIDIA's pre-decoders in 3 of 4 runs (at up to 5.5% more held-out failures). Plain fine-tuning left 30 or more failing pairs in every completed seed. At d=7 the deployable fix is a lookup guard that provably handles every set of up to three faults: with it, the released GNN has 0.50 times matching's logical error rate at p = 2x10^-4 (95% interval 0.45 to 0.55), and pair-certified training lowers this slightly (0.46 to 0.47), significantly for some seeds only. Certified training is the fix when the network must stand alone.",
+  "authors": [
+    "Kazi Mahathir Rahman",
+    "Kazi Yeasir Arafat"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-09",
+  "id": "arxiv:2612.11630",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.11630v1</ns0:id>\n    <ns0:title>Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders</ns0:title>\n    <ns0:updated>2026-12-07T18:27:20Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.11630v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.11630v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under circuit-level noise, the graph neural network (GNN) decoders of Lange et al. fail on 27 of 1.4 million fault pairs at d=5 and on 8 of 18.1 million at d=7, and NVIDIA's pre-decoders fail on hundreds of pairs at d=5. In direct stratified simulation, this makes the d=7 GNN worse than matching below p ~ 2.4x10^-4, about four times below the noise of today's hardware, so the requirement is forward-looking. Attacks miss such failures: on the d=5 GNN, the best of seven searches finds 81% of the failing pairs. Certified training is adversarial training whose inner maximisation is exact enumeration and whose stopping rule is the certificate. It removed every pair failure of the GNN in 5 of 5 seeds at d=5 (the full guarantee) and 3 of 3 at d=7 (pairs only; triples are not certified), and of NVIDIA's pre-decoders in 3 of 4 runs (at up to 5.5% more held-out failures). Plain fine-tuning left 30 or more failing pairs in every completed seed. At d=7 the deployable fix is a lookup guard that provably handles every set of up to three faults: with it, the released GNN has 0.50 times matching's logical error rate at p = 2x10^-4 (95% interval 0.45 to 0.55), and pair-certified training lowers this slightly (0.46 to 0.47), significantly for some seeds only. Certified training is the fix when the network must stand alone.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-07T18:27:20Z</ns0:published>\n    <ns1:comment>47 pages, 10 figures. Code and data: https://github.com/ZynoTech-Intelligence/certified-qec-decoders</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Kazi Mahathir Rahman</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Kazi Yeasir Arafat</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-07",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Certified training via exact fault enumeration removes low-weight logical failures of neural surface-code decoders at d=5 and d=7, guaranteeing distance-based…",
+  "title": "Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.11630v1"
+}

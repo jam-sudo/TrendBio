@@ -1,0 +1,45 @@
+{
+  "abstract": "Sample-based quantum diagonalization (SQD) and related selected configuration-interaction (SCI) workflows spend nearly all of their classical time on diagonalizing the electronic Hamiltonian projected onto a sampled determinant subspace. Many eigensolvers can do this, and they differ by orders of magnitude in cost; the literature offers little guidance on choosing between them. We benchmark eight backends, including the recent GPU implementation of selected basis diagonalization (SBD) for HPC workloads, on twelve molecular systems of 16 to 40 spatial orbitals, under two independent routes for subspace generation: measured samples from quantum circuits, and a synthetic expansion around the Hartree--Fock reference whose dimension we set directly, so that every system can be compared at the same subspace size. Holding the subspace fixed, wall time varies by two to four orders of magnitude. Converged ground-state energies agree to numerical noise for most backends and subspaces, and peak host memory varies by a median factor of about three. We also compare assembled and matrix-free construction of the projected Hamiltonian using the fulqrum library, and introduce torch-sci, a PyTorch-based GPU SCI solver, including its matrix-free Slater--Condon matvec operations, Davidson iteration, and two determinant-basis modes; it is the fastest backend at most subspaces on both datasets. torch-sci, the interface to all eight backends and the benchmark code are open source at https://github.com/IBM/sci-solvers. We close with a selection guide from problem characteristics to solver choice.",
+  "authors": [
+    "Alex Golts",
+    "Yoel Shoshan",
+    "Yishai Levine",
+    "May Hamri",
+    "Jannis Born",
+    "Patrick Ruch",
+    "Vadim Ratner",
+    "Moshiko Raboh",
+    "Anna Van Elst",
+    "Federico Zipoli",
+    "Joris Cadow-Gossweiler",
+    "Akihiro Kosugi",
+    "Joris Schaller",
+    "Efrat Hexter",
+    "Matteo Manica"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-09",
+  "id": "arxiv:2612.10528",
+  "metadata": {
+    "arxiv_primary_category": "cs.MS",
+    "categories": [
+      "cs.MS",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.10528v1</ns0:id>\n    <ns0:title>Eigensolvers for sample-based quantum diagonalization: a controlled benchmark</ns0:title>\n    <ns0:updated>2026-12-07T07:42:20Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.10528v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.10528v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Sample-based quantum diagonalization (SQD) and related selected configuration-interaction (SCI) workflows spend nearly all of their classical time on diagonalizing the electronic Hamiltonian projected onto a sampled determinant subspace. Many eigensolvers can do this, and they differ by orders of magnitude in cost; the literature offers little guidance on choosing between them. We benchmark eight backends, including the recent GPU implementation of selected basis diagonalization (SBD) for HPC workloads, on twelve molecular systems of 16 to 40 spatial orbitals, under two independent routes for subspace generation: measured samples from quantum circuits, and a synthetic expansion around the Hartree--Fock reference whose dimension we set directly, so that every system can be compared at the same subspace size. Holding the subspace fixed, wall time varies by two to four orders of magnitude. Converged ground-state energies agree to numerical noise for most backends and subspaces, and peak host memory varies by a median factor of about three. We also compare assembled and matrix-free construction of the projected Hamiltonian using the fulqrum library, and introduce torch-sci, a PyTorch-based GPU SCI solver, including its matrix-free Slater--Condon matvec operations, Davidson iteration, and two determinant-basis modes; it is the fastest backend at most subspaces on both datasets. torch-sci, the interface to all eight backends and the benchmark code are open source at https://github.com/IBM/sci-solvers. We close with a selection guide from problem characteristics to solver choice.</ns0:summary>\n    <ns0:category term=\"cs.MS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-07T07:42:20Z</ns0:published>\n    <ns1:comment>38 pages, 17 figures</ns1:comment>\n    <ns1:primary_category term=\"cs.MS\" />\n    <ns0:author>\n      <ns0:name>Alex Golts</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yoel Shoshan</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yishai Levine</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>May Hamri</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jannis Born</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Patrick Ruch</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Vadim Ratner</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Moshiko Raboh</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Anna Van Elst</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Federico Zipoli</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Joris Cadow-Gossweiler</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Akihiro Kosugi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Joris Schaller</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Efrat Hexter</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Matteo Manica</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-07",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Benchmarks eight eigensolver backends for sample-based quantum diagonalization and selected CI subspace diagonalization across twelve molecules, finding wall…",
+  "title": "Eigensolvers for sample-based quantum diagonalization: a controlled benchmark",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.10528v1"
+}
