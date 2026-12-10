@@ -1,0 +1,46 @@
+{
+  "abstract": "Whole-body PET/CT interpretation is laborious because lesions are spatially dispersed and radiotracer biodistribution is heterogeneous, motivating generalizable automated segmentation. We developed MM-PET-AI, a shared model for 18F-fluorodeoxyglucose (FDG), 68Ga-dodecanetetraacetic acid-tyrosine-3-octreotate (DOTATATE), and 18F/68Ga-labeled prostate-specific membrane antigen (PSMA) ligands. The framework combines asymmetric PET and CT transformer encoders, bidirectional context exchange, a PET-local convolutional branch, and a shared decoder. Joint supervision combines structure-aware lesion segmentation, CT-derived organ pseudo-labels, scan-level lesion presence, and radiotracer classification. Training from scratch is followed by small-lesion fine-tuning using component-based patch sampling and an auxiliary PET-local head. We used 2,814 whole-body PET/CT scans from public and institutional cohorts spanning 12 tumor types, with 1,832 training, 450 validation, and 532 test scans, and compared against four convolutional or transformer baselines and nnU-Net. MM-PET-AI achieved a mean Dice similarity coefficient (DSC) of 0.602 and intersection over union of 0.510, versus DSCs of 0.537 for nnU-Net and 0.514 for 3D U-Net. Scan-level sensitivity, specificity, precision, and F1-score were 89.0%, 74.2%, 91.3%, and 90.1%. Per-tracer DSCs were 0.655 for FDG (n=315), 0.598 for DOTATATE (n=28), and 0.514 for PSMA (n=189). Tracer classification achieved 91.0% accuracy, 84.5% balanced accuracy, and 86.0% macro-F1. External DSCs were 0.642 on DEEP-PSMA and 0.564 on QIN-Breast, versus 0.630 and 0.522 for nnU-Net. One shared model supports tumor quantification across tracers without supplied tracer labels or organ masks at inference. Trained weights and a one-command inference tool are available at https://github.com/NIH-MIP/MM-PET-AI.",
+  "authors": [
+    "Haoyue Zhang",
+    "Alesia Vazquez-Quiroga",
+    "Fahmida Haque",
+    "Esther Mena",
+    "Evrim B Turkbey",
+    "Jorge A. Carrasquillo",
+    "M. Liza Lindenberg",
+    "Charalampos S. Floudas",
+    "Rosandra N. Kaplan",
+    "Elizabeth M. Hill",
+    "Karel Pacak",
+    "Svetlana D. Pack",
+    "Frank I. Lin",
+    "Peter L. Choyke",
+    "Baris Turkbey",
+    "Stephanie Harmon"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-10",
+  "id": "arxiv:2612.13994",
+  "metadata": {
+    "arxiv_primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.13994v1</ns0:id>\n    <ns0:title>MM-PET-AI: Unified Whole-Body Lesion Segmentation across FDG, DOTATATE, and PSMA PET/CT</ns0:title>\n    <ns0:updated>2026-12-08T21:23:22Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.13994v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.13994v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Whole-body PET/CT interpretation is laborious because lesions are spatially dispersed and radiotracer biodistribution is heterogeneous, motivating generalizable automated segmentation. We developed MM-PET-AI, a shared model for 18F-fluorodeoxyglucose (FDG), 68Ga-dodecanetetraacetic acid-tyrosine-3-octreotate (DOTATATE), and 18F/68Ga-labeled prostate-specific membrane antigen (PSMA) ligands. The framework combines asymmetric PET and CT transformer encoders, bidirectional context exchange, a PET-local convolutional branch, and a shared decoder. Joint supervision combines structure-aware lesion segmentation, CT-derived organ pseudo-labels, scan-level lesion presence, and radiotracer classification. Training from scratch is followed by small-lesion fine-tuning using component-based patch sampling and an auxiliary PET-local head. We used 2,814 whole-body PET/CT scans from public and institutional cohorts spanning 12 tumor types, with 1,832 training, 450 validation, and 532 test scans, and compared against four convolutional or transformer baselines and nnU-Net. MM-PET-AI achieved a mean Dice similarity coefficient (DSC) of 0.602 and intersection over union of 0.510, versus DSCs of 0.537 for nnU-Net and 0.514 for 3D U-Net. Scan-level sensitivity, specificity, precision, and F1-score were 89.0%, 74.2%, 91.3%, and 90.1%. Per-tracer DSCs were 0.655 for FDG (n=315), 0.598 for DOTATATE (n=28), and 0.514 for PSMA (n=189). Tracer classification achieved 91.0% accuracy, 84.5% balanced accuracy, and 86.0% macro-F1. External DSCs were 0.642 on DEEP-PSMA and 0.564 on QIN-Breast, versus 0.630 and 0.522 for nnU-Net. One shared model supports tumor quantification across tracers without supplied tracer labels or organ masks at inference. Trained weights and a one-command inference tool are available at https://github.com/NIH-MIP/MM-PET-AI.</ns0:summary>\n    <ns0:category term=\"cs.CV\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-08T21:23:22Z</ns0:published>\n    <ns1:primary_category term=\"cs.CV\" />\n    <ns0:author>\n      <ns0:name>Haoyue Zhang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alesia Vazquez-Quiroga</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Fahmida Haque</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Esther Mena</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Evrim B Turkbey</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jorge A. Carrasquillo</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>M. Liza Lindenberg</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Charalampos S. Floudas</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Rosandra N. Kaplan</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Elizabeth M. Hill</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Karel Pacak</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Svetlana D. Pack</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Frank I. Lin</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Peter L. Choyke</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Baris Turkbey</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Stephanie Harmon</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-08",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "tools-infra"
+  ],
+  "source": "arxiv",
+  "summary": "Unified transformer model segments lesions across FDG, DOTATATE and PSMA whole-body PET/CT; mean DSC 0.602 vs 0.537 for nnU-Net.",
+  "title": "MM-PET-AI: Unified Whole-Body Lesion Segmentation across FDG, DOTATATE, and PSMA PET/CT",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.13994v1"
+}
