@@ -1,0 +1,40 @@
+{
+  "abstract": "Autoregressive transcriptomic foundation models such as CellGemma cast perturbation response prediction as text generation over single-token gene vocabularies, yet face a three-part structural bottleneck: generating only a sparse list of top genes assigns exact zero change to ~19,000 ungenerated genes, collapsing broad ranking metrics (0.493 ROC-AUC on unseen Tahoe perturbations); sampling 10 stochastic rollouts of 1,024-8,192 tokens multiplies compute to ~3e14 FLOPs per condition; and 13 isolated dataset-specific decoders fail across sequencing depths (R^2 <= -2.0). We introduce FlashCellGemma, a training-free inference, decoding, and uncertainty framework evaluated across 200 training-disjoint conditions (72 calibration and 128 test conditions paired against full 10-rollout generation = 1,280 sequences), separating 84 strictly unseen zero-shot active perturbations across Tahoe A549, Replogle K562/RPE1, and Norman CRISPRa from 12 in-corpus SciPlex 3 assay-reference drugs and 32 real zero-DEG inert controls. First, replacing autoregressive sampling with two KV-cached forward passes at the up- and down-regulated directional gates (Flash-2P), stripping redundant inter-gene tokenizer spacers, pinning Gemma 4's 6.07 GB per-layer embedding table in host RAM, and pruning 18 KV-shared upper layers yields a 741.1x to 1,400.4x wall-clock speedup on the unseen panel (1.63 s uncompacted; 0.86 s compacted vs. 1,209.38 s 10-cell batched / 946.87 s sequential 10-rollout AR) inside 7.39 GiB peak GPU VRAM on a consumer 8 GB card. Pure two-pass logits restore unseen genome-wide ROC-AUC from 0.448 [0.435, 0.461] (AR Wilcoxon) to 0.651 [0.625, 0.676] (Delta = +0.203, W = 32.0, p = 5.37e-15) and 0.667 [0.640, 0.693] with 0.25 prior rank blending (0.655 and 0.669 across all 96 active test screens), matching 10-rollout PR-AUC (0.389 vs. 0.397, p = 0.354) and exceeding 1-rollout Pearson Delta (0.274 vs. 0.260, p = 1.03e-2). Second, a single 22,982-parameter UnifiedAssayDecoder (1.48x smaller than 34,047 native parameters) conditioned on continuous baseline dispersion and library depth outperforms unconditioned transfer across 240 held-out .h5ad profiles (Delta R^2_DEG = +0.301 vs. pooled no-covariates, p = 1.75e-4; +0.438 vs. same-modality transfer, p = 2.61e-7). Third, full-gene Mondrian Conformal Risk Control (Mondrian-CRC) achieves 95.82% empirical Top-100 true DEG coverage (99.93% all-gene) at a 90% nominal target (compared with 35.94% for pooled split conformal and 12.50% for 10-rollout Gaussian intervals), while stratified single-pass logit concentration separates active K562 genetic knockdowns from true inert perturbations (ROC-AUC = 0.7232, PR-AUC = 0.8475 vs. 0.5357 for 10-rollout Z-scores) while showing lower sensitivity on subtle A549 chemical screens (SciPlex AUC = 0.1667 vs. 0.6667).",
+  "authors": [
+    "Rocha-Gomes, J."
+  ],
+  "doi": "10.64898/2026.12.06.771728",
+  "first_seen": "2026-12-10",
+  "id": "biorxiv:10.64898/2026.12.06.771728",
+  "metadata": {
+    "abstract": "Autoregressive transcriptomic foundation models such as CellGemma cast perturbation response prediction as text generation over single-token gene vocabularies, yet face a three-part structural bottleneck: generating only a sparse list of top genes assigns exact zero change to ~19,000 ungenerated genes, collapsing broad ranking metrics (0.493 ROC-AUC on unseen Tahoe perturbations); sampling 10 stochastic rollouts of 1,024-8,192 tokens multiplies compute to ~3e14 FLOPs per condition; and 13 isolated dataset-specific decoders fail across sequencing depths (R^2 <= -2.0). We introduce FlashCellGemma, a training-free inference, decoding, and uncertainty framework evaluated across 200 training-disjoint conditions (72 calibration and 128 test conditions paired against full 10-rollout generation = 1,280 sequences), separating 84 strictly unseen zero-shot active perturbations across Tahoe A549, Replogle K562/RPE1, and Norman CRISPRa from 12 in-corpus SciPlex 3 assay-reference drugs and 32 real zero-DEG inert controls. First, replacing autoregressive sampling with two KV-cached forward passes at the up- and down-regulated directional gates (Flash-2P), stripping redundant inter-gene tokenizer spacers, pinning Gemma 4's 6.07 GB per-layer embedding table in host RAM, and pruning 18 KV-shared upper layers yields a 741.1x to 1,400.4x wall-clock speedup on the unseen panel (1.63 s uncompacted; 0.86 s compacted vs. 1,209.38 s 10-cell batched / 946.87 s sequential 10-rollout AR) inside 7.39 GiB peak GPU VRAM on a consumer 8 GB card. Pure two-pass logits restore unseen genome-wide ROC-AUC from 0.448 [0.435, 0.461] (AR Wilcoxon) to 0.651 [0.625, 0.676] (Delta = +0.203, W = 32.0, p = 5.37e-15) and 0.667 [0.640, 0.693] with 0.25 prior rank blending (0.655 and 0.669 across all 96 active test screens), matching 10-rollout PR-AUC (0.389 vs. 0.397, p = 0.354) and exceeding 1-rollout Pearson Delta (0.274 vs. 0.260, p = 1.03e-2). Second, a single 22,982-parameter UnifiedAssayDecoder (1.48x smaller than 34,047 native parameters) conditioned on continuous baseline dispersion and library depth outperforms unconditioned transfer across 240 held-out .h5ad profiles (Delta R^2_DEG = +0.301 vs. pooled no-covariates, p = 1.75e-4; +0.438 vs. same-modality transfer, p = 2.61e-7). Third, full-gene Mondrian Conformal Risk Control (Mondrian-CRC) achieves 95.82% empirical Top-100 true DEG coverage (99.93% all-gene) at a 90% nominal target (compared with 35.94% for pooled split conformal and 12.50% for 10-rollout Gaussian intervals), while stratified single-pass logit concentration separates active K562 genetic knockdowns from true inert perturbations (ROC-AUC = 0.7232, PR-AUC = 0.8475 vs. 0.5357 for 10-rollout Z-scores) while showing lower sensitivity on subtle A549 chemical screens (SciPlex AUC = 0.1667 vs. 0.6667).",
+    "author_corresponding": "João Rocha-Gomes",
+    "author_corresponding_institution": "RISE-Health, Faculty of Medicine, University of Porto, Alameda Prof. Hernâni Monteiro, 4200-319 Porto, Portugal",
+    "authors": "Rocha-Gomes, J.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-09",
+    "doi": "10.64898/2026.12.06.771728",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/09/2026.12.06.771728.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "RISE-Health, Faculty of Medicine, University of Porto, Alameda Prof. Hernâni Monteiro, 4200-319 Porto, Portugal",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-09",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "Replaces autoregressive sampling in CellGemma with single-pass logit readout, a unified decoder, and conformal calibration, improving perturbation response…",
+  "title": "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.06.771728"
+}
