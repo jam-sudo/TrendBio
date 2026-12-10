@@ -1,0 +1,33 @@
+{
+  "abstract": "Neural network autoencoders decompose spectra of multi-constituent samples into pure-component spectra (endmembers) and abundances without concentration labels, but their decoder weights are fixed at training time, so any new sample composition requires retraining. This work introduces amortized spectral unmixing, in which a cross-attention hypernetwork generates the decoder weights from the input data at inference time: from a set of N mixed spectra of unknown composition it outputs K endmember spectra and an N x K concentration matrix, from which a parameter-free linear decoder reconstructs the mixtures. Trained episodically on synthetic mixtures from a library of 1050 absorbers spanning narrow lines, multi-peak spectra, broad bands and composite spectra with baselines, the model learns the process of unmixing rather than specific spectra. On held-out absorbers never seen during training it achieves a 100% endmember match rate, a mean spectral similarity of 0.97 and a reconstruction mean squared error of about 9 x $10^{-4}$, matching its in-distribution performance. Compared with multivariate curve resolution by alternating least squares, it identifies every constituent equally reliably and recovers the endmembers to within three percent, but assigns less accurate abundances; an appended exact abundance fit halves the reconstruction error without improving the abundances, which places the deficit in the generated endmembers. In exchange, a single forward pass replaces an iterative fit that needs several restarts to be reliable. A learned concentration head improves endmember refinement by roughly two orders of magnitude over an analytical least-squares solver, and a permanent endmember anchor loss proves essential, since reconstruction alone admits solutions with meaningless endmembers.",
+  "authors": [
+    "Martin Hohmann"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-10",
+  "id": "arxiv:2612.14698",
+  "metadata": {
+    "arxiv_primary_category": "physics.optics",
+    "categories": [
+      "physics.optics",
+      "cs.LG",
+      "eess.SP",
+      "physics.chem-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.14698v1</ns0:id>\n    <ns0:title>Zero-shot spectral unmixing of mixtures with unknown constituents by a hypernetwork autoencoder</ns0:title>\n    <ns0:updated>2026-12-09T10:03:23Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.14698v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.14698v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Neural network autoencoders decompose spectra of multi-constituent samples into pure-component spectra (endmembers) and abundances without concentration labels, but their decoder weights are fixed at training time, so any new sample composition requires retraining. This work introduces amortized spectral unmixing, in which a cross-attention hypernetwork generates the decoder weights from the input data at inference time: from a set of N mixed spectra of unknown composition it outputs K endmember spectra and an N x K concentration matrix, from which a parameter-free linear decoder reconstructs the mixtures. Trained episodically on synthetic mixtures from a library of 1050 absorbers spanning narrow lines, multi-peak spectra, broad bands and composite spectra with baselines, the model learns the process of unmixing rather than specific spectra. On held-out absorbers never seen during training it achieves a 100% endmember match rate, a mean spectral similarity of 0.97 and a reconstruction mean squared error of about 9 x $10^{-4}$, matching its in-distribution performance. Compared with multivariate curve resolution by alternating least squares, it identifies every constituent equally reliably and recovers the endmembers to within three percent, but assigns less accurate abundances; an appended exact abundance fit halves the reconstruction error without improving the abundances, which places the deficit in the generated endmembers. In exchange, a single forward pass replaces an iterative fit that needs several restarts to be reliable. A learned concentration head improves endmember refinement by roughly two orders of magnitude over an analytical least-squares solver, and a permanent endmember anchor loss proves essential, since reconstruction alone admits solutions with meaningless endmembers.</ns0:summary>\n    <ns0:category term=\"physics.optics\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.chem-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-09T10:03:23Z</ns0:published>\n    <ns1:primary_category term=\"physics.optics\" />\n    <ns0:author>\n      <ns0:name>Martin Hohmann</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "optics",
+  "published_at": "2026-12-09",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Hypernetwork autoencoder generates decoder weights at inference for amortized spectral unmixing of mixtures with unknown constituents, achieving 100% endmember…",
+  "title": "Zero-shot spectral unmixing of mixtures with unknown constituents by a hypernetwork autoencoder",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.14698v1"
+}

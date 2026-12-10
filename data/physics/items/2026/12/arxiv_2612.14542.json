@@ -1,0 +1,35 @@
+{
+  "abstract": "Running a neural network coherently, for example as the oracle of Grover search or amplitude estimation, requires every activation to be a reversible Clifford+T circuit. We give a precision-adaptive compiler that returns the cheapest such circuit for a target error, built around two dyadic piecewise-linear families (adder-free DPWL-0 and slope-multiplexed DPWL-SM), and a symbolic simulator that proves every circuit correct for all inputs and all mid-circuit measurement outcomes. At 16-bit input, a sigmoid costs 19-27 Toffolis at loose tolerances and 47-113 at moderate ones, 4.5-14x fewer than a measurement-cleaned SELECT-SWAP table, and it matches the T-depth of earlier table circuits with about 880x fewer qubits. On 20 benchmark datasets with cross-validation, every smooth-activation circuit is equivalent to floating point within +/-0.25 percentage points. Compiled activations take a median 1.5% of all Toffolis in multilayer perceptrons and about 1% in convolutional networks, where tables would take 16-75% and compilation saves up to 4x on the whole network; in a sigmoid-attention transformer they take 0.25%, and products of quantum registers set the cost. Softmax attention, built from the same compiler, takes 3% of all Toffolis and matches an exact softmax to within 0.06 points. In a CNN trained on CIFAR-10 (53,760 activations, 78.6% accuracy), DPWL-0 activations take 0.31% of all Toffolis against 42% for unary tables, at 77.5% exact fixed-point accuracy, and quantisation-aware fine-tuning gains nothing over equally long training in floating point.",
+  "authors": [
+    "Mejbah Ahammad",
+    "Tashin Islam",
+    "Md. Saef Ullah Miah",
+    "M. Mostafizur Rahman"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-10",
+  "id": "arxiv:2612.14542",
+  "metadata": {
+    "arxiv_primary_category": "cs.ET",
+    "categories": [
+      "cs.ET",
+      "cs.LG",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.14542v1</ns0:id>\n    <ns0:title>The Cost of Nonlinearity in Fault-Tolerant Quantum Neural Networks</ns0:title>\n    <ns0:updated>2026-12-09T08:16:00Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.14542v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.14542v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Running a neural network coherently, for example as the oracle of Grover search or amplitude estimation, requires every activation to be a reversible Clifford+T circuit. We give a precision-adaptive compiler that returns the cheapest such circuit for a target error, built around two dyadic piecewise-linear families (adder-free DPWL-0 and slope-multiplexed DPWL-SM), and a symbolic simulator that proves every circuit correct for all inputs and all mid-circuit measurement outcomes. At 16-bit input, a sigmoid costs 19-27 Toffolis at loose tolerances and 47-113 at moderate ones, 4.5-14x fewer than a measurement-cleaned SELECT-SWAP table, and it matches the T-depth of earlier table circuits with about 880x fewer qubits. On 20 benchmark datasets with cross-validation, every smooth-activation circuit is equivalent to floating point within +/-0.25 percentage points. Compiled activations take a median 1.5% of all Toffolis in multilayer perceptrons and about 1% in convolutional networks, where tables would take 16-75% and compilation saves up to 4x on the whole network; in a sigmoid-attention transformer they take 0.25%, and products of quantum registers set the cost. Softmax attention, built from the same compiler, takes 3% of all Toffolis and matches an exact softmax to within 0.06 points. In a CNN trained on CIFAR-10 (53,760 activations, 78.6% accuracy), DPWL-0 activations take 0.31% of all Toffolis against 42% for unary tables, at 77.5% exact fixed-point accuracy, and quantisation-aware fine-tuning gains nothing over equally long training in floating point.</ns0:summary>\n    <ns0:category term=\"cs.ET\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-09T08:16:00Z</ns0:published>\n    <ns1:comment>43 pages, 26 figures, 16 tables. Code available from the corresponding author on reasonable request</ns1:comment>\n    <ns1:primary_category term=\"cs.ET\" />\n    <ns0:author>\n      <ns0:name>Mejbah Ahammad</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Tashin Islam</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Md. Saef Ullah Miah</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>M. Mostafizur Rahman</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-09",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Compiles neural-network activations into reversible Clifford+T circuits for fault-tolerant quantum neural networks, reporting Toffoli and qubit costs versus…",
+  "title": "The Cost of Nonlinearity in Fault-Tolerant Quantum Neural Networks",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.14542v1"
+}

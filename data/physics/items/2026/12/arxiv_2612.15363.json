@@ -1,0 +1,34 @@
+{
+  "abstract": "Solving partial differential equations is a leading scientific application envisioned for quantum computing. For problems modeled by wave equations, waves often propagate in heterogeneous media, where variations in wave speed prevents the quantum Fourier transform from diagonalizing the wave operator. A finite-difference discretization gives a sparse Hamiltonian in the position basis, but its expansion in Pauli strings is usually not sparse. We construct circuits for the variable-speed wave equation on uniform grids by exploiting the finite-difference stencil directly. A controlled shift brings the two amplitudes coupled across each grid edge to the same spatial address, so a single position-dependent rotation implements the entire weighted-shift factor. This identity is exact for arbitrary edge weights. For a varying speed in $C^2$, we compile the rotation using a piecewise-linear approximation on $K$ intervals. At fixed $K$, one Strang time step on a one-dimensional grid of $N$ points uses $O(\\log N)$ two-qubit gates and has $O(\\log N)$ depth, including routing with only nearest-neighbor interactions on a line. The same $O(\\log N)$ gate count and depth hold, up to a constant factor, on any hardware topology that contains a path of $2\\log (N)$ qubits, a minimal topology requirement. We prove that the displacement error due to the coefficient interpolation grows at most linearly in time and is $O(K^{-2})$, independently of the grid resolution. Results from simulation and from transpilation to the native gates and topologies of the IBM Miami, IBM Torino, and IBM Brisbane confirm that the proposed algorithm has $O(\\log N)$ depth per time-step on every machine tested. Finally, we extend the construction to higher-dimensional grids.",
+  "authors": [
+    "Ahmed Shokry",
+    "Hsuan-Cheng Wu",
+    "Abhishek Shringi",
+    "Xiantao Li",
+    "Mahmut Taylan Kandemir"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-10",
+  "id": "arxiv:2612.15363",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.15363v1</ns0:id>\n    <ns0:title>Quantum Simulation of Wave Propagation in Heterogeneous Media: Logarithmic Gate Counts per Time-step on General Hardware Topology</ns0:title>\n    <ns0:updated>2026-12-09T17:44:27Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.15363v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.15363v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Solving partial differential equations is a leading scientific application envisioned for quantum computing. For problems modeled by wave equations, waves often propagate in heterogeneous media, where variations in wave speed prevents the quantum Fourier transform from diagonalizing the wave operator. A finite-difference discretization gives a sparse Hamiltonian in the position basis, but its expansion in Pauli strings is usually not sparse. We construct circuits for the variable-speed wave equation on uniform grids by exploiting the finite-difference stencil directly. A controlled shift brings the two amplitudes coupled across each grid edge to the same spatial address, so a single position-dependent rotation implements the entire weighted-shift factor. This identity is exact for arbitrary edge weights. For a varying speed in $C^2$, we compile the rotation using a piecewise-linear approximation on $K$ intervals. At fixed $K$, one Strang time step on a one-dimensional grid of $N$ points uses $O(\\log N)$ two-qubit gates and has $O(\\log N)$ depth, including routing with only nearest-neighbor interactions on a line. The same $O(\\log N)$ gate count and depth hold, up to a constant factor, on any hardware topology that contains a path of $2\\log (N)$ qubits, a minimal topology requirement. We prove that the displacement error due to the coefficient interpolation grows at most linearly in time and is $O(K^{-2})$, independently of the grid resolution. Results from simulation and from transpilation to the native gates and topologies of the IBM Miami, IBM Torino, and IBM Brisbane confirm that the proposed algorithm has $O(\\log N)$ depth per time-step on every machine tested. Finally, we extend the construction to higher-dimensional grids.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-09T17:44:27Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Ahmed Shokry</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Hsuan-Cheng Wu</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Abhishek Shringi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Xiantao Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mahmut Taylan Kandemir</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-09",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Quantum circuits for variable-speed wave equations via finite differences achieve O(log N) two-qubit gates per Strang time step, with O(K^-2) interpolation…",
+  "title": "Quantum Simulation of Wave Propagation in Heterogeneous Media: Logarithmic Gate Counts per Time-step on General Hardware Topology",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.15363v1"
+}
