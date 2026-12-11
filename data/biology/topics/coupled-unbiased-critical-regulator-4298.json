@@ -770,7 +770,7 @@
     -0.009074931964278221,
     -0.022958606481552124
   ],
-  "headline": "Benchmarks and decomposition methods test how faithfully transcriptomic data are normalized, aligned and simulated",
+  "headline": "Reference-free deconvolution and outcome-guided classifiers for high-dimensional omics",
   "history": [
     {
       "attached_item_ids": [],
@@ -1336,10 +1336,39 @@
         "rise_ratio": 1.2,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 3,
+      "date": "2026-12-11",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.769856",
+        "biorxiv:10.64898/2026.12.03.771291",
+        "biorxiv:10.64898/2026.12.07.772009"
+      ],
+      "rank": 26,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.6,
+        "total": 0.8353874303166647,
+        "volume": 0.3525828687777642
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.6,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Transcriptomic Method Benchmarking And Decomposition",
+  "label": "Statistical Methods For Omics Data",
   "related": [
     "benchmarking-orthology-empirically-8336",
     "classification-single-gene-set-7eac",
@@ -1347,8 +1376,8 @@
   ],
   "secondary_categories": [],
   "slug": "coupled-unbiased-critical-regulator-4298",
-  "summary": "Six preprints benchmark or extend transcriptomic tools and apply them to CHO and hepatocyte expression, exposing method limits and context-specific states.",
-  "synthesis": "The dominant thread is methodological scrutiny of transcriptomic analysis, paired with applications to culture-adapted systems. Benchmarks of 15 tissue alignment algorithms for spatial transcriptomics and of seven bulk RNA-seq simulators both find no single best method, so choice depends on task. An R implementation of NORMAgene reproduces the original VBA macro for data-driven qRT-PCR normalization. Applied work uses robust multi-run ICA on 778 CHO RNA-seq samples to derive 105 reproducible iModulons, compares Chinese hamster tissues with CHO lines to reveal immortalization signatures, and defines a human transcriptional range from 36 primary hepatocyte donors to interpret culture-induced changes. Spatial perturbation profiling is not directly addressed; the new element is task-specific evaluation and reference-anchored interpretation of expression states.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-01"
+  "summary": "Bulk and multi-omics datasets need reference-free and outcome-guided methods that resolve cell mixtures and molecular subgroups.",
+  "synthesis": "The common thread is methodological development for high-dimensional omics data, with each method adding prior structure to inference. csDAM applies cosine similarity to deconvolve bulk transcriptomic profiles into cell-type proportions and expression profiles without a reference. MVClust applies Bayesian clustering guided by an outcome to identify molecularly distinct multi-omics subgroups with biomarker and cognitive profiles. HD_topQDA extends quadratic discriminant analysis with a reference network and latent group lasso, evaluated on simulations and breast cancer data. The items do not share a single evaluation design, so the dominant thread is the incorporation of prior information, whether reference-free, outcome-guided, or network-based, into high-dimensional inference. What is new is the explicit use of these constraints to address cell mixtures, heterogeneous subgroups, and class discrimination.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-11"
 }

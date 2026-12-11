@@ -1,0 +1,44 @@
+{
+  "abstract": "Motivation: Sequences in reference databases are typically labelled by their authors, yet some of these labels are incorrect. Detecting such mislabels requires comparing each sequence with the phylogeny of the remaining sequences. The original SATIVA tool implements this by building a phylogeny of all sequences once, then removing one sequence at a time from it and placing it back via RAxML-EPA to compare its placement with its label. As each of the n sequences is placed onto the 2n-5 branches of the pruned phylogeny comprising the n-1 remaining sequences, the cost is quadratic in n, making large databases expensive to analyse. Results: To alleviate this, we introduce SATIVA-epang, which replaces RAxML-EPA with EPA-ng, places the sequences back in subsets with one EPA-ng call per subset, and can distribute independent groups of subsets over several machines. Regarding time-to-completion, SATIVA-epang is 11 times faster on 7,051 archaeal 16S rRNA sequences from GTDB, and uses 16 times less accumulated CPU time. We also introduce MislabelBench, a mislabelled sequence identification benchmark comprising 180 datasets built from 2,023 archaeal sequences of GTDB with known artificial mislabels. SATIVA-epang detects 28% more of these mislabels than SATIVA (47 against 37 per dataset at 5%). Availability and implementation: SATIVA-epang is available on bioconda (sativa-epang) and at https://github.com/Aaramis/sativa-epang. The benchmark (data, containers, Nextflow workflow) is available at https://github.com/Aaramis/MislabelBench and archived at https://doi.org/10.5281/zenodo.23378298.",
+  "authors": [
+    "Gardette, A.",
+    "Lundin, D.",
+    "Zucker, J.-D.",
+    "Stamatakis, A.",
+    "Belda, E."
+  ],
+  "doi": "10.64898/2026.12.08.772175",
+  "first_seen": "2026-12-11",
+  "id": "biorxiv:10.64898/2026.12.08.772175",
+  "metadata": {
+    "abstract": "Motivation: Sequences in reference databases are typically labelled by their authors, yet some of these labels are incorrect. Detecting such mislabels requires comparing each sequence with the phylogeny of the remaining sequences. The original SATIVA tool implements this by building a phylogeny of all sequences once, then removing one sequence at a time from it and placing it back via RAxML-EPA to compare its placement with its label. As each of the n sequences is placed onto the 2n-5 branches of the pruned phylogeny comprising the n-1 remaining sequences, the cost is quadratic in n, making large databases expensive to analyse. Results: To alleviate this, we introduce SATIVA-epang, which replaces RAxML-EPA with EPA-ng, places the sequences back in subsets with one EPA-ng call per subset, and can distribute independent groups of subsets over several machines. Regarding time-to-completion, SATIVA-epang is 11 times faster on 7,051 archaeal 16S rRNA sequences from GTDB, and uses 16 times less accumulated CPU time. We also introduce MislabelBench, a mislabelled sequence identification benchmark comprising 180 datasets built from 2,023 archaeal sequences of GTDB with known artificial mislabels. SATIVA-epang detects 28% more of these mislabels than SATIVA (47 against 37 per dataset at 5%). Availability and implementation: SATIVA-epang is available on bioconda (sativa-epang) and at https://github.com/Aaramis/sativa-epang. The benchmark (data, containers, Nextflow workflow) is available at https://github.com/Aaramis/MislabelBench and archived at https://doi.org/10.5281/zenodo.23378298.",
+    "author_corresponding": "Eugeni Belda",
+    "author_corresponding_institution": "UMMISCO, IRD, Sorbonne University, Paris, France",
+    "authors": "Gardette, A.; Lundin, D.; Zucker, J.-D.; Stamatakis, A.; Belda, E.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-10",
+    "doi": "10.64898/2026.12.08.772175",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.08.772175.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "SATIVA-epang: Rapid & Accurate Phylogeny-aware Taxonomic Annotation of Molecular Sequences via EPA-ng",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "UMMISCO, IRD, Sorbonne University, Paris, France",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-10",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "SATIVA-epang uses EPA-ng with subset-based placement to speed phylogeny-aware detection of mislabelled reference sequences, 11x faster on 7,051 archaeal 16S…",
+  "title": "SATIVA-epang: Rapid & Accurate Phylogeny-aware Taxonomic Annotation of Molecular Sequences via EPA-ng",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.08.772175"
+}
