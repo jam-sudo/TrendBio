@@ -1,0 +1,32 @@
+{
+  "abstract": "Limited connectivity in Noisy Intermediate-Scale Quantum (NISQ) processors requires inserting SWAP gates to make two-qubit interactions executable. These additional gates increase exposure to errors, making SWAP minimization important for circuit reliability. Yet exact Qubit Mapping (QM) remains computationally demanding, with Satisfiability (SAT)-based solvers outperforming earlier Branch-and-Bound (B&B) approaches. This paper introduces POQitA, a parallel B&B solver for minimum-SWAP QM that combines problem-specific branching, bounding, and fathoming with asynchronous parallel search. Its novel head-tail bound pairs assignment-dependent distance estimates with lower bounds on downstream subcircuits, precomputed and progressively strengthened by a tail-oracle ladder. The parallel architecture exploits receiver-initiated work stealing, private transposition tables, and parallel tail-oracle construction across up to 256 cores. Experiments on 48 instances covering twelve circuit families and two NISQ devices show that POQitA certifies 67% of instances on one core, compared with 52% for a state-of-the-art SAT-based exact solver under the same per-instance wall-clock budget. The certification rate rises to 81% with 16 processes and 85% with 256 processes, including 19 optimality certificates not obtained by either competing exact solver within that budget. On two challenging instances, strong-scaling experiments yield superlinear search-phase speedups of 616x and 862x at 256 processes, driven by reduced search work. Coordination overhead remains below 1% of total process-time. These results show that specialized B&B can outperform SAT-based solvers for exact QM even sequentially, while high-performance parallelization further extends the reach of optimality certification.",
+  "authors": [
+    "Jean-Philippe Valois",
+    "Nouredine Melab"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-11",
+  "id": "arxiv:2612.15860",
+  "metadata": {
+    "arxiv_primary_category": "cs.DC",
+    "categories": [
+      "cs.DC",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.15860v1</ns0:id>\n    <ns0:title>POQitA: A Scalable Parallel Branch-and-Bound for SWAP-Optimal Qubit Mapping</ns0:title>\n    <ns0:updated>2026-12-09T22:27:32Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.15860v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.15860v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Limited connectivity in Noisy Intermediate-Scale Quantum (NISQ) processors requires inserting SWAP gates to make two-qubit interactions executable. These additional gates increase exposure to errors, making SWAP minimization important for circuit reliability. Yet exact Qubit Mapping (QM) remains computationally demanding, with Satisfiability (SAT)-based solvers outperforming earlier Branch-and-Bound (B&amp;B) approaches. This paper introduces POQitA, a parallel B&amp;B solver for minimum-SWAP QM that combines problem-specific branching, bounding, and fathoming with asynchronous parallel search. Its novel head-tail bound pairs assignment-dependent distance estimates with lower bounds on downstream subcircuits, precomputed and progressively strengthened by a tail-oracle ladder. The parallel architecture exploits receiver-initiated work stealing, private transposition tables, and parallel tail-oracle construction across up to 256 cores. Experiments on 48 instances covering twelve circuit families and two NISQ devices show that POQitA certifies 67% of instances on one core, compared with 52% for a state-of-the-art SAT-based exact solver under the same per-instance wall-clock budget. The certification rate rises to 81% with 16 processes and 85% with 256 processes, including 19 optimality certificates not obtained by either competing exact solver within that budget. On two challenging instances, strong-scaling experiments yield superlinear search-phase speedups of 616x and 862x at 256 processes, driven by reduced search work. Coordination overhead remains below 1% of total process-time. These results show that specialized B&amp;B can outperform SAT-based solvers for exact QM even sequentially, while high-performance parallelization further extends the reach of optimality certification.</ns0:summary>\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-09T22:27:32Z</ns0:published>\n    <ns1:primary_category term=\"cs.DC\" />\n    <ns0:author>\n      <ns0:name>Jean-Philippe Valois</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Nouredine Melab</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-09",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "POQitA is a parallel branch-and-bound solver for minimum-SWAP qubit mapping on NISQ processors, outperforming SAT solvers in certification rate and scaling to…",
+  "title": "POQitA: A Scalable Parallel Branch-and-Bound for SWAP-Optimal Qubit Mapping",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.15860v1"
+}
