@@ -770,7 +770,7 @@
     0.005344179458916187,
     -0.05759964883327484
   ],
-  "headline": "Compilers target T-count, qLDPC logical depth and certified approximation error",
+  "headline": "Compilers for fault-tolerant quantum circuits target T-count, logical depth and certified error",
   "history": [
     {
       "attached_item_ids": [],
@@ -1425,6 +1425,40 @@
         "rise_ratio": 2.4444444444444446,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 8,
+      "date": "2026-12-12",
+      "item_ids": [
+        "arxiv:2612.06602",
+        "arxiv:2612.06657",
+        "arxiv:2612.07437",
+        "arxiv:2612.07454",
+        "arxiv:2612.09114",
+        "arxiv:2612.13462",
+        "arxiv:2612.13563",
+        "arxiv:2612.14103"
+      ],
+      "rank": 4,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.06231622969057084,
+        "rise": 2.4444444444444446,
+        "total": 1.1840083641208459,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 8,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.4444444444444446,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
@@ -1436,8 +1470,8 @@
   ],
   "secondary_categories": [],
   "slug": "superconducting-quantum-3be3",
-  "summary": "New preprints optimize T counts globally, compile and schedule qLDPC logic on neutral atoms, and bound approximate-compilation error with explicit budgets.",
-  "synthesis": "The dominant thread is compilation for fault-tolerant execution, where cost is measured in T gates, logical depth and certified error. Two works target non-Clifford cost: Pauli commutation don't-cares enable exact global T-count optimization of Clifford+T circuits and close reported optimality gaps, while SNAP snaps single-qubit rotations to cheap T-gate angles under a global error budget. For qLDPC codes, a logical compiler for Pauli-based computation parallelizes commuting non-Clifford operations, cutting logical depth by 30–70%. Hardware-aware scheduling yields resource estimates on neutral-atom arrays, and a BFS-trained CNN plans rearrangement of 10,000 atoms in milliseconds. Error accounting moves beyond exact equivalence. Pauli propagation bounds process infidelity to verify approximate compilation up to 128 logical qubits. Concolic budgeting jointly tracks observable and unitary error in Hamiltonian simulation and reports over 70x reductions. ML agents for ZX-diagram extraction and rewriting complete the set.",
+  "summary": "New preprints cut non-Clifford cost and logical depth on qLDPC codes, and replace exact-equivalence checks with bounded-error verification and budgeting.",
+  "synthesis": "The dominant thread is compilation for fault-tolerant execution, with cost measured in T gates, logical depth and certified error. Two works target non-Clifford cost. Pauli commutation don't-cares enable exact global T-count optimization of Clifford+T circuits and close optimality gaps on TEKO benchmarks. SNAP snaps single-qubit rotations to cheap T-gate angles under a global error budget. For qLDPC codes, a logical compiler for Pauli-based computation parallelizes commuting non-Clifford operations and cuts logical depth by 30–70%. Hardware-aware scheduling provides qLDPC resource estimates on neutral-atom arrays. A BFS-trained CNN plans rearrangement of 10,000 atoms in 20 ms (AOD) and 2.5 ms (SLM). Error accounting moves beyond exact equivalence. Pauli propagation bounds process infidelity to verify approximate compilation up to 128 logical qubits. Concolic budgeting jointly tracks observable and unitary error in Hamiltonian simulation and reports reductions of more than 70x. Machine-learning agents for ZX-diagram extraction and rewriting complete the set.",
   "synthesis_model": "claude-opus-5-5",
-  "synthesized_on": "2026-12-11"
+  "synthesized_on": "2026-12-12"
 }
