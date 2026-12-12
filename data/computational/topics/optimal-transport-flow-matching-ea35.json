@@ -770,7 +770,7 @@
     -0.008458073250949383,
     -0.025084467604756355
   ],
-  "headline": "Adapting pretrained biological foundation models to new tasks with light-weight tuning",
+  "headline": "Protein language models are adapted and benchmarked under homology-aware, structure-informed evaluation",
   "history": [
     {
       "attached_item_ids": [],
@@ -2608,10 +2608,46 @@
         "rise_ratio": 0.972972972972973,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 6,
+      "date": "2026-12-12",
+      "item_ids": [
+        "arxiv:2612.12705",
+        "biorxiv:10.64898/2026.12.03.770215",
+        "biorxiv:10.64898/2026.12.04.771313",
+        "biorxiv:10.64898/2026.12.05.771571",
+        "biorxiv:10.64898/2026.12.07.772126",
+        "biorxiv:10.64898/2026.12.08.772287"
+      ],
+      "rank": 19,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.2857142857142858,
+        "total": 0.7153083224786622,
+        "volume": 0.49491262604822334
+      },
+      "secondary_categories": [
+        "structural",
+        "tools-infra"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2857142857142858,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Foundation Model Adaptation Benchmarks",
+  "label": "Protein Model Adaptation And Evaluation",
   "related": [
     "untitled-topic-ffba",
     "detection-antimicrobial-determinants-coupling-d3fe",
@@ -2622,8 +2658,8 @@
     "tools-infra"
   ],
   "slug": "optimal-transport-flow-matching-ea35",
-  "summary": "Pretrained biological models are now adapted through lightweight transfer, alignment and standardized benchmarks, yet all evidence so far is preprint-only.",
-  "synthesis": "The common thread is reuse of pretrained or prior-informed representations for biological prediction rather than training from scratch. POMA aligns pretrained biological foundation models through output-space likelihood ratios, and HapAdapter adds a lightweight Siamese adapter to DNABERT-2 and AlphaGenome to infer allele-specific epigenomic effects. Adaptive Representations jointly fine-tunes a protein language model with a Gaussian process for enzyme fitness optimization, while YMiRNet applies multimodal transfer learning to data-scarce miRNA-protein interaction prediction. Enzymado benchmarks 14 protein language models on enzyme tasks with standardized splits and bootstrap comparisons, and the enzyme kinetic benchmark provides a mechanistic evaluation harness. HybriTE applies a graph neural network with structure and biochemical priors to translation efficiency, and TusoAI explores agentic automation of method development. All eight items are preprints, so reported gains await independent validation.",
-  "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-12-04"
+  "summary": "Six preprints adapt protein language models and MSA inputs while tightening homology-aware evaluation, testing where pretrained representations add value.",
+  "synthesis": "The dominant thread is adapting pretrained protein models and testing whether gains survive homology-aware evaluation. Adaptation strategies include fine-tuning Llama-3.1-8B on Swiss-Prot with prompted descriptors and family-targeted preference optimization (Aria), fine-tuning ESM-2 on designed CATH-backbone sequences (ESMPrime), and transplanting donor MSAs into AlphaFold 3, which raises median TM-score from 0.372 to 0.707 across 351 targets. Another work reweights sequence similarity graphs with PLM embeddings before MCL/Leiden clustering. On evaluation, CHISEL builds homology-informed splits via an independent-set graph algorithm, and a plant lectin benchmark finds no PLM advantage over homology, structure and composition baselines. Together they imply that reported adaptation gains depend on split construction and baseline choice. All items are preprints awaiting independent validation.",
+  "synthesis_model": "claude-sonnet-5-5",
+  "synthesized_on": "2026-12-12"
 }

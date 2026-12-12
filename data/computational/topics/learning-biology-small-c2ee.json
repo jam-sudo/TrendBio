@@ -770,7 +770,7 @@
     -0.023605255410075188,
     -0.04493643715977669
   ],
-  "headline": "Audits and calibration tests probe whether single-cell foundation model gains hold up",
+  "headline": "Audits of CellGemma and synthetic scRNA-seq expose OOD, bias and privacy failures",
   "history": [
     {
       "attached_item_ids": [],
@@ -2098,21 +2098,55 @@
         "rise_ratio": 1.391304347826087,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 5,
+      "date": "2026-12-12",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.06.771668",
+        "biorxiv:10.64898/2026.12.06.771718",
+        "biorxiv:10.64898/2026.12.06.771728",
+        "biorxiv:10.64898/2026.12.06.771744",
+        "biorxiv:10.64898/2026.12.08.772309"
+      ],
+      "rank": 11,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.042542800603202036,
+        "rise": 1.6,
+        "total": 0.8083132114608387,
+        "volume": 0.4557067470936043
+      },
+      "secondary_categories": [
+        "single-cell"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.6,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
   "label": "Single Cell Foundation Model Auditing",
   "related": [
-    "omics-biopsies-9eab",
     "proteins-language-models-c2f7",
+    "automated-microscopy-2e31",
     "gene-averages-241d"
   ],
   "secondary_categories": [
     "single-cell"
   ],
   "slug": "learning-biology-small-c2ee",
-  "summary": "Two independent CellGemma audits, plus conformal calibration and membership-inference benchmarks, test single-cell generative models on robustness and privacy.",
-  "synthesis": "The dominant thread is critical evaluation of generative and foundation models in single-cell genomics. Two preprints audit CellGemma: one reports weak perturbation prediction out of distribution across five human cohorts and proposes post-hoc calibration, while the other attributes apparent gains to formulation asymmetry, text-mined knowledge-graph bias, cohort confounds, and inflated false positives. FlashCellGemma adds a training-free single-pass logit readout and Mondrian conformal calibration for uncertainty quantification. GenomeSafeBench extends auditing to privacy, using membership inference against GAN, VAE, diffusion, and Transformer scRNA-seq generators. EnhancerForge applies conformal risk control to cis-regulatory element design, but it is a design framework rather than an audit. All are preprints and not peer reviewed; the CellGemma audits and the FlashCellGemma paper have not been independently reconciled.",
+  "summary": "Five preprints in two days audit CellGemma and scRNA-seq generators for OOD failure, benchmark shortcuts and membership leakage, alongside calibration-based fixes.",
+  "synthesis": "The dominant thread is adversarial evaluation of generative and foundation models in single-cell genomics. Two preprints audit CellGemma: one reports weak out-of-distribution perturbation prediction across five human cohorts and proposes post-hoc calibration; the other attributes apparent gains to formulation asymmetry, text-mined knowledge-graph bias, cohort confounds and inflated false positives. FlashCellGemma pairs a training-free single-pass logit readout with Mondrian conformal calibration for uncertainty quantification. GenomeSafeBench extends auditing to privacy, applying membership inference to GAN, VAE, diffusion and Transformer scRNA-seq generators. EnhancerForge uses conformal risk control for cis-regulatory element design, so it is a design framework rather than an audit. All are preprints; the CellGemma audits and FlashCellGemma have not been independently reconciled.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-11"
+  "synthesized_on": "2026-12-12"
 }
