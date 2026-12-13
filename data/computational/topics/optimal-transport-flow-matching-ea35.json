@@ -770,7 +770,7 @@
     -0.008458073250949383,
     -0.025084467604756355
   ],
-  "headline": "Protein language models are adapted and benchmarked under homology-aware, structure-informed evaluation",
+  "headline": "Adapting protein language and structure models while testing gains under homology-aware evaluation",
   "history": [
     {
       "attached_item_ids": [],
@@ -2644,22 +2644,58 @@
         "rise_ratio": 1.2857142857142858,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 6,
+      "date": "2026-12-13",
+      "item_ids": [
+        "arxiv:2612.12705",
+        "biorxiv:10.64898/2026.12.03.770215",
+        "biorxiv:10.64898/2026.12.04.771313",
+        "biorxiv:10.64898/2026.12.05.771571",
+        "biorxiv:10.64898/2026.12.07.772126",
+        "biorxiv:10.64898/2026.12.08.772287"
+      ],
+      "rank": 15,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.042054235999709505,
+        "rise": 1.565217391304348,
+        "total": 0.7990304839944806,
+        "volume": 0.49491262604822334
+      },
+      "secondary_categories": [
+        "structural",
+        "tools-infra"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.565217391304348,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
   "label": "Protein Model Adaptation And Evaluation",
   "related": [
-    "untitled-topic-ffba",
+    "lipid-composition-c3e1",
     "detection-antimicrobial-determinants-coupling-d3fe",
-    "diffusion-models-biomolecular-60b0"
+    "untitled-topic-ffba"
   ],
   "secondary_categories": [
     "structural",
     "tools-infra"
   ],
   "slug": "optimal-transport-flow-matching-ea35",
-  "summary": "Six preprints adapt protein language models and MSA inputs while tightening homology-aware evaluation, testing where pretrained representations add value.",
-  "synthesis": "The dominant thread is adapting pretrained protein models and testing whether gains survive homology-aware evaluation. Adaptation strategies include fine-tuning Llama-3.1-8B on Swiss-Prot with prompted descriptors and family-targeted preference optimization (Aria), fine-tuning ESM-2 on designed CATH-backbone sequences (ESMPrime), and transplanting donor MSAs into AlphaFold 3, which raises median TM-score from 0.372 to 0.707 across 351 targets. Another work reweights sequence similarity graphs with PLM embeddings before MCL/Leiden clustering. On evaluation, CHISEL builds homology-informed splits via an independent-set graph algorithm, and a plant lectin benchmark finds no PLM advantage over homology, structure and composition baselines. Together they imply that reported adaptation gains depend on split construction and baseline choice. All items are preprints awaiting independent validation.",
+  "summary": "Six preprints pair protein model adaptation with homology-aware splits and baselines, testing whether reported gains hold under stricter evaluation.",
+  "synthesis": "The common thread is adapting pretrained protein models and checking whether the gains persist under homology-aware evaluation. Adaptation approaches include fine-tuning Llama-3.1-8B on Swiss-Prot with prompted descriptors and family-targeted preference optimization (Aria), fine-tuning ESM-2 on designed CATH-backbone sequences (ESMPrime), and transplanting donor MSAs into AlphaFold 3, which raises median TM-score from 0.372 to 0.707 across 351 targets. A further preprint reweights sequence similarity graphs with PLM embeddings before MCL/Leiden clustering. On the evaluation side, CHISEL builds homology-informed splits with an independent-set graph algorithm, and a plant lectin benchmark finds no PLM advantage over homology, structure and composition baselines. Together these suggest that adaptation gains depend on split construction and baseline choice. All items are preprints without independent validation.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-12"
+  "synthesized_on": "2026-12-13"
 }

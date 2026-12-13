@@ -770,7 +770,7 @@
     0.0016019876347854733,
     -0.037780411541461945
   ],
-  "headline": "Pretrained sequence models are adapted, benchmarked and mechanistically probed for variant and function prediction",
+  "headline": "Biological sequence and structure models are tested for regulatory grammar and constraints",
   "history": [
     {
       "attached_item_ids": [],
@@ -1432,6 +1432,39 @@
         "rise_ratio": 1.2173913043478262,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-13",
+      "item_ids": [
+        "arxiv:2612.07777",
+        "biorxiv:10.64898/2026.12.05.771562",
+        "biorxiv:10.64898/2026.12.06.771670",
+        "biorxiv:10.64898/2026.12.07.771825"
+      ],
+      "rank": 17,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.4736842105263157,
+        "total": 0.7870582998961727,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.4736842105263157,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
@@ -1445,8 +1478,8 @@
     "structural"
   ],
   "slug": "functional-antigens-08fc",
-  "summary": "December preprints test how pretrained models can be tuned, compared against general LLMs, and causally probed for active-site features in ESM-2.",
-  "synthesis": "The common thread is evaluating what pretrained models encode and how far that supports downstream prediction. One preprint continues protein language model training with a permuted homologous sequence-to-sequence denoising objective to improve zero-shot variant effect prediction. Another benchmarks general-purpose language models on mutational effects across molecular systems in zero- and few-shot settings, reporting that they match or exceed specialized baselines. The interpretability study trains TopK sparse autoencoders on ESM-2 layers, finds enzyme-function information peaking in mid layers, and shows via ablation against random controls that features causally affect active-site token predictions. A fourth preprint, on decision models verifying curated database statements, is adjacent: it concerns scalable verification of molecular knowledge rather than probing model internals. The new element relative to prior probing work is causal ablation validation alongside cross-domain comparison.",
+  "summary": "Four preprints test what DNA, RNA and protein-embedding models encode, from codon constraints to promoter grammar, and how far this supports prediction.",
+  "synthesis": "The items share a focus on what learned representations capture about biological sequence and structure, and whether they support downstream prediction. RNAcoder tokenizes all-atom RNA structure with local autoencoders and reports gains on binding site tasks. Seq2PWM uses protein language model embeddings to predict transcription factor PWMs directly from DBD sequences. PhyloCodon, trained on 82,349 bacterial strains, predicts synonymous codon choice and captures site-specific conservation. The bacterial DNA study is the critical counterpoint: next-token genomic models miss promoter motif structure and CDS-upstream dependencies, whereas a contrastive model (C3P) does better. The new element is the contrast between objectives and representations, with the training objective determining whether regulatory grammar is recovered.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-09"
+  "synthesized_on": "2026-12-13"
 }

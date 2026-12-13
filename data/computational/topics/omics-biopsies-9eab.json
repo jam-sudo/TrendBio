@@ -770,7 +770,7 @@
     -0.015907322987914085,
     -0.019066279754042625
   ],
-  "headline": "Perturbation response models are tested for transfer across studies, with simple baselines and stability checks",
+  "headline": "Zero-shot models predict perturbation responses while rank metrics mask instability",
   "history": [
     {
       "attached_item_ids": [],
@@ -5452,10 +5452,41 @@
         "rise_ratio": 0.8421052631578947,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "single-cell",
+      "count_7d": 5,
+      "date": "2026-12-13",
+      "item_ids": [
+        "arxiv:2612.12026",
+        "arxiv:2612.15808",
+        "biorxiv:10.64898/2026.12.05.771555",
+        "biorxiv:10.64898/2026.12.05.771564",
+        "biorxiv:10.64898/2026.12.08.772290"
+      ],
+      "rank": 33,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.0666666666666667,
+        "total": 0.6108560120640406,
+        "volume": 0.4557067470936043
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.0666666666666667,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Cross Context Perturbation Response Prediction",
+  "label": "Perturbation Response Prediction",
   "related": [
     "agreement-clonal-fate-measure-d076",
     "regulatory-gene-9c82",
@@ -5463,8 +5494,8 @@
   ],
   "secondary_categories": [],
   "slug": "omics-biopsies-9eab",
-  "summary": "New preprints pair small and foundation-model predictors with tests of cross-study transfer and numerical stability in perturbation response prediction.",
-  "synthesis": "The dominant thread is predicting single-cell transcriptional responses to perturbations and testing how far those predictions generalize. Two preprints propose predictors: a compact compositional zero-shot model using kernel and ridge regression, reported to outperform published generative models, and CellGemma, an autoregressive foundation model reported to beat population-mean baselines. Two others examine evaluation: a harmonized Perturb-seq analysis asks what transfers across studies and where it fails, and another shows that rank correlation conceals numerical instability, since precision and batch size reorder reported genes. The new element is the pairing of model development with explicit transfer limits, simple baselines and reproducibility checks. The summaries share no head-to-head comparison, so relative performance across the approaches is not established. The remaining items (RNA velocity, RNA fingerprinting, epigenetic clocks) are only loosely related.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-11"
+  "summary": "Single-cell perturbation response predictors are proliferating, and rank-based evaluation can obscure numerical instability in the gene lists they report.",
+  "synthesis": "The dominant thread is predicting single-cell responses to perturbation and scrutinizing how those predictions are assessed. A compact compositional zero-shot model using kernel and ridge regression is reported to outperform published generative models, while a separate preprint shows that rank correlation conceals numerical instability in gene lists reported by virtual-cell perturbation models, with precision and batch size reordering the reported genes. What is new is the pairing of a lightweight predictor with a direct challenge to the metrics used to rank such predictors. Other items extend the theme only loosely: a multimodal LLM framework for C. elegans fate and division timing, an RNA velocity representation, and ordinal-supervised temporal ordering of cells. The summaries report no shared benchmark, so relative performance across these approaches is not established.",
+  "synthesis_model": "claude-haiku-5-5",
+  "synthesized_on": "2026-12-13"
 }
