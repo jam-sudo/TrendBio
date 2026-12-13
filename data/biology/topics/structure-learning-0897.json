@@ -770,7 +770,7 @@
     -0.00805695541203022,
     -0.026468906551599503
   ],
-  "headline": "Protein language models extend function, structure, and PTM prediction and generation",
+  "headline": "Synthetic sequences and transplanted MSAs extend protein models as homology-aware splits tighten evaluation",
   "history": [
     {
       "attached_item_ids": [],
@@ -1310,10 +1310,42 @@
         "rise_ratio": 1.565217391304348,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 6,
+      "date": "2026-12-13",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.770215",
+        "biorxiv:10.64898/2026.12.04.771313",
+        "biorxiv:10.64898/2026.12.05.771571",
+        "biorxiv:10.64898/2026.12.06.770618",
+        "biorxiv:10.64898/2026.12.07.772126",
+        "biorxiv:10.64898/2026.12.08.772287"
+      ],
+      "rank": 1,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 2.25,
+        "total": 1.1492368939072335,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.25,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Protein Language Model Prediction",
+  "label": "Protein Language Model Evaluation And",
   "related": [
     "structure-rna-90be",
     "prediction-antimicrobial-af88",
@@ -1321,8 +1353,8 @@
   ],
   "secondary_categories": [],
   "slug": "structure-learning-0897",
-  "summary": "Shared sequence-structure encoders and synthetic training data are now being tested against established homology and structure baselines.",
-  "synthesis": "The dominant thread is the reuse of pretrained or sequence-structure representations to extend prediction and generation beyond single-task settings. ProtFunc applies one shared backbone to active-site, binding-site, ligand and EC3 class prediction, while Aria fine-tunes an instruction-tuned Llama on Swiss-Prot to improve property control and Pfam domain recovery in generated sequences. Another preprint fine-tunes ESM-2 on designed sequences placed on CATH backbones, reporting better fold recognition for proteins with few natural homologs. A benchmark offers a counterpoint: eight protein language models matched MMseqs2 and HMMER3 for plant lectin classification, with errors linked to missing receptor-kinase clades. What is new is the use of synthetic training data and transplanted evolutionary information, as in AlphaFold 3 folding a target with an MSA donated by a structurally similar protein, which raised median TM-score from 0.372 to 0.707. Each benefit is still evaluated against established baselines.",
-  "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-12-11"
+  "summary": "New preprints augment protein language models with designed sequences and donor MSAs while benchmarks and split tools test whether gains survive homology leakage.",
+  "synthesis": "Two concerns dominate: augmenting pretrained sequence models with non-natural or borrowed evolutionary information, and testing whether apparent gains survive homology-controlled evaluation. On the augmentation side, ESM-2 within ESMFold is fine-tuned on designed sequences threaded onto CATH backbones, rescuing 85 of 640 folds for proteins with few natural homologs, while AlphaFold 3 folds targets using an MSA transplanted from a structurally similar donor, raising median TM-score from 0.372 to 0.707 across 351 cases. Aria, an instruction-tuned Llama fine-tuned on Swiss-Prot, extends this to generation with property control and family-specific Pfam domain recovery. The counterweight is methodological: eight protein language models only matched MMseqs2 and HMMER3 for plant lectin classification, with errors traced to absent receptor-kinase clades; protein-level ESM-2 embeddings gave limited benefit for PTM site prediction; and CHISEL constructs train/test splits with minimal homology leakage using independent set graph algorithms.",
+  "synthesis_model": "claude-opus-5-5",
+  "synthesized_on": "2026-12-13"
 }
