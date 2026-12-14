@@ -108,18 +108,24 @@ inactive topics stop accumulating history, and a later return starts a new topic
 
 The Top 40 reserves `category_floor` (default 1) topic per represented primary category,
 then fills by score up to `max_per_category` (default 8) per category; sparse days can have fewer than 40.
-For new daily summaries in computational biology, physics and biology, every rank uses
-`gpt-6-luna` with medium reasoning effort via the Responses API. The pipeline checks the returned paper numbers
+Each daily edition of computational biology, physics and biology uses `gpt-6.2-sol`
+for ranks 1–3 and `gpt-6.1-terra` from rank 4. Both use medium reasoning effort via
+the Responses API. A same-day rerun refreshes summaries that cross the top-three cutoff.
+The pipeline checks the returned paper numbers
 and numeric claims against the selected evidence. It retries malformed or truncated
-output once. The same retry covers length and evidence corrections.
+output once. The same retry covers length and evidence corrections. The synthesis
+log reports successful new summaries per model in `generated_by_model`, excluding
+cached topics and plain fallback copies.
 
-Use [Check OpenAI synthesis](../.github/workflows/check-synthesis.yml) to test the latest
-top topic in each field. This makes paid requests and reports estimated spend in the
-run log. The check uses a temporary ledger and cannot publish data.
+[Check OpenAI synthesis](../.github/workflows/check-synthesis.yml) tests the first four
+topics in each field's latest edition. Select `all_ranks` to check the entire edition.
+Both checks make paid requests, report token usage and estimated spend in the run log,
+and use a temporary ledger. They cannot publish data or fall back to Claude.
 
 If the key is absent or the service is unavailable, daily synthesis uses
 `synthesis_tiers` (Opus through rank 5, Sonnet through 20, Haiku thereafter).
-Removing the OpenAI secret restores that selection on the next run.
+An error that disables one OpenAI model leaves the other available.
+Removing the OpenAI secret restores Claude for every rank on the next run.
 Backfill and reprocessed history use `backfill_synthesis_model` (Haiku).
 Above the monthly threshold, synthesis uses Haiku.
 
@@ -260,7 +266,8 @@ Historical star velocity is unavailable because GitHub restricted the stargazers
 Set optional `chain_until` (`YYYY-MM-01`) to automatically backfill previous months through that month, inclusive, after each successful run; failures stop the chain.
 Daily and backfill processing steps have limits of 30 and 350 minutes, respectively.
 The manual resynthesize workflow rewrites summaries for inclusive `from`/`to` dates (`YYYY-MM-DD`).
-Select `gpt-6-luna` or `gpt-5.4-mini` for all ranks or `claude-opus-5-5` for the featured tier with Haiku elsewhere.
+A selected OpenAI model (`gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna` or `gpt-5.4-mini`)
+applies to all ranks. Selecting `claude-opus-5-5` uses Opus for the featured tier and Haiku elsewhere.
 The default is `claude-haiku-5-5` for all ranks. This workflow shares the `pipeline` concurrency group
 and commits changed data with a 120-minute processing limit.
 

@@ -18,7 +18,7 @@ from pipeline import grounding
 from pipeline.budget import Budget
 from pipeline.config import Taxonomy
 from pipeline.models import Finding, Item, Signals, Topic
-from pipeline.openai_synthesis import MODELS as OPENAI_MODELS, OpenAISynthesis, ResponseError
+from pipeline.openai_synthesis import GPT6_MODELS, MODELS as OPENAI_MODELS, OpenAISynthesis, ResponseError
 
 
 logger = logging.getLogger(__name__)
@@ -388,7 +388,7 @@ class LLM:
             ),
             previous=f'Previous synthesis (context only, not evidence):\n{previous}' if previous else '',
         )
-        if model == 'gpt-6-luna':
+        if model in GPT6_MODELS:
             prompt += (
                 '\n\nWrite for the reader of a research digest. Lead with concrete findings. '
                 'Describe limits through the actual population, data, method or evaluation setting. '
@@ -470,7 +470,7 @@ class LLM:
                 text = '\n\n'.join(section.body.strip() for section in text if section.body.strip())
             if not text.strip():
                 return self._failure(topic.slug, 'empty_synthesis')
-            if model == 'gpt-6-luna':
+            if model in GPT6_MODELS:
                 editorial_text = '\n'.join([
                     result.headline, result.summary, text, *(f.heading for f in findings),
                     *result.item_one_liners.values(),

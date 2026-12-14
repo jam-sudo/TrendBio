@@ -9,8 +9,14 @@ from pydantic import BaseModel
 from pipeline.budget import Budget
 
 
-MODEL = 'gpt-6-luna'
-MODELS = {MODEL, 'gpt-5.4-mini'}
+SOL = 'gpt-6.2-sol'
+TERRA = 'gpt-6.1-terra'
+GPT6_MODELS = {SOL, TERRA, 'gpt-6-luna'}
+MODELS = GPT6_MODELS | {'gpt-5.4-mini'}
+
+
+def daily_model(rank: int) -> str:
+    return SOL if rank <= 3 else TERRA
 
 
 class ResponseError(Exception):
@@ -41,13 +47,13 @@ class OpenAISynthesis:
         self.client = httpx.Client(
             headers={'Authorization': f'Bearer {key}'}, timeout=90, transport=transport,
         )
-        self.unavailable = Event()
+        self.unavailable = {model: Event() for model in MODELS}
 
     def generate[T: BaseModel](self, prompt: str, draft: type[T], limit: int, budget: Budget,
                                item_ids: set[str], *, model: str) -> T:
         if model not in MODELS:
             raise ValueError(f'Unknown OpenAI synthesis model: {model}')
-        if self.unavailable.is_set():
+        if self.unavailable[model].is_set():
             raise ResponseError('openai_unavailable', 'disabled for this run')
         schema = response_schema(draft)
         payload = {
@@ -55,7 +61,7 @@ class OpenAISynthesis:
             'text': {'format': {'type': 'json_schema', 'name': 'topic_summary',
                                 'strict': True, 'schema': schema}},
         }
-        if model == 'gpt-6-luna':
+        if model in GPT6_MODELS:
             payload['reasoning'] = {'effort': 'medium'}
         try:
             response = self.client.post('https://api.openai.com/v1/responses', json=payload)
@@ -63,7 +69,7 @@ class OpenAISynthesis:
             raise ResponseError('openai_unavailable', type(error).__name__) from None
         if response.status_code != 200:
             if response.status_code in {400, 401, 403, 404, 429}:
-                self.unavailable.set()
+                self.unavailable[model].set()
             raise ResponseError('openai_unavailable', f'status={response.status_code}')
         try:
             data = response.json()

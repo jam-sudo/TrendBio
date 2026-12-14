@@ -2,6 +2,11 @@ name: Check OpenAI synthesis
 
 on:
   workflow_dispatch:
+    inputs:
+      all_ranks:
+        description: Check every rank instead of the first four in each field (additional API cost)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -9,7 +14,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install anthropic httpx numpy 'pydantic>=2,<3' pyyaml
-      - name: Check one topic per public field without publishing
+      - name: Check daily model selection without publishing
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python -m pipeline.check_synthesis
+        run: python -m pipeline.check_synthesis ${{ inputs.all_ranks && '--all' || '' }}

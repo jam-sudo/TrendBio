@@ -951,15 +951,19 @@ def openai_context(context):
     ctx.llm.openai.client.close()
 
 
-def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context):
+def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context, caplog):
+    caplog.set_level('INFO', logger='pipeline.synthesize')
     ctx = openai_context
     ranked = [(ctx.topic.model_copy(deep=True, update={'slug': f'topic-{i}'}), ctx.sig, ctx.scores) for i in range(40)]
     topics, model, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
                                           ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False)
-    assert not notes and model == 'gpt-6-luna'
+    assert not notes and model == 'gpt-6.2-sol'
+    expected = ['gpt-6.2-sol'] * 3 + ['gpt-6.1-terra'] * 37
+    assert [topic.synthesis_model for topic in topics] == expected
+    assert sorted(request['model'] for request in ctx.requests) == sorted(expected)
+    assert "'gpt-6.2-sol': 3" in caplog.text and "'gpt-6.1-terra': 37" in caplog.text
     assert len(ctx.requests) == len(topics) == 40 and not ctx.plain.calls and not ctx.beta.calls
-    for topic, request in zip(topics, ctx.requests, strict=True):
-        assert request['model'] == topic.synthesis_model == model
+    for request in ctx.requests:
         assert request['store'] is False
         assert request['reasoning'] == {'effort': 'medium'}
         fmt = request['text']['format']
@@ -968,9 +972,35 @@ def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context):
         assert schema['properties']['synthesis']['type'] == 'array'
         for obj in [schema, *schema['$defs'].values(), schema['properties']['item_one_liners']['items']]:
             assert set(obj['required']) == set(obj['properties']) and obj['additionalProperties'] is False
+    for topic in topics:
         assert topic.findings[0].item_ids == [ctx.item.id]
         assert topic.item_one_liners == {ctx.item.id: 'Better summary.'}
-    assert ctx.budget.month_spend_usd() == pytest.approx(40 * 0.00007)
+    assert ctx.budget.month_spend_usd() == pytest.approx(3 * 0.0014 + 37 * 0.0007)
+
+
+def test_sol_rate_limit_does_not_disable_terra_or_move_cached_ranks(openai_context):
+    ctx = openai_context
+    ctx.responses = [httpx.Response(429)]
+    assert run(ctx)[1] == 'claude-opus-5-5'
+    ranked = [(ctx.topic.model_copy(deep=True, update={'slug': str(i)}), ctx.sig, ctx.scores) for i in range(1, 5)]
+    topics, _, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
+                                      ctx.llm, ctx.budget, load_scoring(), TODAY,
+                                      backfill=False, skip_slugs={'1', '2'})
+    assert not notes
+    assert [r['model'] for r in ctx.requests] == ['gpt-6.2-sol', 'gpt-6.1-terra']
+    assert [t.synthesis_model for t in topics[2:]] == ['claude-opus-5-5', 'gpt-6.1-terra']
+
+
+@pytest.mark.parametrize('override', ['gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.1-terra'])
+def test_explicit_gpt6_model_applies_to_every_rank(openai_context, override):
+    ctx = openai_context
+    ranked = [(ctx.topic.model_copy(deep=True, update={'slug': str(i)}), ctx.sig, ctx.scores) for i in range(4)]
+    topics, model, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
+                                          ctx.llm, ctx.budget, load_scoring(), TODAY,
+                                          backfill=False, model=override)
+    assert not notes and model == override
+    assert all(topic.synthesis_model == override for topic in topics)
+    assert [r['model'] for r in ctx.requests] == [override] * 4
 
 
 def test_explicit_mini_uses_previous_request_and_price_at_every_rank(openai_context):
@@ -1019,7 +1049,22 @@ def test_openai_feedback_and_refusals(openai_context, case):
             assert ctx.requests[-1]['max_output_tokens'] == 8192
         if case == 'grounding':
             assert '9874' in ctx.requests[-1]['input']
-    assert ctx.budget.usage()['gpt-6-luna']['output_tokens'] == (200 if case in {'grounding', 'incomplete'} else 100)
+    assert ctx.budget.usage()['gpt-6.2-sol']['output_tokens'] == (200 if case in {'grounding', 'incomplete'} else 100)
+
+
+def test_openai_check_cannot_substitute_another_provider(openai_context):
+    ctx = openai_context
+    ctx.llm.client = None
+    ctx.responses = [httpx.Response(403)]
+    _, _, notes = run(ctx)
+    assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
+    assert len(ctx.requests) == 1
+
+
+def test_openai_skipped_during_backfill(openai_context):
+    ctx = openai_context
+    assert run(ctx, backfill=True)[1] == 'claude-haiku-5-5'
+    assert not ctx.requests
 
 
 def test_openai_skipped_over_monthly_ceiling(openai_context):
@@ -1051,17 +1096,17 @@ def test_explicit_openai_model_requires_a_key(context):
     'The method outperformed 4 other strategies.',
     'The supplied summary does not describe a clinical evaluation.',
 ])
-def test_luna_retries_comparison_counts_and_editorial_asides(openai_context, body):
+def test_gpt6_retries_comparison_counts_and_editorial_asides(openai_context, body):
     ctx = openai_context
     ctx.item.summary = 'Compares four strategies for this task.'
     ctx.responses = [openai_response(body=body), openai_response(body='Among four strategies, one performed best.')]
     topics, _, notes = run(ctx)
     assert not notes and len(ctx.requests) == 2
     assert topics[0].synthesis == 'Among four strategies, one performed best.'
-    assert ctx.budget.usage()['gpt-6-luna']['output_tokens'] == 200
+    assert ctx.budget.usage()['gpt-6.2-sol']['output_tokens'] == 200
 
 
-def test_luna_will_not_publish_a_repeated_comparison_error(openai_context):
+def test_gpt6_will_not_publish_a_repeated_comparison_error(openai_context):
     ctx = openai_context
     ctx.item.summary = 'Compared 4 modeling approaches.'
     ctx.responses = [openai_response(body='Better than four approaches.') for _ in range(2)]

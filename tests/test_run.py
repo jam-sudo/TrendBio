@@ -360,6 +360,17 @@ def test_rerun_same_day_is_idempotent(ctx, caplog):
     assert sum(entry.date == TODAY for entry in topic.history) == 1
 
 
+@pytest.mark.parametrize('previous_rank, expected_calls', [(3, []), (4, ['gpt-6.2-sol'])])
+def test_rerun_refreshes_summaries_crossing_the_top_three(ctx, previous_rank, expected_calls):
+    ctx.deps.llm.openai = object()
+    result = run_day('computational', TODAY, ctx.store, ctx.deps)
+    result.ranked[0].rank = previous_rank
+    ctx.store.put_day(result)
+    ctx.deps.llm.calls.clear()
+    run_day('computational', TODAY, ctx.store, ctx.deps)
+    assert ctx.deps.llm.calls == expected_calls
+
+
 def test_rerun_restores_legacy_growth_labels_without_model_spend(ctx):
     result = run_day('computational', TODAY, ctx.store, ctx.deps)
     assert result.ranked

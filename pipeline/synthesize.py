@@ -1,5 +1,6 @@
 import logging
 import time
+from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
@@ -10,7 +11,7 @@ from pipeline.budget import Budget
 from pipeline.config import Scoring
 from pipeline.llm import LLM
 from pipeline.models import Day, Item, RankedTopic, Topic
-from pipeline.openai_synthesis import MODEL as OPENAI_MODEL, MODELS as OPENAI_MODELS
+from pipeline.openai_synthesis import MODELS as OPENAI_MODELS, daily_model
 from pipeline.score import Scores, Signals
 
 
@@ -27,7 +28,7 @@ def tier_model(rank: int, cfg: Scoring, backfill: bool, over_ceiling: bool) -> s
 
 def primary_model(llm: LLM, cfg: Scoring, backfill: bool, over_ceiling: bool) -> str:
     if not backfill and not over_ceiling and getattr(llm, 'openai', None) is not None:
-        return OPENAI_MODEL
+        return daily_model(1)
     return tier_model(1, cfg, backfill, over_ceiling)
 
 
@@ -108,7 +109,7 @@ def synthesize_top(
         nonlocal active
         topic_model = tier_model(position, cfg, backfill, over_ceiling)
         if use_openai:
-            topic_model = model
+            topic_model = model if override or backfill else daily_model(position)
         elif override:
             topic_model = override if position <= cfg.featured_n else 'claude-haiku-5-5'
         previous = previous_synthesis(topic)
@@ -141,7 +142,8 @@ def synthesize_top(
                                     on_repeated_429=throttle, **reviewed)
             if use_openai and result is None and (override or backfill):
                 raise RuntimeError(f'OpenAI synthesis failed for {topic.slug}. No summaries were replaced.')
-            if use_openai and result is None and llm.fallback_reasons.get(topic.slug) == 'openai_unavailable':
+            if (use_openai and result is None and llm.client is not None
+                    and llm.fallback_reasons.get(topic.slug) == 'openai_unavailable'):
                 topic_model = tier_model(position, cfg, backfill, over_ceiling)
                 logger.warning('synthesis_provider_fallback topic=%s model=%s', topic.slug, topic_model)
                 result = llm.synthesize(prompt_topic, items, signals, previous, topic_model,
@@ -175,6 +177,7 @@ def synthesize_top(
             topic.synthesized_on = today
             topic.item_one_liners.update(result.item_one_liners)
         topic.synthesis_model = topic_model
-    logger.info('stage=synthesize event=complete date=%s workers=%d elapsed=%.2f',
-                today, workers, time.monotonic() - started)
+    generated = Counter(name for _, name, result in results if result is not None)
+    logger.info('stage=synthesize event=complete date=%s workers=%d elapsed=%.2f generated_by_model=%s',
+                today, workers, time.monotonic() - started, dict(generated))
     return topics, model, notes
