@@ -11,8 +11,8 @@ import { loadTaxonomy } from "../lib/data";
 import { categoryStyle } from "../lib/categories";
 import { datedEvidence, fieldPath, isDaily, type Field } from "../lib/editions";
 import type { LeaderboardTopic } from "../lib/leaderboard";
-interface Props { field?: Field; movement?: TopicMovement; ranked: LeaderboardTopic; date?: string; featured?: boolean; compact?: boolean; period?: boolean }
-const { field = "computational", ranked, movement, date, featured = false, compact = false, period = false } = Astro.props;
+interface Props { field?: Field; movement?: TopicMovement; ranked: LeaderboardTopic; date?: string; featured?: boolean; medalist?: boolean; compact?: boolean; period?: boolean }
+const { field = "computational", ranked, movement, date, featured = false, medalist = false, compact = false, period = false } = Astro.props;
 const matches = date && isDaily(field) ? crossCoverage(field, date, ranked.slug) : [];
 const category = loadTaxonomy(field).find(({ slug }) => slug === ranked.category);
 const categoryLabel = ranked.categoryLabel ?? category?.label ?? ranked.category;
@@ -44,7 +44,7 @@ const fallbackLabel = ranked.autoLabel ? (ranked.evidenceDate ? " (auto label)" 
   {period && <SignalLine stats={ranked.stats} />}
 </article> : <FeaturedCard {field} category={ranked.category} {categoryLabel}
   categories={[ranked.category, ...secondary]} rank={ranked.rank} id={date ? ranked.slug : undefined}
-  title={ranked.headline} {url} {fallbackLabel} summary={ranked.summary} stats={ranked.stats} {featured}>
+  title={ranked.headline} {url} {fallbackLabel} summary={ranked.summary} stats={ranked.stats} {featured} {medalist}>
   <Fragment slot="movement">{ranked.tie && <small>{ranked.tie}</small>}<RankChange {movement} {papersHref} /></Fragment>
   <ToolNames slot="tools" names={ranked.toolNames} />
   {ranked.correction && correctionHref && <small><a class="editorial" href={correctionHref}>Read editorial correction</a></small>}

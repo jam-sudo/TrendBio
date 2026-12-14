@@ -34,7 +34,7 @@ describe("built landing, day and archive pages", () => {
       const form = header.match(/<form\b[^>]*>[\s\S]*?<\/form>/)![0];
       expect(form).toContain('action="/search/" method="get"');
       expect(form).toContain('name="q"');
-      expect(form).toContain('placeholder="Search topics, papers, tools"');
+      expect(form).toContain(path.startsWith("topic/") ? 'placeholder="Search topics"' : 'placeholder="Search topics, papers, tools"');
       expect(form).toContain('<label class="sr-only" for="header-search-query">Search topics</label>');
       expect(form.match(/<input\b[^>]*type="search"/g)).toHaveLength(1);
       expect(form.includes('name="field" value="computational"')).toBe(path !== "about/index.html");
@@ -144,7 +144,7 @@ describe("built landing, day and archive pages", () => {
     expect(html).toContain('datetime="2026-10-28"');
     expect(html).not.toContain('href="/topic/');
     expect(html).not.toContain("<table");
-    expect(readPage("index.html")).toMatch(/href="\/archive\/"[^>]*>View all/);
+    expect(readPage("index.html")).toMatch(/href="\/archive\/"[^>]*>Archive/);
   });
 
   it("renders degraded notices and signal count/rise boundaries on both landing and day pages", () => {

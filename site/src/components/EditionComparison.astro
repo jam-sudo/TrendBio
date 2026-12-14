@@ -1,7 +1,8 @@
 ---
 interface Props { previousDate: string; entered: number; field: string }
 const { previousDate, entered, field } = Astro.props;
+const since = new Date(previousDate).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const prefix = field === "computational" ? "" : `/${field}`;
 ---
-<p class="comparison" data-edition-navigation>{entered} {entered === 1 ? "topic" : "topics"} entered the Top 10 since the <a href={`${prefix}/day/${previousDate}/`}>{previousDate} edition</a>.</p>
+<p class="comparison" data-edition-navigation>{entered} {entered === 1 ? "entry" : "entries"} into the Top 10 since <a href={`${prefix}/day/${previousDate}/`}><time datetime={previousDate}>{since}</time></a></p>
 <style>.comparison { color: var(--muted); margin: 0; font-size: var(--t3); }</style>

@@ -21,8 +21,7 @@ function nativeId(id: string): string {
   return doi(id) ?? id;
 }
 
-export function matchRankings(rows: SharedRanking[]): Map<string, SharedRanking[]> {
-  const papers = rows.flatMap(row => row.papers).filter(p => p.type === "published" || p.type === "preprint");
+export function paperIdentity(papers: Item[]) {
   const arxivClaims = new Map<string, string>();
   const ambiguous = new Set<string>();
   for (const p of papers) {
@@ -58,11 +57,16 @@ export function matchRankings(rows: SharedRanking[]): Map<string, SharedRanking[
     }
   }
 
+  return (id: string) => root(nativeId(id));
+}
+
+export function matchRankings(rows: SharedRanking[]): Map<string, SharedRanking[]> {
+  const identity = paperIdentity(rows.flatMap(row => row.papers).filter(p => p.type === "published" || p.type === "preprint"));
   const appearances = new Map<string, Map<SharedRanking, Item>>();
   for (const row of rows) {
     for (const p of row.papers) {
       if (p.type !== "published" && p.type !== "preprint") continue;
-      const work = root(nativeId(p.id));
+      const work = identity(p.id);
       const byRow = appearances.get(work) ?? new Map<SharedRanking, Item>();
       if (!byRow.has(row) || p.type === "published") byRow.set(row, p);
       appearances.set(work, byRow);

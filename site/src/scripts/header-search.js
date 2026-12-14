@@ -52,9 +52,10 @@ if (input) {
       try {
         const [pagefind, match] = await loadSearch();
         if (!isCurrent()) return;
-        const search = await pagefind.search(query, field ? { filters: { field } } : undefined);
+        const term = match.searchTerm(query);
+        const search = await pagefind.search(term, field ? { filters: { field } } : undefined);
         if (!isCurrent()) return;
-        const results = await match.firstMatches(query, search.results, isCurrent);
+        const results = await match.firstMatches(term, search.results, isCurrent);
         if (!isCurrent()) return;
         clearTimeout(loading);
         for (const result of results) {

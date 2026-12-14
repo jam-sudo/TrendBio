@@ -1,3 +1,7 @@
+export function searchTerm(query) {
+  return query.replace(/^(?:doi:\s*|(?:https?:\/\/)?(?:dx\.)?doi\.org\/)(?=10\.\d{4,9}\/)/i, '');
+}
+
 function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
 }
@@ -18,6 +22,10 @@ function singular(word) {
 const shortStopWords = new Set(['a', 'an', 'as', 'at', 'by', 'in', 'is', 'of', 'on', 'or', 'to']);
 
 export function matchesQuery(query, content) {
+  if (/^10\.\d{4,9}\/\S+$/i.test(query)) {
+    const doi = query.toLowerCase();
+    return content.toLowerCase().split(/\s+/).some(word => word === doi || word === doi + '.');
+  }
   const queryWords = words(normalize(query));
   const significant = queryWords.filter(word => !shortStopWords.has(word));
   const terms = significant.length ? significant : queryWords;

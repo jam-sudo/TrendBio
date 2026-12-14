@@ -28,7 +28,7 @@ const stage = field === "materials" || field === "energy" ? "Collection" : field
 
 <section class="hero" aria-labelledby="hero-title">
   <h1 id="hero-title">{title}</h1>
-  <p>{subtitle} {stage !== "Collection" && <span class="updated">{stage === "Pilot" ? "Pilot editions on selected dates." : <>
+  <p><span class:list={{ sources: field === "computational" }}>{subtitle}</span> {stage !== "Collection" && <span class="updated">{stage === "Pilot" ? "Pilot editions on selected dates." : <>
     {stage === "Beta" && "Beta · "}{updated ? <>Updated <time datetime={updated}>{formatEastern(updated)}</time>.</> : "Updated daily."}
   </>}</span>}</p>
   <div class:list={["hero-art", { "field-art": field !== "computational" }]}>
@@ -75,6 +75,13 @@ const stage = field === "materials" || field === "energy" ? "Collection" : field
   @media (max-width: 640px) {
     h1 { font-size: 1.625rem; max-width: 30ch; }
     .hero-art { width: 160px; }
+    .hero-art:not(.field-art) { width: 96px; margin-top: .125rem; }
+    h1 { margin-bottom: .25rem; }
     .field-art { height: 60px; }
+    .sources { display: none; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 1.375rem; }
+    .hero p { font-size: .8125rem; }
   }
 </style>

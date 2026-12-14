@@ -21,6 +21,7 @@ const fields: Field[] = ["computational", ...publicEditions];
     <h2>Computational biology sources</h2>
     <p>We collect preprints from bioRxiv and arXiv, published papers from PubMed, code and tool activity from GitHub, and announcements from industry feeds. Each topic links to its underlying evidence, with preprints linked to their published versions when known.</p>
     <h2>How ranking works</h2>
+    <p>“New” counts papers appearing in this field’s daily rankings for the first time. “Previously covered” counts additions to a topic that appeared in earlier rankings in the same field. We compare each topic with its last ranked appearance and count linked preprints and publications together. A paper’s publication date can be earlier than its first appearance here.</p>
     <p>Four signals contribute to a topic’s score.</p>
     <ul>
       <li>Growth ({weights.rise * 100}%) compares the topic’s current paper count with a baseline. The ratio adds {rise_k} to both counts so topics with few papers can be compared.</li>
@@ -49,7 +50,7 @@ const fields: Field[] = ["computational", ...publicEditions];
           {loadTaxonomy(field).map((category, index) => <>{index > 0 && " · "}<a href={`${base}/feed/${category.slug}.xml`}>{category.label}</a></>)}
         </details></li>;
     })}</ul>
-    <p>The site uses Cloudflare Web Analytics, which sets no cookies, to count page views. Cloudflare may set a security cookie for bot protection. Search terms appear in the results URL and your browser history.</p>
+    <p>The site uses Cloudflare Web Analytics, which sets no cookies, to count page views. Cloudflare may set a security cookie for bot protection. Your saved categories stay in this browser. Search terms appear in the results URL and your browser history.</p>
     {contact && <>
     <h2>Contact</h2>
     <p><!--email_off--><a href={`mailto:${contact}`}>{contact}</a><!--/email_off--></p>

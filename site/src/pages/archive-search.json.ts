@@ -1,3 +1,4 @@
+import { highlightsByDate } from "../content/highlights";
 import type { CustomRecord } from "pagefind";
 import { allTopics, loadTaxonomy } from "../lib/data";
 import { datedPapers, isPaper, topicEvidence, topicSnapshot } from "../lib/citations";
@@ -40,11 +41,13 @@ function archiveRecords(field: Field): CustomRecord[] {
       const indexed = seen.get(row.category) ?? new Set<string>();
       seen.set(row.category, indexed);
       const titles: string[] = [];
+      const identifiers: string[] = [];
       for (const paper of datedPapers(field, entry)) {
         const key = titleKey(paper.title);
         if (indexed.has(key)) continue;
         indexed.add(key);
         titles.push(paper.title);
+        if (paper.doi) identifiers.push(paper.doi);
       }
       const fallback = issue?.day.run.notes.includes(`synthesis-fallback:${topic.slug}`);
       const synthesis = fallback ? "" : published?.synthesis ?? (topic.synthesized_on === entry.date ? topic.synthesis : "");
@@ -53,13 +56,15 @@ function archiveRecords(field: Field): CustomRecord[] {
       if (published && synthesis) keys.push(JSON.stringify([row.category, ...copy]));
       const newCopy = entry.date !== canonicalDate && keys.some(key => !seenCopy.has(key));
       for (const key of keys) seenCopy.add(key);
-      if (!titles.length && !newCopy) continue;
+      const highlight = field === "computational" && published
+        ? highlightsByDate[entry.date]?.find(pick => pick.slug === topic.slug) : undefined;
+      if (!titles.length && !newCopy && !highlight) continue;
       const headline = "label" in row ? periodHeadline(row) : row.headline;
-      const title = !newCopy && titles.length === 1 ? titles[0] : headline;
+      const title = highlight?.title ?? (!newCopy && titles.length === 1 ? titles[0] : headline);
       records.push({
         url: datedEvidence(field, entry.date, topic.slug), language: "en",
-        content: [...new Set([title, ...(newCopy ? copy : []), ...titles].filter(Boolean))].join("\n"),
-        filters: { field: [field], category: [categories.get(row.category) ?? row.category] },
+        content: [...new Set([title, highlight?.takeaway, ...(newCopy ? copy : []), ...titles, ...identifiers].filter(Boolean))].join("\n"),
+        filters: { field: [field], category: [categories.get(highlight?.category ?? row.category) ?? row.category] },
         meta: { title, field: `${fieldLabel(field)} · Archive · ${entry.date}` },
       });
     }

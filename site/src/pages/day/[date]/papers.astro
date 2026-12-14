@@ -1,4 +1,5 @@
 ---
+import { highlightsByDate } from "../../../content/highlights";
 import Base from "../../../layouts/Base.astro";
 import FieldEvidence from "../../../components/FieldEvidence.astro";
 import { loadPeriods } from "../../../lib/period-data";
@@ -14,10 +15,13 @@ interface Props { day: Day }
 const { day } = Astro.props;
 const path = `/day/${day.date}/`;
 const rows = [
-  ...day.ranked.map(row => ({ ...row, tie: tiedScore(day, row) })),
+  ...day.ranked.map(row => ({
+    ...row, tie: tiedScore(day, row),
+    highlight: highlightsByDate[day.date]?.find(pick => pick.slug === row.slug),
+  })),
   ...Array.from(loadPeriods().supplemental.get(day.date)?.values() ?? [])
     .filter(topic => !day.ranked.some(row => row.slug === topic.slug))
-    .map(topic => ({ slug: topic.slug, headline: periodHeadline(topic), summary: "", rank: null, tie: undefined })),
+    .map(topic => ({ slug: topic.slug, headline: periodHeadline(topic), summary: "", rank: null, tie: undefined, highlight: undefined })),
 ];
 ---
 <Base title={`CompBio papers · ${day.date} — TrendBio`} canonicalPath={`${path}papers/`}
@@ -29,6 +33,7 @@ const rows = [
       <p class="context">CompBio · <time datetime={day.date}>{day.date}</time> · {row.rank ? `Rank ${row.rank}` : "Period ranking · Auto label"}{row.tie && ` · ${row.tie}`}</p>
       <h2>{row.headline}</h2>
       {row.summary && <p>{row.summary}</p>}
+      {row.highlight && <p><strong>{row.highlight.title}</strong> {row.highlight.takeaway}</p>}
       <FieldEvidence field="computational" {day} {row} expanded />
       <p class="links">
         {row.rank ? <a href={datedTopic("computational", day.date, row.slug)}>Rank in this edition</a> : <a href={path}>Daily rankings</a>}

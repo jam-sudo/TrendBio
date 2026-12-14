@@ -15,7 +15,9 @@ Return these fields:
 - headline: state what is happening scientifically in at most 90 characters.
   No item counts or ratios in the headline. Do not use the words "cluster", "category",
   "signal", "items", or "rises" in the headline. Focus on the science, not ranking activity.
-- summary: a one-sentence why-now of at most 160 characters, grounded in the items.
+- summary: in one sentence of at most 160 characters, explain why the result matters.
+  Name a concrete problem, comparison or limitation the evidence addresses.
+  Prefer one useful finding over a list of methods. Keep the claim within the studied setting.
 - synthesis: 80–160 words explaining the common scientific thread and what is new.
   If the items are heterogeneous, describe the dominant thread without implying that
   every item shares it. Do not complain about or discuss mismatches with the automatic keywords.

@@ -1,3 +1,4 @@
+import { isPaper } from "./citations";
 import { loadCorrection, loadItems, loadTopic } from "./data";
 import { selectToolNames, type ToolName } from "./tool-names";
 import type { Day, RankedTopic, Signals } from "./types";
@@ -47,12 +48,20 @@ export function dailyRows(day: Day | null, dated = false): LeaderboardTopic[] {
     const history = topic?.history ?? [];
     const entry = history.find(entry => entry.date === day.date);
     const ids = entry?.item_ids ?? [];
+    const items = day.domain === "computational" ? loadItems(day.domain, ids) : [];
+    const secondary = new Set(entry?.secondary_categories);
+    for (const item of items) {
+      if (!isPaper(item)) continue;
+      if (item.primary_category) secondary.add(item.primary_category);
+      for (const category of item.secondary_categories ?? []) secondary.add(category);
+    }
+    secondary.delete(row.category);
     const synthesis = row.synthesis ?? (topic?.synthesized_on === day.date ? topic.synthesis : "");
     return { ...row, tie: tiedScore(day, row), evidenceDate: dated ? day.date : undefined,
       correction: day.domain !== "computational" && !!loadCorrection(day.domain, day.date, row.slug, [row.headline, row.summary, synthesis ?? ""], ids),
       fallbackSummary: day.run.notes.includes(`synthesis-fallback:${row.slug}`),
-      toolNames: selectToolNames(day.domain === "computational" && row.rank <= 20 ? loadItems(day.domain, ids) : [], row.rank),
-      secondary_categories: entry?.secondary_categories ?? [],
+      toolNames: selectToolNames(row.rank <= 20 ? items : [], row.rank),
+      secondary_categories: [...secondary],
       stats: signalStats(row.signals, growthContext(row.signals, day.date, history, day.run.window_days)),
     };
   });

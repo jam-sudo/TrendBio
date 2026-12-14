@@ -6,7 +6,9 @@ import PeriodLinks from "./PeriodLinks.astro";
 import IndustryList from "./IndustryList.astro";
 import SharedList from "./SharedList.astro";
 import CodeList from "./CodeList.astro";
+import Interests from "./Interests.astro";
 import CategoryChips from "./CategoryChips.astro";
+import Highlights from "./Highlights.astro";
 import TopicCard from "./TopicCard.astro";
 import { loadTaxonomy } from "../lib/data";
 import type { Day } from "../lib/types";
@@ -23,12 +25,17 @@ interface Props {
   heading?: string;
   issueUrl?: string;
   archiveDate?: string;
+  showMedals?: boolean;
 }
 
 const { day, topics: ranked, period, field = "computational", issueDate = day?.date, heading, issueUrl } = Astro.props;
 const { featured_n, display_open_n } = scoring;
 const regular = isDaily(field), prefix = fieldPath(field);
 const comparison = day && regular && !period ? editionChanges(day) : null;
+const leaders = Astro.props.showMedals ? ranked.filter(topic => topic.rank <= 3) : [];
+const featured = ranked.slice(leaders.length, featured_n);
+const remaining = leaders.length && ranked.length > leaders.length
+  ? `Ranks ${ranked[leaders.length].rank}–${ranked.at(-1)!.rank}` : undefined;
 const compact = ranked.slice(featured_n, display_open_n);
 const more = ranked.slice(display_open_n);
 const taxonomy = [...loadTaxonomy(field)];
@@ -44,22 +51,27 @@ const counts = Object.fromEntries(taxonomy.map(({ slug }) => [
   slug, topicCategories.filter((slugs) => slugs.includes(slug)).length,
 ]));
 const categories = regular ? taxonomy : taxonomy.filter(category => counts[category.slug]);
+const interests = regular && !!day && !period && !Astro.props.archiveDate;
 const archive = regular ? `${prefix}/archive/` : `${prefix}/#editions`;
 ---
 
+{leaders.length > 0 && <Highlights topics={leaders} date={issueDate} comparison={comparison} />}
+
 <div class="section-heading ranking-heading" id="rankings">
   <PeriodLinks {field} current={period ?? "day"} {issueDate} {issueUrl} archiveDate={Astro.props.archiveDate} />
-  <h2>{heading ?? (regular ? (ranked.length ? `Top ${ranked.length}` : "Rankings") : "Pilot rankings")}</h2>
-  <a href={period ? `${prefix}/${period}/` : archive}>View all ›</a>
+  <h2 data-remaining={remaining}>{remaining ?? heading ?? (regular ? (ranked.length ? `Top ${ranked.length}` : "Rankings") : "Pilot rankings")}</h2>
+  <a href={period ? `${prefix}/${period}/` : archive}>{regular && !period ? "Archive" : "View all"} ›</a>
 </div>
-{ranked.some(topic => topic.tie) && <p class="rank-order">Equal scores are ordered alphabetically by topic ID.</p>}
 {day?.run.status === "degraded" && <p class="notice"><span class="badge">PARTIAL</span> Some sources or summaries were unavailable for this run.</p>}
 {day?.run.backfilled && <p class="notice"><span class="badge">BACKFILLED</span> {field === "computational" ? "Code and industry signals are partial for backfilled days." : "This edition was assembled after the publication date."}</p>}
 {ranked.length === 0 && <p class="notice"><span class="badge">{period ? "QUIET PERIOD" : "QUIET DAY"}</span> {period ? "No topic history in this period." : "Quiet day: no topic cleared the bar."}</p>}
-{comparison && <EditionComparison {...comparison} field={day!.domain} />}
-{ranked.length > 0 && <CategoryChips {field} categories={categories} counts={counts} />}
+<div class="ranking-tools">
+  {comparison && <EditionComparison {...comparison} field={day!.domain} />}
+  {interests && ranked.length > 0 && <Interests {field} {categories} />}
+</div>
+{ranked.length > 0 && <CategoryChips {interests} {field} categories={categories} counts={counts} />}
 <div class="topic-list">
-  {ranked.slice(0, featured_n).map((topic, index) => <TopicCard {field} movement={comparison?.rows.get(topic.slug)} ranked={topic} date={issueDate} featured={index === 0} />)}
+  {featured.map(topic => <TopicCard {field} movement={comparison?.rows.get(topic.slug)} ranked={topic} date={issueDate} featured={topic === ranked[0]} />)}
 </div>
 {compact.length > 0 && <div class="compact-list open-list">
   {compact.map((topic) => <TopicCard {field} movement={comparison?.rows.get(topic.slug)} ranked={topic} date={issueDate} compact period={!!period} />)}
@@ -75,7 +87,9 @@ const archive = regular ? `${prefix}/archive/` : `${prefix}/#editions`;
 {day && field === "computational" && <><IndustryList day={day.date} /><CodeList day={day.date} /><SharedList day={day.date} /></>}
 
 <style>
-  .rank-order { font-size: var(--t3); color: var(--muted); }
+  .ranking-tools { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; justify-content: space-between; }
+  .ranking-tools :global(details[open]), .ranking-tools :global(p[role="status"]:not(:empty)) { flex-basis: 100%; }
+  .ranking-tools :global(p:empty) { display: none; }
   .ranking-heading { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 0.5rem; }
   .ranking-heading :global(.period-links) { margin-bottom: 0; }
   .ranking-heading > a { justify-self: end; }

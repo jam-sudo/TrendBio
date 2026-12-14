@@ -1,0 +1,29 @@
+.topic-page .desktop-only { display: none; }
+@media (min-width: 960px) {
+  .page-shell:has(.topic-page):not(:has(.sponsor-column)) { grid-template-columns: 1fr minmax(0, 1120px) 1fr; }
+  .page-shell:has(.topic-page) > header { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .page-shell:has(.topic-page) .header-top { display: flex; align-items: center; flex: auto; justify-content: space-between; gap: .75rem; }
+  .page-shell:has(.topic-page) header nav { margin: 0; font-size: .9rem; }
+  .page-shell:has(.topic-page) .nav-links a + a::before { content: none; }
+  .page-shell:has(.topic-page) .header-search { flex: 1 0 8rem; margin: 0 auto; max-width: 15rem; }
+  .page-shell:has(.topic-page) .header-search input { padding: .5rem; font-size: .875rem; }
+  .page-shell:has(.topic-page) .nav-links { gap: .625rem; }
+  .page-shell:has(.topic-page) #header-search-panel { left: auto; width: max(100%, 22rem); text-align: left; }
+  main:has(.topic-page) { padding-top: 2.25rem; }
+  article.topic-page {
+    --reading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --topic-link: light-dark(#2a489e, #a9c1ff);
+    --topic-tint: light-dark(#edf1fc, #192135);
+    max-width: 1120px; display: grid; grid-template-columns: minmax(0, 720px) 29%; grid-template-rows: auto 1fr; column-gap: 5%; justify-content: space-between;
+  }
+  .topic-page .desktop-only { display: block; }
+  .topic-page a { color: var(--topic-link); }
+  .topic-text { min-width: 0; font: 1.0625rem/1.6 var(--reading-font); }
+  .topic-text h2 { font: 700 1.625rem/1.2 Inconsolata, monospace; margin-block: 0 1rem; }
+  .topic-text h3 { font-size: 1.15rem; }
+  .topic-text li[id] { scroll-margin-top: 1rem; }
+  .topic-text li:target { background: var(--topic-tint); outline: .5rem solid var(--topic-tint); }
+  .topic-text .findings p { margin-bottom: 1rem; }
+  .topic-text .findings p + p { border-top: 1px solid var(--border); padding-top: 1rem; }
+  .topic-text .findings { margin-bottom: 2rem; }
+}

@@ -104,7 +104,7 @@ const feedLabel = edition ? `${fieldLabel(edition)} feed` : "TrendBio RSS";
       {landing && <Hero field={collection ?? edition ?? "computational"} updated={lastRun} />}
       {canonicalPath !== "/search/" && <form class="header-search" role="search" action="/search/" method="get">
         <label class="sr-only" for="header-search-query">Search topics</label>
-        <input id="header-search-query" type="search" name="q" placeholder="Search topics, papers, tools" />
+        <input id="header-search-query" type="search" name="q" placeholder={canonicalPath.includes("/topic/") ? "Search topics" : "Search topics, papers, tools"} />
         {searchField && <input type="hidden" name="field" value={searchField} />}
         <div id="header-search-panel" hidden>
           <div id="header-search-options" role="listbox" aria-label="Search results"></div>

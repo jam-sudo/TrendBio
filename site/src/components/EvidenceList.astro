@@ -1,25 +1,22 @@
 ---
-import type { Item, ItemType, TopicDay } from "../lib/types";
-
-interface Props { items: Item[]; oneLiners: Record<string, string>; previousRanked?: TopicDay }
-const { items, oneLiners, previousRanked } = Astro.props;
-const linkedPreprints = new Set(items.filter((item) => item.type === "published").map((item) => item.preprint_id));
-const visible = items.filter((item) => item.type !== "preprint" || !linkedPreprints.has(item.id));
-const previousIds = new Set([...(previousRanked?.item_ids ?? []), ...(previousRanked?.attached_item_ids ?? [])]);
-const added = new Set(visible.filter((item) => previousRanked &&
-  (item.type === "preprint" || item.type === "published") &&
-  !previousIds.has(item.id) && !(item.preprint_id && previousIds.has(item.preprint_id))));
+import { visibleEvidence } from "../lib/citations";
+import type { Item, ItemType } from "../lib/types";
+import type { TopicMovement } from "../lib/rank-changes";
+interface Props { items: Item[]; oneLiners: Record<string, string>; movement?: TopicMovement }
+const { items, oneLiners, movement } = Astro.props;
+const visible = visibleEvidence(items);
+const added = visible.filter(item => movement?.addedPaperIds.has(item.id));
 const types: [ItemType, string][] = [
   ["published", "Published papers"], ["preprint", "Preprints"], ["code", "Code & tools"], ["industry", "Industry"],
 ];
 const sections: { id: string; heading: string; evidence: Item[] }[] = types.map(([id, heading]) => ({
-  id, heading, evidence: visible.filter((item) => item.type === id && !added.has(item)),
+  id, heading, evidence: visible.filter((item) => item.type === id && !movement?.addedPaperIds.has(item.id)),
 }));
-if (previousRanked && added.size) {
-  const since = new Date(previousRanked.date).toLocaleDateString("en-US", {
+if (movement && added.length) {
+  const since = new Date(movement.since).toLocaleDateString("en-US", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
-  sections.unshift({ id: "added", heading: `Papers added since ${since}`, evidence: [...added] });
+  sections.unshift({ id: "added", heading: `Papers added since ${since}`, evidence: added });
 }
 const badge = (item: Item) => {
   if (item.type === "published") return item.metadata.journal;
@@ -35,11 +32,13 @@ const badge = (item: Item) => {
     <ul>
       {evidence.map((item) => {
         const preprint = item.type === "published" && items.find((entry) => entry.type === "preprint" && entry.id === item.preprint_id);
-        return <li>
+        return <li id={`source-${item.id}`} tabindex="-1">
+          {id === "added" && <small data-pagefind-ignore>{movement?.newPaperIds.has(item.id) ? "New to these rankings" : "Previously covered"}</small>}
           <h3><a href={item.url}>{item.title}</a>{preprint && <> <small><a href={preprint.url}>preprint</a></small></>}</h3>
           <div class="metadata">
             {badge(item) && <span class="badge" translate="no">{badge(item)}</span>}
             <time datetime={item.published_at}>{item.published_at}</time>
+            {item.doi && <span>{` DOI ${item.doi} `}</span>}
             {item.authors.length > 0 && <span translate="no">{item.authors[0]}{item.authors.length > 1 && " et al."}</span>}
             {item.type === "code" && item.metadata.star_gain_7d != null && <span>+{item.metadata.star_gain_7d} ★ this week</span>}
             {item.type === "code" && item.metadata.license && <span translate="no">{item.metadata.license}</span>}
@@ -56,7 +55,7 @@ const badge = (item: Item) => {
   ul { padding: 0; list-style: none; }
   li { padding-block: 1rem; border-top: 1px solid var(--border); }
   h3 { margin: 0 0 0.5rem; }
-  small { font-weight: 400; margin-left: 0.5rem; }
-  .metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.5rem; color: var(--muted); font-size: var(--t3); }
+  h3 small { font-weight: 400; margin-left: 0.5rem; }
+  .metadata { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.5rem; color: var(--muted); font-size: var(--t3); }
   p { margin: 0; }
 </style>

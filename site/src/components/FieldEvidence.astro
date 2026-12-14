@@ -1,4 +1,5 @@
 ---
+import TopicFindings from "./TopicFindings.astro";
 import { readingParagraphs } from "../lib/reading-paragraphs";
 import PublicationEvidence from "./PublicationEvidence.astro";
 import { loadCorrection, loadTopic } from "../lib/data";
@@ -14,9 +15,12 @@ const topic = loadTopic(field, row.slug);
 const entry = topic?.history.find(entry => entry.date === day.date);
 const papers = datedPapers(field, entry);
 const comparison = field === "computational" || publicEditions.includes(field) ? editionChanges(day) : null;
-const added = comparison?.rows.get(row.slug)?.addedPaperIds;
+const movement = comparison?.rows.get(row.slug);
+const added = movement?.addedPaperIds;
+const fresh = movement?.newPaperIds;
 const groups = added?.size ? [
-  { label: `Added since ${comparison!.previousDate}`, papers: papers.filter(paper => added.has(paper.id)) },
+  { label: "New to these rankings", papers: papers.filter(paper => fresh?.has(paper.id)) },
+  { label: "Previously covered", papers: papers.filter(paper => added.has(paper.id) && !fresh?.has(paper.id)) },
   { label: "Other supporting papers", papers: papers.filter(paper => !added.has(paper.id)) },
 ] : [{ label: "", papers }];
 const singleSource = day.run.notes.includes(`synthesis-fallback:${row.slug}`);
@@ -26,14 +30,16 @@ const correction = loadCorrection(field, day.date, row.slug, [row.headline, row.
 ---
 {singleSource && <p><small>This headline and summary describe one supporting work.</small></p>}
 {correction && <aside class="correction" role="note"><strong>Editorial correction</strong><div set:html={correction} /></aside>}
+{citationsHref && synthesis && papers.length > 0 && <TopicFindings {synthesis} />}
 {citationsHref && papers.length > 0 && <p data-pagefind-ignore><a href={citationsHref} download>Export citations (BibTeX)</a></p>}
 {papers.length > 0 && <details open={expanded}>
   <summary>{papers.length} supporting {(papers.length === 1 ? "paper" : "papers")}</summary>
-  {synthesis && readingParagraphs(synthesis).map(paragraph => <p>{paragraph}</p>)}
+  {!!added?.size && <p>Added to this topic since {movement?.since}</p>}
   {groups.filter(group => group.papers.length).map(group => <>
   {group.label && <p class="group-label"><strong>{group.label}</strong></p>}
-  <ul aria-label={group.label || undefined}>{group.papers.map(paper => <li>{typeof paper.metadata.conference === "string" ? <PublicationEvidence paper={paper} /> : <a href={paper.url}>{paper.title}</a>}{["crossref", "drops", "oai", "europepmc", "worldbank"].includes(paper.source) && typeof paper.metadata.license === "string" && <>
+  <ul aria-label={group.label || undefined}>{group.papers.map(paper => <li id={citationsHref ? `source-${paper.id}` : undefined} tabindex={citationsHref ? "-1" : undefined}>{typeof paper.metadata.conference === "string" ? <PublicationEvidence paper={paper} /> : <a href={paper.url}>{paper.title}</a>}{["crossref", "drops", "oai", "europepmc", "worldbank"].includes(paper.source) && typeof paper.metadata.license === "string" && <>
     {typeof paper.metadata.conference !== "string" && <> · <span translate="no">{paper.authors.join(", ")}</span></>} · <a href={paper.metadata.license}>{paper.metadata.license.includes("/publicdomain/zero/") ? "CC0" : "CC BY"}</a></>}
+    {citationsHref && paper.doi && <small>{` · DOI ${paper.doi} `}</small>}
     {paper.source === "worldbank" && <> · <span>Working paper</span></>}
     {day.run.arxiv_mailings && paper.source === "arxiv" && typeof paper.metadata.arxiv_submitted === "string" && <>
       · Listed <time datetime={paper.published_at}>{paper.published_at}</time> · Submitted <time datetime={paper.metadata.arxiv_submitted}>{paper.metadata.arxiv_submitted}</time></>}
@@ -47,6 +53,7 @@ const correction = loadCorrection(field, day.date, row.slug, [row.headline, row.
     {Array.isArray(paper.metadata.preprint_dois) && paper.metadata.preprint_dois.filter(doi => typeof doi === "string" && /^10\.\d{4,9}\/\S+$/i.test(doi)).map(doi => <> · <a href={`https://doi.org/${doi}`}>Preprint version</a></>)}
     {Array.isArray(paper.metadata.dataset_dois) && paper.metadata.dataset_dois.length > 0 && <ul>{paper.metadata.dataset_dois.map(doi => <li><a href={`https://doi.org/${doi}`}>Dataset {doi}</a></li>)}</ul>}
   </li>)}</ul></>)}
+  {!citationsHref && synthesis && readingParagraphs(synthesis).map(paragraph => <p>{paragraph}</p>)}
 </details>}
 {expanded && papers.length === 0 && <p>No supporting paper records are available for this edition.</p>}
 <style>

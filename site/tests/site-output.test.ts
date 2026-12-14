@@ -214,7 +214,7 @@ it("links the Physics edition, its dated ranking and its own supporting papers",
     const title = main.locator(".topic-card.featured h2 a");
     expect(await title.textContent()).toBe("Optical cavities reveal sources of readout noise");
     expect(await title.getAttribute("href")).toBe(landing ? "/physics/topic/cavity-readout-fixture/" : "/physics/day/2026-11-01/papers/#cavity-readout-fixture");
-    expect(await main.getByRole("link", { name: "View all ›" }).getAttribute("href")).toBe("/physics/archive/");
+    expect(await main.getByRole("link", { name: "Archive ›" }).getAttribute("href")).toBe("/physics/archive/");
     expect(await main.getByRole("link", { name: "Read editorial correction" }).getAttribute("href")).toBe("/physics/day/2026-11-01/papers/#cavity-readout-fixture");
     const target = (await title.getAttribute("href"))!.split("#")[0];
     await page.setContent(read(target.slice(1) + "index.html"));

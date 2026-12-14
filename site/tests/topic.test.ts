@@ -54,7 +54,7 @@ describe("built topic pages", () => {
 
   it("groups evidence and links the published paper's preprint exactly once", () => {
     const html = readPage(`topic/${slug}`);
-    expect(headings(html)).toEqual(["Editor's note", "Published papers", "Preprints", "Code &amp; tools", "Industry", "Related topics", "Topic history"]);
+    expect(headings(html)).toEqual(["Research activity", "Source papers", "What the studies found", "Editor's note", "Published papers", "Preprints", "Code &amp; tools", "Industry", "Related topics", "Topic history"]);
     const published = items.find((item) => item.type === "published")!;
     const preprint = items.find((item) => item.id === published.preprint_id)!;
     expect(html.split(`href="${preprint.url}"`)).toHaveLength(2);
@@ -167,12 +167,12 @@ describe("built topic pages", () => {
         env: { ...process.env, TRENDBIO_DATA_ROOT: data },
       });
       const reentry = readFileSync(join(output, `topic/${returning.slug}/index.html`), "utf8");
-      expect(headings(reentry).slice(0, 2)).toEqual(["Papers added since Oct 30, 2026", "Published papers"]);
+      expect(headings(reentry).slice(0, 5)).toEqual(["Research activity", "Source papers", "What the studies found", "Papers added since Oct 30, 2026", "Published papers"]);
       expect(section(reentry, "added")).toContain(addedPaper.url);
       expect(section(reentry, "added")).not.toContain(published.url);
       expect(reentry.split(`href="${addedPaper.url}"`)).toHaveLength(2);
       const html = readFileSync(join(output, `topic/${slug}/index.html`), "utf8");
-      expect(headings(html)).toEqual(["Editor's note", "Published papers", "Preprints", "Code &amp; tools", "Industry", "Papers in later updates", "Topic history"]);
+      expect(headings(html)).toEqual(["Research activity", "Source papers", "Editor's note", "Published papers", "Preprints", "Code &amp; tools", "Industry", "Papers in later updates", "Topic history"]);
       expect(html).toContain("#2 ·");
       expect(html).toContain('href="/day/2026-11-01/"');
       expect(section(html, "published")).toContain(published.url);
@@ -197,7 +197,7 @@ describe("built topic pages", () => {
       expect(week).not.toContain("Auto Label Example");
       expect(short).not.toContain('class="sparkline"');
       expect(short).not.toContain("Editor's note");
-      expect(headings(short)).toEqual(["Topic history"]);
+      expect(headings(short)).toEqual(["Research activity", "Topic history"]);
       expect(short).not.toContain("Export citations (BibTeX)");
       expect(existsSync(join(output, `topic/${other.slug}/citations.bib`))).toBe(false);
       expect(section(short, "topic-history")).toContain("/day/2026-10-31/");

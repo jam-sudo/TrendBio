@@ -1,13 +1,48 @@
 import { allTopics, loadDays, loadItems } from "./data";
+import { isPaper } from "./citations";
+import { paperIdentity } from "./shared-papers";
 import type { Day, Topic } from "./types";
 
 export interface RankChange { label: string; description: string }
-export interface TopicMovement { rank?: RankChange; entered: boolean; addedPaperIds: Set<string> }
+export interface TopicMovement {
+  rank?: RankChange;
+  entered: boolean;
+  addedPaperIds: Set<string>;
+  newPaperIds: Set<string>;
+  since: string;
+}
 
-function compareEditions(day: Day, days: Day[], topics: Topic[]) {
+function paperHistory(days: Day[], topics: Topic[]) {
+  const ranked = new Map(days.map(day => [day.date, new Set(day.ranked.map(row => row.slug))]));
+  const first = new Map<string, string>();
+  for (const topic of topics) {
+    for (const entry of topic.history) {
+      if (!ranked.get(entry.date)?.has(topic.slug)) continue;
+      for (const id of entry.item_ids) {
+        if (!first.has(id) || first.get(id)! > entry.date) first.set(id, entry.date);
+      }
+    }
+  }
+  const papers = loadItems(days[0].domain, [...first.keys()]).filter(isPaper);
+  const identity = paperIdentity(papers);
+  const firstRanked = new Map<string, string>();
+  for (const paper of papers) {
+    const work = identity(paper.id);
+    const date = first.get(paper.id)!;
+    if (!firstRanked.has(work) || firstRanked.get(work)! > date) firstRanked.set(work, date);
+  }
+  return { identity, firstRanked };
+}
+
+const coverage = new WeakMap<Day[], ReturnType<typeof paperHistory>>();
+
+function compareEditions(day: Day, days: Day[], topics: Topic[], cache: boolean) {
   const older = days.filter(entry => entry.date < day.date).sort((a, b) => b.date.localeCompare(a.date));
   const previous = older[0];
   if (!previous) return null;
+  const papers = (cache && coverage.get(days)) || paperHistory(days, topics);
+  if (cache) coverage.set(days, papers);
+  const { identity, firstRanked } = papers;
   const top40 = (rank: number | null) => rank !== null && rank >= 1 && rank <= 40;
   const previousRanks = new Map(previous.ranked.filter(row => top40(row.rank)).map(row => [row.slug, row.rank]));
   const seen = new Set(older.flatMap(entry => entry.ranked.filter(row => top40(row.rank)).map(row => row.slug)));
@@ -29,20 +64,29 @@ function compareEditions(day: Day, days: Day[], topics: Topic[]) {
     }
     const joined = row.rank <= 10 && (prior === undefined || prior > 10);
     if (joined) entered++;
-    const before = history.find(entry => entry.date === previous.date);
+    const before = history.filter(entry => entry.date < day.date && top40(entry.rank))
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
     const after = history.find(entry => entry.date === day.date);
-    const previousIds = new Set(before?.item_ids);
-    const additions = before && after ? [...new Set(after.item_ids)].filter(id => !previousIds.has(id)) : [];
-    const addedPaperIds = new Set(loadItems(day.domain, additions)
-      .filter(item => item.type === "published" || item.type === "preprint").map(item => item.id));
-    rows.set(row.slug, { rank, entered: joined, addedPaperIds });
+    const known = new Set(before?.item_ids.map(identity));
+    const addedPaperIds = new Set<string>();
+    const newPaperIds = new Set<string>();
+    const current = loadItems(day.domain, after?.item_ids ?? []).filter(isPaper);
+    const linked = new Set(current.map(item => item.preprint_id));
+    for (const item of current) {
+      const work = identity(item.id);
+      if (known.has(work) || linked.has(item.id)) continue;
+      known.add(work);
+      addedPaperIds.add(item.id);
+      if (firstRanked.get(work) === day.date) newPaperIds.add(item.id);
+    }
+    rows.set(row.slug, { rank, entered: joined, addedPaperIds, newPaperIds, since: before?.date ?? previous.date });
   }
   return { previousDate: previous.date, entered, rows };
 }
 
 const comparisons = new WeakMap<Day, ReturnType<typeof compareEditions>>();
 export function editionChanges(day: Day, days?: Day[], topics?: Topic[]) {
-  if (days || topics) return compareEditions(day, days ?? loadDays(day.domain), topics ?? allTopics(day.domain));
-  if (!comparisons.has(day)) comparisons.set(day, compareEditions(day, loadDays(day.domain), allTopics(day.domain)));
+  if (days || topics) return compareEditions(day, days ?? loadDays(day.domain), topics ?? allTopics(day.domain), false);
+  if (!comparisons.has(day)) comparisons.set(day, compareEditions(day, loadDays(day.domain), allTopics(day.domain), true));
   return comparisons.get(day) ?? null;
 }

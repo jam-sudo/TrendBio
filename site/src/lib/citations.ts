@@ -27,6 +27,11 @@ const evidenceIds = (entry?: TopicDay) => [...new Set([...(entry?.item_ids ?? []
 export const isPaper = (item: Item) => item.type === "published" || item.type === "preprint";
 export const hasPapers = (items: Item[]) => items.some(isPaper);
 
+export function visibleEvidence(items: Item[]) {
+  const linked = new Set(items.filter(item => item.type === "published").map(item => item.preprint_id));
+  return items.filter(item => item.type !== "preprint" || !linked.has(item.id));
+}
+
 export function topicEvidence(topic: Topic, snapshot = topicSnapshot(topic)): Item[] {
   return loadItems(snapshot.field, evidenceIds(snapshot.entry));
 }

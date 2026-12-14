@@ -1,0 +1,47 @@
+---
+import type { LeaderboardTopic } from "../lib/leaderboard";
+import type { editionChanges } from "../lib/rank-changes";
+import TopicCard from "./TopicCard.astro";
+
+interface Props {
+  topics: LeaderboardTopic[];
+  date?: string;
+  comparison: ReturnType<typeof editionChanges>;
+}
+const { topics, date, comparison } = Astro.props;
+---
+<section class="highlights" aria-labelledby="highlights-title">
+  <div class="heading">
+    <h2 id="highlights-title">Today’s Top {topics.length}</h2>
+    <a href="#rankings">Rankings ↓</a>
+  </div>
+  <div class="leaders">
+    {topics.map(topic => <TopicCard ranked={topic} {date} movement={comparison?.rows.get(topic.slug)}
+      medalist featured={topic.rank === 1} />)}
+  </div>
+</section>
+<script>
+  const leaders = document.querySelector<HTMLElement>(".highlights")!;
+  const chips = document.querySelector<HTMLElement>("[data-category-chips]")!;
+  const rankings = document.getElementById("rankings")!;
+  const heading = rankings.querySelector<HTMLElement>("[data-remaining]");
+  chips.addEventListener("click", () => {
+    const filtered = chips.querySelector('[data-cat="all"]')?.getAttribute("aria-pressed") === "false";
+    if (filtered === (chips.nextElementSibling === leaders)) return;
+    if (heading) heading.textContent = filtered ? "Filtered rankings" : heading.dataset.remaining!;
+    if (filtered) chips.after(leaders);
+    else rankings.before(leaders);
+  });
+</script>
+<style>
+  .highlights { margin: 0 0 1rem; }
+  .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+  h2 { margin: 0; }
+  .heading a { color: var(--muted); font-size: var(--t3); }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: .5rem; }
+  .highlights:not(:has(article:not([hidden]))), :global([data-category-chips]) + .highlights .heading { display: none; }
+  :global([data-category-chips]) + .highlights { margin: 0 0 .5rem; }
+  @media (max-width: 800px) {
+    .leaders { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

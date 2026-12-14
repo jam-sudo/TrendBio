@@ -6,20 +6,30 @@ import type { Stat } from "../lib/leaderboard";
 interface Props {
   field: CardField; category: string; categoryLabel: string; categories?: string[];
   rank?: number; id?: string; title: string; url?: string; summary?: string;
-  fallbackLabel?: string; stats: Stat[]; featured?: boolean;
+  fallbackLabel?: string; stats: Stat[]; featured?: boolean; medalist?: boolean;
 }
-const { field, category, categoryLabel, categories, rank, id, title, url, summary, fallbackLabel, stats, featured } = Astro.props;
+const { field, category, categoryLabel, categories, rank, id, title, url, summary, fallbackLabel, stats, featured, medalist } = Astro.props;
 ---
-<article {id} data-rank={rank} class:list={["topic-card", { featured, unranked: !rank }]} data-topic-cats={categories?.join(" ")}
+<article {id} data-rank={rank} class:list={["topic-card", { featured, medalist, unranked: !rank }]} data-topic-cats={categories?.join(" ")}
   tabindex={id && !rank ? "-1" : undefined} style={`--category-hue: ${categoryStyle(category, field).hue}`}>
-  {rank && <span class="rank"><span aria-hidden="true">{rankMedal(rank)}</span><span class="sr-only">Rank {rank}</span></span>}
-  <CategoryIcon {field} slug={category} size={36} />
+  {medalist && rank ? <div class="medal-heading">
+    <span class="rank"><span aria-hidden="true">{rankMedal(rank)}</span><span class="sr-only">Rank </span>#{rank}</span>
+    <CategoryIcon {field} slug={category} size={16} />
+    <span>{categoryLabel}</span>
+  </div> : <>
+    {rank && <span class="rank"><span aria-hidden="true">{rankMedal(rank)}</span><span class="sr-only">Rank {rank}</span></span>}
+    <CategoryIcon {field} slug={category} size={36} />
+  </>}
   <div class="topic-copy">
-    <div class="row-meta"><p class="rank-category">{categoryLabel}</p><slot name="movement" /></div>
+    {!medalist && <div class="row-meta"><p class="rank-category">{categoryLabel}</p><slot name="movement" /></div>}
     <h2>{url ? <a class="topic-link" href={url}>{title}{fallbackLabel && <span class="auto-label">{fallbackLabel}</span>}</a> : title}</h2>
-    <slot name="tools" />
+    {!medalist && <slot name="tools" />}
     {summary && <p class="summary">{summary}</p>}
-    <slot />
+    {medalist ? <div class="topic-info">
+      <slot name="tools" />
+      <div class="row-meta"><slot name="movement" /></div>
+      <slot />
+    </div> : <slot />}
   </div>
   <SignalLine {stats} />
 </article>
@@ -41,12 +51,41 @@ const { field, category, categoryLabel, categories, rank, id, title, url, summar
     .unranked :global(.signal-line) { grid-column: 2; }
   }
   @media (max-width: 480px) {
-    .topic-card { align-items: start; }
+    .topic-card { align-items: start; gap: .5rem; padding: .875rem; }
+    .topic-card:not(.unranked) > .rank, .topic-card:not(.unranked) :global(.category-tile) { position: absolute; top: .875rem; left: .75rem; }
+    .topic-card:not(.unranked) :global(.category-tile) { left: 2.25rem; width: 24px; height: 24px; }
+    .topic-card:not(.unranked) .row-meta { padding-left: 3.5rem; min-height: 24px; }
     .topic-copy { grid-column: 1 / -1; }
     .row-meta { margin-bottom: .35rem; }
     .topic-card :global(.signal-line) { grid-column: 1 / -1; padding-top: 0.5rem; border-top: 1px solid var(--border); }
     .rank { align-self: center; }
-    .topic-card :global(.category-tile) { grid-column: 2; }
     .unranked :global(.category-tile) { grid-column: 1; }
+  }
+  .topic-card.medalist { display: flex; flex-direction: column; align-items: stretch; gap: .625rem; padding: 1rem; }
+  .medal-heading { display: flex; align-items: center; gap: .375rem; font-size: var(--t3); color: var(--muted); line-height: 1.25; }
+  .medal-heading .rank { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; gap: .25rem; margin-right: .25rem; font-size: 1.125rem; font-weight: 700; color: var(--fg); }
+  .medal-heading .rank span[aria-hidden] { font-size: 1.625rem; line-height: 1; }
+  .medalist h2 { margin: 0; font-size: 1.125rem; line-height: 1.2; text-wrap: pretty; }
+  .medalist .summary { font-size: .9375rem; line-height: 1.4; }
+  .medalist .topic-copy { display: grid; gap: .375rem; }
+  .topic-info { display: grid; align-content: start; gap: .125rem; }
+  .topic-info :global(.cross-coverage) { margin: 0; }
+  .topic-card.medalist .row-meta { margin: 0; padding: 0; min-height: 0; gap: 0 .5rem; }
+  .medalist .row-meta:empty { display: none; }
+  .medalist :global(.signal-line) { margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--border); }
+  .medalist :global(.stat-row) { gap: .5rem; }
+  .medalist :global(.rise) { margin-left: auto; align-items: end; }
+  .medalist :global(.rise:has(.stat-context) .stat-label) { display: none; }
+  .medalist :global(.stat-context) { order: -1; }
+  @media (width > 800px) {
+    @supports (grid-template-rows: subgrid) {
+      .topic-card.medalist { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 5; row-gap: .375rem; }
+      .medalist .topic-copy { display: contents; }
+      .topic-info { grid-row: 4; }
+      .medalist :global(.signal-line) { grid-row: 5; margin-top: .25rem; }
+    }
+  }
+  @media (max-width: 740px) {
+    .topic-card.medalist { padding: .75rem; gap: .375rem; }
   }
 </style>

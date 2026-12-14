@@ -117,24 +117,52 @@ describe("built site accessibility and responsive layout", () => {
   });
 
   it.each([
-    { width: 1280, height: 800, maxY: 460 },
-    { width: 390, height: 844, maxY: 620 },
-    { width: 320, height: 640, maxY: 620 },
-  ])("keeps the home rankings visible and helix proportional at $width", async ({ width, height, maxY }) => {
+    { width: 1280, height: 800, maxY: 350 },
+    { width: 390, height: 844, maxY: 390 },
+    { width: 320, height: 640, maxY: 390 },
+  ])("keeps the first research headline visible and helix proportional at $width", async ({ width, height, maxY }) => {
     await page.setViewportSize({ width, height });
     await page.goto(`http://127.0.0.1:${server!.port}/`);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.locator("h1").count()).toBe(1);
-    expect((await page.locator("[data-topic-cats]").first().boundingBox())!.y).toBeLessThanOrEqual(maxY);
+    const picks = page.locator(".highlights .leaders");
+    expect(await picks.locator("article").evaluateAll(cards => cards.map(card => card.dataset.rank))).toEqual(["1", "2", "3"]);
+    expect(await picks.locator(".rank [aria-hidden]").allTextContents()).toEqual(["🥇", "🥈", "🥉"]);
+    expect(await page.locator("#rankings h2").innerText()).toBe("Ranks 4–40");
+    expect(await page.locator(".topic-list article").first().getAttribute("data-rank")).toBe("4");
+    const ranks = await page.locator("article[data-rank]").evaluateAll(cards => cards.map(card => Number(card.dataset.rank)));
+    expect(ranks).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+    expect(await picks.locator('a.topic-link[href^="/topic/"]').count()).toBe(3);
+    expect(await picks.evaluate(list => list.scrollWidth <= list.clientWidth)).toBe(true);
+    expect((await page.locator(".highlights .topic-link").first().boundingBox())!.y).toBeLessThanOrEqual(maxY);
+    expect(await page.locator('.highlights a[href="#rankings"]').count()).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const helix = (await page.locator(".helix").boundingBox())!;
     expect(helix.width / helix.height).toBeCloseTo(320 / 120, 5);
     expect(helix.x + helix.width / 2).toBeCloseTo(width / 2, 1);
-    expect(helix.height).toBe(width > 640 ? 72 : 60);
+    expect(helix.height).toBe(width > 640 ? 72 : 36);
     const title = await page.locator("h1").evaluate(el => ({ height: el.clientHeight, line: parseFloat(getComputedStyle(el).lineHeight) }));
     if (width >= 390) expect(title.height / title.line).toBeCloseTo(width > 640 ? 1 : 2, 1);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     expect(await page.locator(".helix-flow").evaluate(el => getComputedStyle(el).animationName)).toBe("helix-turn");
+  });
+
+  it.each([801, 1280, 1440])("aligns the Top 3 when headlines and statistics wrap at %i", async width => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(`http://127.0.0.1:${server!.port}/`);
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator(".leaders article");
+    await cards.nth(1).evaluate(card => {
+      card.querySelector("h2")!.textContent = "Long research headline ".repeat(5);
+      const row = card.querySelector(".stat-row")!;
+      row.append(...Array.from(row.children, stat => stat.cloneNode(true)));
+    });
+    for (const selector of ["h2", ".summary", ".signal-line"]) {
+      const tops = await cards.locator(selector).evaluateAll(elements => elements.map(el => el.getBoundingClientRect().top));
+      expect(tops).toHaveLength(3);
+      expect(Math.max(...tops) - Math.min(...tops), selector).toBeLessThan(1);
+    }
+    expect(await cards.evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth))).toBe(true);
   });
 
   it.each(["/", "/week/2026-W44/", "/month/2026-11/"])("aligns ranking controls on %s", async path => {
@@ -356,14 +384,28 @@ describe("built site accessibility and responsive layout", () => {
     expect(await page.locator("html").getAttribute("data-theme")).toBe("dark");
   });
 
-  it("fills the topic column with the sparkline at both viewport sizes", async () => {
-    for (const width of [1280, 375]) {
-      await page.setViewportSize({ width, height: 900 });
+  it("keeps research activity beside desktop findings and inline on small screens", async () => {
+    for (const width of [960, 1366, 1440, 1920, 375]) {
+      await page.setViewportSize({ width, height: 768 });
       await page.goto(`http://127.0.0.1:${server!.port}/topic/protein-design-binders-a1b2/`);
+      await page.evaluate(() => document.fonts.ready);
       const column = (await page.locator("article.prose").boundingBox())!;
       const chart = (await page.locator(".sparkline").boundingBox())!;
-      expect(chart.x).toBe(column.x);
-      expect(chart.width).toBe(column.width);
+      const findings = (await page.locator(".findings").boundingBox())!;
+      const index = page.locator(".paper-index");
+      if (width >= 960) {
+        expect(chart.x).toBeGreaterThan(findings.x + findings.width);
+        expect(findings.y).toBeLessThan(768);
+        expect(await index.isVisible()).toBe(true);
+        await index.locator("a").first().click();
+        expect(await page.locator(".topic-text li:target").isVisible()).toBe(true);
+      } else {
+        expect(await index.isVisible()).toBe(false);
+        expect(chart.x).toBe(column.x);
+        expect(chart.width).toBe(column.width);
+        expect(findings.y).toBeGreaterThan(chart.y + chart.height);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       const bars = page.locator(".sparkline rect");
       const first = (await bars.first().boundingBox())!, last = (await bars.last().boundingBox())!;
       expect(first.x).toBeCloseTo(chart.x, 1);
@@ -387,7 +429,7 @@ describe("built site accessibility and responsive layout", () => {
     const chips = await page.locator("[data-category-chips]").evaluate((row) => ({
       scrollWidth: row.scrollWidth, clientWidth: row.clientWidth,
       overflow: getComputedStyle(row).overflowX, wrap: getComputedStyle(row).flexWrap,
-      tops: [...row.children].map((chip) => chip.getBoundingClientRect().top),
+      tops: [...row.children].filter(chip => !chip.hasAttribute("hidden")).map((chip) => chip.getBoundingClientRect().top),
     }));
     expect(chips.scrollWidth).toBeGreaterThan(chips.clientWidth);
     expect(chips.overflow).toBe("auto");
@@ -404,7 +446,7 @@ describe("built site accessibility and responsive layout", () => {
       await page.evaluate(() => document.fonts.ready);
       const chips = await page.locator("[data-category-chips]").evaluate(row => ({
         wrap: getComputedStyle(row).flexWrap, scroll: row.scrollWidth, width: row.clientWidth,
-        tops: [...row.children].map(chip => chip.getBoundingClientRect().top),
+        tops: [...row.children].filter(chip => !chip.hasAttribute("hidden")).map(chip => chip.getBoundingClientRect().top),
       }));
       expect(chips.wrap).toBe("wrap");
       expect(chips.scroll).toBe(chips.width);
@@ -453,13 +495,48 @@ describe("built site accessibility and responsive layout", () => {
     await page.waitForURL(url => url.pathname === "/day/2026-11-01/", { timeout: 10_000 });
   });
 
-  it("uses equal-width leaderboard rows at 1280px", async () => {
+  it("aligns the first three ranks side by side and stacks the rest at 1280px", async () => {
     await page.goto(`http://127.0.0.1:${server!.port}/`);
     const cards = page.locator("[data-topic-cats]");
-    const first = (await cards.nth(0).boundingBox())!;
-    const second = (await cards.nth(1).boundingBox())!;
-    expect(first.width).toBe(second.width);
-    expect(second.y).toBeGreaterThan(first.y + first.height);
+    const boxes = await cards.evaluateAll(rows => rows.slice(0, 5).map(row => row.getBoundingClientRect()));
+    expect(boxes[0].y).toBe(boxes[1].y);
+    expect(boxes[1].y).toBe(boxes[2].y);
+    expect(boxes[0].x).toBeLessThan(boxes[1].x);
+    expect(boxes[1].x).toBeLessThan(boxes[2].x);
+    expect(boxes[3].width).toBe(boxes[4].width);
+    expect(boxes[4].y).toBeGreaterThan(boxes[3].y + boxes[3].height);
+  });
+
+  it("saves multiple categories per edition and restores the full list", async () => {
+    const home = `http://127.0.0.1:${server!.port}/`;
+    await page.goto(home);
+    const interests = page.locator("[data-interests]");
+    await interests.locator("summary").click();
+    for (const value of ["single-cell", "genomics"]) await interests.locator(`input[value="${value}"]`).check();
+    await interests.getByRole("button", { name: "Apply & save" }).click();
+    const saved = page.locator("[data-saved]");
+    const matches = page.locator("[data-topic-cats]:visible");
+    const categories = () => matches.evaluateAll(rows => rows.map(row => row.getAttribute("data-topic-cats")!.split(" ")));
+    const filtered = await categories();
+    expect(filtered.length).toBeGreaterThan(0);
+    expect(filtered.every(row => row.includes("genomics") || row.includes("single-cell"))).toBe(true);
+    await page.goto(home + "physics/");
+    expect(await saved.isVisible()).toBe(false);
+    await page.goto(home);
+    expect(await saved.getAttribute("aria-pressed")).toBe("true");
+    expect(await categories()).toEqual(filtered);
+    expect(await page.locator("#rankings h2").innerText()).toBe("Filtered rankings");
+    expect(await page.locator("[data-category-chips] + .highlights [data-rank='1']").isVisible()).toBe(true);
+    await page.locator('[data-cat="all"]').click();
+    expect(await page.locator(".highlights + #rankings").count()).toBe(1);
+    expect(await matches.count()).toBe(20);
+    await saved.click();
+    expect(await categories()).toEqual(filtered);
+    await interests.locator("summary").click();
+    await interests.getByRole("button", { name: "Clear" }).click();
+    await page.reload();
+    expect(await saved.isVisible()).toBe(false);
+    expect(await matches.count()).toBe(20);
   });
 
   it("updates chip pressed states and filters cards from the keyboard", async () => {

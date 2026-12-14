@@ -75,14 +75,24 @@ it("recognizes a top-ten crossing and counts distinct newly supporting papers ev
   expect(changes.rows.get("new")?.addedPaperIds.size).toBe(0);
 });
 
+it("distinguishes previously ranked papers from first appearances across topics and gaps", () => {
+  const edited = structuredClone(topics);
+  const earlier = edited.find(t => t.slug === "back")!.history.find(h => h.date === days[0].date)!;
+  earlier.item_ids = [added.id];
+  const movement = editionChanges(days[2], days, edited)!.rows.get("up")!;
+  expect(movement.addedPaperIds).toEqual(new Set([added.id]));
+  expect(movement.newPaperIds.size).toBe(0);
+  expect(editionChanges(days[2], days, topics)!.rows.get("up")!.newPaperIds).toEqual(new Set([added.id]));
+});
+
 it("opens the papers behind an addition badge and places the new paper first with its comparison date", async () => {
   const page = await browser.newPage();
   try {
     await page.goto(`http://127.0.0.1:${server.port}/`);
-    await page.locator("#up").getByRole("link", { name: "+1 supporting paper", exact: true }).click();
+    await page.locator("#up").getByRole("link", { name: /1 new paper · added to this topic since 2026-10-03/ }).click();
     expect(new URL(page.url()).pathname).toBe("/day/2026-10-06/papers/");
     const lists = page.locator("section:target details > ul");
-    expect(await lists.first().getAttribute("aria-label")).toBe("Added since 2026-10-03");
+    expect(await lists.first().getAttribute("aria-label")).toBe("New to these rankings");
     expect(await lists.first().locator("li a").getAttribute("href")).toBe(added.url);
     expect(await lists.nth(1).locator("li a").getAttribute("href")).toBe(retained.url);
     await page.goto(`http://127.0.0.1:${server.port}/day/2026-10-01/papers/#up`);

@@ -19,7 +19,7 @@ for (const field of fields) {
 <Base title="Search — TrendBio" description="Search research topics, paper titles and tools across TrendBio editions." canonicalPath="/search/" noindex>
   <section class="prose" aria-labelledby="search-heading">
     <h1 id="search-heading">Search topics</h1>
-    <p id="search-help">Search topic headlines, summaries, syntheses, paper titles and tool names.</p>
+    <p id="search-help">Search topic headlines, summaries, DOIs, paper titles and tool names.</p>
     <noscript><p>Search needs JavaScript. Enable it to search topics.</p></noscript>
     <form role="search" hidden>
       <label for="search-query">Search topics</label>
@@ -126,16 +126,17 @@ for (const field of fields) {
     more.textContent = 'Show more results';
     pages = null;
     if (!query) {
-      status.textContent = 'Enter a term to search topic headlines, summaries, syntheses, paper titles and tool names.';
+      status.textContent = 'Enter a term to search topic headlines, summaries, DOIs, paper titles and tool names.';
       return;
     }
     status.textContent = 'Searching…';
     try {
       const [pagefind, match] = await loadSearch();
       const filters = { ...(field.value && { field: field.value }), ...(category.value && { category: category.value }) };
-      const search = await pagefind.search(query, { filters });
+      const term = match.searchTerm(query);
+      const search = await pagefind.search(term, { filters });
       if (current !== request) return;
-      pages = match.matchingPages(query, search.results);
+      pages = match.matchingPages(term, search.results);
       await showResults(current);
     } catch {
       if (current === request) status.textContent = 'Search could not load. Please try again.';

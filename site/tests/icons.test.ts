@@ -38,8 +38,8 @@ describe("drawn category icons", () => {
       expect(svg).toContain('stroke-width="1.75"');
       expect(svg).toContain('stroke="currentColor"');
     }
-    expect(icons.filter((svg) => svg.includes('width="16"'))).toHaveLength(46);
-    expect(icons.filter((svg) => svg.includes('width="36"'))).toHaveLength(5);
+    expect(icons.filter((svg) => svg.includes('width="16"'))).toHaveLength(49);
+    expect(icons.filter((svg) => svg.includes('width="36"'))).toHaveLength(2);
     const topic = readFileSync("dist/topic/protein-design-binders-a1b2/index.html", "utf8");
     expect(topic).toContain("#2 · Structural bio &amp; protein design");
     expect(topic).toContain("📝");

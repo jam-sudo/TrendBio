@@ -404,3 +404,11 @@ it.each(["energy", "materials"])("opens the %s sources from a link, a repeated k
   await visit(path + "#sources");
   await content.waitFor({ state: "visible" });
 });
+
+it.each(["10.0000/fixture-02-05", "doi:10.0000/fixture-02-05", "https://doi.org/10.0000/fixture-02-05"])("looks up %s within a topic without matching a prefix", async query => {
+  await visit("/search/?q=" + encodeURIComponent(query));
+  await finished();
+  expect(await page.locator('#search-results a[href="/topic/single-cell-perturbations-c3d4/"]').count()).toBe(1);
+  await page.getByRole("searchbox").fill("10.0000/fixture-02-0");
+  await expect.poll(() => page.locator("#search-status").innerText()).toContain("No results");
+});

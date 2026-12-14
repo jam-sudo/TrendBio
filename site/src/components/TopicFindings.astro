@@ -1,0 +1,9 @@
+---
+import { readingParagraphs } from "../lib/reading-paragraphs";
+interface Props { synthesis: string }
+const { synthesis } = Astro.props;
+---
+<div class="findings">
+  <h2 class="desktop-only" data-pagefind-ignore>What the studies found</h2>
+  {readingParagraphs(synthesis).map(paragraph => <p>{paragraph}</p>)}
+</div>

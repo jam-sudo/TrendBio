@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { beforeAll, describe, expect, it } from "vitest";
 import geometry from "../src/components/helix-paths.json";
 import { formatEastern } from "../src/lib/time";
-import { latestDay, loadTaxonomy, loadTopic } from "../src/lib/data";
+import { latestDay, loadTaxonomy, loadTopic, loadItems } from "../src/lib/data";
 
 let html: string;
 let scripts: RegExpMatchArray[];
@@ -89,8 +89,14 @@ describe("built landing hero", () => {
       ));
     }
     for (const topic of day.ranked) {
-      const secondary = loadTopic("computational", topic.slug)?.secondary_categories ?? [];
-      expect(html).toContain(`data-topic-cats="${[topic.category, ...secondary].join(" ")}"`);
+      const entry = loadTopic("computational", topic.slug)!.history.find(entry => entry.date === day.date)!;
+      const papers = loadItems("computational", entry.item_ids).filter(item => ["preprint", "published"].includes(item.type));
+      const categories = new Set([topic.category, ...entry.secondary_categories ?? []]);
+      for (const paper of papers) {
+        if (paper.primary_category) categories.add(paper.primary_category);
+        for (const category of paper.secondary_categories ?? []) categories.add(category);
+      }
+      expect(html).toContain(`data-topic-cats="${[...categories].join(" ")}"`);
       expect(html).toContain(topic.headline);
     }
   });
