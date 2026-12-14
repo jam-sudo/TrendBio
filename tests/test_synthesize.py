@@ -918,3 +918,97 @@ def test_haiku_output_recovery_shares_the_grounding_retry(context):
     assert len(ctx.plain.calls) == 2
     assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
     assert ctx.llm.fallback_reasons[ctx.topic.slug] == 'grounding'
+
+
+def openai_response(*, body='Inputs were shared.', status='completed', refuse=False):
+    output = {**OUTPUT, 'synthesis': [{'heading': 'Shared inputs', 'body': body, 'papers': [1]}],
+              'item_one_liners': [{'id': 'biorxiv:paper', 'text': 'Better summary.'},
+                                  {'id': 'biorxiv:elsewhere', 'text': 'Not in this issue.'}]}
+    block = {'type': 'refusal', 'refusal': 'Declined.'} if refuse else {'type': 'output_text', 'text': json.dumps(output)}
+    return httpx.Response(200, json={
+        'status': status, 'incomplete_details': {'reason': 'max_output_tokens'} if status == 'incomplete' else None,
+        'output': [{'type': 'reasoning'}, {'type': 'message', 'content': [block]}],
+        'usage': {'input_tokens': 200, 'output_tokens': 100},
+    })
+
+
+@pytest.fixture
+def openai_context(context):
+    from pipeline.openai_synthesis import OpenAISynthesis
+
+    ctx = context
+    ctx.requests = []
+    ctx.responses = []
+
+    def handle(request):
+        assert request.url == 'https://api.openai.com/v1/responses'
+        assert request.headers['Authorization'] == 'Bearer test'
+        ctx.requests.append(json.loads(request.content))
+        return ctx.responses.pop(0) if ctx.responses else openai_response()
+
+    ctx.llm.openai = OpenAISynthesis('test', transport=httpx.MockTransport(handle))
+    yield ctx
+    ctx.llm.openai.client.close()
+
+
+def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context):
+    ctx = openai_context
+    ranked = [(ctx.topic.model_copy(deep=True, update={'slug': f'topic-{i}'}), ctx.sig, ctx.scores) for i in range(40)]
+    topics, model, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
+                                          ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False)
+    assert not notes and model == 'gpt-5.4-mini'
+    assert len(ctx.requests) == len(topics) == 40 and not ctx.plain.calls and not ctx.beta.calls
+    for topic, request in zip(topics, ctx.requests, strict=True):
+        assert request['model'] == topic.synthesis_model == model
+        assert request['store'] is False
+        fmt = request['text']['format']
+        assert fmt['type'] == 'json_schema' and fmt['strict']
+        schema = fmt['schema']
+        assert schema['properties']['synthesis']['type'] == 'array'
+        for obj in [schema, *schema['$defs'].values(), schema['properties']['item_one_liners']['items']]:
+            assert set(obj['required']) == set(obj['properties']) and obj['additionalProperties'] is False
+        assert topic.findings[0].item_ids == [ctx.item.id]
+        assert topic.item_one_liners == {ctx.item.id: 'Better summary.'}
+    assert ctx.budget.month_spend_usd() == pytest.approx(40 * 0.0006)
+
+
+@pytest.mark.parametrize('status', [401, 403, 429, 503])
+def test_openai_service_failure_returns_to_rank_model(openai_context, status, caplog):
+    ctx = openai_context
+    ctx.responses = [httpx.Response(status, text='sensitive error text')]
+    topics, model, notes = run(ctx)
+    assert not notes and model == topics[0].synthesis_model == 'claude-opus-5-5'
+    assert len(ctx.beta.calls) == 1 and len(ctx.requests) == 1
+    assert 'sensitive error text' not in caplog.text
+    if status != 503:
+        run(ctx)
+        assert len(ctx.requests) == 1 and len(ctx.beta.calls) == 2
+
+
+@pytest.mark.parametrize('case', ['grounding', 'incomplete', 'invalid', 'refusal'])
+def test_openai_feedback_and_refusals(openai_context, case):
+    ctx = openai_context
+    ctx.responses = [{
+        'grounding': openai_response(body='Compared 9874 samples.'),
+        'incomplete': openai_response(status='incomplete'),
+        'invalid': httpx.Response(200, json={}),
+        'refusal': openai_response(refuse=True),
+    }[case]]
+    topics, _, notes = run(ctx)
+    assert not ctx.beta.calls and not ctx.plain.calls
+    if case == 'refusal':
+        assert notes and len(ctx.requests) == 1 and not topics[0].findings
+    else:
+        assert not notes and len(ctx.requests) == 2 and topics[0].findings
+        if case == 'incomplete':
+            assert ctx.requests[-1]['max_output_tokens'] == 8192
+        if case == 'grounding':
+            assert '9874' in ctx.requests[-1]['input']
+    assert ctx.budget.usage()['gpt-5.4-mini']['output_tokens'] == (200 if case in {'grounding', 'incomplete'} else 100)
+
+
+def test_openai_skipped_over_monthly_ceiling(openai_context):
+    ctx = openai_context
+    ctx.budget.record('claude-opus-5-5', 20_000_000, 0)
+    assert run(ctx)[1] == 'claude-haiku-5-5'
+    assert not ctx.requests and len(ctx.plain.calls) == 1

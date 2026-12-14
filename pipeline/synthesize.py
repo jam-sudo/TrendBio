@@ -10,6 +10,7 @@ from pipeline.budget import Budget
 from pipeline.config import Scoring
 from pipeline.llm import LLM
 from pipeline.models import Day, Item, RankedTopic, Topic
+from pipeline.openai_synthesis import MODEL as OPENAI_MODEL
 from pipeline.score import Scores, Signals
 
 
@@ -61,8 +62,14 @@ def synthesize_top(
     over_ceiling = budget.over_ceiling()
     override = model if not over_ceiling else None
     model = override or tier_model(1, cfg, backfill, over_ceiling)
+    use_openai = not (backfill or over_ceiling or override) and getattr(llm, 'openai', None) is not None
+    if use_openai:
+        model = OPENAI_MODEL
+    if model == OPENAI_MODEL and getattr(llm, 'openai', None) is None:
+        raise ValueError('OPENAI_API_KEY is required for OpenAI synthesis')
     topics, notes = [row[0] for row in ranked], []
-    workers, active = cfg.synthesis_workers, 0
+    workers = min(4, cfg.synthesis_workers) if model == OPENAI_MODEL else cfg.synthesis_workers
+    active = 0
     condition = Condition()
     throttled = False
 
@@ -96,7 +103,9 @@ def synthesize_top(
     def synthesize(position, topic, signals):
         nonlocal active
         topic_model = tier_model(position, cfg, backfill, over_ceiling)
-        if override:
+        if use_openai or override == OPENAI_MODEL:
+            topic_model = OPENAI_MODEL
+        elif override:
             topic_model = override if position <= cfg.featured_n else 'claude-haiku-5-5'
         previous = previous_synthesis(topic)
         items = items_by_topic[topic.slug]
@@ -126,6 +135,11 @@ def synthesize_top(
                 })
             result = llm.synthesize(prompt_topic, items, signals, previous, topic_model,
                                     on_repeated_429=throttle, **reviewed)
+            if use_openai and result is None and llm.fallback_reasons.get(topic.slug) == 'openai_unavailable':
+                topic_model = tier_model(position, cfg, backfill, over_ceiling)
+                logger.warning('synthesis_provider_fallback topic=%s model=%s', topic.slug, topic_model)
+                result = llm.synthesize(prompt_topic, items, signals, previous, topic_model,
+                                        on_repeated_429=throttle, **reviewed)
         finally:
             with condition:
                 active -= 1
@@ -139,6 +153,8 @@ def synthesize_top(
         results = [future.result() for future in as_completed(futures)]
     # Apply results and collect fallback notes in rank order, regardless of completion order.
     for position, topic_model, result in sorted(results, key=lambda row: row[0]):
+        if position == 1:
+            model = topic_model
         topic = topics[position - 1]
         if result is None:
             item = top_evidence(items_by_topic[topic.slug])

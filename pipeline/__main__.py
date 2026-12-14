@@ -18,6 +18,7 @@ from pipeline.budget import Budget
 from pipeline.config import load_scoring, load_taxonomy, science_domains
 from pipeline.embed import Embedder
 from pipeline.llm import LLM
+from pipeline.openai_synthesis import OpenAISynthesis
 from pipeline.jsonio import day_path
 from pipeline.run import (
     Deps, _related, _stage, _staging, is_degraded, run_backfill, run_day, run_reprocess,
@@ -79,11 +80,13 @@ def build_deps(domain: str, data_root: Path, *, synthesis_only: bool = False) ->
         else:
             adapters.append(adapter(sources))
     budget = Budget(data_root / domain / 'llm_spend.json', cfg.monthly_ceiling_usd)
+    public = domain in {'computational', 'biology', 'physics'}
+    key = os.getenv('OPENAI_API_KEY', '').strip()
     return Deps(
         adapters=adapters,
         llm=LLM(anthropic.Anthropic(), budget, field=taxonomy.label,
                 synthesis_guidance=taxonomy.synthesis_guidance,
-                structured_findings=domain in {'computational', 'biology', 'physics'}),
+                structured_findings=public, openai=OpenAISynthesis(key) if public and key else None),
         embedder=None if synthesis_only else Embedder(), budget=budget,
         cfg=cfg, taxonomy=taxonomy, hints_cfg=sources.get('hints', {}),
         client=httpx.Client(timeout=30),
@@ -108,6 +111,8 @@ def _dependencies(domain: str, data_root: Path, *, synthesis_only: bool = False)
     finally:
         if deps is not None:
             deps.client.close()
+            if getattr(deps.llm, 'openai', None):
+                deps.llm.openai.client.close()
 
 
 @app.command()

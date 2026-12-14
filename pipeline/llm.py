@@ -18,6 +18,7 @@ from pipeline import grounding
 from pipeline.budget import Budget
 from pipeline.config import Taxonomy
 from pipeline.models import Finding, Item, Signals, Topic
+from pipeline.openai_synthesis import MODEL as OPENAI_MODEL, OpenAISynthesis, ResponseError
 
 
 logger = logging.getLogger(__name__)
@@ -228,13 +229,15 @@ def _validate_categories(result: Enrichment | None, taxonomy: Taxonomy) -> Enric
 
 class LLM:
     def __init__(self, client: anthropic.Anthropic, budget: Budget, *, field: str = 'computational biology',
-                 synthesis_guidance: str = '', structured_findings: bool = True):
+                 synthesis_guidance: str = '', structured_findings: bool = True,
+                 openai: OpenAISynthesis | None = None):
         # Own retries here so the SDK does not multiply attempts or retry other statuses.
         self.client = client.with_options(max_retries=0) if isinstance(client, anthropic.Anthropic) else client
         self.budget = budget
         self.field = field
         self.synthesis_guidance = synthesis_guidance
         self.structured_findings = structured_findings
+        self.openai = openai
         self.fallback_reasons: dict[str, str] = {}
 
     def _failure(self, entity_id: str, reason: str, detail: str | None = None) -> None:
@@ -362,6 +365,13 @@ class LLM:
             if grouped else plain
         )
         prompt = template.format(
+            one_liners=(
+                'Return an array of objects with the exact listed id and improved text (160 characters maximum). '
+                'Return an empty array if no replacements are needed. Preserve the meaning.'
+                if model == OPENAI_MODEL else
+                'Map their exact listed ids to improved one-liners of at most 160 characters each.\n'
+                "Return an empty mapping if no replacements are needed; preserve the evidence's meaning."
+            ),
             instructions=instructions, number_column='number | ' if grouped else '',
             field=self.field, category=topic.category, label=topic.label, signals=signals.model_dump_json(),
             items='\n'.join(
@@ -406,9 +416,17 @@ class LLM:
         # Schema, length and grounding feedback share one retry.
         for attempt in range(2):
             schema = _GroupedDraft if grouped else _SynthesisDraft
-            result = self._parse(schema, [{'role': 'user', 'content': prompt}], model, output_limit, effort,
-                                 entity_id=topic.slug, fallbacks=model in {'claude-opus-5-5', 'claude-sonnet-5-5'},
-                                 on_repeated_429=on_repeated_429)
+            if model == OPENAI_MODEL:
+                if self.openai is None:
+                    return self._failure(topic.slug, 'openai_unavailable', 'missing OPENAI_API_KEY')
+                try:
+                    result = self.openai.generate(prompt, schema, output_limit, self.budget, {i.id for i in items})
+                except ResponseError as error:
+                    result = self._failure(topic.slug, error.reason, error.detail)
+            else:
+                result = self._parse(schema, [{'role': 'user', 'content': prompt}], model, output_limit, effort,
+                                     entity_id=topic.slug, fallbacks=model in {'claude-opus-5-5', 'claude-sonnet-5-5'},
+                                     on_repeated_429=on_repeated_429)
             if result is None:
                 reason = self.fallback_reasons.get(topic.slug, '')
                 if not attempt and grouped and reason == 'finding_schema':
@@ -416,7 +434,7 @@ class LLM:
                     grouped = False
                     prompt = prompt.replace(instructions, plain)
                     continue
-                if not attempt and haiku_findings and (
+                if not attempt and grouped and (haiku_findings or model == OPENAI_MODEL) and (
                     reason in {'empty_output', 'max_tokens'} or reason.startswith('validation:')
                 ):
                     self.fallback_reasons.pop(topic.slug, None)
