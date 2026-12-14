@@ -770,7 +770,33 @@
     0.00370924174785614,
     -0.04377226531505585
   ],
-  "headline": "Omics predictors and their explanations are tested against controls, leak-free splits and baselines",
+  "findings": [
+    {
+      "body": "On 1,811 curated molecular statements, decision models matched frontier LLMs while running 17-31x faster. In a separate benchmark, nine LLMs (some with RAG) were evaluated as gene selectors on TCGA across 32 cancers, and literature context improved selection. Both are benchmark-scale results; the summaries do not show downstream biological validation.",
+      "heading": "Knowledge-driven gene selection and verification are benchmarked against LLMs",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771340",
+        "biorxiv:10.64898/2026.12.08.772165"
+      ]
+    },
+    {
+      "body": "In agentic pharmacogenomics, authored skills raised concordance to about 97%. The authors state this does not establish end-to-end clinical validation, and the summary notes shared reference dependence, which limits how far concordance can be read as correctness.",
+      "heading": "Authored skills raise agent concordance but not clinical validation",
+      "item_ids": [
+        "pubmed:10.1016/j.xgen.2026.101449"
+      ]
+    },
+    {
+      "body": "MathAgent selects mathematical invariant representations for molecular property prediction. EcoXAI grounds multi-agent analysis in knowledge graphs for explainable analysis, applied to Alzheimer's drug discovery. BiomedEureka uses patient outcomes as RL rewards to find survival-stratifying subgroups. These are method proposals, and the summaries do not describe audit-style controls.",
+      "heading": "Agent frameworks are proposed with explainability or outcome-based rewards",
+      "item_ids": [
+        "arxiv:2612.10515",
+        "pubmed:10.1021/acs.jcim.6c03523",
+        "pubmed:10.1093/bioinformatics/btag926"
+      ]
+    }
+  ],
+  "headline": "LLM agents and decision models for biomedical curation face tests against verification baselines",
   "history": [
     {
       "attached_item_ids": [],
@@ -2800,10 +2826,42 @@
         "rise_ratio": 1.0285714285714285,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 6,
+      "date": "2026-12-14",
+      "item_ids": [
+        "arxiv:2612.10515",
+        "biorxiv:10.64898/2026.12.04.771340",
+        "biorxiv:10.64898/2026.12.08.772165",
+        "pubmed:10.1016/j.xgen.2026.101449",
+        "pubmed:10.1021/acs.jcim.6c03523",
+        "pubmed:10.1093/bioinformatics/btag926"
+      ],
+      "rank": 12,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.44,
+        "total": 0.8472368939072336,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.44,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Auditing Interpretable Omics Predictors",
+  "label": "Agentic Omics Analysis Validation",
   "related": [
     "disease-mri-fab5",
     "molecular-graph-18ef",
@@ -2811,8 +2869,8 @@
   ],
   "secondary_categories": [],
   "slug": "neuronal-state-4725",
-  "summary": "Four preprints test omics models against randomisation, leak-free splits and simple baselines rather than reporting headline performance alone.",
-  "synthesis": "The shared thread is evaluating whether omics predictors and their explanations hold up against appropriate controls. Prediction-to-Pathway Tracing assesses gene-level attributions of pan-cancer TCGA classifiers using enrichment, expression controls and randomisation. The regulatory segmentation benchmark across 162 ENCODE v4 biosamples is leak-free and shows that a transcriptome-weighted kNN label baseline beats cell-agnostic baselines. Metagenome embeddings from PEFT weights of a genomic language model are compared with abundance-table random forests, and protein language model embeddings are used to reweight similarity graphs before clustering. These last two are method proposals rather than audits, but both are positioned against established baselines. Compared with the earlier emphasis on external validation, the new items stress baseline design, leakage control and attribution testing.",
+  "summary": "Agentic and LLM systems in omics are scored against verification baselines, but only partly against clinical or end-to-end validation.",
+  "synthesis": "On 1,811 curated molecular statements, decision models matched frontier LLMs while running 17-31x faster. In a separate benchmark, nine LLMs (some with RAG) were evaluated as gene selectors on TCGA across 32 cancers, and literature context improved selection. Both are benchmark-scale results; the summaries do not show downstream biological validation.\n\nIn agentic pharmacogenomics, authored skills raised concordance to about 97%. The authors state this does not establish end-to-end clinical validation, and the summary notes shared reference dependence, which limits how far concordance can be read as correctness.\n\nMathAgent selects mathematical invariant representations for molecular property prediction. EcoXAI grounds multi-agent analysis in knowledge graphs for explainable analysis, applied to Alzheimer's drug discovery. BiomedEureka uses patient outcomes as RL rewards to find survival-stratifying subgroups. These are method proposals, and the summaries do not describe audit-style controls.",
   "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-09"
+  "synthesized_on": "2026-12-14"
 }

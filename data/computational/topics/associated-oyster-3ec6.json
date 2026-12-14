@@ -770,7 +770,30 @@
     -0.037821508944034576,
     -0.03638492152094841
   ],
-  "headline": "Benchmark proxies and foundation-model outputs are audited against controls and priors",
+  "findings": [
+    {
+      "body": "Cross-boundary direction and intra-cluster coherence, used as proxies in RNA velocity benchmarks, are shown to be undefined or misleading. A trajectory-free dataset yields more uniform scores, exposing the proxies' limited discriminative value. Scope is limited to the proxies examined in this preprint.",
+      "heading": "RNA velocity proxy measures are undefined or misleading",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771427"
+      ]
+    },
+    {
+      "body": "Audited against rat Sertoli-cell transcriptomes, cadmium predictions from CellGemma are dominated by a fixed 1,000-gene decoder prior. The result separates prior from prediction, so apparent perturbation responses need controls before being credited to the model. The audit covers this single compound and tissue.",
+      "heading": "CellGemma cadmium outputs reflect a fixed decoder prior",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.07.771870"
+      ]
+    },
+    {
+      "body": "J localizes where spatial expression domains meet, applying a spectral test to every gene pair. It is reported to outperform conventional co-localization, but as a method paper it offers no audit of prediction or benchmark validity.",
+      "heading": "Juxtaposition index J offers a spectral test for gene-pair boundaries",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.07.772129"
+      ]
+    }
+  ],
+  "headline": "Benchmark proxies and foundation-model priors can mask whether outputs reflect biology",
   "history": [
     {
       "attached_item_ids": [],
@@ -2811,6 +2834,38 @@
         "rise_ratio": 1.0434782608695652,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "single-cell",
+      "count_7d": 3,
+      "date": "2026-12-14",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771427",
+        "biorxiv:10.64898/2026.12.07.771870",
+        "biorxiv:10.64898/2026.12.07.772129"
+      ],
+      "rank": 30,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.034190424147412184,
+        "rise": 1.263157894736842,
+        "total": 0.6496180588008315,
+        "volume": 0.3525828687777642
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.263157894736842,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
@@ -2824,8 +2879,8 @@
     "ml-ai"
   ],
   "slug": "associated-oyster-3ec6",
-  "summary": "Single-cell and spatial model benchmarks are being re-examined for what their proxy metrics and foundation-model outputs actually measure.",
-  "synthesis": "The dominant thread is whether an evaluation measures what it claims to measure. In RNA velocity benchmarks, the proxy measures cross-boundary direction and intra-cluster coherence are shown to be undefined or misleading, and a trajectory-free dataset scores more uniformly. In the CellGemma audit, cadmium predictions against rat Sertoli-cell transcriptomes are dominated by a fixed 1,000-gene decoder prior, so outputs reflect the prior rather than prediction. The juxtaposition index J is a less direct fit: it is a method paper offering a spectral test for spatial gene pairs that locates expression-domain boundaries and is reported to outperform conventional co-localization. What is new across these items is the separation of prediction from prior, and of benchmark proxy from biological signal, which requires explicit controls rather than aggregate scores.",
+  "summary": "Proxy metrics and fixed model priors can pass as biological evidence, so single-cell claims need explicit controls, not aggregate scores.",
+  "synthesis": "Cross-boundary direction and intra-cluster coherence, used as proxies in RNA velocity benchmarks, are shown to be undefined or misleading. A trajectory-free dataset yields more uniform scores, exposing the proxies' limited discriminative value. Scope is limited to the proxies examined in this preprint.\n\nAudited against rat Sertoli-cell transcriptomes, cadmium predictions from CellGemma are dominated by a fixed 1,000-gene decoder prior. The result separates prior from prediction, so apparent perturbation responses need controls before being credited to the model. The audit covers this single compound and tissue.\n\nJ localizes where spatial expression domains meet, applying a spectral test to every gene pair. It is reported to outperform conventional co-localization, but as a method paper it offers no audit of prediction or benchmark validity.",
   "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-12-13"
+  "synthesized_on": "2026-12-14"
 }

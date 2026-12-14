@@ -1,0 +1,41 @@
+{
+  "abstract": "Most benchmarks for trial outcome prediction label whole trials, which needs a curator to decide whether a program succeeded. This one labels something narrower that the registry already answers: one registered statistical analysis, positive when the p-value the sponsor posted to ClinicalTrials.gov falls below 0.05, or, where no posted p-value settles it, when the reported confidence interval excludes the null. An analysis the registry does not decide stays unlabeled. The test set holds the analyses whose results were submitted in 2026, and on them we score frontier models reading the registry text alone, fine-tuned open checkpoints of several sizes, and a TF-IDF gradient-boosting baseline fitted on the same prompt. Three of the 25 beat that baseline under a paired trial-clustered bootstrap with a Holm correction, all three with reported knowledge cutoffs extending into the test window, though a difference-in-differences on that exposure finds no advantage from it, and the median model is level with it. The errors the field shares are mostly significant results called non-significant, and where they fall depends on how the label was read off the record. Accuracy pooled over the three label strata describes their mixture as much as the predictions, and the models were queried after the results had been posted, so these are retrospective scores and not forecasts. A companion study forecasts trial-level outcomes on a separate cohort of ongoing trials, committing its predictions before they read out.",
+  "authors": [
+    "Denis Sidorenko",
+    "Vladimir Naumov",
+    "Maksim Kuznetsov",
+    "Stefan Pushkov",
+    "Diana Zagirova",
+    "Jianjiu Chen",
+    "Chengchen Duan",
+    "Vladimir Aladinskiy",
+    "Alex Aliper",
+    "Frank W. Pun",
+    "Alex Zhavoronkov"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-14",
+  "id": "arxiv:2612.18692",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.18692v1</ns0:id>\n    <ns0:title>Benchmarking Language Models on Registered Clinical Trial Analyses</ns0:title>\n    <ns0:updated>2026-12-11T15:29:53Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.18692v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.18692v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Most benchmarks for trial outcome prediction label whole trials, which needs a curator to decide whether a program succeeded. This one labels something narrower that the registry already answers: one registered statistical analysis, positive when the p-value the sponsor posted to ClinicalTrials.gov falls below 0.05, or, where no posted p-value settles it, when the reported confidence interval excludes the null. An analysis the registry does not decide stays unlabeled. The test set holds the analyses whose results were submitted in 2026, and on them we score frontier models reading the registry text alone, fine-tuned open checkpoints of several sizes, and a TF-IDF gradient-boosting baseline fitted on the same prompt. Three of the 25 beat that baseline under a paired trial-clustered bootstrap with a Holm correction, all three with reported knowledge cutoffs extending into the test window, though a difference-in-differences on that exposure finds no advantage from it, and the median model is level with it. The errors the field shares are mostly significant results called non-significant, and where they fall depends on how the label was read off the record. Accuracy pooled over the three label strata describes their mixture as much as the predictions, and the models were queried after the results had been posted, so these are retrospective scores and not forecasts. A companion study forecasts trial-level outcomes on a separate cohort of ongoing trials, committing its predictions before they read out.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.AI\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.CL\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-11T15:29:53Z</ns0:published>\n    <ns1:comment>62 pages, 11 figures, 29 tables. Benchmark labels, per-model predictions and all result tables included as ancillary files</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Denis Sidorenko</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Vladimir Naumov</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Maksim Kuznetsov</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Stefan Pushkov</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Diana Zagirova</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jianjiu Chen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Chengchen Duan</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Vladimir Aladinskiy</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alex Aliper</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Frank W. Pun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alex Zhavoronkov</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-11",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "Benchmark of LLMs on registered trial analyses labelled by posted p-values or CIs; top models barely beat a TF-IDF baseline.",
+  "title": "Benchmarking Language Models on Registered Clinical Trial Analyses",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.18692v1"
+}

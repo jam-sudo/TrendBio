@@ -770,7 +770,32 @@
     -0.026497676968574524,
     -0.031043892726302147
   ],
-  "headline": "Foundation models audited against measured responses, developmental order and shift",
+  "findings": [
+    {
+      "body": "In primary human MSC cytokine responses, measured prompts outperformed the in-context model Stack, and prompts from other sources added no gain. For regulatory element segmentation across 162 ENCODE v4 biosamples, a leak-free benchmark found transcriptome-weighted kNN label baselines beat cell-agnostic baselines. Both results are limited to these tasks and datasets.",
+      "heading": "Simple or measured baselines match or beat foundation models in the tested settings",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771302",
+        "biorxiv:10.64898/2026.12.04.771453"
+      ]
+    },
+    {
+      "body": "In corneal epithelium, fine-tuned single-cell foundation models gained annotation accuracy while losing correlation with differentiation order. The two criteria therefore dissociate, so label accuracy alone does not establish preserved developmental structure in this system.",
+      "heading": "Annotation accuracy can rise while differentiation-order correlation falls after fine-tuning",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.07.772107"
+      ]
+    },
+    {
+      "body": "ADAPT combines replicate averaging, confidence-based deferral and control-based alignment for Cell Painting screening under treatment and experiment shift. Separately, looped weight-tied ViT students distilled from pathology foundation models retained more teacher embedding fidelity per parameter than untied students.",
+      "heading": "Reliability under shift is handled by explicit policies and fidelity per parameter",
+      "item_ids": [
+        "arxiv:2612.16337",
+        "biorxiv:10.64898/2026.12.03.771197"
+      ]
+    }
+  ],
+  "headline": "Foundation-model claims are tested against measured responses, leak-free baselines and developmental order",
   "history": [
     {
       "attached_item_ids": [],
@@ -1343,6 +1368,37 @@
         "rise_ratio": 2.0,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 5,
+      "date": "2026-12-14",
+      "item_ids": [
+        "arxiv:2612.16337",
+        "biorxiv:10.64898/2026.12.03.771197",
+        "biorxiv:10.64898/2026.12.04.771302",
+        "biorxiv:10.64898/2026.12.04.771453",
+        "biorxiv:10.64898/2026.12.07.772107"
+      ],
+      "rank": 6,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.05454280060320204,
+        "rise": 2.1333333333333333,
+        "total": 1.0363132114608387,
+        "volume": 0.4557067470936043
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.1333333333333333,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
@@ -1350,12 +1406,12 @@
   "related": [
     "gene-averages-241d",
     "atlas-transcriptomic-4a4f",
-    "omics-biopsies-9eab"
+    "visualization-exploration-8b6a"
   ],
   "secondary_categories": [],
   "slug": "proteins-language-models-c2f7",
-  "summary": "Recent preprints test single-cell, pathology and Cell Painting models against biological ground truth rather than headline accuracy alone.",
-  "synthesis": "The dominant thread is evaluating learned biological models against explicit ground truth instead of aggregate accuracy. In primary human MSCs, measured cytokine-response prompts outperform the in-context single-cell foundation model Stack, and prompts from other sources add no gain. In corneal epithelium, fine-tuning single-cell foundation models can raise annotation accuracy while lowering correlation with differentiation order, so these two criteria dissociate. A leak-free benchmark across 162 ENCODE v4 biosamples finds that transcriptome-weighted kNN label baselines beat cell-agnostic baselines for regulatory segmentation, which sets a floor that cell-aware models must clear. ADAPT addresses Cell Painting screening under treatment and experiment shift with replicate averaging, confidence-based deferral and control-based alignment. The looped ViT study is adjacent: it reports that weight-tied students retain more pathology-teacher embedding fidelity per parameter than untied students. What is new is the explicit use of measured responses, developmental order, leakage control and shift robustness as acceptance criteria.",
-  "synthesis_model": "claude-opus-5-5",
-  "synthesized_on": "2026-12-13"
+  "summary": "Aggregate accuracy can hide failures: measured prompts beat Stack in primary MSCs, and annotation gains can coincide with lost differentiation-order correlation.",
+  "synthesis": "In primary human MSC cytokine responses, measured prompts outperformed the in-context model Stack, and prompts from other sources added no gain. For regulatory element segmentation across 162 ENCODE v4 biosamples, a leak-free benchmark found transcriptome-weighted kNN label baselines beat cell-agnostic baselines. Both results are limited to these tasks and datasets.\n\nIn corneal epithelium, fine-tuned single-cell foundation models gained annotation accuracy while losing correlation with differentiation order. The two criteria therefore dissociate, so label accuracy alone does not establish preserved developmental structure in this system.\n\nADAPT combines replicate averaging, confidence-based deferral and control-based alignment for Cell Painting screening under treatment and experiment shift. Separately, looped weight-tied ViT students distilled from pathology foundation models retained more teacher embedding fidelity per parameter than untied students.",
+  "synthesis_model": "claude-sonnet-5-5",
+  "synthesized_on": "2026-12-14"
 }
