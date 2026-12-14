@@ -38,7 +38,7 @@ from pipeline.sources.github import GithubAdapter, seed_star_history
 from pipeline.sources.pubmed import PubmedAdapter, pubmed_in_scope
 from pipeline.store import Store
 from pipeline.topic_map import build_map, published_map_editions
-from pipeline.synthesize import apply_synthesis, fallback_copy, synthesize_top, tier_model, top_evidence
+from pipeline.synthesize import apply_synthesis, fallback_copy, primary_model, synthesize_top, top_evidence
 from pipeline.wipe import reset_derived, validate_month_range
 
 
@@ -452,7 +452,7 @@ def run_day(domain: str, day: date, store: Store, deps: Deps, *, backfill: bool 
                 cached = {topic.slug for topic, _, _ in ranked if topic.headline}
             if refreshed:
                 cached = {slug for slug in cached if not any(i.id in refreshed for i in items_by_topic[slug])}
-        with _stage('synthesize', model=tier_model(1, deps.cfg, backfill, deps.budget.over_ceiling())) as counts:
+        with _stage('synthesize', model=primary_model(deps.llm, deps.cfg, backfill, deps.budget.over_ceiling())) as counts:
             _, model, synthesis_notes = synthesize_top(
                 ranked, items_by_topic,
                 deps.llm, deps.budget, deps.cfg, day, backfill=backfill, skip_slugs=cached, load_day=store.get_day,

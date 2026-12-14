@@ -22,6 +22,7 @@ on:
         required: true
         default: claude-haiku-5-5
         options:
+          - gpt-5.4-mini
           - claude-haiku-5-5
           - claude-opus-5-5
 
@@ -64,6 +65,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

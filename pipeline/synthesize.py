@@ -25,6 +25,12 @@ def tier_model(rank: int, cfg: Scoring, backfill: bool, over_ceiling: bool) -> s
     return next(tier.model for tier in cfg.synthesis_tiers if tier.to >= rank)
 
 
+def primary_model(llm: LLM, cfg: Scoring, backfill: bool, over_ceiling: bool) -> str:
+    if not backfill and not over_ceiling and getattr(llm, 'openai', None) is not None:
+        return OPENAI_MODEL
+    return tier_model(1, cfg, backfill, over_ceiling)
+
+
 def top_evidence(items: list[Item]) -> Item:
     if not items:
         raise ValueError('synthesis requires evidence items')
@@ -61,14 +67,12 @@ def synthesize_top(
     started = time.monotonic()
     over_ceiling = budget.over_ceiling()
     override = model if not over_ceiling else None
-    model = override or tier_model(1, cfg, backfill, over_ceiling)
-    use_openai = not (backfill or over_ceiling or override) and getattr(llm, 'openai', None) is not None
-    if use_openai:
-        model = OPENAI_MODEL
-    if model == OPENAI_MODEL and getattr(llm, 'openai', None) is None:
+    model = override or primary_model(llm, cfg, backfill, over_ceiling)
+    use_openai = model == OPENAI_MODEL
+    if use_openai and getattr(llm, 'openai', None) is None:
         raise ValueError('OPENAI_API_KEY is required for OpenAI synthesis')
     topics, notes = [row[0] for row in ranked], []
-    workers = min(4, cfg.synthesis_workers) if model == OPENAI_MODEL else cfg.synthesis_workers
+    workers = min(4, cfg.synthesis_workers) if use_openai else cfg.synthesis_workers
     active = 0
     condition = Condition()
     throttled = False
@@ -103,7 +107,7 @@ def synthesize_top(
     def synthesize(position, topic, signals):
         nonlocal active
         topic_model = tier_model(position, cfg, backfill, over_ceiling)
-        if use_openai or override == OPENAI_MODEL:
+        if use_openai:
             topic_model = OPENAI_MODEL
         elif override:
             topic_model = override if position <= cfg.featured_n else 'claude-haiku-5-5'
@@ -135,6 +139,8 @@ def synthesize_top(
                 })
             result = llm.synthesize(prompt_topic, items, signals, previous, topic_model,
                                     on_repeated_429=throttle, **reviewed)
+            if use_openai and result is None and (override or backfill):
+                raise RuntimeError(f'OpenAI synthesis failed for {topic.slug}. No summaries were replaced.')
             if use_openai and result is None and llm.fallback_reasons.get(topic.slug) == 'openai_unavailable':
                 topic_model = tier_model(position, cfg, backfill, over_ceiling)
                 logger.warning('synthesis_provider_fallback topic=%s model=%s', topic.slug, topic_model)
@@ -146,7 +152,7 @@ def synthesize_top(
                 condition.notify_all()
         return position, topic_model, result
 
-    with ThreadPoolExecutor(max_workers=cfg.synthesis_workers) as executor:
+    with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [executor.submit(synthesize, position, topic, signals)
                    for position, (topic, signals, _) in enumerate(ranked, 1)
                    if not skip_slugs or topic.slug not in skip_slugs]

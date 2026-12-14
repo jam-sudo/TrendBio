@@ -1012,3 +1012,21 @@ def test_openai_skipped_over_monthly_ceiling(openai_context):
     ctx.budget.record('claude-opus-5-5', 20_000_000, 0)
     assert run(ctx)[1] == 'claude-haiku-5-5'
     assert not ctx.requests and len(ctx.plain.calls) == 1
+
+
+def test_manual_openai_failure_leaves_saved_summary_untouched(openai_context):
+    ctx = openai_context
+    ctx.topic.synthesis = 'Saved summary.'
+    ctx.responses = [httpx.Response(401)]
+    with pytest.raises(RuntimeError, match='No summaries were replaced'):
+        synthesize_top([(ctx.topic, ctx.sig, ctx.scores)], {ctx.topic.slug: [ctx.item]},
+                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-5.4-mini')
+    assert ctx.topic.synthesis == 'Saved summary.'
+    assert not ctx.plain.calls and not ctx.beta.calls
+
+
+def test_explicit_openai_model_requires_a_key(context):
+    ctx = context
+    with pytest.raises(ValueError, match='OPENAI_API_KEY'):
+        synthesize_top([(ctx.topic, ctx.sig, ctx.scores)], {ctx.topic.slug: [ctx.item]},
+                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-5.4-mini')

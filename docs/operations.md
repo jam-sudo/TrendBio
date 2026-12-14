@@ -27,8 +27,8 @@ TRENDBIO_DATA_ROOT=../data TRENDBIO_NOTES_ROOT=../notes npm run build
 npm run preview
 ```
 
-Configure the `ANTHROPIC_API_KEY` Actions secret and optionally `NCBI_API_KEY`;
-Actions supplies `GITHUB_TOKEN`. Keep keys out of committed files.
+Configure `ANTHROPIC_API_KEY` for enrichment and editorial review and `OPENAI_API_KEY` for daily topic summaries.
+Store both as Actions secrets. `NCBI_API_KEY` is optional. Actions supplies `GITHUB_TOKEN`.
 The daily workflow accepts a field, an optional `date` and a `dry_run` switch. The manual field workflow runs the science pilots listed in the [field directory](https://trendbio.dev/fields/). Selected reading copies appear on the public site after review. It has read-only repository access. Each artifact contains the dated rank, source records, review decisions and the model usage ledger. Signed-in readers of this public repository can download artifacts during the 14-day retention period. [GitHub artifact access](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts) Select `audit` with a previous run ID for a review without model calls. The expanded Physics pilot now queries 47 arXiv subjects. The workflow renders the requested date and checks each rank, headline, short summary and supporting paper link against the stored edition. Download the reading copy from the run summary, extract it and open `en.html` in a browser. Use `audit` to regenerate an existing issue without model charges. For missing summaries, `repair-summaries` defaults to Haiku. Select Sonnet to retry a dated summary that repeatedly fails validation. Store source-checked corrections beside the affected summary in `notes/<domain>/<date>/<topic-slug>.md`. The two public beta audits accumulate the first 14 live dates under `data/<domain>/audits/first-14.json`. [Field pilot workflow](../.github/workflows/field-pilot.yml)
 
 The manual [field placement check](../.github/workflows/field-placement.yml) runs the production Computer Science classifier on the versioned arXiv papers in the review protocol. It verifies the source text and archive labels against the original trial before calling the model. The results artifact records the assignments, unavailable decisions and model cost by run.
@@ -108,12 +108,20 @@ inactive topics stop accumulating history, and a later return starts a new topic
 
 The Top 40 reserves `category_floor` (default 1) topic per represented primary category,
 then fills by score up to `max_per_category` (default 8) per category; sparse days can have fewer than 40.
-The selected topics are ranked by score. The first `featured_n` (default 5) get full rows
-and Opus synthesis; ranks 6–20 get compact rows and Sonnet synthesis, and ranks 21–40
-get compact rows and Haiku synthesis. The first `display_open_n` (default 20) rows
-are visible; “Show more” reveals the rest. `synthesis_tiers` sets the model boundaries.
-Backfill and reprocessed history use `backfill_synthesis_model` (Haiku) for every tier;
-over-ceiling runs always use Haiku.
+For new daily summaries in computational biology, physics and biology, every rank uses
+`gpt-5.4-mini` via the Responses API. The pipeline checks the returned paper numbers
+and numeric claims against the selected evidence. It retries malformed or truncated
+output once. The same retry covers length and evidence corrections.
+
+Use [Check OpenAI synthesis](../.github/workflows/check-synthesis.yml) to test the latest
+top topic in each field. This makes paid requests and reports estimated spend in the
+run log. The check uses a temporary ledger and cannot publish data.
+
+If the key is absent or the service is unavailable, daily synthesis uses
+`synthesis_tiers` (Opus through rank 5, Sonnet through 20, Haiku thereafter).
+Removing the OpenAI secret restores that selection on the next run.
+Backfill and reprocessed history use `backfill_synthesis_model` (Haiku).
+Above the monthly threshold, synthesis uses Haiku.
 
 ## Shared by researchers (Bluesky)
 
@@ -251,7 +259,10 @@ each successful invocation commits its output once.
 Historical star velocity is unavailable because GitHub restricted the stargazers endpoint, so backfilled days lack historical star velocity but can still include GitHub releases; daily runs accumulate star counts from launch (2026-11-02) onward.
 Set optional `chain_until` (`YYYY-MM-01`) to automatically backfill previous months through that month, inclusive, after each successful run; failures stop the chain.
 Daily and backfill processing steps have limits of 30 and 350 minutes, respectively.
-The manual resynthesize workflow rewrites ranked-topic and day syntheses for inclusive `from`/`to` dates (`YYYY-MM-DD`) using `claude-haiku-5-5` (default) or `claude-opus-5-5` for the featured tier and always Haiku for ranks 6–40, shares the `pipeline` concurrency group, and commits changed data with a 120-minute processing limit.
+The manual resynthesize workflow rewrites summaries for inclusive `from`/`to` dates (`YYYY-MM-DD`).
+Select `gpt-5.4-mini` for all ranks or `claude-opus-5-5` for the featured tier with Haiku elsewhere.
+The default is `claude-haiku-5-5` for all ranks. This workflow shares the `pipeline` concurrency group
+and commits changed data with a 120-minute processing limit.
 
 To re-run a backfilled month after a collection fix, wipe that whole month before backfilling it again:
 
