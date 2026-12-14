@@ -1,0 +1,42 @@
+{
+  "abstract": "Ancient environmental DNA (aeDNA) preserves molecular fossils of entire past ecosystems, yet its reads are among the hardest in genomics to classify: ultrashort, deaminated at their termini, often matching multiple relatives equally well, and queried against incomplete reference databases. Fast k-mer classifiers yield abundant false species assignments, whereas strict alignment workflows are slow and overly conservative; our own Map-filter>BLASTn>MEGAN approach classified only 13.4% of unique reads across four simulated libraries (~4.6 M read pairs). Here, we present TackleBox: Fillet (pronounced \"fill-eh\"), an open-source, end-to-end taxonomic classification pipeline with an interactive MEGAN-like browser. Fillet preprocesses then screens reads with KrakenUniq, builds kingdom-aware batch databases, aligns full reads with LAST using a damage-aware substitution matrix, and classifies them via RELIC-LCA (Read Evidence-weighted Likelihoods for Inferred Classification), which weighs candidate alignments continuously and assigns each read at the deepest supported rank. Across fourteen simulated ancient metagenomes with read-level ground truth, Fillet classified 85.8% of unique reads (67.6% to genus or better) while placing only 0.19% of calls on a wrong branch. On six pooled simulated Yukon libraries, Fillet recovered more correct lineages than any tested comparator (TAS-FN 0.85 vs. 0.08-0.63 for BLASTn>MEGAN, Kraken 2, MALT, and aMeta) while matching the wrong-branch rate of the strictest workflow (0.03% vs. 0.04% for BLASTn>MEGAN) without needing to reduce taxonomic scope. On four like-for-like calibration libraries, Fillet classified 89.6% of unique reads versus 76.7% for megablast>MEGAN, with wrong-branch assignments of 0.025% versus 0.270%. Among non-bacterial reads, Fillet recovered the correct genus or better for 49.0% of unique input versus 25.4% for megablast>MEGAN. Fillet's seven-library batch required ~72 CPU-hours per library, compared with up to 1,603 CPU-hours for BLASTn. Every called taxon carries an evidence tier (T1-T6) integrating damage, coverage, posterior support, read count, blank controls, and ecological plausibility. Across 1,242 taxon calls, only seven were false positives (four species-rank, three genus-rank), all restricted to sister genera within the correct family and occurring exclusively in the five non-calibration libraries (7 of 548 taxa vs. 0 of 694 in the nine calibration libraries).",
+  "authors": [
+    "Murchie, T. J.",
+    "Natola, L."
+  ],
+  "doi": "10.64898/2026.12.09.771494",
+  "first_seen": "2026-12-14",
+  "id": "biorxiv:10.64898/2026.12.09.771494",
+  "metadata": {
+    "abstract": "Ancient environmental DNA (aeDNA) preserves molecular fossils of entire past ecosystems, yet its reads are among the hardest in genomics to classify: ultrashort, deaminated at their termini, often matching multiple relatives equally well, and queried against incomplete reference databases. Fast k-mer classifiers yield abundant false species assignments, whereas strict alignment workflows are slow and overly conservative; our own Map-filter>BLASTn>MEGAN approach classified only 13.4% of unique reads across four simulated libraries (~4.6 M read pairs). Here, we present TackleBox: Fillet (pronounced \"fill-eh\"), an open-source, end-to-end taxonomic classification pipeline with an interactive MEGAN-like browser. Fillet preprocesses then screens reads with KrakenUniq, builds kingdom-aware batch databases, aligns full reads with LAST using a damage-aware substitution matrix, and classifies them via RELIC-LCA (Read Evidence-weighted Likelihoods for Inferred Classification), which weighs candidate alignments continuously and assigns each read at the deepest supported rank. Across fourteen simulated ancient metagenomes with read-level ground truth, Fillet classified 85.8% of unique reads (67.6% to genus or better) while placing only 0.19% of calls on a wrong branch. On six pooled simulated Yukon libraries, Fillet recovered more correct lineages than any tested comparator (TAS-FN 0.85 vs. 0.08-0.63 for BLASTn>MEGAN, Kraken 2, MALT, and aMeta) while matching the wrong-branch rate of the strictest workflow (0.03% vs. 0.04% for BLASTn>MEGAN) without needing to reduce taxonomic scope. On four like-for-like calibration libraries, Fillet classified 89.6% of unique reads versus 76.7% for megablast>MEGAN, with wrong-branch assignments of 0.025% versus 0.270%. Among non-bacterial reads, Fillet recovered the correct genus or better for 49.0% of unique input versus 25.4% for megablast>MEGAN. Fillet's seven-library batch required ~72 CPU-hours per library, compared with up to 1,603 CPU-hours for BLASTn. Every called taxon carries an evidence tier (T1-T6) integrating damage, coverage, posterior support, read count, blank controls, and ecological plausibility. Across 1,242 taxon calls, only seven were false positives (four species-rank, three genus-rank), all restricted to sister genera within the correct family and occurring exclusively in the five non-calibration libraries (7 of 548 taxa vs. 0 of 694 in the nine calibration libraries).",
+    "author_corresponding": "Tyler J. Murchie",
+    "author_corresponding_institution": "Hakai Institute",
+    "authors": "Murchie, T. J.; Natola, L.",
+    "biorxiv_category": "genomics",
+    "category": "genomics",
+    "date": "2026-12-12",
+    "doi": "10.64898/2026.12.09.771494",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/12/2026.12.09.771494.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Evidence-weighted taxonomic classification of ancient metagenomes with TackleBox: Fillet",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Hakai Institute",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-12",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "microbial-ecology",
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "TackleBox: Fillet, an open-source pipeline using RELIC-LCA evidence weighting, classifies damaged ancient environmental DNA reads more accurately than…",
+  "title": "Evidence-weighted taxonomic classification of ancient metagenomes with TackleBox: Fillet",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.09.771494"
+}

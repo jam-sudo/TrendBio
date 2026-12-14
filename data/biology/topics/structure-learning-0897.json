@@ -770,7 +770,33 @@
     -0.00805695541203022,
     -0.026468906551599503
   ],
-  "headline": "Synthetic sequences and transplanted MSAs extend protein models as homology-aware splits tighten evaluation",
+  "findings": [
+    {
+      "body": "Two routes expand the input distribution beyond natural sequence families. Fine-tuning ESM-2 inside ESMFold on designed sequences threaded onto CATH backbones improved fold recognition for proteins with few natural homologs, rescuing 85 of 640 folds. Separately, supplying AlphaFold 3 with an MSA transplanted from a structurally similar donor protein raised median TM-score from 0.372 to 0.707 across 351 cases, indicating that the alignment carries transferable structural information rather than target-specific evolutionary constraint. Both results are confined to single-sequence or homolog-poor regimes and rely on prior knowledge of a structurally related donor or backbone set.",
+      "heading": "Borrowed or designed evolutionary input rescues folds lacking natural homologs",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771313",
+        "biorxiv:10.64898/2026.12.07.772126"
+      ]
+    },
+    {
+      "body": "Across eight protein language models benchmarked on plant lectin classification, performance was on par with MMseqs2 and HMMER3, and residual errors mapped to receptor-kinase clades absent from training data rather than to model capacity. Protein-level features such as ESM-2 embeddings likewise gave limited gains for post-translational modification site prediction under unrestrictive evaluation. CHISEL addresses the underlying measurement problem directly, partitioning sequence databases into train, test and validation sets with minimal homology leakage via independent set graph algorithms.",
+      "heading": "Homology-controlled evaluation shows PLM embeddings match, not exceed, alignment baselines",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.05.771571",
+        "biorxiv:10.64898/2026.12.06.770618",
+        "biorxiv:10.64898/2026.12.08.772287"
+      ]
+    },
+    {
+      "body": "Aria, a Llama model instruction-tuned on Swiss-Prot, improves control over specified protein properties and recovers family-specific Pfam domains in generated sequences, moving generative evaluation from generic plausibility toward targeted domain content. The assessment is annotation-based rather than experimental.",
+      "heading": "Instruction tuning extends control to family-targeted generation",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.770215"
+      ]
+    }
+  ],
+  "headline": "Non-natural and borrowed evolutionary inputs boost folding as homology-controlled tests temper gains",
   "history": [
     {
       "attached_item_ids": [],
@@ -1342,19 +1368,51 @@
         "rise_ratio": 2.25,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 6,
+      "date": "2026-12-14",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.770215",
+        "biorxiv:10.64898/2026.12.04.771313",
+        "biorxiv:10.64898/2026.12.05.771571",
+        "biorxiv:10.64898/2026.12.06.770618",
+        "biorxiv:10.64898/2026.12.07.772126",
+        "biorxiv:10.64898/2026.12.08.772287"
+      ],
+      "rank": 3,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.057461844695361676,
+        "rise": 2.25,
+        "total": 1.0917750492118719,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.25,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {},
-  "label": "Protein Language Model Evaluation And",
+  "label": "Protein Language Model Evaluation",
   "related": [
     "structure-rna-90be",
     "prediction-antimicrobial-af88",
-    "protein-design-631c"
+    "variant-foundation-90f7"
   ],
   "secondary_categories": [],
   "slug": "structure-learning-0897",
-  "summary": "New preprints augment protein language models with designed sequences and donor MSAs while benchmarks and split tools test whether gains survive homology leakage.",
-  "synthesis": "Two concerns dominate: augmenting pretrained sequence models with non-natural or borrowed evolutionary information, and testing whether apparent gains survive homology-controlled evaluation. On the augmentation side, ESM-2 within ESMFold is fine-tuned on designed sequences threaded onto CATH backbones, rescuing 85 of 640 folds for proteins with few natural homologs, while AlphaFold 3 folds targets using an MSA transplanted from a structurally similar donor, raising median TM-score from 0.372 to 0.707 across 351 cases. Aria, an instruction-tuned Llama fine-tuned on Swiss-Prot, extends this to generation with property control and family-specific Pfam domain recovery. The counterweight is methodological: eight protein language models only matched MMseqs2 and HMMER3 for plant lectin classification, with errors traced to absent receptor-kinase clades; protein-level ESM-2 embeddings gave limited benefit for PTM site prediction; and CHISEL constructs train/test splits with minimal homology leakage using independent set graph algorithms.",
+  "summary": "Transplanting an MSA from a structurally similar donor lifted AlphaFold 3 median TM-score from 0.372 to 0.707, while homology-controlled benchmarks show PLMs only match MMseqs2 and HMMER3.",
+  "synthesis": "Two routes expand the input distribution beyond natural sequence families. Fine-tuning ESM-2 inside ESMFold on designed sequences threaded onto CATH backbones improved fold recognition for proteins with few natural homologs, rescuing 85 of 640 folds. Separately, supplying AlphaFold 3 with an MSA transplanted from a structurally similar donor protein raised median TM-score from 0.372 to 0.707 across 351 cases, indicating that the alignment carries transferable structural information rather than target-specific evolutionary constraint. Both results are confined to single-sequence or homolog-poor regimes and rely on prior knowledge of a structurally related donor or backbone set.\n\nAcross eight protein language models benchmarked on plant lectin classification, performance was on par with MMseqs2 and HMMER3, and residual errors mapped to receptor-kinase clades absent from training data rather than to model capacity. Protein-level features such as ESM-2 embeddings likewise gave limited gains for post-translational modification site prediction under unrestrictive evaluation. CHISEL addresses the underlying measurement problem directly, partitioning sequence databases into train, test and validation sets with minimal homology leakage via independent set graph algorithms.\n\nAria, a Llama model instruction-tuned on Swiss-Prot, improves control over specified protein properties and recovers family-specific Pfam domains in generated sequences, moving generative evaluation from generic plausibility toward targeted domain content. The assessment is annotation-based rather than experimental.",
   "synthesis_model": "claude-opus-5-5",
-  "synthesized_on": "2026-12-13"
+  "synthesized_on": "2026-12-14"
 }
