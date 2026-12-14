@@ -956,11 +956,12 @@ def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context):
     ranked = [(ctx.topic.model_copy(deep=True, update={'slug': f'topic-{i}'}), ctx.sig, ctx.scores) for i in range(40)]
     topics, model, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
                                           ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False)
-    assert not notes and model == 'gpt-5.4-mini'
+    assert not notes and model == 'gpt-6-luna'
     assert len(ctx.requests) == len(topics) == 40 and not ctx.plain.calls and not ctx.beta.calls
     for topic, request in zip(topics, ctx.requests, strict=True):
         assert request['model'] == topic.synthesis_model == model
         assert request['store'] is False
+        assert request['reasoning'] == {'effort': 'medium'}
         fmt = request['text']['format']
         assert fmt['type'] == 'json_schema' and fmt['strict']
         schema = fmt['schema']
@@ -969,7 +970,21 @@ def test_openai_synthesis_uses_all_ranks_and_checks_sources(openai_context):
             assert set(obj['required']) == set(obj['properties']) and obj['additionalProperties'] is False
         assert topic.findings[0].item_ids == [ctx.item.id]
         assert topic.item_one_liners == {ctx.item.id: 'Better summary.'}
-    assert ctx.budget.month_spend_usd() == pytest.approx(40 * 0.0006)
+    assert ctx.budget.month_spend_usd() == pytest.approx(40 * 0.00007)
+
+
+def test_explicit_mini_uses_previous_request_and_price_at_every_rank(openai_context):
+    ctx = openai_context
+    ranked = [(ctx.topic.model_copy(deep=True, update={'slug': f'topic-{i}'}), ctx.sig, ctx.scores) for i in range(6)]
+    topics, model, notes = synthesize_top(ranked, {t.slug: [ctx.item] for t, _, _ in ranked},
+                                          ctx.llm, ctx.budget, load_scoring(), TODAY,
+                                          backfill=False, model='gpt-5.4-mini')
+    assert model == 'gpt-5.4-mini' and not notes
+    assert len(ctx.requests) == 6
+    assert all(t.synthesis_model == model for t in topics)
+    assert all(r['model'] == model and 'reasoning' not in r for r in ctx.requests)
+    assert ctx.budget.month_spend_usd() == pytest.approx(6 * 0.0006)
+    assert set(ctx.budget.usage()) == {model}
 
 
 @pytest.mark.parametrize('status', [401, 403, 429, 503])
@@ -1004,7 +1019,7 @@ def test_openai_feedback_and_refusals(openai_context, case):
             assert ctx.requests[-1]['max_output_tokens'] == 8192
         if case == 'grounding':
             assert '9874' in ctx.requests[-1]['input']
-    assert ctx.budget.usage()['gpt-5.4-mini']['output_tokens'] == (200 if case in {'grounding', 'incomplete'} else 100)
+    assert ctx.budget.usage()['gpt-6-luna']['output_tokens'] == (200 if case in {'grounding', 'incomplete'} else 100)
 
 
 def test_openai_skipped_over_monthly_ceiling(openai_context):
@@ -1020,7 +1035,7 @@ def test_manual_openai_failure_leaves_saved_summary_untouched(openai_context):
     ctx.responses = [httpx.Response(401)]
     with pytest.raises(RuntimeError, match='No summaries were replaced'):
         synthesize_top([(ctx.topic, ctx.sig, ctx.scores)], {ctx.topic.slug: [ctx.item]},
-                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-5.4-mini')
+                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-6-luna')
     assert ctx.topic.synthesis == 'Saved summary.'
     assert not ctx.plain.calls and not ctx.beta.calls
 
@@ -1029,4 +1044,28 @@ def test_explicit_openai_model_requires_a_key(context):
     ctx = context
     with pytest.raises(ValueError, match='OPENAI_API_KEY'):
         synthesize_top([(ctx.topic, ctx.sig, ctx.scores)], {ctx.topic.slug: [ctx.item]},
-                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-5.4-mini')
+                       ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False, model='gpt-6-luna')
+
+
+@pytest.mark.parametrize('body', [
+    'The method outperformed 4 other strategies.',
+    'The supplied summary does not describe a clinical evaluation.',
+])
+def test_luna_retries_comparison_counts_and_editorial_asides(openai_context, body):
+    ctx = openai_context
+    ctx.item.summary = 'Compares four strategies for this task.'
+    ctx.responses = [openai_response(body=body), openai_response(body='Among four strategies, one performed best.')]
+    topics, _, notes = run(ctx)
+    assert not notes and len(ctx.requests) == 2
+    assert topics[0].synthesis == 'Among four strategies, one performed best.'
+    assert ctx.budget.usage()['gpt-6-luna']['output_tokens'] == 200
+
+
+def test_luna_will_not_publish_a_repeated_comparison_error(openai_context):
+    ctx = openai_context
+    ctx.item.summary = 'Compared 4 modeling approaches.'
+    ctx.responses = [openai_response(body='Better than four approaches.') for _ in range(2)]
+    topics, _, notes = run(ctx)
+    assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
+    assert len(ctx.requests) == 2 and not topics[0].findings
+    assert ctx.llm.fallback_reasons[ctx.topic.slug] == 'editorial_check'

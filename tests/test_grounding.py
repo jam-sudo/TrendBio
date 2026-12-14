@@ -77,3 +77,15 @@ def test_doi_citations_keep_registered_punctuation_and_reject_extended_identifie
         'See also doi:10.1103/r577-33dc.supplement.', allowed)
     assert invalid == ['10.1103/r577-33dc.supplement']
     assert '88' not in text and 'R577' not in text and 47 in unsupported(text, '')
+
+
+def test_comparison_total_is_not_a_count_of_other_methods():
+    from pipeline.grounding import ambiguous_comparison
+
+    source = 'Compares four spectral library strategies across nine clinical cohorts.'
+    assert ambiguous_comparison('Higher intensities than four library-generation strategies.', source)
+    assert ambiguous_comparison('The method outperformed 4 other strategies.', source)
+    assert not ambiguous_comparison('Among four strategies, one performed best.', source)
+    assert not ambiguous_comparison('Higher intensities than three other strategies.', source)
+    assert not ambiguous_comparison('Tested against four methods.', 'Tested against 4 methods.')
+    assert not ambiguous_comparison('Higher intensities than four months earlier.', source)

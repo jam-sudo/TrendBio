@@ -18,7 +18,7 @@ from pipeline import grounding
 from pipeline.budget import Budget
 from pipeline.config import Taxonomy
 from pipeline.models import Finding, Item, Signals, Topic
-from pipeline.openai_synthesis import MODEL as OPENAI_MODEL, OpenAISynthesis, ResponseError
+from pipeline.openai_synthesis import MODELS as OPENAI_MODELS, OpenAISynthesis, ResponseError
 
 
 logger = logging.getLogger(__name__)
@@ -368,7 +368,7 @@ class LLM:
             one_liners=(
                 'Return an array of objects with the exact listed id and improved text (160 characters maximum). '
                 'Return an empty array if no replacements are needed. Preserve the meaning.'
-                if model == OPENAI_MODEL else
+                if model in OPENAI_MODELS else
                 'Map their exact listed ids to improved one-liners of at most 160 characters each.\n'
                 "Return an empty mapping if no replacements are needed; preserve the evidence's meaning."
             ),
@@ -388,6 +388,16 @@ class LLM:
             ),
             previous=f'Previous synthesis (context only, not evidence):\n{previous}' if previous else '',
         )
+        if model == 'gpt-6-luna':
+            prompt += (
+                '\n\nWrite for the reader of a research digest. Lead with concrete findings. '
+                'Describe limits through the actual population, data, method or evaluation setting. '
+                'Never discuss the supplied summaries, abstracts, prompts or missing input details. '
+                'A detail omitted from the input may still appear in the study. Omit unsupported '
+                'claims and avoid generic caveats about unrelated papers or missing comparisons. '
+                'Preserve study totals. When a study compares N approaches including the focal '
+                'one, say "among N approaches", never "better than N approaches".'
+            )
         if self.synthesis_guidance:
             prompt = self.synthesis_guidance + '\n\n' + prompt
         if research_question:
@@ -416,11 +426,12 @@ class LLM:
         # Schema, length and grounding feedback share one retry.
         for attempt in range(2):
             schema = _GroupedDraft if grouped else _SynthesisDraft
-            if model == OPENAI_MODEL:
+            if model in OPENAI_MODELS:
                 if self.openai is None:
                     return self._failure(topic.slug, 'openai_unavailable', 'missing OPENAI_API_KEY')
                 try:
-                    result = self.openai.generate(prompt, schema, output_limit, self.budget, {i.id for i in items})
+                    result = self.openai.generate(prompt, schema, output_limit, self.budget,
+                                                  {i.id for i in items}, model=model)
                 except ResponseError as error:
                     result = self._failure(topic.slug, error.reason, error.detail)
             else:
@@ -434,7 +445,7 @@ class LLM:
                     grouped = False
                     prompt = prompt.replace(instructions, plain)
                     continue
-                if not attempt and grouped and (haiku_findings or model == OPENAI_MODEL) and (
+                if not attempt and grouped and (haiku_findings or model in OPENAI_MODELS) and (
                     reason in {'empty_output', 'max_tokens'} or reason.startswith('validation:')
                 ):
                     self.fallback_reasons.pop(topic.slug, None)
@@ -459,6 +470,23 @@ class LLM:
                 text = '\n\n'.join(section.body.strip() for section in text if section.body.strip())
             if not text.strip():
                 return self._failure(topic.slug, 'empty_synthesis')
+            if model == 'gpt-6-luna':
+                editorial_text = '\n'.join([
+                    result.headline, result.summary, text, *(f.heading for f in findings),
+                    *result.item_one_liners.values(),
+                ])
+                correction = None
+                if grounding.ambiguous_comparison(editorial_text, source):
+                    correction = 'Keep the total number of methods compared inclusive of the focal method.'
+                elif re.search(r'\bthe (?:supplied|provided) (?:summaries|summary|evidence|text|input|abstracts?)\b',
+                               editorial_text, re.I):
+                    correction = 'Remove commentary on the supplied material. State only reported study details.'
+                if correction:
+                    if attempt:
+                        return self._failure(topic.slug, 'editorial_check', detail=correction)
+                    logger.warning('synthesis_editorial_retry topic=%s reason=%s', topic.slug, correction)
+                    prompt += '\n\n' + correction
+                    continue
             overruns = {
                 field: (len(getattr(result, field)), target)
                 for field, limit, target in [('headline', 120, 90), ('summary', 220, 160)]

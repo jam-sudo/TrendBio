@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 PRICES = {
+    'gpt-6-luna': (0.10, 0.50),
     'gpt-5.4-mini': (0.75, 4.50),
     'claude-haiku-5-5': (0.10, 0.50),
     'claude-sonnet-5-5': (2.00, 10.00),

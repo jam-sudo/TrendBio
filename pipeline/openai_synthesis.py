@@ -9,7 +9,8 @@ from pydantic import BaseModel
 from pipeline.budget import Budget
 
 
-MODEL = 'gpt-5.4-mini'
+MODEL = 'gpt-6-luna'
+MODELS = {MODEL, 'gpt-5.4-mini'}
 
 
 class ResponseError(Exception):
@@ -43,15 +44,19 @@ class OpenAISynthesis:
         self.unavailable = Event()
 
     def generate[T: BaseModel](self, prompt: str, draft: type[T], limit: int, budget: Budget,
-                               item_ids: set[str]) -> T:
+                               item_ids: set[str], *, model: str) -> T:
+        if model not in MODELS:
+            raise ValueError(f'Unknown OpenAI synthesis model: {model}')
         if self.unavailable.is_set():
             raise ResponseError('openai_unavailable', 'disabled for this run')
         schema = response_schema(draft)
         payload = {
-            'model': MODEL, 'input': prompt, 'store': False, 'max_output_tokens': limit,
+            'model': model, 'input': prompt, 'store': False, 'max_output_tokens': limit,
             'text': {'format': {'type': 'json_schema', 'name': 'topic_summary',
                                 'strict': True, 'schema': schema}},
         }
+        if model == 'gpt-6-luna':
+            payload['reasoning'] = {'effort': 'medium'}
         try:
             response = self.client.post('https://api.openai.com/v1/responses', json=payload)
         except httpx.RequestError as error:
@@ -63,7 +68,7 @@ class OpenAISynthesis:
         try:
             data = response.json()
             usage = data['usage']
-            budget.record(MODEL, usage['input_tokens'], usage['output_tokens'])
+            budget.record(model, usage['input_tokens'], usage['output_tokens'])
             blocks = [block for output in data['output'] if output['type'] == 'message'
                       for block in output['content']]
             if any(block['type'] == 'refusal' for block in blocks):

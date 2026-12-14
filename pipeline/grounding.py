@@ -108,3 +108,21 @@ def unsupported(
         ):
             unknown.append(value)
     return unknown
+
+
+_COMPARISON_COUNT = re.compile(
+    rf"\b(?P<kind>compar(?:e|es|ed|ing|ison of)|than|against|versus|outperform(?:s|ed)?)\s+"
+    rf"(?:(?:the|other|all|performance of)\s+)*(?P<count>\d+|{'|'.join(_WORD_NUMBERS)})\s+"
+    r"(?:[\w-]+\s+){0,4}(?:methods|strategies|approaches|models|algorithms|treatments|groups)\b",
+    re.I,
+)
+
+
+def ambiguous_comparison(text: str, evidence: str) -> bool:
+    """Flag a comparison total reused as the number of competing methods."""
+    def counts(value, totals):
+        return {values(m['count'])[0] for m in _COMPARISON_COUNT.finditer(value)
+                if m['kind'].lower().startswith('compar') == totals}
+
+    competitors = counts(text, False)
+    return bool(competitors and (competitors & counts(evidence, True)) - counts(evidence, False))

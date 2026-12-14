@@ -109,7 +109,7 @@ inactive topics stop accumulating history, and a later return starts a new topic
 The Top 40 reserves `category_floor` (default 1) topic per represented primary category,
 then fills by score up to `max_per_category` (default 8) per category; sparse days can have fewer than 40.
 For new daily summaries in computational biology, physics and biology, every rank uses
-`gpt-5.4-mini` via the Responses API. The pipeline checks the returned paper numbers
+`gpt-6-luna` with medium reasoning effort via the Responses API. The pipeline checks the returned paper numbers
 and numeric claims against the selected evidence. It retries malformed or truncated
 output once. The same retry covers length and evidence corrections.
 
@@ -260,7 +260,7 @@ Historical star velocity is unavailable because GitHub restricted the stargazers
 Set optional `chain_until` (`YYYY-MM-01`) to automatically backfill previous months through that month, inclusive, after each successful run; failures stop the chain.
 Daily and backfill processing steps have limits of 30 and 350 minutes, respectively.
 The manual resynthesize workflow rewrites summaries for inclusive `from`/`to` dates (`YYYY-MM-DD`).
-Select `gpt-5.4-mini` for all ranks or `claude-opus-5-5` for the featured tier with Haiku elsewhere.
+Select `gpt-6-luna` or `gpt-5.4-mini` for all ranks or `claude-opus-5-5` for the featured tier with Haiku elsewhere.
 The default is `claude-haiku-5-5` for all ranks. This workflow shares the `pipeline` concurrency group
 and commits changed data with a 120-minute processing limit.
 

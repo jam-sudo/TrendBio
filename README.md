@@ -59,7 +59,7 @@ The on-demand Field pilot workflow covers Math & Stats, Earth & Environment, Che
 | Attach | Code and industry items join their nearest topic at similarity ≥ 0.94, as evidence, never as paper counts |
 | Score | rise 45 % · diversity 25 % · code velocity 15 % · volume 15 %, with a 5 % penalty for ranking yesterday |
 | Select | 1 topic reserved per represented category, at most 8 per category, Top 40 |
-| Synthesize | GPT-5.4 mini for daily summaries at every rank, Claude by rank if unavailable, Haiku for backfilled history |
+| Synthesize | GPT-6 Luna with medium reasoning for daily summaries at every rank, Claude by rank if unavailable, Haiku for backfilled history |
 
 A topic keeps its page across days when a new cluster shares its recent papers (Jaccard ≥ 0.25) or sits on its centroid (similarity ≥ 0.95) within 10 days, so rank changes and history are real.
 

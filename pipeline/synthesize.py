@@ -10,7 +10,7 @@ from pipeline.budget import Budget
 from pipeline.config import Scoring
 from pipeline.llm import LLM
 from pipeline.models import Day, Item, RankedTopic, Topic
-from pipeline.openai_synthesis import MODEL as OPENAI_MODEL
+from pipeline.openai_synthesis import MODEL as OPENAI_MODEL, MODELS as OPENAI_MODELS
 from pipeline.score import Scores, Signals
 
 
@@ -68,7 +68,7 @@ def synthesize_top(
     over_ceiling = budget.over_ceiling()
     override = model if not over_ceiling else None
     model = override or primary_model(llm, cfg, backfill, over_ceiling)
-    use_openai = model == OPENAI_MODEL
+    use_openai = model in OPENAI_MODELS
     if use_openai and getattr(llm, 'openai', None) is None:
         raise ValueError('OPENAI_API_KEY is required for OpenAI synthesis')
     topics, notes = [row[0] for row in ranked], []
@@ -108,7 +108,7 @@ def synthesize_top(
         nonlocal active
         topic_model = tier_model(position, cfg, backfill, over_ceiling)
         if use_openai:
-            topic_model = OPENAI_MODEL
+            topic_model = model
         elif override:
             topic_model = override if position <= cfg.featured_n else 'claude-haiku-5-5'
         previous = previous_synthesis(topic)
