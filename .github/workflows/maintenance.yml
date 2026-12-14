@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       domain:
-        description: Research field
+        description: Research field (all is available for repair-synthesis only)
         type: choice
-        options: [computational, physics, biology]
+        options: [computational, physics, biology, all]
         default: computational
       command:
         description: Maintenance command
@@ -28,6 +28,10 @@ on:
         default: false
       only_missing_synthesis:
         description: Preserve existing topic syntheses (reprocess only)
+        type: boolean
+        default: false
+      retry_fallbacks:
+        description: Include single-paper fallback summaries (repair-synthesis only)
         type: boolean
         default: false
       from:
@@ -60,6 +64,7 @@ jobs:
       COMMAND: ${{ inputs.command }}
       REENRICH: ${{ inputs.reenrich }}
       ONLY_MISSING_SYNTHESIS: ${{ inputs.only_missing_synthesis }}
+      RETRY_FALLBACKS: ${{ inputs.retry_fallbacks }}
       REBUILD_TOPICS: ${{ inputs.rebuild_topics }}
       FROM: ${{ inputs.from }}
       TO: ${{ inputs.to }}
@@ -89,7 +94,15 @@ jobs:
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          args=(--domain "$DOMAIN")
+          domains=("$DOMAIN")
+          if [[ "$DOMAIN" == "all" ]]; then
+            if [[ "$COMMAND" != "repair-synthesis" ]]; then
+              echo "::error::Choose a single field for $COMMAND."
+              exit 1
+            fi
+            domains=(computational physics biology)
+          fi
+          args=()
           if [[ "$COMMAND" != "map" ]]; then args+=(--from "$FROM" --to "$TO"); fi
           case "$COMMAND" in
             reprocess)
@@ -98,11 +111,16 @@ jobs:
               if [[ "$ONLY_MISSING_SYNTHESIS" == "true" ]]; then args+=(--only-missing-synthesis); fi
               if [[ "$REBUILD_TOPICS" == "true" ]]; then args+=(--rebuild-topics); fi
               ;;
-            repair-synthesis) args+=(--model "$MODEL") ;;
+            repair-synthesis)
+              args+=(--model "$MODEL")
+              if [[ "$RETRY_FALLBACKS" == "true" ]]; then args+=(--retry-fallbacks); fi
+              ;;
             restatus|map) ;;
             *) exit 1 ;;
           esac
-          python -m pipeline "$COMMAND" "${args[@]}"
+          for field in "${domains[@]}"; do
+            python -m pipeline "$COMMAND" --domain "$field" "${args[@]}"
+          done
       - name: Commit data
         run: |
           if [[ -n "$(git status --porcelain data)" ]]; then

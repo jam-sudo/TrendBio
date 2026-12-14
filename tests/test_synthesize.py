@@ -26,11 +26,21 @@ class FakeMessages:
         self.error = error
         self.calls = []
 
-    def parse(self, **kwargs):
+    def _output(self, kwargs):
         self.calls.append(kwargs)
         if self.error:
             raise self.error
-        output = self.output[len(self.calls) - 1] if isinstance(self.output, list) else self.output
+        return self.output[len(self.calls) - 1] if isinstance(self.output, list) else self.output
+
+    def create(self, **kwargs):
+        return SimpleNamespace(
+            stop_reason=self.stop_reason,
+            content=[SimpleNamespace(type='text', text=json.dumps(self._output(kwargs)))],
+            usage=SimpleNamespace(input_tokens=100, output_tokens=20),
+        )
+
+    def parse(self, **kwargs):
+        output = self._output(kwargs)
         return SimpleNamespace(
             stop_reason=self.stop_reason,
             parsed_output=(output if self.stop_reason == 'refusal'
@@ -151,11 +161,11 @@ def test_uses_opus_normally_and_haiku_when_backfill_or_over_ceiling(context, bac
     assert ctx.topic.synthesis_model == model and ctx.topic.synthesized_on == TODAY
     assert ctx.budget.month_spend_usd() - before == pytest.approx(0.00002 if haiku else 0.0008)
     call = calls[0]
-    schema = call['output_format'].model_json_schema()
+    schema = call['output_config']['format']['schema'] if haiku else call['output_format'].model_json_schema()
     assert schema['properties']['synthesis']['type'] == 'array'
     assert 'papers' in schema['$defs']['_FindingDraft']['properties']
     assert call['max_tokens'] == 4096
-    assert call['output_config'] == {'effort': 'high'}
+    assert call['output_config']['effort'] == ('medium' if haiku else 'high')
     assert not {'thinking', 'budget_tokens', 'temperature'} & call.keys()
     if haiku:
         assert 'betas' not in call and 'fallbacks' not in call
@@ -616,7 +626,7 @@ def test_synthesize_top_throttles_after_repeated_429(context, monkeypatch, caplo
         barrier, lock = Barrier(workers), Lock()
         attempts, active, peaks, later_starts = Counter(), 0, [], []
 
-        def parse(**kwargs):
+        def create(**kwargs):
             nonlocal active
             prompt = kwargs['messages'][0]['content']
             with lock:
@@ -635,13 +645,13 @@ def test_synthesize_top_throttles_after_repeated_429(context, monkeypatch, caplo
                         429, request=httpx.Request('POST', 'https://example.org/messages'),
                     ), body=None)
                 sleep(0.03)
-                return SimpleNamespace(stop_reason='end_turn', parsed_output=OUTPUT,
+                return SimpleNamespace(stop_reason='end_turn', content=[SimpleNamespace(type='text', text=json.dumps(OUTPUT))],
                                        usage=SimpleNamespace(input_tokens=100, output_tokens=20))
             finally:
                 with lock:
                     active -= 1
 
-        monkeypatch.setattr(ctx.plain, 'parse', parse)
+        monkeypatch.setattr(ctx.plain, 'create', create)
         ranked = [(ctx.topic.model_copy(deep=True, update={'slug': str(i), 'label': f'Topic {i}'}),
                    ctx.sig, ctx.scores) for i in range(18)]
         topics, _, notes = synthesize_top(
@@ -665,16 +675,16 @@ def test_repeated_429_notification_requires_consecutive_errors(context, monkeypa
     responses = iter(statuses + [200])
     notified = []
 
-    def parse(**kwargs):
+    def create(**kwargs):
         status = next(responses)
         if status != 200:
             raise anthropic.APIStatusError('failure', response=httpx.Response(
                 status, request=httpx.Request('POST', 'https://example.org/messages'),
             ), body=None)
-        return SimpleNamespace(stop_reason='end_turn', parsed_output=OUTPUT,
+        return SimpleNamespace(stop_reason='end_turn', content=[SimpleNamespace(type='text', text=json.dumps(OUTPUT))],
                                usage=SimpleNamespace(input_tokens=100, output_tokens=20))
 
-    monkeypatch.setattr(ctx.plain, 'parse', parse)
+    monkeypatch.setattr(ctx.plain, 'create', create)
     monkeypatch.setattr('pipeline.llm.time.sleep', lambda _: None)
     result = ctx.llm.synthesize(ctx.topic, [ctx.item], ctx.sig, None, 'claude-haiku-5-5',
                                 on_repeated_429=lambda: notified.append(True))
@@ -849,3 +859,62 @@ def test_sdk_parses_structured_findings_without_network(context, model):
     assert schema['properties']['synthesis']['type'] == 'array'
     assert result.findings[0].item_ids == [ctx.item.id]
     assert ctx.budget.usage()[model] == {'input_tokens': 123, 'output_tokens': 45}
+
+
+@pytest.mark.parametrize('stop,text', [
+    ('max_tokens', None),
+    ('max_tokens', '{"label":"partial'),
+    ('end_turn', '{"synthesis":['),
+    ('end_turn', json.dumps({**OUTPUT, 'synthesis': []})),
+    ('end_turn', json.dumps({**OUTPUT, 'synthesis': [{'heading': 'Result', 'body': 'Text.', 'papers': ['1']}]})),
+    ('end_turn', None),
+])
+@pytest.mark.parametrize('recover', [True, False])
+def test_haiku_retries_incomplete_findings_once_and_counts_both_responses(context, stop, text, recover):
+    import httpx2
+
+    ctx = context
+    calls = []
+    model = 'claude-haiku-5-5'
+    complete = json.dumps({**OUTPUT, 'synthesis': [
+        {'heading': 'A shared method', 'body': 'The studies shared a method.', 'papers': [1]},
+    ]})
+
+    def handle(request):
+        calls.append(json.loads(request.content))
+        success = len(calls) == 2 and recover
+        content = [{'type': 'thinking', 'thinking': '...', 'signature': 'test'}]
+        if text or success:
+            content.append({'type': 'text', 'text': complete if success else text})
+        return httpx2.Response(200, json={
+            'id': 'msg_test', 'role': 'assistant', 'type': 'message', 'model': model,
+            'stop_reason': 'end_turn' if success else stop, 'stop_sequence': None, 'content': content,
+            'usage': {'input_tokens': 123, 'output_tokens': 4096 if len(calls) == 1 else 300},
+        })
+
+    with httpx2.Client(transport=httpx2.MockTransport(handle)) as client:
+        ctx.llm = LLM(anthropic.Anthropic(api_key='test', http_client=client), ctx.budget)
+        _, _, notes = run(ctx, backfill=True)
+    assert [c['max_tokens'] for c in calls] == [4096, 8192]
+    assert [c['output_config']['effort'] for c in calls] == ['medium', 'low']
+    assert all(c['model'] == model for c in calls)
+    assert calls[0]['output_config']['format'] == calls[1]['output_config']['format']
+    assert 'at most two findings' in calls[1]['messages'][0]['content']
+    assert ctx.budget.usage()[model] == {'input_tokens': 246, 'output_tokens': 4396}
+    if recover:
+        assert not notes and ctx.topic.slug not in ctx.llm.fallback_reasons
+        assert ctx.topic.findings[0].item_ids == [ctx.item.id]
+    else:
+        assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
+        assert not ctx.topic.findings and ctx.topic.synthesis is None
+
+
+def test_haiku_output_recovery_shares_the_grounding_retry(context):
+    ctx = context
+    ctx.plain.output = [{**OUTPUT, 'synthesis': [{}]}, {**OUTPUT, 'synthesis': [
+        {'heading': 'A shared method', 'body': 'The studies used 571 datasets.', 'papers': [1]},
+    ]}]
+    _, _, notes = run(ctx, backfill=True)
+    assert len(ctx.plain.calls) == 2
+    assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
+    assert ctx.llm.fallback_reasons[ctx.topic.slug] == 'grounding'

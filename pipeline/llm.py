@@ -86,6 +86,13 @@ class _GroupedDraft(_SynthesisFields):
     # Request sections from the API, but accept saved text from older responses.
     synthesis: list[_FindingDraft] | SkipJsonSchema[str]
 
+    @field_validator('synthesis')
+    @classmethod
+    def require_body(cls, value):
+        if isinstance(value, list) and (not value or any(not section.body.strip() for section in value)):
+            raise ValueError('Each finding needs a body')
+        return value
+
 
 class Synthesis(_SynthesisDraft):
     findings: list[Finding] = Field(default_factory=list)
@@ -394,18 +401,33 @@ class LLM:
         evidence_ids = _citations(items)
         source, _ = grounding.check_citations(source, evidence_ids)
         output_limit = 4096
+        haiku_findings = grouped and model == 'claude-haiku-5-5'
+        effort = 'medium' if haiku_findings else 'high'
         # Schema, length and grounding feedback share one retry.
         for attempt in range(2):
             schema = _GroupedDraft if grouped else _SynthesisDraft
-            result = self._parse(schema, [{'role': 'user', 'content': prompt}], model, output_limit, 'high',
+            result = self._parse(schema, [{'role': 'user', 'content': prompt}], model, output_limit, effort,
                                  entity_id=topic.slug, fallbacks=model in {'claude-opus-5-5', 'claude-sonnet-5-5'},
                                  on_repeated_429=on_repeated_429)
             if result is None:
-                reason = self.fallback_reasons.get(topic.slug)
+                reason = self.fallback_reasons.get(topic.slug, '')
                 if not attempt and grouped and reason == 'finding_schema':
                     self.fallback_reasons.pop(topic.slug, None)
                     grouped = False
                     prompt = prompt.replace(instructions, plain)
+                    continue
+                if not attempt and haiku_findings and (
+                    reason in {'empty_output', 'max_tokens'} or reason.startswith('validation:')
+                ):
+                    self.fallback_reasons.pop(topic.slug, None)
+                    effort = 'low'
+                    output_limit = 8192
+                    prompt += (
+                        '\n\nReturn a complete, compact JSON object. Give at most two findings, '
+                        'each with a short heading, a concise body and a nonempty papers array of '
+                        'integer row numbers. Leave item_one_liners empty.'
+                    )
+                    logger.info('synthesis_retry topic=%s reason=%s max_tokens=%d', topic.slug, reason, output_limit)
                     continue
                 if not attempt and self.synthesis_guidance and reason == 'empty_output':
                     self.fallback_reasons.pop(topic.slug, None)
@@ -462,14 +484,21 @@ class LLM:
         effort: str, *, entity_id: str, fallbacks: bool = False,
         on_repeated_429: Callable[[], None] | None = None,
     ) -> T | None:
-        parse = self.client.beta.messages.parse if fallbacks else self.client.messages.parse
+        api = self.client.beta.messages if fallbacks else self.client.messages
         options = {'betas': ['server-side-fallback-2026-07-01'], 'fallbacks': 'default'} if fallbacks else {}
+        # Parse after recording usage so a truncated JSON response still counts against the budget.
+        read_json = output_model is _GroupedDraft and model == 'claude-haiku-5-5'
+        config = {'effort': effort}
+        if read_json:
+            config['format'] = {'type': 'json_schema', 'schema': anthropic.transform_schema(output_model)}
+        else:
+            options['output_format'] = output_model
+        request = api.create if read_json else api.parse
         consecutive_429 = 0
         for attempt in range(4):
             try:
-                response = parse(
-                    model=model, max_tokens=max_tokens, output_format=output_model,
-                    messages=messages, output_config={'effort': effort}, **options,
+                response = request(
+                    model=model, max_tokens=max_tokens, messages=messages, output_config=config, **options,
                 )
             except anthropic.APIError as error:
                 status = getattr(error, 'status_code', None)
@@ -491,6 +520,18 @@ class LLM:
             self.budget.record(model, response.usage.input_tokens, response.usage.output_tokens)
             if refused:
                 return self._failure(entity_id, _refusal_reason(response))
+            if read_json:
+                detail = f'stop_reason={response.stop_reason} usage.output_tokens={response.usage.output_tokens}'
+                if response.stop_reason == 'max_tokens':
+                    return self._failure(entity_id, 'max_tokens', detail=detail)
+                text = ''.join(block.text for block in response.content if block.type == 'text')
+                if not text.strip():
+                    return self._failure(entity_id, 'empty_output', detail=detail)
+                try:
+                    return output_model.model_validate_json(text)
+                except ValidationError as error:
+                    return self._failure(entity_id, _validation_reason(error),
+                                         detail=f"{detail} error={error.errors()[0]['type']}")
             if response.parsed_output is None:
                 return self._failure(entity_id, 'empty_output', detail=(
                     f'stop_reason={response.stop_reason} usage.output_tokens={response.usage.output_tokens}'

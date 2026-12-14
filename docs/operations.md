@@ -137,6 +137,10 @@ optional stage; missing attention data simply hides the section.
 ## Degraded days and repair
 
 `repair-synthesis --from YYYY-MM-DD --to YYYY-MM-DD [--model claude-haiku-5-5]` (also in Maintenance) fills missing topic and day syntheses without changing ranks, evidence, or map coordinates.
+Add `--retry-fallbacks` to include topics that used a single paper after synthesis failed.
+Use `--dry-run` with the same flags to count the targets for each field before running a repair.
+In Maintenance, select `repair-synthesis` and enable `retry_fallbacks` for the same behavior.
+Selecting `all` repairs computational biology, physics and biology in one run.
 
 The manual maintenance workflow supports `restatus` (recompute stored run statuses
 without collection or LLM calls) and `reprocess` (apply current PubMed scope and
