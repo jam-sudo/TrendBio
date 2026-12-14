@@ -16,7 +16,7 @@ from pipeline.config import load_scoring, load_taxonomy
 from pipeline.embed import l2_normalize
 from pipeline.jsonio import item_path
 from pipeline.llm import Enrichment, Synthesis
-from pipeline.models import Item
+from pipeline.models import Finding, Item
 from pipeline.sources.arxiv import ArxivAdapter
 from pipeline.sources.arxiv_announcements import PhysicsAnnouncements
 from pipeline.sources.europepmc import EuropePmcAdapter
@@ -260,6 +260,25 @@ def test_physics_replay_resynthesizes_when_the_reviewed_passage_changes(ctx, mon
     run_day(field, TODAY, store, ctx.deps, replay=True)
     assert len(received) == 3 and received[-1] == received[-2]
     assert store.get_topic(day.ranked[0].slug).history[-1].result_review != first_review
+
+
+def test_findings_stay_with_their_edition_on_rerun_and_fallback(ctx, monkeypatch):
+    def synthesize(self, topic, items, signals, previous, model, **kwargs):
+        if self.fallback:
+            return None
+        finding = Finding(heading='Shared inputs', body='The studies used shared inputs.', item_ids=[items[0].id])
+        return Synthesis(label='Test', headline='Inputs', summary='Shared inputs.', synthesis=finding.body,
+                         findings=[finding])
+
+    monkeypatch.setattr(FakeLLM, 'synthesize', synthesize)
+    first = run_day('computational', TODAY, ctx.store, ctx.deps)
+    row = first.ranked[0]
+    assert row.findings and ctx.store.get_topic(row.slug).findings == row.findings
+    assert run_day('computational', TODAY, ctx.store, ctx.deps).ranked == first.ranked
+    ctx.deps.llm.fallback = True
+    following = run_day('computational', TODAY + timedelta(days=1), ctx.store, ctx.deps)
+    assert following.ranked and all(not r.findings and r.synthesis is None for r in following.ranked)
+    assert ctx.store.get_day(TODAY).ranked == first.ranked
 
 
 def test_run_day_writes_day_topics_items(ctx, monkeypatch):
@@ -1604,7 +1623,9 @@ def test_historical_synthesis_reads_prior_edition_and_keeps_latest_topic(ctx, mo
     def synthesize(self, topic, items, signals, previous, model, **kwargs):
         captured[topic.slug] = (previous, topic.label, {item.id for item in items})
         return Synthesis(label='Archive topic', headline='Revised archived headline', summary='Revised summary.',
-                         synthesis='Revised synthesis.')
+                         synthesis='Revised synthesis.', findings=[
+                             Finding(heading='Revised result', body='Revised synthesis.', item_ids=[items[0].id]),
+                         ])
 
     monkeypatch.setattr(FakeLLM, 'synthesize', synthesize)
     if command == 'resynthesize':
@@ -1616,7 +1637,10 @@ def test_historical_synthesis_reads_prior_edition_and_keeps_latest_topic(ctx, mo
         run_repair_synthesis('computational', middle.date, middle.date, ctx.store, ctx.deps, retry_fallbacks=True)
     assert captured[slug] == (rows[0].synthesis, rows[1].headline, set(entry.item_ids + entry.attached_item_ids))
     assert ctx.store.get_topic(slug) == topic and ctx.store.get_day(last.date) == last
-    assert next(row for row in ctx.store.get_day(middle.date).ranked if row.slug == slug).synthesis == 'Revised synthesis.'
+    revised = next(row for row in ctx.store.get_day(middle.date).ranked if row.slug == slug)
+    assert revised.synthesis == 'Revised synthesis.'
+    assert revised.findings[0].heading == 'Revised result'
+    assert revised.findings[0].item_ids[0] in entry.item_ids
 
 
 def prepare_synthesis_repair(ctx, *, blank_topic=False, bad_row=False):

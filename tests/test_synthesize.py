@@ -151,7 +151,10 @@ def test_uses_opus_normally_and_haiku_when_backfill_or_over_ceiling(context, bac
     assert ctx.topic.synthesis_model == model and ctx.topic.synthesized_on == TODAY
     assert ctx.budget.month_spend_usd() - before == pytest.approx(0.00002 if haiku else 0.0008)
     call = calls[0]
-    assert issubclass(call['output_format'], Synthesis) and call['max_tokens'] == 4096
+    schema = call['output_format'].model_json_schema()
+    assert schema['properties']['synthesis']['type'] == 'array'
+    assert 'papers' in schema['$defs']['_FindingDraft']['properties']
+    assert call['max_tokens'] == 4096
     assert call['output_config'] == {'effort': 'high'}
     assert not {'thinking', 'budget_tokens', 'temperature'} & call.keys()
     if haiku:
@@ -730,3 +733,119 @@ def test_synthesis_headline_kept_up_to_120(length):
 def test_synthesis_summary_kept_up_to_220(length):
     summary = 's' * length
     assert Synthesis(**{**OUTPUT, 'summary': summary}).summary == summary
+
+
+@pytest.mark.parametrize('enabled,kind', [(False, 'preprint'), (True, 'code'), (True, 'industry')])
+def test_plain_synthesis_for_pilots_and_non_papers(context, enabled, kind):
+    context.llm.structured_findings = enabled
+    context.item.type = kind
+    assert not run(context)[2]
+    call, = context.beta.calls
+    assert call['output_format'].model_json_schema()['properties']['synthesis']['type'] == 'string'
+    assert 'Return an array' not in call['messages'][0]['content']
+
+
+def test_rejected_finding_schema_uses_plain_synthesis_once(context, monkeypatch):
+    from unittest.mock import Mock
+
+    ctx = context
+    error = anthropic.APIStatusError('Invalid output schema', response=httpx.Response(
+        400, request=httpx.Request('POST', 'https://example.org/messages'),
+    ), body=None)
+    parse = Mock(side_effect=[error, FakeMessages().parse(output_format=Synthesis)])
+    monkeypatch.setattr(ctx.beta, 'parse', parse)
+    assert not run(ctx)[2]
+    first, second = [call.kwargs for call in parse.call_args_list]
+    assert first['output_format'].model_json_schema()['properties']['synthesis']['type'] == 'array'
+    assert second['output_format'].model_json_schema()['properties']['synthesis']['type'] == 'string'
+    assert 'Return an array' not in second['messages'][0]['content']
+    assert ctx.topic.synthesis == OUTPUT['synthesis'] and not ctx.topic.findings
+    assert ctx.topic.slug not in ctx.llm.fallback_reasons
+
+
+def test_findings_use_only_numbered_input_papers_in_one_call(context):
+    ctx = context
+    other = ctx.item.model_copy(update={'id': 'arxiv:other', 'abstract': 'Tested on 27 datasets.'})
+    ctx.beta.output = {**OUTPUT, 'synthesis': [
+        {'heading': '  Larger  benchmark ', 'body': 'Results on 27 datasets.', 'papers': [2, 2]},
+        {'heading': 'A shared method', 'body': 'The studies share a method.', 'papers': [1, 2]},
+    ]}
+    synthesize_top([(ctx.topic, ctx.sig, ctx.scores)], {ctx.topic.slug: [ctx.item, other]},
+                   ctx.llm, ctx.budget, load_scoring(), TODAY, backfill=False)
+    assert len(ctx.beta.calls) == 1
+    prompt = ctx.beta.calls[0]['messages'][0]['content']
+    assert '1 | biorxiv:paper |' in prompt and '2 | arxiv:other |' in prompt
+    assert ctx.topic.synthesis == 'Results on 27 datasets.\n\nThe studies share a method.'
+    assert ctx.topic.findings[0].heading == 'Larger benchmark'
+    assert [f.item_ids for f in ctx.topic.findings] == [[other.id], [ctx.item.id, other.id]]
+    assert Topic.model_validate_json(ctx.topic.model_dump_json()) == ctx.topic
+    ctx.beta.output = OUTPUT
+    run(ctx)
+    assert 'findings' not in ctx.topic.model_dump()
+
+
+@pytest.mark.parametrize('heading,papers', [
+    ('Bad index', [-1]), ('Zero', [0]), ('Unknown', [2]), ('Mixed', [1, 2]), ('No sources', []),
+    (' ', [1]), ('x' * 101, [1]), ('Studied 447 datasets', [1]), ('See arXiv:2401.76543', [1]),
+])
+def test_invalid_heading_or_reference_keeps_checked_prose(context, heading, papers):
+    ctx = context
+    ctx.beta.output = {**OUTPUT, 'synthesis': [{'heading': heading, 'body': 'Checked prose.', 'papers': papers}]}
+    _, _, notes = run(ctx)
+    assert not notes and not ctx.topic.findings and ctx.topic.synthesis == 'Checked prose.'
+    assert len(ctx.beta.calls) == 1
+
+
+def test_findings_cannot_borrow_a_number_from_an_uncited_paper(context):
+    ctx = context
+    other = ctx.item.model_copy(update={'id': 'arxiv:other', 'abstract': 'Compared 317 cases.'})
+    ctx.plain.output = {**OUTPUT, 'synthesis': [
+        {'heading': 'Cohort size', 'body': 'Compared 317 cases.', 'papers': [1]},
+    ]}
+    result = ctx.llm.synthesize(ctx.topic, [ctx.item, other], ctx.sig, None, 'claude-haiku-5-5')
+    assert result.synthesis == 'Compared 317 cases.' and not result.findings
+
+
+def test_unsupported_body_retries_within_existing_limit(context):
+    ctx = context
+    ctx.beta.output = {**OUTPUT, 'synthesis': [
+        {'heading': 'Improved results', 'body': 'Tested on 571 cases.', 'papers': [1]},
+    ]}
+    _, _, notes = run(ctx)
+    assert notes == [f'synthesis-fallback:{ctx.topic.slug}']
+    assert len(ctx.beta.calls) == 2 and not ctx.topic.findings
+
+
+@pytest.mark.parametrize('response', [[], [{'heading': 'Empty', 'body': '  ', 'papers': [1]}],
+                                      [{'heading': 'Missing body', 'papers': [1]}]])
+def test_empty_findings_use_existing_fallback(context, response):
+    context.beta.output = {**OUTPUT, 'synthesis': response}
+    assert run(context)[2] == [f'synthesis-fallback:{context.topic.slug}']
+
+
+@pytest.mark.parametrize('model', ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'])
+def test_sdk_parses_structured_findings_without_network(context, model):
+    import httpx2
+
+    ctx = context
+    requests = []
+
+    def handle(request):
+        requests.append(json.loads(request.content))
+        text = json.dumps({**OUTPUT, 'synthesis': [
+            {'heading': 'Shared inputs', 'body': 'The studies shared inputs.', 'papers': [1]},
+        ]})
+        return httpx2.Response(200, json={
+            'id': 'msg_test', 'role': 'assistant', 'type': 'message', 'model': model, 'stop_reason': 'end_turn',
+            'stop_sequence': None, 'content': [{'type': 'text', 'text': text}],
+            'usage': {'input_tokens': 123, 'output_tokens': 45},
+        })
+
+    with httpx2.Client(transport=httpx2.MockTransport(handle)) as client:
+        llm = LLM(anthropic.Anthropic(api_key='test', http_client=client), ctx.budget)
+        result = llm.synthesize(ctx.topic, [ctx.item], ctx.sig, None, model)
+    assert len(requests) == 1 and requests[0]['model'] == model
+    schema = requests[0]['output_config']['format']['schema']
+    assert schema['properties']['synthesis']['type'] == 'array'
+    assert result.findings[0].item_ids == [ctx.item.id]
+    assert ctx.budget.usage()[model] == {'input_tokens': 123, 'output_tokens': 45}

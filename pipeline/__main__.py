@@ -38,7 +38,7 @@ from pipeline.sources.pubmed import PubmedAdapter
 from pipeline.sources.rss import RssAdapter
 from pipeline.store import Store
 from pipeline.topic_map import build_map, published_map_editions
-from pipeline.synthesize import synthesize_top
+from pipeline.synthesize import apply_synthesis, synthesize_top
 from pipeline.wipe import validate_month_range, wipe as wipe_store
 
 
@@ -82,7 +82,8 @@ def build_deps(domain: str, data_root: Path, *, synthesis_only: bool = False) ->
     return Deps(
         adapters=adapters,
         llm=LLM(anthropic.Anthropic(), budget, field=taxonomy.label,
-                synthesis_guidance=taxonomy.synthesis_guidance),
+                synthesis_guidance=taxonomy.synthesis_guidance,
+                structured_findings=domain in {'computational', 'biology', 'physics'}),
         embedder=None if synthesis_only else Embedder(), budget=budget,
         cfg=cfg, taxonomy=taxonomy, hints_cfg=sources.get('hints', {}),
         client=httpx.Client(timeout=30),
@@ -331,9 +332,7 @@ def resynthesize(start: FromDate, end: ToDate, model: Annotated[str, typer.Optio
                         deps.cfg, day, backfill=result.run.backfilled, model=model, load_day=staged.get_day,
                     )
                     for row, topic in zip(result.ranked, topics, strict=True):
-                        row.headline, row.summary = topic.headline, topic.summary
-                        row.synthesis = (topic.synthesis if topic.synthesized_on == day
-                                         and f'synthesis-fallback:{topic.slug}' not in notes else None)
+                        apply_synthesis(row, topic, day, notes)
                         if not any(entry.rank is not None and entry.date > day for entry in topic.history):
                             staged.put_topic(topic)
                     result.run.synthesis_model = selected

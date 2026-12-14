@@ -38,7 +38,7 @@ from pipeline.sources.github import GithubAdapter, seed_star_history
 from pipeline.sources.pubmed import PubmedAdapter, pubmed_in_scope
 from pipeline.store import Store
 from pipeline.topic_map import build_map, published_map_editions
-from pipeline.synthesize import fallback_copy, synthesize_top, tier_model, top_evidence
+from pipeline.synthesize import apply_synthesis, fallback_copy, synthesize_top, tier_model, top_evidence
 from pipeline.wipe import reset_derived, validate_month_range
 
 
@@ -85,6 +85,7 @@ def _restore_archived_copy(topic, original, day, read_edition):
     current = next(h for h in topic.history if h.date == day)
     sources = set(current.item_ids + current.attached_item_ids)
     topic.headline = topic.summary = topic.synthesis = topic.synthesized_on = topic.synthesis_model = None
+    topic.findings = []
     for old in sorted(original.history, key=lambda h: h.date, reverse=True):
         if old.date > day or old.rank is None or not old.item_ids:
             continue
@@ -99,6 +100,7 @@ def _restore_archived_copy(topic, original, day, read_edition):
         row = next((row for row in issue.ranked if row.slug == topic.slug), None)
         if row and row.headline:
             topic.headline, topic.summary, topic.synthesis = row.headline, row.summary, row.synthesis
+            topic.findings = row.findings
             topic.synthesized_on, topic.synthesis_model = old.date, issue.run.synthesis_model
             return
 
@@ -484,12 +486,13 @@ def run_day(domain: str, day: date, store: Store, deps: Deps, *, backfill: bool 
             run_cost = max(0.0, deps.budget.total_spend_usd() - spend_before)
             if cost is not None:
                 cost += run_cost
-            result = Day(domain=domain, date=day, ranked=[RankedTopic(
-                slug=topic.slug, rank=index, headline=topic.headline or topic.label.title(),
-                summary=topic.summary or '', synthesis=topic.synthesis if topic.synthesized_on == day
-                and f'synthesis-fallback:{topic.slug}' not in notes else None,
-                category=topic.category, signals=signals, scores=scores,
-            ) for index, (topic, signals, scores) in enumerate(ranked, 1)], run=RunInfo(
+            rows = []
+            for index, (topic, signals, scores) in enumerate(ranked, 1):
+                row = RankedTopic(slug=topic.slug, rank=index, headline='', summary='',
+                                  category=topic.category, signals=signals, scores=scores)
+                apply_synthesis(row, topic, day, notes)
+                rows.append(row)
+            result = Day(domain=domain, date=day, ranked=rows, run=RunInfo(
                 started=previous.run.started if same_mode else started,
                 finished=previous.run.finished if same_mode else datetime.now(timezone.utc),
                 status='degraded' if degraded else 'ok', backfilled=backfill, synthesis_model=model, window_days=window_days,
@@ -772,6 +775,7 @@ def run_reprocess(domain: str, start: date, end: date, store: Store, deps: Deps,
                     if topic.history and all(start <= entry.date <= end for entry in topic.history):
                         topic.headline = topic.summary = topic.synthesis = None
                         topic.synthesis_model = topic.synthesized_on = None
+                        topic.findings = []
                         topic.item_one_liners = {}
                         store.put_topic(topic)
             # Keep topic identities and synthesis when expanding an existing leaderboard.
@@ -878,9 +882,8 @@ def run_repair_synthesis(domain: str, start: date, end: date, store: Store, deps
                         staged.put_topic(topic)
                     if key in rows:
                         row = rows[key]
-                        row.headline, row.summary = topic.headline, topic.summary
+                        apply_synthesis(row, topic, when, notes)
                         note = f'synthesis-fallback:{topic.slug}'
-                        row.synthesis = topic.synthesis if topic.synthesized_on == when and note not in notes else None
                         day = editions[when]
                         day.run.notes = [saved for saved in day.run.notes if saved != note]
                         if note in notes:

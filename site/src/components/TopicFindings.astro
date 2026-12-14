@@ -1,9 +1,22 @@
 ---
+import { linkedFindings } from "../lib/citations";
 import { readingParagraphs } from "../lib/reading-paragraphs";
-interface Props { synthesis: string }
-const { synthesis } = Astro.props;
+import type { Finding, Item } from "../lib/types";
+interface Props { synthesis: string; findings?: Finding[]; items: Item[]; inline?: boolean }
+const { synthesis, findings, items, inline } = Astro.props;
+const sections = linkedFindings(synthesis, findings, items);
 ---
 <div class="findings">
-  <h2 class="desktop-only" data-pagefind-ignore>What the studies found</h2>
-  {readingParagraphs(synthesis).map(paragraph => <p>{paragraph}</p>)}
+  {!inline && <h2 class:list={{ "desktop-only": !sections.length }} data-pagefind-ignore>What the studies found</h2>}
+  {sections.length ? sections.map(section => <div class="finding">
+    <h3>{section.heading}</h3>
+    <p>{section.body} {section.sources.map(({ number, paper }) =>
+      <a href={paper.url} title={paper.title} aria-label={`Source ${number}: ${paper.title}`} data-pagefind-ignore>[{number}]</a>)}</p>
+  </div>) : readingParagraphs(synthesis).map(paragraph => <p>{paragraph}</p>)}
 </div>
+<style>
+  .finding + .finding { padding-top: 1rem; border-top: 1px solid var(--border); }
+  .finding h3 { margin: 0 0 .375rem; line-height: 1.35; }
+  .finding p { margin: 0 0 1rem; }
+  .finding a { display: inline-block; min-width: 24px; text-align: center; font: 700 1rem/1.5 Inconsolata, monospace; }
+</style>

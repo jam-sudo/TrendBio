@@ -9,7 +9,7 @@ from threading import Condition
 from pipeline.budget import Budget
 from pipeline.config import Scoring
 from pipeline.llm import LLM
-from pipeline.models import Day, Item, Topic
+from pipeline.models import Day, Item, RankedTopic, Topic
 from pipeline.score import Scores, Signals
 
 
@@ -41,6 +41,14 @@ def fallback_copy(item: Item) -> tuple[str, str]:
     if summary and has_english_summary:
         return 'Research summary', summary
     return 'English summary unavailable', source_link_text
+
+
+def apply_synthesis(row: RankedTopic, topic: Topic, when: date, notes: list[str]) -> None:
+    row.headline = topic.headline or topic.label.title()
+    row.summary = topic.summary or ''
+    current = topic.synthesized_on == when and f'synthesis-fallback:{topic.slug}' not in notes
+    row.synthesis = topic.synthesis if current else None
+    row.findings = topic.findings if row.synthesis else []
 
 
 def synthesize_top(
@@ -141,6 +149,7 @@ def synthesize_top(
             topic.headline = result.headline
             topic.summary = result.summary
             topic.synthesis = result.synthesis
+            topic.findings = result.findings
             topic.synthesized_on = today
             topic.item_one_liners.update(result.item_one_liners)
         topic.synthesis_model = topic_model

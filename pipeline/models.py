@@ -73,6 +73,12 @@ class TopicDay(BaseModel):
     scores: Scores
 
 
+class Finding(BaseModel):
+    heading: str
+    body: str
+    item_ids: list[str]
+
+
 class Topic(BaseModel):
     slug: str
     label: str
@@ -83,6 +89,7 @@ class Topic(BaseModel):
     headline: str | None
     summary: str | None
     synthesis: str | None
+    findings: list[Finding] = Field(default_factory=list, exclude_if=lambda values: not values)
     synthesis_model: str | None
     synthesized_on: date | None
     item_one_liners: dict[str, str] = {}
@@ -95,6 +102,7 @@ class RankedTopic(BaseModel):
     headline: str
     summary: str
     synthesis: str | None = None
+    findings: list[Finding] = Field(default_factory=list, exclude_if=lambda values: not values)
     category: str
     signals: Signals
     scores: Scores

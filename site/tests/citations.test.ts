@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { bibtex, escapeBibtex, hasPapers, topicEvidence, topicSnapshot } from "../src/lib/citations";
+import { bibtex, escapeBibtex, hasPapers, linkedFindings, topicEvidence, topicSnapshot } from "../src/lib/citations";
 import { allTopics } from "../src/lib/data";
 import { fieldPath, publicEditions, topicAppearances } from "../src/lib/editions";
 import { topicPages } from "../src/lib/period-data";
@@ -44,4 +44,21 @@ it("exports exactly the topic evidence papers and links only to existing files",
     } else expect(html).not.toContain("Export citations (BibTeX)");
   }
   expect(readFileSync("dist/sitemap.xml", "utf8")).not.toContain("citations.bib");
+});
+
+it("links only complete findings from the displayed edition to its papers", () => {
+  const papers = fixtures as Item[];
+  const text = "A result.\n\nA separate result.";
+  const findings = [
+    { heading: "First", body: "A result.", item_ids: ["paper:two", "paper:two"] },
+    { heading: "Second", body: "A separate result.", item_ids: ["paper:three", "paper:one"] },
+  ];
+  const sections = linkedFindings(text, findings, papers);
+  expect(sections.map(section => section.sources.map(source => source.number))).toEqual([[2], [3, 1]]);
+  expect(sections[0].sources[0].paper.url).toBe(papers[1].url);
+  expect(linkedFindings(text, findings, papers.slice(0, 2))).toEqual([]);
+  expect(linkedFindings(text, findings, [{ ...papers[0], type: "code" }, ...papers.slice(1)])).toEqual([]);
+  expect(linkedFindings("Updated text.", findings, papers)).toEqual([]);
+  expect(linkedFindings(text, undefined, papers)).toEqual([]);
+  expect(linkedFindings(text, [{ ...findings[0], heading: "" }, findings[1]], papers)).toEqual([]);
 });

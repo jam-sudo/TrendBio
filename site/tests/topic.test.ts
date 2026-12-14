@@ -162,15 +162,37 @@ describe("built topic pages", () => {
         { ...latest, date: "2026-10-30", item_ids: [published.preprint_id!] },
       ];
       writeFileSync(join(data, domain, "topics", `${returning.slug}.json`), JSON.stringify(returning));
+      const currentPath = join(data, domain, "days", "2026-11-01.json");
+      const current = JSON.parse(readFileSync(currentPath, "utf8"));
+      const row = current.ranked.find((row: { slug: string }) => row.slug === returning.slug);
+      row.synthesis = "Two versions of the same study.\n\nAn independent comparison.";
+      row.findings = [
+        { heading: "One linked publication", body: "Two versions of the same study.", item_ids: [published.id] },
+        { heading: "Replication", body: "An independent comparison.", item_ids: [addedPaper.id] },
+      ];
+      writeFileSync(currentPath, JSON.stringify(current));
       const output = join(temporary, "dist");
       execFileSync(process.execPath, ["node_modules/.bin/astro", "build", "--outDir", output], {
         env: { ...process.env, TRENDBIO_DATA_ROOT: data },
       });
       const reentry = readFileSync(join(output, `topic/${returning.slug}/index.html`), "utf8");
+      const paperIndex = reentry.split('aria-label="Source papers"')[1].split("</nav>")[0];
+      const sourceIds = [...paperIndex.matchAll(/href="#source-([^"]+)"/g)].map(match => decodeURIComponent(match[1]));
+      expect(sourceIds).not.toContain(published.preprint_id);
+      for (const id of [published.id, addedPaper.id]) {
+        expect(sourceIds).toContain(id);
+        expect(reentry).toContain(`aria-label="Source ${sourceIds.indexOf(id) + 1}: `);
+      }
       expect(headings(reentry).slice(0, 5)).toEqual(["Research activity", "Source papers", "What the studies found", "Papers added since Oct 30, 2026", "Published papers"]);
       expect(section(reentry, "added")).toContain(addedPaper.url);
       expect(section(reentry, "added")).not.toContain(published.url);
-      expect(reentry.split(`href="${addedPaper.url}"`)).toHaveLength(2);
+      for (const page of [reentry, readFileSync(join(output, "day/2026-11-01/papers/index.html"), "utf8")]) {
+        expect(page).toMatch(/<h3[^>]*>One linked publication<\/h3>/);
+        expect(page).toMatch(/<h3[^>]*>Replication<\/h3>/);
+        expect(page).toContain(`href="${addedPaper.url}" title="${addedPaper.title}"`);
+        expect(page.split("An independent comparison.")).toHaveLength(2);
+      }
+      expect(section(reentry, "added").split(`href="${addedPaper.url}"`)).toHaveLength(2);
       const html = readFileSync(join(output, `topic/${slug}/index.html`), "utf8");
       expect(headings(html)).toEqual(["Research activity", "Source papers", "Editor's note", "Published papers", "Preprints", "Code &amp; tools", "Industry", "Papers in later updates", "Topic history"]);
       expect(html).toContain("#2 ·");

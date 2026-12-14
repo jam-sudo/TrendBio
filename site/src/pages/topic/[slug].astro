@@ -35,6 +35,7 @@ function historyLink(date: string) {
   return loadDay(domain, date) ? `/day/${date}/` : undefined;
 }
 const evidence = topicEvidence(topic, snapshot);
+const papers = visibleEvidence(evidence).filter(isPaper);
 const highlight = issueDate && !snapshot.singleSource ? highlightsByDate[issueDate]?.find(pick => pick.slug === topic.slug) : undefined;
 const later = laterPapers(snapshot);
 const archivedIds = new Set(later.length ? history.filter(day =>
@@ -44,14 +45,14 @@ const movement = issue && editionChanges(issue.day)?.rows.get(topic.slug);
 
 <Base description={headline} canonicalPath={`/topic/${topic.slug}/`} title={`${headline} — TrendBio`} lastRun={latestDay(domain)?.run.finished}>
   <article class="prose topic-page" data-pagefind-body data-pagefind-filter={`category:${categoryLabel}`}>
-    <TopicIntro field={domain} papers={visibleEvidence(evidence).filter(isPaper)} {highlight} singleSource={snapshot.singleSource}
+    <TopicIntro field={domain} {papers} {highlight} singleSource={snapshot.singleSource}
       {category} {categoryLabel} rank={issue?.row.rank ?? entry?.rank} tie={issue && tiedScore(issue.day, issue.row)} title={headline} {summary}
       history={topic.history.filter(day => issueDate && day.date <= issueDate)} signals={issue?.row.signals ?? entry?.signals}
       signalDate={issueDate} windowDays={issue?.day.run.window_days} date={issueDate}
       backUrl={issueDate && loadDay(domain, issueDate) ? `/day/${issueDate}/` : undefined} />
     <div class="topic-text">
       {snapshot.singleSource && <p><small>This headline and summary describe one supporting work.</small></p>}
-      {synthesis && <TopicFindings {synthesis} />}
+      {synthesis && <TopicFindings {synthesis} findings={snapshot.findings} items={papers} />}
       <EditorNote html={loadNote(topic.slug)} />
       {entry && evidence.length > 0 && <p>Sources recorded on <time datetime={entry.date}>{entry.date}</time>.</p>}
       {hasPapers(evidence) && <p data-pagefind-ignore><a href={`/topic/${topic.slug}/citations.bib`} download>Export citations (BibTeX)</a></p>}

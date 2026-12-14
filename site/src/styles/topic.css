@@ -24,6 +24,10 @@
   .topic-text li[id] { scroll-margin-top: 1rem; }
   .topic-text li:target { background: var(--topic-tint); outline: .5rem solid var(--topic-tint); }
   .topic-text .findings p { margin-bottom: 1rem; }
-  .topic-text .findings p + p { border-top: 1px solid var(--border); padding-top: 1rem; }
   .topic-text .findings { margin-bottom: 2rem; }
+  .topic-page:has(.finding) .paper-index li { position: relative; padding-left: 2.25rem; }
+  .topic-page:has(.finding) .paper-index li::before {
+    content: "[" counter(list-item) "]"; position: absolute; left: 0; color: var(--topic-link);
+    font: 700 1rem/1.3 Inconsolata, monospace;
+  }
 }

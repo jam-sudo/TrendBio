@@ -5,7 +5,7 @@ Topic category (context only): {category}
 Noisy automatic keywords, not the topic name; name the topic from the items: {label}
 Signal counts and rise ratio (ranking context only, already shown separately): {signals}
 
-Items (id | type | date | title | summary):
+Items ({number_column}id | type | date | title | summary):
 {items}
 
 {previous}
@@ -18,7 +18,7 @@ Return these fields:
 - summary: in one sentence of at most 160 characters, explain why the result matters.
   Name a concrete problem, comparison or limitation the evidence addresses.
   Prefer one useful finding over a list of methods. Keep the claim within the studied setting.
-- synthesis: 80–160 words explaining the common scientific thread and what is new.
+- synthesis: 80–160 words total explaining what is new. {instructions}
   If the items are heterogeneous, describe the dominant thread without implying that
   every item shares it. Do not complain about or discuss mismatches with the automatic keywords.
 

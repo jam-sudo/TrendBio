@@ -67,6 +67,12 @@ export interface TopicDay {
   scores: Scores;
 }
 
+export interface Finding {
+  heading: string;
+  body: string;
+  item_ids: string[];
+}
+
 export interface Topic {
   slug: string;
   label: string;
@@ -77,6 +83,7 @@ export interface Topic {
   headline: string | null;
   summary: string | null;
   synthesis: string | null;
+  findings?: Finding[];
   synthesis_model: string | null;
   synthesized_on: string | null;
   item_one_liners: Record<string, string>;
@@ -89,6 +96,7 @@ export interface RankedTopic {
   headline: string;
   summary: string;
   synthesis?: string | null;
+  findings?: Finding[];
   category: string;
   signals: Signals;
   scores: Scores;

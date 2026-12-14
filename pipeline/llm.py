@@ -11,12 +11,13 @@ from pathlib import Path
 import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, create_model, field_validator
+from pydantic.json_schema import SkipJsonSchema
 
 from pipeline import grounding
 from pipeline.budget import Budget
 from pipeline.config import Taxonomy
-from pipeline.models import Item, Signals, Topic
+from pipeline.models import Finding, Item, Signals, Topic
 
 
 logger = logging.getLogger(__name__)
@@ -56,11 +57,10 @@ class Enrichment(BaseModel):
         return truncate(value, 160)
 
 
-class Synthesis(BaseModel):
+class _SynthesisFields(BaseModel):
     label: str
     headline: str
     summary: str
-    synthesis: str
     item_one_liners: dict[str, str] = {}
 
     @field_validator('label')
@@ -71,6 +71,25 @@ class Synthesis(BaseModel):
             raise ValueError('label must contain words')
         return label
 
+
+class _SynthesisDraft(_SynthesisFields):
+    synthesis: str
+
+
+class _FindingDraft(BaseModel):
+    heading: str
+    body: str
+    papers: list[StrictInt]
+
+
+class _GroupedDraft(_SynthesisFields):
+    # Request sections from the API, but accept saved text from older responses.
+    synthesis: list[_FindingDraft] | SkipJsonSchema[str]
+
+
+class Synthesis(_SynthesisDraft):
+    findings: list[Finding] = Field(default_factory=list)
+
     @field_validator('headline', 'summary')
     @classmethod
     def shorten_text(cls, value: str, info) -> str:
@@ -78,12 +97,38 @@ class Synthesis(BaseModel):
         return truncate(value, 120 if info.field_name == 'headline' else 220)
 
 
-class _SynthesisDraft(Synthesis):
-    @field_validator('headline', 'summary')
-    @classmethod
-    def shorten_text(cls, value: str, info) -> str:
-        # The SDK validates before _parse returns; retain raw text for retry feedback.
-        return value
+def _arxiv_ids(items: list[Item]) -> set[str]:
+    return {value.lower() for item in items if item.source == 'arxiv'
+            for value in (item.id.removeprefix('arxiv:'), item.url.rsplit('/', 1)[-1])}
+
+
+def _citations(items: list[Item]) -> set[str]:
+    return _arxiv_ids(items) | {doi.lower() for item in items for doi in (item.doi, item.published_doi) if doi}
+
+
+def _findings(sections: list[_FindingDraft], items: list[Item]) -> list[Finding]:
+    if not 1 <= len(sections) <= 3:
+        return []
+    findings = []
+    seen = set()
+    for section in sections:
+        heading = ' '.join(section.heading.split())
+        body = section.body.strip()
+        if (not heading or len(heading) > 100 or not body or heading.casefold() in seen
+                or not section.papers or any(i < 1 or i > len(items) for i in section.papers)):
+            return []
+        seen.add(heading.casefold())
+        papers = [items[i - 1] for i in dict.fromkeys(section.papers)]
+        if any(paper.type not in {'published', 'preprint'} for paper in papers):
+            return []
+        allowed = _citations(papers)
+        claims, missing = grounding.check_citations(f'{heading}\n{body}', allowed)
+        evidence = '\n'.join(text for p in papers for text in (p.title, p.summary or '', p.abstract))
+        evidence, _ = grounding.check_citations(evidence, allowed)
+        if missing or grounding.unsupported(claims, evidence):
+            return []
+        findings.append(Finding(heading=heading, body=body, item_ids=[paper.id for paper in papers]))
+    return findings
 
 
 class CohesionEvidence(BaseModel):
@@ -176,12 +221,13 @@ def _validate_categories(result: Enrichment | None, taxonomy: Taxonomy) -> Enric
 
 class LLM:
     def __init__(self, client: anthropic.Anthropic, budget: Budget, *, field: str = 'computational biology',
-                 synthesis_guidance: str = ''):
+                 synthesis_guidance: str = '', structured_findings: bool = True):
         # Own retries here so the SDK does not multiply attempts or retry other statuses.
         self.client = client.with_options(max_retries=0) if isinstance(client, anthropic.Anthropic) else client
         self.budget = budget
         self.field = field
         self.synthesis_guidance = synthesis_guidance
+        self.structured_findings = structured_findings
         self.fallback_reasons: dict[str, str] = {}
 
     def _failure(self, entity_id: str, reason: str, detail: str | None = None) -> None:
@@ -298,10 +344,21 @@ class LLM:
     ) -> Synthesis | None:
         self.fallback_reasons.pop(topic.slug, None)
         template = Path(__file__).with_name('prompts').joinpath('synthesize.md').read_text(encoding='utf-8')
+        grouped = self.structured_findings and any(i.type in {'published', 'preprint'} for i in items)
+        plain = 'Write one plain text synthesis.'
+        instructions = (
+            'Return an array of 2–3 distinct findings, or one if only one finding is supported. '
+            'Each has a short heading stating the result (under 100 characters), a self-contained body '
+            'with the comparison, scope and limits, and papers listing the supporting preprint or published '
+            'row numbers (starting at 1). Cite only rows supporting that finding. Use plain text without '
+            'inline references. Start with the result. Avoid generic introductions and repeated headings.'
+            if grouped else plain
+        )
         prompt = template.format(
+            instructions=instructions, number_column='number | ' if grouped else '',
             field=self.field, category=topic.category, label=topic.label, signals=signals.model_dump_json(),
             items='\n'.join(
-                f'{item.id} | {item.type} | {item.published_at} | {item.title} | {item.summary or ""}'
+                (f'{index} | ' if grouped else '') + f'{item.id} | {item.type} | {item.published_at} | {item.title} | {item.summary or ""}'
                 + (f'\nAbstract: {item.abstract}' if self.synthesis_guidance and item.abstract else '')
                 + (f"\n{item.metadata['publication_type']}. Evidence: {item.metadata['description_source']}. "
                    f"Credited contributors: {', '.join(item.authors)}. "
@@ -310,7 +367,7 @@ class LLM:
                 + (f"\nIndexed publication types: {', '.join(item.metadata.get('publication_types', []))}."
                    f" Linked corrections: {', '.join(item.metadata.get('correction_links', [])) or 'none listed'}."
                    if item.source == 'europepmc' else '')
-                for item in items
+                for index, item in enumerate(items, 1)
             ),
             previous=f'Previous synthesis (context only, not evidence):\n{previous}' if previous else '',
         )
@@ -333,23 +390,35 @@ class LLM:
                 item.title, item.published_at.isoformat(), item.summary or '', item.abstract, str(item.metadata.get('issue') or ''),
             )),
         ])
-        arxiv_ids = {value.lower() for item in items if item.source == 'arxiv'
-                     for value in (item.id.removeprefix('arxiv:'), item.url.rsplit('/', 1)[-1])}
-        prompt = grounding.mark_background_citations(prompt, arxiv_ids)
-        evidence_ids = arxiv_ids | {doi.lower() for item in items for doi in (item.doi, item.published_doi) if doi}
+        prompt = grounding.mark_background_citations(prompt, _arxiv_ids(items))
+        evidence_ids = _citations(items)
         source, _ = grounding.check_citations(source, evidence_ids)
         output_limit = 4096
-        # Length and grounding feedback share one retry, charged by _parse as usual.
+        # Schema, length and grounding feedback share one retry.
         for attempt in range(2):
-            result = self._parse(_SynthesisDraft, [{'role': 'user', 'content': prompt}], model, output_limit, 'high',
+            schema = _GroupedDraft if grouped else _SynthesisDraft
+            result = self._parse(schema, [{'role': 'user', 'content': prompt}], model, output_limit, 'high',
                                  entity_id=topic.slug, fallbacks=model in {'claude-opus-5-5', 'claude-sonnet-5-5'},
                                  on_repeated_429=on_repeated_429)
             if result is None:
-                if not attempt and self.synthesis_guidance and self.fallback_reasons.get(topic.slug) == 'empty_output':
+                reason = self.fallback_reasons.get(topic.slug)
+                if not attempt and grouped and reason == 'finding_schema':
+                    self.fallback_reasons.pop(topic.slug, None)
+                    grouped = False
+                    prompt = prompt.replace(instructions, plain)
+                    continue
+                if not attempt and self.synthesis_guidance and reason == 'empty_output':
                     self.fallback_reasons.pop(topic.slug, None)
                     output_limit *= 2
                     continue
                 return None
+            findings = []
+            text = result.synthesis
+            if isinstance(text, list):
+                findings = _findings(text, items)
+                text = '\n\n'.join(section.body.strip() for section in text if section.body.strip())
+            if not text.strip():
+                return self._failure(topic.slug, 'empty_synthesis')
             overruns = {
                 field: (len(getattr(result, field)), target)
                 for field, limit, target in [('headline', 120, 90), ('summary', 220, 160)]
@@ -360,11 +429,13 @@ class LLM:
                     logger.warning('synthesis_overrun topic=%s field=%s length=%d',
                                    topic.slug, field, length)
             claims, missing_citations = grounding.check_citations('\n'.join([
-                result.headline, result.summary, result.synthesis, *result.item_one_liners.values(),
+                result.headline, result.summary, text, *result.item_one_liners.values(),
             ]), evidence_ids)
             bad = grounding.unsupported(claims, source)
             if not bad and not missing_citations and (not overruns or attempt):
-                return Synthesis.model_validate(result.model_dump())
+                if grouped and not findings:
+                    logger.warning('synthesis_plain_text topic=%s', topic.slug)
+                return Synthesis.model_validate({**result.model_dump(), 'synthesis': text, 'findings': findings})
             if missing_citations:
                 if attempt:
                     return self._failure(topic.slug, 'citation', detail=','.join(missing_citations))
@@ -402,6 +473,8 @@ class LLM:
                 )
             except anthropic.APIError as error:
                 status = getattr(error, 'status_code', None)
+                if status == 400 and output_model is _GroupedDraft and 'schema' in str(error).lower():
+                    return self._failure(entity_id, 'finding_schema')
                 consecutive_429 = consecutive_429 + 1 if status == 429 else 0
                 if consecutive_429 == 2 and on_repeated_429 is not None:
                     on_repeated_429()
