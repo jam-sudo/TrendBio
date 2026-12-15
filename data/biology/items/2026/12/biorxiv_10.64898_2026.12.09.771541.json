@@ -1,0 +1,51 @@
+{
+  "abstract": "High-throughput and precise phenotyping is fundamental to modern crop genetic analysis and smart breeding. However, maize kernel phenotyping still relies largely on manual measurements or semi-automated methods, capturing morphology primarily through basic geometric traits such as length, width, and area. To address these limitations, we developed MKProfiler (Maize-Kernel Profiler), a fully automated phenotyping system integrating sample identification, kernel detection, instance segmentation, morphological orientation prediction, and trait extraction. Using this system, we established a large-scale phenotypic database comprising 15,278 maize ear samples and 386,386 individual kernels. To overcome the orientation failure and 180-degree polarity ambiguity of conventional geometric heuristics on broad or rounded seeds, a ResNet-18 regression model was trained to predict the directed crown-to-pedicel axis (MAE = 3.38 degrees). This model substantially outperformed principal component analysis, maximum Feret diameter, and minimum bounding rectangle baselines, especially on low-aspect-ratio kernels (1.0-1.2) where conventional methods suffered over 30% catastrophic errors (greater than 30 degrees). By aligning each segmented kernel contour along this predicted axis and measuring orthogonal widths at 100 equally spaced positions from crown to pedicel, we transformed 2D contours into standardized 100-dimensional continuous full-width shape profiles. Principal component analysis of these profiles showed that the first two components accounted for 90.84% of total morphological variation, capturing continuous population-level shape diversity. Furthermore, a {beta}-variational autoencoder ({beta}-VAE) compressed the 100-dimensional profiles into five latent features capturing complex nonlinear traits, including contour fullness, width distribution, and localized tapering. Overall, MKProfiler extends kernel phenotyping beyond handcrafted geometric measurements toward high-dimensional learned representations for modern seed phenomics.",
+  "authors": [
+    "Guo, C.",
+    "Bahitwa, R.",
+    "Zhu, L.",
+    "Wang, Z.",
+    "Yu, Q.",
+    "Fan, S.",
+    "Azam, A. A.",
+    "Qian, Y.",
+    "Xu, M.",
+    "Yang, L.",
+    "Chen, X.",
+    "Wang, H."
+  ],
+  "doi": "10.64898/2026.12.09.771541",
+  "first_seen": "2026-12-15",
+  "id": "biorxiv:10.64898/2026.12.09.771541",
+  "metadata": {
+    "abstract": "High-throughput and precise phenotyping is fundamental to modern crop genetic analysis and smart breeding. However, maize kernel phenotyping still relies largely on manual measurements or semi-automated methods, capturing morphology primarily through basic geometric traits such as length, width, and area. To address these limitations, we developed MKProfiler (Maize-Kernel Profiler), a fully automated phenotyping system integrating sample identification, kernel detection, instance segmentation, morphological orientation prediction, and trait extraction. Using this system, we established a large-scale phenotypic database comprising 15,278 maize ear samples and 386,386 individual kernels. To overcome the orientation failure and 180-degree polarity ambiguity of conventional geometric heuristics on broad or rounded seeds, a ResNet-18 regression model was trained to predict the directed crown-to-pedicel axis (MAE = 3.38 degrees). This model substantially outperformed principal component analysis, maximum Feret diameter, and minimum bounding rectangle baselines, especially on low-aspect-ratio kernels (1.0-1.2) where conventional methods suffered over 30% catastrophic errors (greater than 30 degrees). By aligning each segmented kernel contour along this predicted axis and measuring orthogonal widths at 100 equally spaced positions from crown to pedicel, we transformed 2D contours into standardized 100-dimensional continuous full-width shape profiles. Principal component analysis of these profiles showed that the first two components accounted for 90.84% of total morphological variation, capturing continuous population-level shape diversity. Furthermore, a {beta}-variational autoencoder ({beta}-VAE) compressed the 100-dimensional profiles into five latent features capturing complex nonlinear traits, including contour fullness, width distribution, and localized tapering. Overall, MKProfiler extends kernel phenotyping beyond handcrafted geometric measurements toward high-dimensional learned representations for modern seed phenomics.",
+    "author_corresponding": "Hai Wang",
+    "author_corresponding_institution": "State Key Laboratory of Maize Bio-breeding, Frontiers Science Center for Molecular Design Breeding, Joint International Research Laboratory of Crop Molecular Br",
+    "authors": "Guo, C.; Bahitwa, R.; Zhu, L.; Wang, Z.; Yu, Q.; Fan, S.; Azam, A. A.; Qian, Y.; Xu, M.; Yang, L.; Chen, X.; Wang, H.",
+    "biorxiv_category": "plant biology",
+    "category": "plant biology",
+    "date": "2026-12-13",
+    "doi": "10.64898/2026.12.09.771541",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/13/2026.12.09.771541.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "MKProfiler: A deep learning-driven system for high-throughput 2D phenotyping of maize kernel morphology",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "State Key Laboratory of Maize Bio-breeding, Frontiers Science Center for Molecular Design Breeding, Joint International Research Laboratory of Crop Molecular Br",
+  "preprint_id": null,
+  "primary_category": "plants",
+  "published_at": "2026-12-13",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "MKProfiler, a deep learning pipeline, automatically segments maize kernels and predicts crown-to-pedicel orientation to extract 100-point shape profiles across…",
+  "title": "MKProfiler: A deep learning-driven system for high-throughput 2D phenotyping of maize kernel morphology",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.09.771541"
+}

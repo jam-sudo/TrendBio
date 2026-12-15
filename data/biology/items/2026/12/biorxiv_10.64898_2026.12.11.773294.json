@@ -1,0 +1,42 @@
+{
+  "abstract": "A single-gene disease is the simplest question one can put to a model that predicts how a cell responds to a perturbation: one gene is lost. CellGemma is a language model that answers such questions as text. Its prompt shows the cell as the names of its 1000 most expressed genes. We ask what the model can do when the disease gene is not among them. We take the 135 diagnostic-grade genes of three public clinical panels, for rare anaemias, haemoglobinopathies and lysosomal storage disorders. Every one of them can be asked about. In seven baseline profiles 84 of the 135 are never among the genes the prompt shows. We then asked 53 knockdowns on the K562 cell line, 23 of a gene that the prompt shows and 30 of a gene that it does not. A knockdown lowers its own gene. The model lists the knocked-down gene as lowered in most complete draws for 17 of the 23 shown genes and for 3 of the 30 others. For 21 of the knockdowns we also edited the name of the gene in the prompt's gene lists. With the name taken out the seven shown genes among them are still listed down in 38 of 55 complete draws against 42 of 59 before. Putting the name in for the other fourteen moves 16 of 123 to 23 of 111. What separates the two groups is how highly the cell expresses the gene, not whether its name stands in the prompt. GBA1, the gene of Gaucher disease, is not on the K562 gene list at all, and no answer can name it. For genes with a direction measured in Gaucher patients, the answers to the GBA1 knockdown match the measurement for 11 of 15 listed genes. The answers to seven other knockdowns match it for 56 of 78. On macrophages of the healthy liver, the cell in which the storage diseases act, 18 of 112 draws ended; on that profile the model runs to the token limit. The answers have a price. Time is linear in the tokens decoded, 44.95 ms per step on one H100, so one usable answer costs 106.6 s on the K562 profile and 410.5 s on the liver macrophage one. Every draw, the scorer and the timings are public.",
+  "authors": [
+    "Chai, Z.",
+    "Karniadakis, G. E."
+  ],
+  "doi": "10.64898/2026.12.11.773294",
+  "first_seen": "2026-12-15",
+  "id": "biorxiv:10.64898/2026.12.11.773294",
+  "metadata": {
+    "abstract": "A single-gene disease is the simplest question one can put to a model that predicts how a cell responds to a perturbation: one gene is lost. CellGemma is a language model that answers such questions as text. Its prompt shows the cell as the names of its 1000 most expressed genes. We ask what the model can do when the disease gene is not among them. We take the 135 diagnostic-grade genes of three public clinical panels, for rare anaemias, haemoglobinopathies and lysosomal storage disorders. Every one of them can be asked about. In seven baseline profiles 84 of the 135 are never among the genes the prompt shows. We then asked 53 knockdowns on the K562 cell line, 23 of a gene that the prompt shows and 30 of a gene that it does not. A knockdown lowers its own gene. The model lists the knocked-down gene as lowered in most complete draws for 17 of the 23 shown genes and for 3 of the 30 others. For 21 of the knockdowns we also edited the name of the gene in the prompt's gene lists. With the name taken out the seven shown genes among them are still listed down in 38 of 55 complete draws against 42 of 59 before. Putting the name in for the other fourteen moves 16 of 123 to 23 of 111. What separates the two groups is how highly the cell expresses the gene, not whether its name stands in the prompt. GBA1, the gene of Gaucher disease, is not on the K562 gene list at all, and no answer can name it. For genes with a direction measured in Gaucher patients, the answers to the GBA1 knockdown match the measurement for 11 of 15 listed genes. The answers to seven other knockdowns match it for 56 of 78. On macrophages of the healthy liver, the cell in which the storage diseases act, 18 of 112 draws ended; on that profile the model runs to the token limit. The answers have a price. Time is linear in the tokens decoded, 44.95 ms per step on one H100, so one usable answer costs 106.6 s on the K562 profile and 410.5 s on the liver macrophage one. Every draw, the scorer and the timings are public.",
+    "author_corresponding": "Zhaojie Chai",
+    "author_corresponding_institution": "Division of Applied Mathematics, Brown University",
+    "authors": "Chai, Z.; Karniadakis, G. E.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-14",
+    "doi": "10.64898/2026.12.11.773294",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/14/2026.12.11.773294.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Asking the Cell-Response Language Model CellGemma: Prompt Coverage, Specificity and Inference Cost",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Division of Applied Mathematics, Brown University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics",
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Tests CellGemma, a text-based cell-response language model, on 135 clinical genes; knockdown predictions depend on gene expression level, not prompt presence,…",
+  "title": "Asking the Cell-Response Language Model CellGemma: Prompt Coverage, Specificity and Inference Cost",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.11.773294"
+}
