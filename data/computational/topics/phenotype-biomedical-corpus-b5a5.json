@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "FoldJet reports 3.9x-6.6x inference speed-ups over compiled PyTorch on H100 for AlphaFold3-style predictors via a reusable kernel library. The summary reports only inference timings; training gains and accuracy are not described.",
-      "heading": "FoldJet kernels give 3.9x-6.6x inference speed-ups over compiled PyTorch",
+      "body": "FoldJet reports 3.9–6.6-fold faster inference than compiled PyTorch on H100 GPUs for AlphaFold3-style predictors. Its reusable kernel library and pipeline optimizations also target training.",
+      "heading": "FoldJet accelerates structure-prediction inference",
       "item_ids": [
         "biorxiv:10.64898/2026.12.04.771412"
       ]
     },
     {
-      "body": "GFMBench-API is a Python middleware standardizing tokenization, embeddings, data streams and metrics for genomic foundation model benchmarks. The summary reports no benchmark outcomes across models.",
-      "heading": "GFMBench-API standardizes genomic foundation model benchmarking",
+      "body": "GFMBench-API provides Python middleware for tokenization, embedding, data streams and metrics in genomic foundation model benchmarking. The interface standardizes these operations across benchmark workflows.",
+      "heading": "A common interface standardizes genomic model benchmarks",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag919"
       ]
     },
     {
-      "body": "FIBRA+ provides lossless FASTQ compression with random access and exact pattern matching on compressed reads, avoiding full decompression. muat packages MuAt/MuAt2 transformer models for somatic-variant tumour classification, reporting 86.4% top-1 accuracy on PCAWG.",
-      "heading": "FIBRA+ and muat package analysis-ready FASTQ compression and tumour classifiers",
+      "body": "FIBRA+ enables random access and exact base-sequence matching on losslessly compressed FASTQ data without full decompression. Separately, muat packages MuAt/MuAt2 transformers for tumour classification from WGS/WES somatic variants, reporting 86.4% top-1 accuracy on PCAWG.",
+      "heading": "Tools support compressed-read analysis and variant-based classification",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag920",
         "pubmed:10.1093/bioinformatics/btag921"
       ]
     }
   ],
-  "headline": "Standardized benchmarking and faster kernels for genomic and structure-prediction models",
+  "headline": "Faster structure prediction and standardized genomic model benchmarking",
   "history": [
     {
       "attached_item_ids": [],
@@ -2558,10 +2558,47 @@
         "rise_ratio": 1.12,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 4,
+      "date": "2026-12-15",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.04.771412",
+        "pubmed:10.1093/bioinformatics/btag919",
+        "pubmed:10.1093/bioinformatics/btag920",
+        "pubmed:10.1093/bioinformatics/btag921"
+      ],
+      "rank": 30,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03557002025796654,
+        "rise": 1.1666666666666667,
+        "total": 0.6758303849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 1,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.1666666666666667,
+        "star_gain_7d": 0
+      }
     }
   ],
-  "item_one_liners": {},
-  "label": "Reproducible Bioinformatics Pipelines And Benchmarks",
+  "item_one_liners": {
+    "biorxiv:10.64898/2026.12.04.771412": "FoldJet speeds AlphaFold3-style inference by 3.9–6.6-fold versus compiled PyTorch on H100 GPUs using reusable kernels.",
+    "pubmed:10.1093/bioinformatics/btag919": "GFMBench-API standardizes tokenization, embeddings, data streams and metrics for genomic foundation model benchmarking.",
+    "pubmed:10.1093/bioinformatics/btag920": "muat packages MuAt/MuAt2 transformers for tumour classification from WGS/WES somatic variants, achieving 86.4% top-1 accuracy on PCAWG."
+  },
+  "label": "Bioinformatics Model And Data Infrastructure",
   "related": [
     "machine-learning-assisted-83b8",
     "learning-causation-2f3a",
@@ -2571,8 +2608,8 @@
     "ml-ai"
   ],
   "slug": "phenotype-biomedical-corpus-b5a5",
-  "summary": "FoldJet reports 3.9x-6.6x inference speed-ups over compiled PyTorch on H100; GFMBench-API standardizes genomic model benchmarks.",
-  "synthesis": "FoldJet reports 3.9x-6.6x inference speed-ups over compiled PyTorch on H100 for AlphaFold3-style predictors via a reusable kernel library. The summary reports only inference timings; training gains and accuracy are not described.\n\nGFMBench-API is a Python middleware standardizing tokenization, embeddings, data streams and metrics for genomic foundation model benchmarks. The summary reports no benchmark outcomes across models.\n\nFIBRA+ provides lossless FASTQ compression with random access and exact pattern matching on compressed reads, avoiding full decompression. muat packages MuAt/MuAt2 transformer models for somatic-variant tumour classification, reporting 86.4% top-1 accuracy on PCAWG.",
-  "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-12-14"
+  "summary": "FoldJet reduces inference time for AlphaFold3-style predictors by 3.9–6.6-fold versus compiled PyTorch on H100 GPUs.",
+  "synthesis": "FoldJet reports 3.9–6.6-fold faster inference than compiled PyTorch on H100 GPUs for AlphaFold3-style predictors. Its reusable kernel library and pipeline optimizations also target training.\n\nGFMBench-API provides Python middleware for tokenization, embedding, data streams and metrics in genomic foundation model benchmarking. The interface standardizes these operations across benchmark workflows.\n\nFIBRA+ enables random access and exact base-sequence matching on losslessly compressed FASTQ data without full decompression. Separately, muat packages MuAt/MuAt2 transformers for tumour classification from WGS/WES somatic variants, reporting 86.4% top-1 accuracy on PCAWG.",
+  "synthesis_model": "gpt-6.1-terra",
+  "synthesized_on": "2026-12-15"
 }

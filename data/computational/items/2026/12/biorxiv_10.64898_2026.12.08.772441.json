@@ -1,0 +1,43 @@
+{
+  "abstract": "AI models that predict how single cells respond to drugs are increasingly trained and benchmarked on massive pooled perturbation screens such as Tahoe-100M. There, each drug dose sits on essentially one plate, so plate and drug effects are confounded, and common evaluation practices can make a model appear more capable than it is. We present a framework for trustworthy single-cell drug-response prediction that addresses both problems. First, we identify and then denoise the plate effect with an approximate causal correction: each plate's DMSO wells serve as a negative-control outcome and the median of its other drug wells as an instrument, so two-stage least squares estimates how far the plate's shift reaches drug wells rather than assuming full transfer, as naive subtraction does; we also measure the instrument's drug-signal leak. A reliability-weighted filter then shrinks the noisy control reading. Second, we model drug response as stochastic cell-population dynamics: rather than predicting a single average profile, the model evolves each cell line's control-cell population into a predicted treated-cell distribution, combining prior drug knowledge with learned, state-dependent dynamics. In a pre-registered test on unseen plates, the correction outperforms both no correction and standard subtraction. On held-out Tahoe data, the dynamics model leads a drug-mean baseline, CPA, scGen and State on some of the metrics we compared. On drugs never seen during training, the predicted cell distributions improve on matched baselines that use the same drug information without modelling dynamics. A suite of audits, including sealed test sets, permutation controls and leakage checks, separates genuine predictive skill from evaluation artifacts, offering a blueprint for auditable AI in in-silico drug screening.",
+  "authors": [
+    "chen, w.",
+    "Li, H.",
+    "Li, F.",
+    "Li, W."
+  ],
+  "doi": "10.64898/2026.12.08.772441",
+  "first_seen": "2026-12-15",
+  "id": "biorxiv:10.64898/2026.12.08.772441",
+  "metadata": {
+    "abstract": "AI models that predict how single cells respond to drugs are increasingly trained and benchmarked on massive pooled perturbation screens such as Tahoe-100M. There, each drug dose sits on essentially one plate, so plate and drug effects are confounded, and common evaluation practices can make a model appear more capable than it is. We present a framework for trustworthy single-cell drug-response prediction that addresses both problems. First, we identify and then denoise the plate effect with an approximate causal correction: each plate's DMSO wells serve as a negative-control outcome and the median of its other drug wells as an instrument, so two-stage least squares estimates how far the plate's shift reaches drug wells rather than assuming full transfer, as naive subtraction does; we also measure the instrument's drug-signal leak. A reliability-weighted filter then shrinks the noisy control reading. Second, we model drug response as stochastic cell-population dynamics: rather than predicting a single average profile, the model evolves each cell line's control-cell population into a predicted treated-cell distribution, combining prior drug knowledge with learned, state-dependent dynamics. In a pre-registered test on unseen plates, the correction outperforms both no correction and standard subtraction. On held-out Tahoe data, the dynamics model leads a drug-mean baseline, CPA, scGen and State on some of the metrics we compared. On drugs never seen during training, the predicted cell distributions improve on matched baselines that use the same drug information without modelling dynamics. A suite of audits, including sealed test sets, permutation controls and leakage checks, separates genuine predictive skill from evaluation artifacts, offering a blueprint for auditable AI in in-silico drug screening.",
+    "author_corresponding": "Fuhai Li",
+    "author_corresponding_institution": "Washington University in St. Louis",
+    "authors": "chen, w.; Li, H.; Li, F.; Li, W.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-14",
+    "doi": "10.64898/2026.12.08.772441",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/14/2026.12.08.772441.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "From Confounded Screens to Cell Dynamics: Causal Correction for Plate Effects Assisted Auditable Evaluation of Stochastic Drug-Response Predictors",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Washington University in St. Louis",
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "Causal plate-effect correction (2SLS with DMSO negative controls) and a stochastic cell-population dynamics model for single-cell drug-response prediction on…",
+  "title": "From Confounded Screens to Cell Dynamics: Causal Correction for Plate Effects Assisted Auditable Evaluation of Stochastic Drug-Response Predictors",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.08.772441"
+}

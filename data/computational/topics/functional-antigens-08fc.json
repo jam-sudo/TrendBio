@@ -770,7 +770,31 @@
     0.0014511658810079098,
     -0.036785803735256195
   ],
-  "headline": "Biological sequence and structure models are tested for regulatory grammar and constraints",
+  "findings": [
+    {
+      "body": "Next-token genomic models fail to capture promoter motif structure and dependencies between coding sequences and their upstream regions. The contrastive C3P model performs better in these bacterial regulatory evaluations.",
+      "heading": "Next-token models miss bacterial regulatory structure",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.07.771825"
+      ]
+    },
+    {
+      "body": "Seq2PWM uses protein language model embeddings to predict DNA-binding PWMs from transcription factor DNA-binding domains. Separately, PhyloCodon predicts synonymous codon choice and captures site-specific conservation after training on 82,349 bacterial strains.",
+      "heading": "Sequence models predict binding specificity and codon choice",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.05.771562",
+        "biorxiv:10.64898/2026.12.06.771670"
+      ]
+    },
+    {
+      "body": "A zero-parameter C-alpha geometry model combined with Smith–Waterman alignment outperforms Foldseek's learned 3Di representation in remote fold retrieval and alignment accuracy.",
+      "heading": "Training-free geometry improves structural alignment",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.771265"
+      ]
+    }
+  ],
+  "headline": "Next-Token Models Miss Bacterial Regulatory Grammar",
   "history": [
     {
       "attached_item_ids": [],
@@ -1498,21 +1522,59 @@
         "rise_ratio": 1.4736842105263157,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-15",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.03.771265",
+        "biorxiv:10.64898/2026.12.05.771562",
+        "biorxiv:10.64898/2026.12.06.771670",
+        "biorxiv:10.64898/2026.12.07.771825"
+      ],
+      "rank": 17,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.6470588235294117,
+        "total": 0.865076875747566,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.6470588235294117,
+        "star_gain_7d": 0
+      }
     }
   ],
-  "item_one_liners": {},
-  "label": "Probing Pretrained Biological Models",
+  "item_one_liners": {
+    "biorxiv:10.64898/2026.12.03.771265": "A training-free C-alpha geometry model outperforms Foldseek's 3Di in remote fold retrieval and structural alignment accuracy.",
+    "biorxiv:10.64898/2026.12.05.771562": "Seq2PWM predicts transcription factor DNA-binding PWMs from DNA-binding domain sequences using protein language model embeddings.",
+    "biorxiv:10.64898/2026.12.06.771670": "PhyloCodon predicts synonymous codon choice and captures site-specific conservation after training on 82,349 bacterial strains.",
+    "biorxiv:10.64898/2026.12.07.771825": "Next-token models miss bacterial promoter motif structure and coding-sequence–upstream dependencies; contrastive C3P performs better."
+  },
+  "label": "Biological Representation And Prediction",
   "related": [
     "prediction-drug-0697",
-    "optimal-transport-flow-matching-ea35",
+    "bacteriophages-creatiphage-c4c5",
     "omics-integration-network-oriented-e5ce"
   ],
   "secondary_categories": [
     "structural"
   ],
   "slug": "functional-antigens-08fc",
-  "summary": "Four preprints test what DNA, RNA and protein-embedding models encode, from codon constraints to promoter grammar, and how far this supports prediction.",
-  "synthesis": "The items share a focus on what learned representations capture about biological sequence and structure, and whether they support downstream prediction. RNAcoder tokenizes all-atom RNA structure with local autoencoders and reports gains on binding site tasks. Seq2PWM uses protein language model embeddings to predict transcription factor PWMs directly from DBD sequences. PhyloCodon, trained on 82,349 bacterial strains, predicts synonymous codon choice and captures site-specific conservation. The bacterial DNA study is the critical counterpoint: next-token genomic models miss promoter motif structure and CDS-upstream dependencies, whereas a contrastive model (C3P) does better. The new element is the contrast between objectives and representations, with the training objective determining whether regulatory grammar is recovered.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-13"
+  "summary": "Bacterial promoter tests reveal regulatory motif structure that next-token genomic models fail to capture.",
+  "synthesis": "Next-token genomic models fail to capture promoter motif structure and dependencies between coding sequences and their upstream regions. The contrastive C3P model performs better in these bacterial regulatory evaluations.\n\nSeq2PWM uses protein language model embeddings to predict DNA-binding PWMs from transcription factor DNA-binding domains. Separately, PhyloCodon predicts synonymous codon choice and captures site-specific conservation after training on 82,349 bacterial strains.\n\nA zero-parameter C-alpha geometry model combined with Smith–Waterman alignment outperforms Foldseek's learned 3Di representation in remote fold retrieval and alignment accuracy.",
+  "synthesis_model": "gpt-6.1-terra",
+  "synthesized_on": "2026-12-15"
 }

@@ -1,0 +1,43 @@
+{
+  "abstract": "Spatial proteomics foundation models such as KRONOS learn from image patches and obtain single-cell embeddings only after training. We present CentiGraph, a self-supervised model in which cells are tokens and each training example is a cell-centred subgraph of a spatial 8-nearest-neighbour graph. Tokens combine per-sample standardised intensities over a shared 199-marker vocabulary with measurement indicators, relative geometry and frozen image features. The evaluated embedding comes from a masked-reconstruction encoder that predicts the hidden markers from the cell and its 1-hop neighbours; a DINO objective aligning 1-hop and 4-hop graph views is trained jointly on the shared backbone. We pretrain on 204,021,172 cells from 18 fluorescence sources without imaging mass cytometry (IMC) and apply the model without fitting to 9 held-out spora-bench cohorts (182,842 test cells; 8 IMC). CentiGraph reaches a biological conservation score of 0.4585, against 0.4230 for measured marker intensities and 0.3362 for KRONOS. Training-free controls that append or average the markers of the same 8 neighbours do not reproduce this margin (at most 0.4158). In a linear cell-type probe with patient-grouped cross-validation, CentiGraph has the highest mean macro F1 (0.6006, against 0.5764 for the markers and 0.5760 for KRONOS) but is best in only 5 of 9 cohorts. The markers score higher on scGraph (0.8542 vs 0.8113).",
+  "authors": [
+    "Lee, S.",
+    "Han, S.",
+    "Kim, K."
+  ],
+  "doi": "10.64898/2026.12.10.773108",
+  "first_seen": "2026-12-15",
+  "id": "biorxiv:10.64898/2026.12.10.773108",
+  "metadata": {
+    "abstract": "Spatial proteomics foundation models such as KRONOS learn from image patches and obtain single-cell embeddings only after training. We present CentiGraph, a self-supervised model in which cells are tokens and each training example is a cell-centred subgraph of a spatial 8-nearest-neighbour graph. Tokens combine per-sample standardised intensities over a shared 199-marker vocabulary with measurement indicators, relative geometry and frozen image features. The evaluated embedding comes from a masked-reconstruction encoder that predicts the hidden markers from the cell and its 1-hop neighbours; a DINO objective aligning 1-hop and 4-hop graph views is trained jointly on the shared backbone. We pretrain on 204,021,172 cells from 18 fluorescence sources without imaging mass cytometry (IMC) and apply the model without fitting to 9 held-out spora-bench cohorts (182,842 test cells; 8 IMC). CentiGraph reaches a biological conservation score of 0.4585, against 0.4230 for measured marker intensities and 0.3362 for KRONOS. Training-free controls that append or average the markers of the same 8 neighbours do not reproduce this margin (at most 0.4158). In a linear cell-type probe with patient-grouped cross-validation, CentiGraph has the highest mean macro F1 (0.6006, against 0.5764 for the markers and 0.5760 for KRONOS) but is best in only 5 of 9 cohorts. The markers score higher on scGraph (0.8542 vs 0.8113).",
+    "author_corresponding": "Kwangsoo Kim",
+    "author_corresponding_institution": "Seoul National Unviersity Hospital",
+    "authors": "Lee, S.; Han, S.; Kim, K.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-14",
+    "doi": "10.64898/2026.12.10.773108",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/14/2026.12.10.773108.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "CentiGraph: a cell-centric graph Transformer for self-supervised single-cell representation learning in spatial proteomics",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Seoul National Unviersity Hospital",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "single-cell",
+    "proteomics"
+  ],
+  "source": "biorxiv",
+  "summary": "CentiGraph: self-supervised cell-centred graph Transformer for spatial proteomics embeddings, outperforming markers and KRONOS on conservation and probe…",
+  "title": "CentiGraph: a cell-centric graph Transformer for self-supervised single-cell representation learning in spatial proteomics",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.10.773108"
+}

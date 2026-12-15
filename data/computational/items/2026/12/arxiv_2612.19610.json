@@ -1,0 +1,36 @@
+{
+  "abstract": "Independent component analysis (ICA) is widely used in electroencephalography (EEG). Adaptive Mixture ICA (AMICA) learns the probability distribution of each source and can fit multiple ICA models, but is computationally demanding. We introduce jamica, an open-source Python implementation of AMICA for CPUs and GPUs that integrates with MNE-Python. Single-model fits closely matched reference Fortran AMICA. In simulated EEG without noise, jamica, Picard, extended Infomax, and FastICA all recovered the known scalp maps accurately; with added noise and artifacts, FastICA recovered them most accurately. Across three public EEG datasets (96 participants), jamica achieved higher mean in-sample mutual information reduction than the other three methods in all nine comparisons (six significant after correction). The other separation measures did not consistently favor it. Processing the data in blocks instead of all at once reduced the peak memory of jamica's CPU fits by approximately 90% in our benchmark. On five mobile EEG recordings, double-precision GPU fits of jamica were faster than Picard, extended Infomax, and FastICA on four CPU cores, by a median factor of 1.5-4.9 depending on the method. On CPU, jamica was slower than all three. Mixed precision, which runs the most costly computations in single precision, shortened GPU fits further, partly through earlier stopping. However, it changed at least one component substantially in 17 of 96 recordings. Multi-model fits recovered distinct mixing regimes in simulations. jamica makes AMICA more accessible for EEG research, particularly when a GPU is available.",
+  "authors": [
+    "Sina Esmaeili",
+    "Hamza Abdelhedi",
+    "Yorguin-Jose Mantilla-Ramos",
+    "Karim Jerbi"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-15",
+  "id": "arxiv:2612.19610",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.NC",
+    "categories": [
+      "q-bio.NC",
+      "cs.LG",
+      "cs.MS",
+      "eess.SP"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.19610v1</ns0:id>\n    <ns0:title>jamica: A JAX-Based Implementation of Adaptive Mixture ICA with an MNE-Python Interface</ns0:title>\n    <ns0:updated>2026-12-12T03:46:31Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.19610v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.19610v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Independent component analysis (ICA) is widely used in electroencephalography (EEG). Adaptive Mixture ICA (AMICA) learns the probability distribution of each source and can fit multiple ICA models, but is computationally demanding. We introduce jamica, an open-source Python implementation of AMICA for CPUs and GPUs that integrates with MNE-Python. Single-model fits closely matched reference Fortran AMICA. In simulated EEG without noise, jamica, Picard, extended Infomax, and FastICA all recovered the known scalp maps accurately; with added noise and artifacts, FastICA recovered them most accurately. Across three public EEG datasets (96 participants), jamica achieved higher mean in-sample mutual information reduction than the other three methods in all nine comparisons (six significant after correction). The other separation measures did not consistently favor it. Processing the data in blocks instead of all at once reduced the peak memory of jamica's CPU fits by approximately 90% in our benchmark. On five mobile EEG recordings, double-precision GPU fits of jamica were faster than Picard, extended Infomax, and FastICA on four CPU cores, by a median factor of 1.5-4.9 depending on the method. On CPU, jamica was slower than all three. Mixed precision, which runs the most costly computations in single precision, shortened GPU fits further, partly through earlier stopping. However, it changed at least one component substantially in 17 of 96 recordings. Multi-model fits recovered distinct mixing regimes in simulations. jamica makes AMICA more accessible for EEG research, particularly when a GPU is available.</ns0:summary>\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.MS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-12T03:46:31Z</ns0:published>\n    <ns1:primary_category term=\"q-bio.NC\" />\n    <ns0:author>\n      <ns0:name>Sina Esmaeili</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Hamza Abdelhedi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yorguin-Jose Mantilla-Ramos</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Karim Jerbi</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-12",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "Open-source JAX implementation of Adaptive Mixture ICA for EEG, integrated with MNE-Python; GPU-accelerated and memory-efficient.",
+  "title": "jamica: A JAX-Based Implementation of Adaptive Mixture ICA with an MNE-Python Interface",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.19610v1"
+}

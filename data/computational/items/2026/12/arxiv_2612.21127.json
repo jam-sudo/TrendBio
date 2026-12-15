@@ -1,0 +1,35 @@
+{
+  "abstract": "Writing custom, high-performance graphics processing unit (GPU) kernels in Python typically forces a trade-off between embedding separate-source device code and relying on heavyweight compiler stacks with opaque intermediate representations. We present vkdispatch, an open-source Python library that combines lightweight source-code generation with an asynchronous C++ Vulkan execution engine, alongside CUDA and OpenCL backends, for cross-platform GPU computing. Rather than lowering Python through a complex compiler pipeline, vkdispatch traces Python execution at runtime to emit readable OpenGL Shading Language, CUDA, or OpenCL kernels with a transparent, near-direct mapping to the generated device code. This staging model turns ordinary Python into a meta-programming language for kernel specialization and fusion. Using this capability, we build a fast Fourier transform (FFT) engine that fuses custom spectral operations and strided or sparse memory mappings directly into the transform stages. Across benchmarks on NVIDIA and Apple GPUs, vkdispatch achieves throughput comparable to cuFFT, VkFFT, and our cuFFTDx-based kernels on contiguous transforms, while achieving higher throughput in several large strided and padded 2D convolution workloads, including when targeting the CUDA backend. Finally, we apply vkdispatch to develop tm2d, a cryo-electron microscopy 2D template-matching package that pairs fused FFT cross-correlations with custom projection and reduction kernels across workstation and laptop GPUs.",
+  "authors": [
+    "Shahar Sandhaus",
+    "Holger Müller",
+    "Petar N. Petrov"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-15",
+  "id": "arxiv:2612.21127",
+  "metadata": {
+    "arxiv_primary_category": "eess.SP",
+    "categories": [
+      "eess.SP",
+      "cs.DC",
+      "cs.MS",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.21127v1</ns0:id>\n    <ns0:title>vkdispatch: Cross-Platform GPU Code Generation and Fused FFTs in Python</ns0:title>\n    <ns0:updated>2026-12-13T20:14:57Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.21127v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.21127v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Writing custom, high-performance graphics processing unit (GPU) kernels in Python typically forces a trade-off between embedding separate-source device code and relying on heavyweight compiler stacks with opaque intermediate representations. We present vkdispatch, an open-source Python library that combines lightweight source-code generation with an asynchronous C++ Vulkan execution engine, alongside CUDA and OpenCL backends, for cross-platform GPU computing. Rather than lowering Python through a complex compiler pipeline, vkdispatch traces Python execution at runtime to emit readable OpenGL Shading Language, CUDA, or OpenCL kernels with a transparent, near-direct mapping to the generated device code. This staging model turns ordinary Python into a meta-programming language for kernel specialization and fusion. Using this capability, we build a fast Fourier transform (FFT) engine that fuses custom spectral operations and strided or sparse memory mappings directly into the transform stages. Across benchmarks on NVIDIA and Apple GPUs, vkdispatch achieves throughput comparable to cuFFT, VkFFT, and our cuFFTDx-based kernels on contiguous transforms, while achieving higher throughput in several large strided and padded 2D convolution workloads, including when targeting the CUDA backend. Finally, we apply vkdispatch to develop tm2d, a cryo-electron microscopy 2D template-matching package that pairs fused FFT cross-correlations with custom projection and reduction kernels across workstation and laptop GPUs.</ns0:summary>\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.MS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-13T20:14:57Z</ns0:published>\n    <ns1:comment>19 pages, 4 figures</ns1:comment>\n    <ns1:primary_category term=\"eess.SP\" />\n    <ns0:author>\n      <ns0:name>Shahar Sandhaus</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Holger Müller</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Petar N. Petrov</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-13",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "structural"
+  ],
+  "source": "arxiv",
+  "summary": "vkdispatch: Python library generating cross-platform GPU kernels and fused FFTs, applied to cryo-EM 2D template matching via tm2d.",
+  "title": "vkdispatch: Cross-Platform GPU Code Generation and Fused FFTs in Python",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.21127v1"
+}
