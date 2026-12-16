@@ -770,7 +770,30 @@
     0.0064666080288589,
     -0.059820037335157394
   ],
-  "headline": "Cutting the cost of structure-based virtual screening with reuse and staged filtering",
+  "findings": [
+    {
+      "body": "Molly.jl provides flexible molecular dynamics components and biomolecular features in a pure Julia package. It combines differentiability with competitive performance, although the available description does not specify the performance comparison.",
+      "heading": "Differentiable dynamics implemented in Julia",
+      "item_ids": [
+        "arxiv:2612.18790"
+      ]
+    },
+    {
+      "body": "SolvationFepDriver streamlines alchemical free energy calculations through an automated Python pipeline. Its benchmarks cover neutral and ionic sets as well as protein–ligand systems.",
+      "heading": "Explicit-solvent free energy workflows automated",
+      "item_ids": [
+        "pubmed:10.1021/acs.jcim.6c02992"
+      ]
+    },
+    {
+      "body": "QUICK serves as a GPU-accelerated Hartree–Fock QM client within the MiMiC framework. The integration was validated against an Amber interface on NMA, providing a comparison within that molecular setting.",
+      "heading": "GPU Hartree–Fock calculations integrated into QM/MM dynamics",
+      "item_ids": [
+        "pubmed:10.1021/acs.jcim.6c03618"
+      ]
+    }
+  ],
+  "headline": "Molecular simulation gains differentiable dynamics and GPU-accelerated QM/MM",
   "history": [
     {
       "attached_item_ids": [],
@@ -1191,19 +1214,52 @@
         "rise_ratio": 0.8571428571428571,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "structural",
+      "count_7d": 3,
+      "date": "2026-12-16",
+      "item_ids": [
+        "arxiv:2612.18790",
+        "pubmed:10.1021/acs.jcim.6c02992",
+        "pubmed:10.1021/acs.jcim.6c03618"
+      ],
+      "rank": 27,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.263157894736842,
+        "total": 0.7463084829482436,
+        "volume": 0.3525828687777642
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 1,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.263157894736842,
+        "star_gain_7d": 0
+      }
     }
   ],
-  "item_one_liners": {},
-  "label": "Accelerated Structure Based Molecular Screening",
+  "item_one_liners": {
+    "arxiv:2612.18790": "Molly.jl is a Julia molecular dynamics package with biomolecular features, flexible components, differentiability and competitive performance.",
+    "pubmed:10.1021/acs.jcim.6c02992": "SolvationFepDriver automates explicit-solvent alchemical free energy calculations and was benchmarked on neutral, ionic and protein–ligand systems.",
+    "pubmed:10.1021/acs.jcim.6c03618": "GPU-accelerated QUICK Hartree–Fock is integrated as a QM client in MiMiC and was validated against an Amber interface on NMA."
+  },
+  "label": "Molecular Simulation Methods",
   "related": [
     "diabetes-drug-62a1",
-    "untitled-topic-c23e",
-    "framework-deep-residual-b311"
+    "framework-deep-residual-b311",
+    "molecular-docking-d2e4"
   ],
   "secondary_categories": [],
   "slug": "3d-generative-pre-1ac3",
-  "summary": "Co-folding and AlphaFold3-style predictors are being accelerated to make large-scale structure-based screening computationally tractable.",
-  "synthesis": "The common thread is reducing the computational cost of structure-based screening while retaining predictive quality. Shoal implements a Python GPU docking engine with OpenCL and CUDA backends that lowers memory use and reports enrichment on DUD-E matching Uni-Dock. TaiFoldHT caches receptor representations in the co-folding model Boltz-2 and, by skipping diffusion, reports a 9.8-fold speedup for large-scale virtual screening. FoldJet addresses the same bottleneck at the model level, using a reusable kernel library to give 3.9x to 6.6x inference speed-ups over compiled PyTorch on H100 GPUs for AlphaFold3-style predictors. HyFF offers atomic foundation models spanning a speed-accuracy trade-off through its Flash and Pro variants. What is new is the reuse of precomputed receptor information together with kernel and pipeline engineering, aimed at making large screens tractable. The items report speed and enrichment metrics but do not, in this set, extend these gains to prospective experimental validation.",
-  "synthesis_model": "claude-haiku-5-5",
-  "synthesized_on": "2026-12-09"
+  "summary": "GPU-accelerated Hartree–Fock QM/MM dynamics was validated against an Amber interface on NMA.",
+  "synthesis": "Molly.jl provides flexible molecular dynamics components and biomolecular features in a pure Julia package. It combines differentiability with competitive performance, although the available description does not specify the performance comparison.\n\nSolvationFepDriver streamlines alchemical free energy calculations through an automated Python pipeline. Its benchmarks cover neutral and ionic sets as well as protein–ligand systems.\n\nQUICK serves as a GPU-accelerated Hartree–Fock QM client within the MiMiC framework. The integration was validated against an Amber interface on NMA, providing a comparison within that molecular setting.",
+  "synthesis_model": "gpt-6.1-terra",
+  "synthesized_on": "2026-12-16"
 }

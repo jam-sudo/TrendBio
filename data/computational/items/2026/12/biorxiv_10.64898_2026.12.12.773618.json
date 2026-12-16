@@ -1,0 +1,43 @@
+{
+  "abstract": "Solvent structure and thermodynamics fundamentally shape protein recognition, yet characterizing these properties across conformational ensembles remains computationally expensive. Grid Inhomogeneous Solvation Theory (GIST) computes voxel-wise solvation thermodynamics from explicit-solvent molecular dynamics, but its cost prevents high-throughput use across diverse conformers. Deep learning approaches such as DeepGIST predict these fields directly from static structures, but the dominance of bulk water voxels in the training grid limits their sensitivity to subtle hydration differences near the solute surface. We therefore introduce a surface-aware training strategy for a DeepGIST-derived 3D U-Net, using geometry-defined surface-shell supervision. We assembled 1,260 conformers from 126 antibody Fv structures, combining five constant-pH MD (CpHMD) conformers per antibody with five GaMD conformers per antibody generated in this work, and computed target GIST fields from 100 ns solute-restrained trajectories. Confining supervision to a 1-10 [A] shell around the solute surface raised absolute free-energy ({Delta}G) Pearson correlation from 0.813 {+/-} 0.013 with full-grid training to 0.880 {+/-} 0.005 on 13 evaluation antibodies. To test sensitivity to hydration changes between highly similar conformers, we isolated the subtle variations unique to each conformer by mathematically subtracting each antibody's average hydration field across conformers. When predicting the resulting conformer-driven hydration patterns, surface supervision improved the Pearson correlation from 0.845 {+/-} 0.005 (full-grid baseline) to 0.906 {+/-} 0.003. Furthermore, without any retraining, this predictive accuracy extended to 67 additional protein structures (r = 0.863 {+/-} 0.007), demonstrating that absolute, structure-conditioned hydration-field prediction transfers beyond the antibody training domain. Together, these results provide a scalable framework for predicting conformer-resolved protein hydration thermodynamics.",
+  "authors": [
+    "Kim, N.",
+    "Sastry, S.",
+    "Kim, S.",
+    "Kim, M. T."
+  ],
+  "doi": "10.64898/2026.12.12.773618",
+  "first_seen": "2026-12-16",
+  "id": "biorxiv:10.64898/2026.12.12.773618",
+  "metadata": {
+    "abstract": "Solvent structure and thermodynamics fundamentally shape protein recognition, yet characterizing these properties across conformational ensembles remains computationally expensive. Grid Inhomogeneous Solvation Theory (GIST) computes voxel-wise solvation thermodynamics from explicit-solvent molecular dynamics, but its cost prevents high-throughput use across diverse conformers. Deep learning approaches such as DeepGIST predict these fields directly from static structures, but the dominance of bulk water voxels in the training grid limits their sensitivity to subtle hydration differences near the solute surface. We therefore introduce a surface-aware training strategy for a DeepGIST-derived 3D U-Net, using geometry-defined surface-shell supervision. We assembled 1,260 conformers from 126 antibody Fv structures, combining five constant-pH MD (CpHMD) conformers per antibody with five GaMD conformers per antibody generated in this work, and computed target GIST fields from 100 ns solute-restrained trajectories. Confining supervision to a 1-10 [A] shell around the solute surface raised absolute free-energy ({Delta}G) Pearson correlation from 0.813 {+/-} 0.013 with full-grid training to 0.880 {+/-} 0.005 on 13 evaluation antibodies. To test sensitivity to hydration changes between highly similar conformers, we isolated the subtle variations unique to each conformer by mathematically subtracting each antibody's average hydration field across conformers. When predicting the resulting conformer-driven hydration patterns, surface supervision improved the Pearson correlation from 0.845 {+/-} 0.005 (full-grid baseline) to 0.906 {+/-} 0.003. Furthermore, without any retraining, this predictive accuracy extended to 67 additional protein structures (r = 0.863 {+/-} 0.007), demonstrating that absolute, structure-conditioned hydration-field prediction transfers beyond the antibody training domain. Together, these results provide a scalable framework for predicting conformer-resolved protein hydration thermodynamics.",
+    "author_corresponding": "Naryeong Kim",
+    "author_corresponding_institution": "Genentech",
+    "authors": "Kim, N.; Sastry, S.; Kim, S.; Kim, M. T.",
+    "biorxiv_category": "biophysics",
+    "category": "biophysics",
+    "date": "2026-12-15",
+    "doi": "10.64898/2026.12.12.773618",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/15/2026.12.12.773618.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Surface-Aware Deep Learning of Hydration Thermodynamics Across Antibody Conformations",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Genentech",
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "Surface-shell-weighted training of a DeepGIST-derived 3D U-Net predicts hydration thermodynamics across antibody conformers, improving ΔG correlation and…",
+  "title": "Surface-Aware Deep Learning of Hydration Thermodynamics Across Antibody Conformations",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.12.773618"
+}

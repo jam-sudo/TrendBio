@@ -1,0 +1,41 @@
+{
+  "abstract": "Artificial intelligence (AI) has enabled major scientific discoveries across disciplines, driven by billion-parameter domain models and high-throughput inference pipelines. However, existing acceleration efforts focus mainly on non-neural stages, such as homology search, or on model approximations that alter the learned computation and risk accuracy trade-offs. Model-intrinsic GPU kernel optimization offers an AI-native, accuracy-preserving route to faster scientific computing, but has received limited systematic study. Using life-science AI as a representative entry point, we introduce VitaKernels, a two-level GPU kernel benchmark derived from 54 curated models across six biological domains, comprising 72 source-faithful Level-2 module tasks (53 families) and 36 Level-1 atomic operations (33 families) evaluated in an isolated harness against community implementations. Across 864 evaluations of eight open-source kernel-design agents on NVIDIA H100 GPUs, every task is accelerated by at least one agent, with a median best speedup of 6.27x (up to 58.30x) at Level 2 and 1.63x (up to 17.75x) at Level 1. Gains persist against torch.compile (median best Level-2 speedup of 4.42x with CUDA Graphs), emerge under modest budgets (3.85x mean effective Level-2 speedup within 0.5M tokens per task), and lower peak GPU memory on 54.3% of passing Level-2 evaluations. Agents exhibit strong complementarity (six of eight produce the fastest kernel on at least one Level-2 task) and a clear efficiency-versus-ceiling trade-off under matched token budgets. Yet substantial headroom remains relative to H100 Speed-of-Light limits (median 50.9x away across Level 2), concentrated in geometric, tensor-interaction, and graph modules, where 240 search trajectories surface 16 recurring failure patterns guiding next-generation kernel agents. Code and benchmark: https://github.com/xinwuye/VitaKernels.",
+  "authors": [
+    "Xinwu Ye",
+    "Ziyang Cheng",
+    "Yuqi Guo",
+    "Fan Zhang",
+    "Jielin Feng",
+    "Hao Li",
+    "Yijingxiu Lu",
+    "Ziqi Gao",
+    "Yu Li",
+    "He Cao",
+    "Shenghua Gao"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.22237",
+  "metadata": {
+    "arxiv_primary_category": "cs.CE",
+    "categories": [
+      "cs.CE",
+      "q-bio.QM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.22237v1</ns0:id>\n    <ns0:title>VitaKernels: Unlocking Hidden Speedups in Scientific AI via Agentic GPU Kernel Optimization</ns0:title>\n    <ns0:updated>2026-12-14T13:26:31Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.22237v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.22237v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Artificial intelligence (AI) has enabled major scientific discoveries across disciplines, driven by billion-parameter domain models and high-throughput inference pipelines. However, existing acceleration efforts focus mainly on non-neural stages, such as homology search, or on model approximations that alter the learned computation and risk accuracy trade-offs. Model-intrinsic GPU kernel optimization offers an AI-native, accuracy-preserving route to faster scientific computing, but has received limited systematic study. Using life-science AI as a representative entry point, we introduce VitaKernels, a two-level GPU kernel benchmark derived from 54 curated models across six biological domains, comprising 72 source-faithful Level-2 module tasks (53 families) and 36 Level-1 atomic operations (33 families) evaluated in an isolated harness against community implementations. Across 864 evaluations of eight open-source kernel-design agents on NVIDIA H100 GPUs, every task is accelerated by at least one agent, with a median best speedup of 6.27x (up to 58.30x) at Level 2 and 1.63x (up to 17.75x) at Level 1. Gains persist against torch.compile (median best Level-2 speedup of 4.42x with CUDA Graphs), emerge under modest budgets (3.85x mean effective Level-2 speedup within 0.5M tokens per task), and lower peak GPU memory on 54.3% of passing Level-2 evaluations. Agents exhibit strong complementarity (six of eight produce the fastest kernel on at least one Level-2 task) and a clear efficiency-versus-ceiling trade-off under matched token budgets. Yet substantial headroom remains relative to H100 Speed-of-Light limits (median 50.9x away across Level 2), concentrated in geometric, tensor-interaction, and graph modules, where 240 search trajectories surface 16 recurring failure patterns guiding next-generation kernel agents. Code and benchmark: https://github.com/xinwuye/VitaKernels.</ns0:summary>\n    <ns0:category term=\"cs.CE\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-14T13:26:31Z</ns0:published>\n    <ns1:primary_category term=\"cs.CE\" />\n    <ns0:author>\n      <ns0:name>Xinwu Ye</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ziyang Cheng</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yuqi Guo</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Fan Zhang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jielin Feng</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Hao Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yijingxiu Lu</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ziqi Gao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yu Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>He Cao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Shenghua Gao</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "VitaKernels benchmarks GPU kernel optimization of life-science AI models; agents reach 6.27x median Level-2 speedup on H100s, with headroom remaining.",
+  "title": "VitaKernels: Unlocking Hidden Speedups in Scientific AI via Agentic GPU Kernel Optimization",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.22237v1"
+}
