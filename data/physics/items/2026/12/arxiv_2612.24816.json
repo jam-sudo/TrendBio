@@ -1,0 +1,32 @@
+{
+  "abstract": "On quantum processors with limited connectivity, qubit routing inserts SWAP gates to bring interacting qubits together, potentially increasing circuit depth. Exact routing methods provide benchmarks for widely used heuristics. In this article, we show that one exact method, a published constraint-programming (CP) formulation, can count a cyclic movement of three or more qubits as one layer of parallel SWAPs even though such a layer can exchange only disjoint pairs of qubits. This formulation can therefore lead to an under-count of the depth of the returned circuit. We remedy this problem by characterizing the transitions that fit in a single swap layer as matchings on the coupling graph and enforcing this requirement in two matching-consistent CP formulations. We also introduce a SWAP-count tiebreaker and an additional constraint that helps the solver rule out impossible SWAP assignments sooner. Through experiments on random and structured circuits, we compare these formulations, validate the minimum number of added swap layers against an independent binary integer program, and measure routing quality against the widely used heuristic SABRE. On 500 square-circuit instances (up to 12 qubits and 72 CNOTs in 12 input layers), the selected CP configuration is faster than the integer program on 73% of instances, with a median paired solve-time ratio of 0.83. Our SABRE comparison covers 1227 random-circuit instances for which CP proves optimality on a linear array, square-lattice grids, and a distance-3 heavy-hexagon code layout. Across these instances (8-19 qubits and input depths of 5-30 layers), SABRE's realized depth is a median of 48% greater than that of the CP circuit. For larger circuits, our CP model could serve as a local optimization pass, rerouting sections with many SWAPs while preserving the qubit mappings at their boundaries.",
+  "authors": [
+    "Marvin Richter",
+    "Mats Granath",
+    "Anton Frisk Kockum"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.24816",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.24816v1</ns0:id>\n    <ns0:title>Depth-optimal qubit routing with constraint programming</ns0:title>\n    <ns0:updated>2026-12-15T16:30:45Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.24816v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.24816v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>On quantum processors with limited connectivity, qubit routing inserts SWAP gates to bring interacting qubits together, potentially increasing circuit depth. Exact routing methods provide benchmarks for widely used heuristics. In this article, we show that one exact method, a published constraint-programming (CP) formulation, can count a cyclic movement of three or more qubits as one layer of parallel SWAPs even though such a layer can exchange only disjoint pairs of qubits. This formulation can therefore lead to an under-count of the depth of the returned circuit. We remedy this problem by characterizing the transitions that fit in a single swap layer as matchings on the coupling graph and enforcing this requirement in two matching-consistent CP formulations. We also introduce a SWAP-count tiebreaker and an additional constraint that helps the solver rule out impossible SWAP assignments sooner. Through experiments on random and structured circuits, we compare these formulations, validate the minimum number of added swap layers against an independent binary integer program, and measure routing quality against the widely used heuristic SABRE. On 500 square-circuit instances (up to 12 qubits and 72 CNOTs in 12 input layers), the selected CP configuration is faster than the integer program on 73% of instances, with a median paired solve-time ratio of 0.83. Our SABRE comparison covers 1227 random-circuit instances for which CP proves optimality on a linear array, square-lattice grids, and a distance-3 heavy-hexagon code layout. Across these instances (8-19 qubits and input depths of 5-30 layers), SABRE's realized depth is a median of 48% greater than that of the CP circuit. For larger circuits, our CP model could serve as a local optimization pass, rerouting sections with many SWAPs while preserving the qubit mappings at their boundaries.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-15T16:30:45Z</ns0:published>\n    <ns1:comment>28 pages, 13 figures, 2 tables</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Marvin Richter</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mats Granath</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Anton Frisk Kockum</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Corrects a constraint-programming exact qubit-routing formulation so SWAP layers are matchings on the coupling graph, yielding true depth optimality;…",
+  "title": "Depth-optimal qubit routing with constraint programming",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.24816v1"
+}

@@ -1,0 +1,33 @@
+{
+  "abstract": "Hyperspectral imaging (HSI) records material differences that RGB cameras miss and improves downstream tasks such as camouflaged and salient object segmentation. However, this benefit comes with a high time cost due to HSI acquisition. We ask how much of this improvement can be harvested with a few scene-selected spectral measurements. To address this question, we introduce AdaHSS, an adaptive hyperspectral segmentation method that learns to actively select the next band to acquire for a given scene, starting from an RGB preview. It reduces the acquisition cost while retaining most of the segmentation gain of dense HSI input. AdaHSS consists of a predictor and a policy. The former encodes each spectral image together with its residual from a per-scene RGB fit and injects the resulting spectral evidence into a frozen RGB segmentation model. The latter reads the RGB image, the acquired images and the current prediction, and then selects the next measurement action. The predictor raises intersection over union (IoU) from 60.56% with RGB to 68.75% with all bands and retains 93.5% of the full-spectrum gain with 16 random bands. Over budgets from 0 to 16 captures, the policy improves Structure-measure (S-measure) area and IoU-area by 0.65 and 0.76 points over uniform sampling and by 0.32 and 0.47 points over the best scene-independent band order. With 61 simulated Gaussian filters modeled on liquid-crystal tunable filters, the policy improves IoU by 2.59 points over uniform settings at two captures. These results show that task-directed spectral acquisition obtains much of the segmentation benefit of dense hyperspectral input from sparse measurements.",
+  "authors": [
+    "Ziqing Zhao",
+    "Ming-Fei Li",
+    "Ling-An Wu"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.24348",
+  "metadata": {
+    "arxiv_primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "physics.optics"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.24348v1</ns0:id>\n    <ns0:title>AdaHSS: Learning What to Measure for Hyperspectral Segmentation</ns0:title>\n    <ns0:updated>2026-12-15T12:13:05Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.24348v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.24348v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Hyperspectral imaging (HSI) records material differences that RGB cameras miss and improves downstream tasks such as camouflaged and salient object segmentation. However, this benefit comes with a high time cost due to HSI acquisition. We ask how much of this improvement can be harvested with a few scene-selected spectral measurements. To address this question, we introduce AdaHSS, an adaptive hyperspectral segmentation method that learns to actively select the next band to acquire for a given scene, starting from an RGB preview. It reduces the acquisition cost while retaining most of the segmentation gain of dense HSI input. AdaHSS consists of a predictor and a policy. The former encodes each spectral image together with its residual from a per-scene RGB fit and injects the resulting spectral evidence into a frozen RGB segmentation model. The latter reads the RGB image, the acquired images and the current prediction, and then selects the next measurement action. The predictor raises intersection over union (IoU) from 60.56% with RGB to 68.75% with all bands and retains 93.5% of the full-spectrum gain with 16 random bands. Over budgets from 0 to 16 captures, the policy improves Structure-measure (S-measure) area and IoU-area by 0.65 and 0.76 points over uniform sampling and by 0.32 and 0.47 points over the best scene-independent band order. With 61 simulated Gaussian filters modeled on liquid-crystal tunable filters, the policy improves IoU by 2.59 points over uniform settings at two captures. These results show that task-directed spectral acquisition obtains much of the segmentation benefit of dense hyperspectral input from sparse measurements.</ns0:summary>\n    <ns0:category term=\"cs.CV\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.optics\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-15T12:13:05Z</ns0:published>\n    <ns1:comment>23 pages, 11 figures, 16 tables, including supplementary material</ns1:comment>\n    <ns1:primary_category term=\"cs.CV\" />\n    <ns0:author>\n      <ns0:name>Ziqing Zhao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ming-Fei Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ling-An Wu</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "optics",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "AdaHSS selects adaptive spectral bands from an RGB preview for hyperspectral segmentation, retaining 93.5% of full-spectrum gain with 16 random bands at lower…",
+  "title": "AdaHSS: Learning What to Measure for Hyperspectral Segmentation",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.24348v1"
+}

@@ -1,0 +1,33 @@
+{
+  "abstract": "We developed a Python package that computes photonic band structures and electromagnetic modes of periodic dielectric structures on NVIDIA GPUs. It solves the same transverse plane-wave Maxwell eigenproblem as MPB (MIT Photonic Bands) for which we offer compatibility for native MPB input files in the Scheme language (ctl files) and full compatibility with the modern Python interface. We introduce two different solver modes: a deflated block LOBPCG (locally optimal block preconditioned conjugate gradient) for classical bottom-up band structure calculations and a window frequency solver which uses a Chebyshev filter diagonalization, a method used in electronic-structure calculations that, to our knowledge, had not been applied to photonic bands. When the solver's vectors do not fit in the GPU, they are kept in host memory and sent through one or several cards. For an amorphous network of dielectric rods comprising 10,000 vertices at a resolution of $256^3$, computing every band from the lowest, as MPB does, would require 2.76 TB of memory. The window solver requires only 215 GB and finds 191 states around the gap in 21.14h on four RTX 4090 cards.",
+  "authors": [
+    "Francisco Hernandez Alejandre",
+    "Luis S. Froufe-Pérez",
+    "Frank Scheffold"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.22247",
+  "metadata": {
+    "arxiv_primary_category": "physics.optics",
+    "categories": [
+      "physics.optics",
+      "physics.comp-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.22247v1</ns0:id>\n    <ns0:title>bands_solver_gpu: a fast GPU plane-wave Maxwell eigensolver with bottom-up and a Chebyshev frequency-window solver and MPB backwards compatible</ns0:title>\n    <ns0:updated>2026-12-14T13:30:18Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.22247v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.22247v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>We developed a Python package that computes photonic band structures and electromagnetic modes of periodic dielectric structures on NVIDIA GPUs. It solves the same transverse plane-wave Maxwell eigenproblem as MPB (MIT Photonic Bands) for which we offer compatibility for native MPB input files in the Scheme language (ctl files) and full compatibility with the modern Python interface. We introduce two different solver modes: a deflated block LOBPCG (locally optimal block preconditioned conjugate gradient) for classical bottom-up band structure calculations and a window frequency solver which uses a Chebyshev filter diagonalization, a method used in electronic-structure calculations that, to our knowledge, had not been applied to photonic bands. When the solver's vectors do not fit in the GPU, they are kept in host memory and sent through one or several cards. For an amorphous network of dielectric rods comprising 10,000 vertices at a resolution of $256^3$, computing every band from the lowest, as MPB does, would require 2.76 TB of memory. The window solver requires only 215 GB and finds 191 states around the gap in 21.14h on four RTX 4090 cards.</ns0:summary>\n    <ns0:category term=\"physics.optics\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-14T13:30:18Z</ns0:published>\n    <ns1:primary_category term=\"physics.optics\" />\n    <ns0:author>\n      <ns0:name>Francisco Hernandez Alejandre</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Luis S. Froufe-Pérez</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Frank Scheffold</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "optics",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "Python GPU package bands_solver_gpu computes photonic band structures via plane-wave Maxwell eigensolving, MPB-compatible, with LOBPCG and Chebyshev window…",
+  "title": "bands_solver_gpu: a fast GPU plane-wave Maxwell eigensolver with bottom-up and a Chebyshev frequency-window solver and MPB backwards compatible",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.22247v1"
+}

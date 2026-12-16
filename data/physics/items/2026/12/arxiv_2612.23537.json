@@ -1,0 +1,42 @@
+{
+  "abstract": "The density-matrix renormalization group (DMRG) is a leading numerical method for computing ground states of strongly correlated quantum systems, but its inherently sequential sweep structure limits the system sizes and bond dimensions accessible in practice. Real-space parallel DMRG alleviates this bottleneck by partitioning the matrix product state across processors and updating partitions concurrently, distributing both computation and memory. However, increasing the number of partitions slows per-sweep convergence relative to serial DMRG and, in systems with periodic or long-range couplings, two-site updates can stall in local minima. In this work, we extend real-space parallel DMRG with subspace-enrichment methods-including single-site DMRG with density-matrix correction (DMRG1c), strictly single-site DMRG (DMRG3s), controlled bond expansion (CBE), and alternating minimum energy (AMEn)-as well as hybrid variants. We benchmark these algorithms on a 100-site periodic spin-1 Heisenberg chain and a frustrated 12x12 triangular-lattice Heisenberg cylinder up to a bond dimension of 7516, examining stability, per-sweep convergence, and strong scaling. While local subspace enrichment improves convergence in serial and low-rank runs, global-residual methods such as AMEn can oscillate or stagnate at higher partition counts. To mitigate rank dependent convergence degradation on periodic systems, we introduce a global Ritz correction that fits a low-rank approximation of the global residual and combines it with the distributed state via a Rayleigh-Ritz step. Overall, we find the single-site methods with subspace enrichment, particularly DMRG1c, DMRG3s, and CBE, deliver a substantially better mix of parallel scalability and convergence behavior than the distributed two-site DMRG and that our global Ritz correction approach achieves the lowest, nearly rank-independent, error on the periodic chain.",
+  "authors": [
+    "Matthew Blomquist",
+    "Gregor Daiß",
+    "Alec Dektor",
+    "Elijah Pelofske",
+    "Philip Fackler",
+    "William Godoy",
+    "Abhijith Jayakumar",
+    "Katherine Klymko",
+    "Neil Mehta",
+    "Pedro Valero-Lara",
+    "Patrick Diehl",
+    "Ermal Rrapaj"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.23537",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "math-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.23537v1</ns0:id>\n    <ns0:title>Subspace Enrichment for Distributed-Memory Real-Space Parallel DMRG</ns0:title>\n    <ns0:updated>2026-12-15T01:27:58Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.23537v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.23537v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>The density-matrix renormalization group (DMRG) is a leading numerical method for computing ground states of strongly correlated quantum systems, but its inherently sequential sweep structure limits the system sizes and bond dimensions accessible in practice. Real-space parallel DMRG alleviates this bottleneck by partitioning the matrix product state across processors and updating partitions concurrently, distributing both computation and memory. However, increasing the number of partitions slows per-sweep convergence relative to serial DMRG and, in systems with periodic or long-range couplings, two-site updates can stall in local minima. In this work, we extend real-space parallel DMRG with subspace-enrichment methods-including single-site DMRG with density-matrix correction (DMRG1c), strictly single-site DMRG (DMRG3s), controlled bond expansion (CBE), and alternating minimum energy (AMEn)-as well as hybrid variants. We benchmark these algorithms on a 100-site periodic spin-1 Heisenberg chain and a frustrated 12x12 triangular-lattice Heisenberg cylinder up to a bond dimension of 7516, examining stability, per-sweep convergence, and strong scaling. While local subspace enrichment improves convergence in serial and low-rank runs, global-residual methods such as AMEn can oscillate or stagnate at higher partition counts. To mitigate rank dependent convergence degradation on periodic systems, we introduce a global Ritz correction that fits a low-rank approximation of the global residual and combines it with the distributed state via a Rayleigh-Ritz step. Overall, we find the single-site methods with subspace enrichment, particularly DMRG1c, DMRG3s, and CBE, deliver a substantially better mix of parallel scalability and convergence behavior than the distributed two-site DMRG and that our global Ritz correction approach achieves the lowest, nearly rank-independent, error on the periodic chain.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"math-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-15T01:27:58Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Matthew Blomquist</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Gregor Daiß</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alec Dektor</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Elijah Pelofske</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Philip Fackler</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>William Godoy</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Abhijith Jayakumar</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Katherine Klymko</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Neil Mehta</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Pedro Valero-Lara</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Patrick Diehl</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ermal Rrapaj</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "condensed-matter"
+  ],
+  "source": "arxiv",
+  "summary": "Extends real-space parallel DMRG with subspace-enrichment methods (DMRG1c, DMRG3s, CBE, AMEn) and a global Ritz correction, benchmarked on spin-1 and…",
+  "title": "Subspace Enrichment for Distributed-Memory Real-Space Parallel DMRG",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.23537v1"
+}

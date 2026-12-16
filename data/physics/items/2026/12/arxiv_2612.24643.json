@@ -1,0 +1,34 @@
+{
+  "abstract": "Sparse mixture-of-experts (MoE) models activate only a small subset of experts per token but still incurring the full memory overhead of the full expert pool. Static biases provide compact replacements for pruned experts, yet independently optimized biases do not explicitly share recovery parameters across experts. We present QUILT, a recovery framework that replaces each pruned expert with a static bias, learned by parameterized quantum circuits (PQCs) which supply low-weight Pauli expectations. Through observable encoding, a classical encoder maps each expert's mean calibration output to coefficients that combine these expectations into an expert-specific readout. Further, experts with similar mean directions share a projection from their readouts back into the model's hidden space. On GLM-4.7-Flash, retaining 24 or 32 of 64 experts per layer yields six-task mean accuracies of 58.36% and 62.87%, respectively. Our method improves the six-task mean accuracy over direct biases by 0.89% and 1.33% at the two pruning levels. It also exceeds STEP, REAP, and MAN recovery protocols, with gains of 2.93% and 1.52% over the best of these baselines. On Moonlight-16B-A3B-Instruct, it exceeds the strongest evaluated native pruning baseline by 6.45 and 3.56 percentage points at the corresponding pruning levels. For GLM with 24 retained experts per layer, packed expert weights reduce peak A100 80GB GPU memory usage by 50.7% compared with the unpruned model, while end-to-end throughput rises by 46.5% under 16 concurrent requests with 512-token inputs and 128-token autoregressive generations. The code for QUILT is available at https://github.com/JialiangTang/QUILT.",
+  "authors": [
+    "Jialiang Tang",
+    "Yuan Wei",
+    "Longshan Xu",
+    "Junyue Ming",
+    "Xiaohan Shan",
+    "Xiaoming Sun"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-16",
+  "id": "arxiv:2612.24643",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.24643v1</ns0:id>\n    <ns0:title>QUILT: Quantum Observable Encoded Static Biases for Pruned MoE Recovery</ns0:title>\n    <ns0:updated>2026-12-15T15:13:23Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.24643v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.24643v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Sparse mixture-of-experts (MoE) models activate only a small subset of experts per token but still incurring the full memory overhead of the full expert pool. Static biases provide compact replacements for pruned experts, yet independently optimized biases do not explicitly share recovery parameters across experts. We present QUILT, a recovery framework that replaces each pruned expert with a static bias, learned by parameterized quantum circuits (PQCs) which supply low-weight Pauli expectations. Through observable encoding, a classical encoder maps each expert's mean calibration output to coefficients that combine these expectations into an expert-specific readout. Further, experts with similar mean directions share a projection from their readouts back into the model's hidden space. On GLM-4.7-Flash, retaining 24 or 32 of 64 experts per layer yields six-task mean accuracies of 58.36% and 62.87%, respectively. Our method improves the six-task mean accuracy over direct biases by 0.89% and 1.33% at the two pruning levels. It also exceeds STEP, REAP, and MAN recovery protocols, with gains of 2.93% and 1.52% over the best of these baselines. On Moonlight-16B-A3B-Instruct, it exceeds the strongest evaluated native pruning baseline by 6.45 and 3.56 percentage points at the corresponding pruning levels. For GLM with 24 retained experts per layer, packed expert weights reduce peak A100 80GB GPU memory usage by 50.7% compared with the unpruned model, while end-to-end throughput rises by 46.5% under 16 concurrent requests with 512-token inputs and 128-token autoregressive generations. The code for QUILT is available at https://github.com/JialiangTang/QUILT.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-15T15:13:23Z</ns0:published>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Jialiang Tang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yuan Wei</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Longshan Xu</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Junyue Ming</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Xiaohan Shan</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Xiaoming Sun</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "Machine-learning paper on recovering pruned mixture-of-experts models using static biases learned by parameterized quantum circuits; no physics contribution.",
+  "title": "QUILT: Quantum Observable Encoded Static Biases for Pruned MoE Recovery",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.24643v1"
+}
