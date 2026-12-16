@@ -1,0 +1,41 @@
+{
+  "abstract": "Background: Apparent interval changes on serial medical images often reflect acquisition differences rather than true biological progression, leaving local intensity shifts difficult to interpret even after spatial registration. Methods: We introduce DeltaAudit, a lightweight verification framework that combines subpixel translation alignment, background intensity normalization outside a supplied candidate mask, and local control-ring residual statistics within a regularized logistic classifier. We evaluated the method on 600 paired two-dimensional axial T2-FLAIR MRI regions curated from 100 patients in the multi-scanner MICCAI 2021 MSSEG-2 longitudinal cohort (180 held-out test pairs from unseen patients) across four paired acquisition stress levels, alongside classic intensity-standardization baselines, a lightweight paired convolutional neural network (Paired-CNN), and out-of-distribution (OOD) stress tests involving nonlinear bias fields, nonrigid deformations, and native cross-scanner pairs. Results: Under a four-pixel displacement and gradient stress setting, DeltaAudit reached an AUROC of 0.892 compared with 0.779 for aligned subtraction (paired difference 0.114; percentile bootstrap interval 0.044--0.187), outperforming N4 bias correction (0.841), local Z-score normalization (0.856), and Paired-CNN (0.884). Under OOD nonlinear bias and nonrigid elastic deformation, DeltaAudit maintained higher discrimination (0.864 and 0.831) than Paired-CNN (0.812 and 0.785). For selective review at 50% coverage, prioritizing cases by low local residual variability yielded substantially higher classification error (13.3%) than ranking by model confidence (7.8%). Interpretation: Conditioning candidate measurements on surrounding reference tissue improves change discrimination and OOD robustness under acquisition mismatch, whereas local residual dispersion alone is insufficient to rank prediction reliability.",
+  "authors": [
+    "Liu, T.",
+    "Weber, F.",
+    "Xu, J.",
+    "Vale, A."
+  ],
+  "doi": "10.64898/2026.12.12.773500",
+  "first_seen": "2026-12-16",
+  "id": "biorxiv:10.64898/2026.12.12.773500",
+  "metadata": {
+    "abstract": "Background: Apparent interval changes on serial medical images often reflect acquisition differences rather than true biological progression, leaving local intensity shifts difficult to interpret even after spatial registration. Methods: We introduce DeltaAudit, a lightweight verification framework that combines subpixel translation alignment, background intensity normalization outside a supplied candidate mask, and local control-ring residual statistics within a regularized logistic classifier. We evaluated the method on 600 paired two-dimensional axial T2-FLAIR MRI regions curated from 100 patients in the multi-scanner MICCAI 2021 MSSEG-2 longitudinal cohort (180 held-out test pairs from unseen patients) across four paired acquisition stress levels, alongside classic intensity-standardization baselines, a lightweight paired convolutional neural network (Paired-CNN), and out-of-distribution (OOD) stress tests involving nonlinear bias fields, nonrigid deformations, and native cross-scanner pairs. Results: Under a four-pixel displacement and gradient stress setting, DeltaAudit reached an AUROC of 0.892 compared with 0.779 for aligned subtraction (paired difference 0.114; percentile bootstrap interval 0.044--0.187), outperforming N4 bias correction (0.841), local Z-score normalization (0.856), and Paired-CNN (0.884). Under OOD nonlinear bias and nonrigid elastic deformation, DeltaAudit maintained higher discrimination (0.864 and 0.831) than Paired-CNN (0.812 and 0.785). For selective review at 50% coverage, prioritizing cases by low local residual variability yielded substantially higher classification error (13.3%) than ranking by model confidence (7.8%). Interpretation: Conditioning candidate measurements on surrounding reference tissue improves change discrimination and OOD robustness under acquisition mismatch, whereas local residual dispersion alone is insufficient to rank prediction reliability.",
+    "author_corresponding": "Adrian Vale",
+    "author_corresponding_institution": "University of Leeds",
+    "authors": "Liu, T.; Weber, F.; Xu, J.; Vale, A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-15",
+    "doi": "10.64898/2026.12.12.773500",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/15/2026.12.12.773500.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Acquisition-Robust Change Verification in Longitudinal Brain MRI Using Local Control-Ring Evidence",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Leeds",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-15",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [],
+  "source": "biorxiv",
+  "summary": "DeltaAudit, a regularized logistic framework using local control-ring residuals, improves discrimination of true change versus acquisition artifacts in paired…",
+  "title": "Acquisition-Robust Change Verification in Longitudinal Brain MRI Using Local Control-Ring Evidence",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.12.773500"
+}
