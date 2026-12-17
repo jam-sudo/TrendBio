@@ -1,0 +1,41 @@
+{
+  "abstract": "Image data acquired with volumetric electron microscopy methods like cryo-electron tomography (cryo-ET) or focused ion beam scanning electron microscopy (FIB-SEM) are noisy. In order to view or process (e.g., segment) this data, noise needs to be removed or at least reduced. To evaluate denoisers, synthetic noise-free data can be simulated using atomic or geometric models. Their noise is often independent from pixel to pixel or correlates in the same way in every direction. Real noise of volumetric electron microscopy, however, is correlated between neighbouring pixels and slices. We therefore developed PhantEM, a browser application that generates a benchmark pair, a simulated volumetric electron microscopy volume and its noise-free counterpart, from three input files: a real volume, its segmentation labels, and a noise-only crop from a region of the data without specimen. The artificial noise-free volume is constructed from the labels, with grey levels measured on the real volume. Small structures such as ribosomes or membranes that are often labeled imprecisely or not at all in publicly available data are declared manually and simulated. The noise is Gaussian with the three-dimensional power spectrum of the region without specimen, which gives the magnitude of the noise at every spatial frequency and in every direction. We built benchmark pairs from eight publicly available volumetric EM datasets, five cryo-ET and three FIB-SEM. Neither a neural network nor a classifier that sees only the power spectrum of small image patches could tell the synthesized noise from the real noise on three tested volumes. Six denoisers ranked in the same order on six of seven volumes when voxels of the real noise replaced the synthesized noise, and on seven of eight volumes when the declared structures were removed. A comparison with a ranking on real data on one cryo-ET volume showed good agreement, with the same best and worst denoiser and only one position change in between. The web application and its source code are publicly available at https://github.com/lucasfortune/phantem, and all eight benchmark pairs described here at https://doi.org/10.5281/zenodo.22084921.",
+  "authors": [
+    "Fortune, L.",
+    "Kollmannsberger, P."
+  ],
+  "doi": "10.64898/2026.12.15.774264",
+  "first_seen": "2026-12-17",
+  "id": "biorxiv:10.64898/2026.12.15.774264",
+  "metadata": {
+    "abstract": "Image data acquired with volumetric electron microscopy methods like cryo-electron tomography (cryo-ET) or focused ion beam scanning electron microscopy (FIB-SEM) are noisy. In order to view or process (e.g., segment) this data, noise needs to be removed or at least reduced. To evaluate denoisers, synthetic noise-free data can be simulated using atomic or geometric models. Their noise is often independent from pixel to pixel or correlates in the same way in every direction. Real noise of volumetric electron microscopy, however, is correlated between neighbouring pixels and slices. We therefore developed PhantEM, a browser application that generates a benchmark pair, a simulated volumetric electron microscopy volume and its noise-free counterpart, from three input files: a real volume, its segmentation labels, and a noise-only crop from a region of the data without specimen. The artificial noise-free volume is constructed from the labels, with grey levels measured on the real volume. Small structures such as ribosomes or membranes that are often labeled imprecisely or not at all in publicly available data are declared manually and simulated. The noise is Gaussian with the three-dimensional power spectrum of the region without specimen, which gives the magnitude of the noise at every spatial frequency and in every direction. We built benchmark pairs from eight publicly available volumetric EM datasets, five cryo-ET and three FIB-SEM. Neither a neural network nor a classifier that sees only the power spectrum of small image patches could tell the synthesized noise from the real noise on three tested volumes. Six denoisers ranked in the same order on six of seven volumes when voxels of the real noise replaced the synthesized noise, and on seven of eight volumes when the declared structures were removed. A comparison with a ranking on real data on one cryo-ET volume showed good agreement, with the same best and worst denoiser and only one position change in between. The web application and its source code are publicly available at https://github.com/lucasfortune/phantem, and all eight benchmark pairs described here at https://doi.org/10.5281/zenodo.22084921.",
+    "author_corresponding": "Philip Kollmannsberger",
+    "author_corresponding_institution": "Biotechnology and Biophysics",
+    "authors": "Fortune, L.; Kollmannsberger, P.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-16",
+    "doi": "10.64898/2026.12.15.774264",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/16/2026.12.15.774264.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "PhantEM: benchmark pairs for denoising volumetric electron microscopy",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Biotechnology and Biophysics",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "PhantEM, a browser tool, builds simulated volumetric EM benchmark pairs with correlated 3D power-spectrum noise to evaluate denoisers on cryo-ET and FIB-SEM…",
+  "title": "PhantEM: benchmark pairs for denoising volumetric electron microscopy",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.15.774264"
+}

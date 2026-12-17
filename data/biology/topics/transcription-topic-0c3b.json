@@ -772,8 +772,8 @@
   ],
   "findings": [
     {
-      "body": "time-ordVAE orders cells continuously using noisy sample-level time labels, while Grail generates plausible regulatory T-cell states between lymph node and colon endpoints. ChronoRegNet instead infers circadian phase and continuously varying TF–target weights from paired single-nucleus RNA–ATAC data. TrajRisk scores hepatocyte positions along an acetaminophen injury–recovery trajectory.",
-      "heading": "Cellular time and intermediate states are inferred from sparse observations",
+      "body": "time-ordVAE infers continuous cellular time from noisy sample-level labels, while Grail generates plausible regulatory T-cell states between lymph node and colon endpoints. ChronoRegNet infers circadian phase and continuously varying TF–target weights from paired single-nucleus RNA–ATAC data. TrajRisk scores hepatocytes along an acetaminophen injury–recovery trajectory.",
+      "heading": "Continuous models reconstruct cellular progression",
       "item_ids": [
         "biorxiv:10.64898/2026.12.07.771900",
         "biorxiv:10.64898/2026.12.08.772281",
@@ -782,24 +782,25 @@
       ]
     },
     {
-      "body": "Ballistic links spatial domains across time using unbalanced optimal transport, with an application to mouse cardiac injury. SCALER models cell-state and population dynamics alongside tissue morphogenesis; Devo forecasts cell states after training on embryonic cells from three species.",
-      "heading": "Models extend dynamics to spatial domains and tissue organization",
+      "body": "Ballistic links spatial domains across time using unbalanced optimal transport, including in mouse cardiac injury. SCALER models cell-state and population dynamics alongside morphogenesis, while Devo forecasts cell states after training on embryonic cells from three species. Separately, HEISN infers spatially varying cell–cell communication and gene regulation.",
+      "heading": "Spatial models connect cell states with tissue organization",
       "item_ids": [
         "biorxiv:10.64898/2026.12.09.772128",
         "biorxiv:10.64898/2026.12.10.772842",
+        "biorxiv:10.64898/2026.12.11.773346",
         "biorxiv:10.64898/2026.12.13.773672"
       ]
     },
     {
-      "body": "EPPT combines single-cell foundation models with database priors, whereas PertRake calibrates control cells using Poisson raking to predict transcriptional responses.",
-      "heading": "Chemical response prediction uses complementary modeling strategies",
+      "body": "EPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking of control cells to predict transcriptional responses.",
+      "heading": "Perturbation models predict chemical responses",
       "item_ids": [
         "biorxiv:10.64898/2026.12.11.773245",
         "biorxiv:10.64898/2026.12.13.773759"
       ]
     }
   ],
-  "headline": "Single-cell models reconstruct trajectories and predict responses to perturbation",
+  "headline": "Models reconstruct cellular trajectories and predict tissue and perturbation responses",
   "history": [
     {
       "attached_item_ids": [],
@@ -1699,30 +1700,66 @@
         "rise_ratio": 1.9259259259259258,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 10,
+      "date": "2026-12-17",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.07.771900",
+        "biorxiv:10.64898/2026.12.08.772281",
+        "biorxiv:10.64898/2026.12.08.772290",
+        "biorxiv:10.64898/2026.12.09.772128",
+        "biorxiv:10.64898/2026.12.10.772842",
+        "biorxiv:10.64898/2026.12.10.773078",
+        "biorxiv:10.64898/2026.12.11.773245",
+        "biorxiv:10.64898/2026.12.11.773346",
+        "biorxiv:10.64898/2026.12.13.773672",
+        "biorxiv:10.64898/2026.12.13.773759"
+      ],
+      "rank": 16,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.04948472550236295,
+        "rise": 1.8571428571428572,
+        "total": 0.940209784544896,
+        "volume": 0.6098681622198213
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 10,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.8571428571428572,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "biorxiv:10.64898/2026.12.07.771900": "ChronoRegNet infers circadian phase and continuous TF–target regulatory weights from paired single-nucleus RNA–ATAC data.",
-    "biorxiv:10.64898/2026.12.08.772281": "TrajRisk scores hepatocyte positions along acetaminophen injury–recovery trajectories using a multiscale graph neural network.",
+    "biorxiv:10.64898/2026.12.07.771900": "ChronoRegNet infers circadian phase and continuous TF–target weights from paired single-nucleus RNA–ATAC data, with validation in simulations.",
+    "biorxiv:10.64898/2026.12.08.772281": "TrajRisk scores hepatocyte positions along acetaminophen injury–recovery trajectories using a treatment-aware multiscale graph neural network.",
     "biorxiv:10.64898/2026.12.08.772290": "time-ordVAE infers continuous cellular time from noisy sample-level labels in single-cell RNA-seq time courses.",
-    "biorxiv:10.64898/2026.12.09.772128": "SCALER models embryonic cell-state dynamics, population changes and tissue morphogenesis within a generative framework.",
-    "biorxiv:10.64898/2026.12.10.772842": "Ballistic links spatial domains across time points using unbalanced optimal transport and is applied to mouse cardiac injury.",
+    "biorxiv:10.64898/2026.12.09.772128": "SCALER models cell-state dynamics, population changes and tissue morphogenesis within a generative virtual embryo framework.",
+    "biorxiv:10.64898/2026.12.10.772842": "Ballistic links spatial domains across time using unbalanced optimal transport with an MMD cost, with an application to mouse cardiac injury.",
     "biorxiv:10.64898/2026.12.10.773078": "Grail reconstructs plausible intermediate regulatory T-cell transcriptomic states between lymph node and colon endpoints.",
     "biorxiv:10.64898/2026.12.11.773245": "EPPT combines single-cell foundation models with database priors to predict gene-expression changes after chemical perturbation.",
-    "biorxiv:10.64898/2026.12.11.773346": "HEISN uses a hierarchical graph neural network to jointly infer spatially varying cell–cell communication and gene regulatory networks.",
-    "biorxiv:10.64898/2026.12.13.773672": "Devo forecasts long-horizon cell states after training on 1.76 million single cells from zebrafish, mouse and human embryos.",
-    "biorxiv:10.64898/2026.12.13.773759": "PertRake predicts single-cell transcriptional responses to chemicals by calibrating control cells with Poisson raking."
+    "biorxiv:10.64898/2026.12.11.773346": "HEISN jointly infers spatially varying cell–cell communication and gene regulatory networks using a hierarchical graph neural network.",
+    "biorxiv:10.64898/2026.12.13.773672": "Devo forecasts long-horizon cell states using a conditional flow-matching model trained on 1.76 million zebrafish, mouse and human embryonic cells.",
+    "biorxiv:10.64898/2026.12.13.773759": "PertRake predicts transcriptional responses to chemical perturbations by calibrating control cells with Poisson raking."
   },
   "label": "Single Cell Dynamics Modeling",
   "related": [
     "breast-cancer-histology-22a4",
-    "pathway-correlation-function-b6ad",
-    "live-metabolic-f02d"
+    "live-metabolic-f02d",
+    "genome-graphs-genomic-7598"
   ],
   "secondary_categories": [],
   "slug": "transcription-topic-0c3b",
-  "summary": "Models infer cellular time and intermediate states from single-cell data, addressing gaps between sampled time points or endpoints.",
-  "synthesis": "time-ordVAE orders cells continuously using noisy sample-level time labels, while Grail generates plausible regulatory T-cell states between lymph node and colon endpoints. ChronoRegNet instead infers circadian phase and continuously varying TF–target weights from paired single-nucleus RNA–ATAC data. TrajRisk scores hepatocyte positions along an acetaminophen injury–recovery trajectory.\n\nBallistic links spatial domains across time using unbalanced optimal transport, with an application to mouse cardiac injury. SCALER models cell-state and population dynamics alongside tissue morphogenesis; Devo forecasts cell states after training on embryonic cells from three species.\n\nEPPT combines single-cell foundation models with database priors, whereas PertRake calibrates control cells using Poisson raking to predict transcriptional responses.",
+  "summary": "Continuous-time models address the problem of ordering cells when sampling times are noisy or only endpoint states are observed.",
+  "synthesis": "time-ordVAE infers continuous cellular time from noisy sample-level labels, while Grail generates plausible regulatory T-cell states between lymph node and colon endpoints. ChronoRegNet infers circadian phase and continuously varying TF–target weights from paired single-nucleus RNA–ATAC data. TrajRisk scores hepatocytes along an acetaminophen injury–recovery trajectory.\n\nBallistic links spatial domains across time using unbalanced optimal transport, including in mouse cardiac injury. SCALER models cell-state and population dynamics alongside morphogenesis, while Devo forecasts cell states after training on embryonic cells from three species. Separately, HEISN infers spatially varying cell–cell communication and gene regulation.\n\nEPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking of control cells to predict transcriptional responses.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-16"
+  "synthesized_on": "2026-12-17"
 }

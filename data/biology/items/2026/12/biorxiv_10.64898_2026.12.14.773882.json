@@ -1,0 +1,44 @@
+{
+  "abstract": "Reinforcement learning (RL) is remarkably effective at steering generative models towards molecules that score well against a given objective, but it is just as effective at getting stuck: agents routinely collapse onto a single, narrow region of chemical space and keep re-sampling minor variations of the same compound. The standard remedy is to penalize molecules that share a Bemis-Murcko scaffold with structures already generated. Scaffolds, however, are an all-or-nothing descriptor, and they are blind to how different two molecules actually are. The natural alternative, penalizing on the basis of fingerprint similarity, has been considered impractical because every standard similarity analysis scales as O(N^2) in the number of molecules kept in memory. Here we show how to overcome this limitation. Using the instant similarity (iSIM) formalism and the BitBIRCH clustering algorithm, both of which scale linearly with the number of molecules, we can cluster the complete history of a RL run in the original fingerprint space and update it on the fly, at essentially no cost relative to the generation and scoring steps. We implement this idea as a modular diversity framework in REINVENT, in which any cluster assignment (scaffolds, BitBIRCH, Taylor-Butina, k-means) can be combined with any penalty shape and, optionally, with an intrinsic reward. Over three Therapeutics Data Commons oracles and 20 independent runs per condition, the BitBIRCH penalty combined with a soft tanh shape and a random network distillation bonus gives remarkably diverse sets of high-scoring molecules, with up to a five-fold increase in the number of #Circles-diverse hits over the best scaffold-based alternative. We also show that the fingerprint type and the clustering threshold can help interpret the final results, and that monitoring scaffold counts alone can be actively misleading.",
+  "authors": [
+    "Winkler, J. M.",
+    "Lopez Perez, K.",
+    "Loffler, H.",
+    "Haghir Chehreghani, M.",
+    "Miranda Quintana, R. A."
+  ],
+  "doi": "10.64898/2026.12.14.773882",
+  "first_seen": "2026-12-17",
+  "id": "biorxiv:10.64898/2026.12.14.773882",
+  "metadata": {
+    "abstract": "Reinforcement learning (RL) is remarkably effective at steering generative models towards molecules that score well against a given objective, but it is just as effective at getting stuck: agents routinely collapse onto a single, narrow region of chemical space and keep re-sampling minor variations of the same compound. The standard remedy is to penalize molecules that share a Bemis-Murcko scaffold with structures already generated. Scaffolds, however, are an all-or-nothing descriptor, and they are blind to how different two molecules actually are. The natural alternative, penalizing on the basis of fingerprint similarity, has been considered impractical because every standard similarity analysis scales as O(N^2) in the number of molecules kept in memory. Here we show how to overcome this limitation. Using the instant similarity (iSIM) formalism and the BitBIRCH clustering algorithm, both of which scale linearly with the number of molecules, we can cluster the complete history of a RL run in the original fingerprint space and update it on the fly, at essentially no cost relative to the generation and scoring steps. We implement this idea as a modular diversity framework in REINVENT, in which any cluster assignment (scaffolds, BitBIRCH, Taylor-Butina, k-means) can be combined with any penalty shape and, optionally, with an intrinsic reward. Over three Therapeutics Data Commons oracles and 20 independent runs per condition, the BitBIRCH penalty combined with a soft tanh shape and a random network distillation bonus gives remarkably diverse sets of high-scoring molecules, with up to a five-fold increase in the number of #Circles-diverse hits over the best scaffold-based alternative. We also show that the fingerprint type and the clustering threshold can help interpret the final results, and that monitoring scaffold counts alone can be actively misleading.",
+    "author_corresponding": "Ramon Alain Miranda Quintana",
+    "author_corresponding_institution": "University of Florida",
+    "authors": "Winkler, J. M.; Lopez Perez, K.; Loffler, H.; Haghir Chehreghani, M.; Miranda Quintana, R. A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-16",
+    "doi": "10.64898/2026.12.14.773882",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/16/2026.12.14.773882.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Improving Generative Molecular Design with On-the-Fly Diversity Metrics",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Florida",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Introduces a linear-scaling fingerprint-based diversity penalty (iSIM/BitBIRCH) for REINVENT reinforcement learning, yielding more diverse high-scoring…",
+  "title": "Improving Generative Molecular Design with On-the-Fly Diversity Metrics",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.14.773882"
+}
