@@ -1,0 +1,32 @@
+{
+  "abstract": "RNA foundation models predict secondary structure accurately within familiar families but often generalize poorly to new ones. Here, we show that a decoder can recover transferable folding patterns from these models without updating their weights. Our method, Vizsla, combines intermediate layers of frozen RNA foundation models with thermodynamic pairing probabilities to predict a two-dimensional map of base pairs. Vizsla encodes the sequence once, then revises the map by preserving confident stems and reconsidering competing pairs. Training on incomplete reference structures teaches the decoder to add missing pairs but gives it no examples of incorrect pairs to remove. We therefore train it for one additional epoch on its own partial predictions, with three teachers providing feedback on each candidate pair. On 18,718 RNAs from held-out families in CHANRG, increasing refinement from one to eight rounds lowers F1 under supervised training alone but raises it after on-policy distillation in all three variants. On RNAs of at least 280 nucleotides, replacing the baseline decoder on frozen RiboLoop with Vizsla reduces the false positive rate for pseudoknots by a factor of 28. Combining three open-weight encoders with 1.66 million trainable parameters, Vizsla-Open improves equal-stratum F1 by 17.2 points over RiNALMo-651M and 7.4 over structRFM. In leave-one-family-out tests on ArchiveII, Vizsla outperforms Loop-148M on all nine matched families without distillation, gaining 13.3 macro F1 points.",
+  "authors": [
+    "Qunbo Zhou"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.25654",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "q-bio.BM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.25654v1</ns0:id>\n    <ns0:title>Frozen RNA Foundation Models Already Generalize: On-Policy Iterative Refinement with Vizsla</ns0:title>\n    <ns0:updated>2026-12-16T00:02:34Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.25654v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.25654v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>RNA foundation models predict secondary structure accurately within familiar families but often generalize poorly to new ones. Here, we show that a decoder can recover transferable folding patterns from these models without updating their weights. Our method, Vizsla, combines intermediate layers of frozen RNA foundation models with thermodynamic pairing probabilities to predict a two-dimensional map of base pairs. Vizsla encodes the sequence once, then revises the map by preserving confident stems and reconsidering competing pairs. Training on incomplete reference structures teaches the decoder to add missing pairs but gives it no examples of incorrect pairs to remove. We therefore train it for one additional epoch on its own partial predictions, with three teachers providing feedback on each candidate pair. On 18,718 RNAs from held-out families in CHANRG, increasing refinement from one to eight rounds lowers F1 under supervised training alone but raises it after on-policy distillation in all three variants. On RNAs of at least 280 nucleotides, replacing the baseline decoder on frozen RiboLoop with Vizsla reduces the false positive rate for pseudoknots by a factor of 28. Combining three open-weight encoders with 1.66 million trainable parameters, Vizsla-Open improves equal-stratum F1 by 17.2 points over RiNALMo-651M and 7.4 over structRFM. In leave-one-family-out tests on ArchiveII, Vizsla outperforms Loop-148M on all nine matched families without distillation, gaining 13.3 macro F1 points.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.BM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-16T00:02:34Z</ns0:published>\n    <ns1:comment>22 pages, 6 figures, 5 tables. Code and pretrained weights: https://github.com/bobzhou-source/vizsla-rna</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Qunbo Zhou</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "structural",
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "Vizsla decodes frozen RNA foundation model features with thermodynamic priors and on-policy refinement, improving held-out-family RNA secondary structure…",
+  "title": "Frozen RNA Foundation Models Already Generalize: On-Policy Iterative Refinement with Vizsla",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.25654v1"
+}

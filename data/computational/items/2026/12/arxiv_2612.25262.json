@@ -1,0 +1,37 @@
+{
+  "abstract": "Spike sorting assigns each spike to the neuron that fired it without knowing the number of neurons K, yet learned spike representations are developed and evaluated with K given. This misses what sorting needs, because decodable is not clusterable: with K unknown, clustering recovers a neuron only if its spikes form one dense region separated from its neighbours by a low-density gap. Holding the encoder, views, data and training schedule fixed, four self-supervised objectives differ by less than two points in linear-probe accuracy yet seventeen-fold in the number of correctly sorted neurons. We then design each component of a self-supervised representation against these requirements: (i) neuron-centred channel tokens, position augmentation and larger local views keep the spikes of a neuron connected under probe drift and low signal-to-noise ratio (SNR); (ii) a scale-only anti-collapse objective (VICReg) replaces contrastive learning, preserving the gaps between neurons instead of repelling spikes of the same neuron; and (iii) spike location, removed as a nuisance during encoding, is fused back at clustering time to separate neurons with similar waveforms. With K unknown, the representation recovers up to four times more neurons than established sorters and published learned representations. A brief unlabelled calibration on a new recording is enough for online sorting to match offline training on the full recording.",
+  "authors": [
+    "Zihan Jin",
+    "Dongze Ye",
+    "Shawn Li",
+    "Yue Zhao",
+    "Dong Song"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.25262",
+  "metadata": {
+    "arxiv_primary_category": "cs.NE",
+    "categories": [
+      "cs.NE",
+      "cs.LG",
+      "eess.SP",
+      "q-bio.NC"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.25262v1</ns0:id>\n    <ns0:title>Decodable Is Not Clusterable: Lessons from Self-Supervised Spike Sorting</ns0:title>\n    <ns0:updated>2026-12-14T21:27:44Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.25262v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.25262v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Spike sorting assigns each spike to the neuron that fired it without knowing the number of neurons K, yet learned spike representations are developed and evaluated with K given. This misses what sorting needs, because decodable is not clusterable: with K unknown, clustering recovers a neuron only if its spikes form one dense region separated from its neighbours by a low-density gap. Holding the encoder, views, data and training schedule fixed, four self-supervised objectives differ by less than two points in linear-probe accuracy yet seventeen-fold in the number of correctly sorted neurons. We then design each component of a self-supervised representation against these requirements: (i) neuron-centred channel tokens, position augmentation and larger local views keep the spikes of a neuron connected under probe drift and low signal-to-noise ratio (SNR); (ii) a scale-only anti-collapse objective (VICReg) replaces contrastive learning, preserving the gaps between neurons instead of repelling spikes of the same neuron; and (iii) spike location, removed as a nuisance during encoding, is fused back at clustering time to separate neurons with similar waveforms. With K unknown, the representation recovers up to four times more neurons than established sorters and published learned representations. A brief unlabelled calibration on a new recording is enough for online sorting to match offline training on the full recording.</ns0:summary>\n    <ns0:category term=\"cs.NE\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"eess.SP\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-14T21:27:44Z</ns0:published>\n    <ns1:comment>30 pages, 12 figures, 32 tables. Code: https://github.com/spike-sorting-END2END/spikessl ; data and checkpoints: https://huggingface.co/datasets/Zihan-Zoe/spikessl</ns1:comment>\n    <ns1:primary_category term=\"cs.NE\" />\n    <ns0:author>\n      <ns0:name>Zihan Jin</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Dongze Ye</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Shawn Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yue Zhao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Dong Song</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "Shows linear-probe accuracy misses clusterability for spike sorting; a VICReg-based self-supervised representation with location fusion recovers up to 4x more…",
+  "title": "Decodable Is Not Clusterable: Lessons from Self-Supervised Spike Sorting",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.25262v1"
+}

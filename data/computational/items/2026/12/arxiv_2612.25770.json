@@ -1,0 +1,33 @@
+{
+  "abstract": "EEG foundation models often encode short windows independently. Can a readout use the resulting sequence of vectors to detect how periods of strong and weak alpha activity cluster over time? Each of 96 synthetic families contained 60 four-second EEG-like windows. We arranged the same windows in five orders using a Hurst parameter $H$ to control alpha-amplitude persistence. REVE, LaBraM and CBraMod encoded each window independently. An external regression predicted $H$ from lag statistics of the vector sequences or of measured alpha and broadband power. In exploratory analyses of ds004504 (45 participants) and CAUEEG (11 evaluation recordings), we predicted the detrended fluctuation analysis (DFA) exponent of the alpha envelope. The readout predicted $H$ from the embeddings of all three models. Shuffling the windows removed that accuracy. Held-out $R^2$ was 0.561 for REVE, 0.514 for CBraMod and 0.391 for LaBraM, compared with 0.650 for measured power. All three paired 95% intervals favored power. When we pooled windows across families, REVE and LaBraM recovered window alpha power poorly ($R^2$ of 0.396 and 0.404, against 0.953 for CBraMod), yet REVE ranked first within families (0.935). Across five random initializations, untrained REVE and CBraMod averaged 0.011 and 0.123 on the $H$ task. Untrained LaBraM ranged from 0.11 to 0.54, leaving the contribution of pretraining unclear. In real EEG, order-free summaries often predicted the DFA exponent. Adding lag features improved none of the six encoder and readout combinations in either full sample. In this controlled test, sequences of frozen vectors retained information about alpha-amplitude persistence. With this readout, held-out $R^2$ was 14% to 40% lower than for measured power. We recommend reporting paired differences from direct measurements, feature recovery within recordings and scores for untrained encoders.",
+  "authors": [
+    "Marzieh Zare",
+    "Samer Zumot"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.25770",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.QM",
+    "categories": [
+      "q-bio.QM",
+      "cs.LG",
+      "cs.NE"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.25770v1</ns0:id>\n    <ns0:title>The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test</ns0:title>\n    <ns0:updated>2026-12-14T01:46:29Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.25770v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.25770v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>EEG foundation models often encode short windows independently. Can a readout use the resulting sequence of vectors to detect how periods of strong and weak alpha activity cluster over time? Each of 96 synthetic families contained 60 four-second EEG-like windows. We arranged the same windows in five orders using a Hurst parameter $H$ to control alpha-amplitude persistence. REVE, LaBraM and CBraMod encoded each window independently. An external regression predicted $H$ from lag statistics of the vector sequences or of measured alpha and broadband power. In exploratory analyses of ds004504 (45 participants) and CAUEEG (11 evaluation recordings), we predicted the detrended fluctuation analysis (DFA) exponent of the alpha envelope. The readout predicted $H$ from the embeddings of all three models. Shuffling the windows removed that accuracy. Held-out $R^2$ was 0.561 for REVE, 0.514 for CBraMod and 0.391 for LaBraM, compared with 0.650 for measured power. All three paired 95% intervals favored power. When we pooled windows across families, REVE and LaBraM recovered window alpha power poorly ($R^2$ of 0.396 and 0.404, against 0.953 for CBraMod), yet REVE ranked first within families (0.935). Across five random initializations, untrained REVE and CBraMod averaged 0.011 and 0.123 on the $H$ task. Untrained LaBraM ranged from 0.11 to 0.54, leaving the contribution of pretraining unclear. In real EEG, order-free summaries often predicted the DFA exponent. Adding lag features improved none of the six encoder and readout combinations in either full sample. In this controlled test, sequences of frozen vectors retained information about alpha-amplitude persistence. With this readout, held-out $R^2$ was 14% to 40% lower than for measured power. We recommend reporting paired differences from direct measurements, feature recovery within recordings and scores for untrained encoders.</ns0:summary>\n    <ns0:category term=\"q-bio.QM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.NE\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-14T01:46:29Z</ns0:published>\n    <ns1:primary_category term=\"q-bio.QM\" />\n    <ns0:author>\n      <ns0:name>Marzieh Zare</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Samer Zumot</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-14",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "Controlled test shows band power beats frozen EEG foundation model embeddings (REVE, LaBraM, CBraMod) for predicting alpha-amplitude persistence (Hurst…",
+  "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.25770v1"
+}

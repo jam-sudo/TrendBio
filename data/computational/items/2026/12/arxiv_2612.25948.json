@@ -1,0 +1,33 @@
+{
+  "abstract": "Intracortical brain-computer interfaces (iBCIs) can restore movement and communication, but neural drift can degrade performance across recording sessions and make frequent recalibration burdensome. Conventional approaches jointly train a shared decoder with session-specific input layers, but their effectiveness when only limited calibration data are available for a new session remains unclear. Here, we compare conventional joint training using session-specific input-layer parameters against a two-stage alternative. We evaluate their performance on FALCON H2, a few-shot neural decoding benchmark for attempted handwriting, with data from a single participant and three calibration sentences per held-out session. First, we train a gated recurrent unit (GRU) decoder directly on pooled sessions without session-specific layers. This substantially improves generalization to new sessions, reducing word error rate (WER) after language-model decoding from 26.99\\% to 12.10\\% without using calibration labels. We then freeze the backbone and use a variant of Model-Agnostic Meta-Learning (MAML) to optimize the initialization of a compact input aligner for rapid session adaptation. With three calibration sentences, this approach achieves 7.41\\% WER. Although generalization to other participants and tasks remains to be evaluated in future work, these FALCON H2 findings show that separating backbone training from meta-learned adaptation can improve few-shot neural decoding. Code and model checkpoints are available at https://github.com/CIBR-Okubo-Lab/FALCON_H2.",
+  "authors": [
+    "Yue Chen",
+    "Menghan Li",
+    "Tatsuo S. Okubo"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.25948",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.NC",
+    "categories": [
+      "q-bio.NC",
+      "cs.LG"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.25948v1</ns0:id>\n    <ns0:title>Few-Shot Cross-Day Neural Decoding of Attempted Handwriting</ns0:title>\n    <ns0:updated>2026-12-16T05:51:43Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.25948v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.25948v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Intracortical brain-computer interfaces (iBCIs) can restore movement and communication, but neural drift can degrade performance across recording sessions and make frequent recalibration burdensome. Conventional approaches jointly train a shared decoder with session-specific input layers, but their effectiveness when only limited calibration data are available for a new session remains unclear. Here, we compare conventional joint training using session-specific input-layer parameters against a two-stage alternative. We evaluate their performance on FALCON H2, a few-shot neural decoding benchmark for attempted handwriting, with data from a single participant and three calibration sentences per held-out session. First, we train a gated recurrent unit (GRU) decoder directly on pooled sessions without session-specific layers. This substantially improves generalization to new sessions, reducing word error rate (WER) after language-model decoding from 26.99\\% to 12.10\\% without using calibration labels. We then freeze the backbone and use a variant of Model-Agnostic Meta-Learning (MAML) to optimize the initialization of a compact input aligner for rapid session adaptation. With three calibration sentences, this approach achieves 7.41\\% WER. Although generalization to other participants and tasks remains to be evaluated in future work, these FALCON H2 findings show that separating backbone training from meta-learned adaptation can improve few-shot neural decoding. Code and model checkpoints are available at https://github.com/CIBR-Okubo-Lab/FALCON_H2.</ns0:summary>\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-16T05:51:43Z</ns0:published>\n    <ns1:comment>30 pages, 7 figures. Accepted at NeurIPS 2026</ns1:comment>\n    <ns1:primary_category term=\"q-bio.NC\" />\n    <ns0:author>\n      <ns0:name>Yue Chen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Menghan Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Tatsuo S. Okubo</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "Two-stage GRU training plus a MAML-optimized input aligner improves few-shot cross-day iBCI handwriting decoding on FALCON H2.",
+  "title": "Few-Shot Cross-Day Neural Decoding of Attempted Handwriting",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.25948v1"
+}

@@ -1,0 +1,41 @@
+{
+  "abstract": "Statistics based on extended haplotype homozygosity (EHH), including iHS, nSL, XP-EHH, XP-nSL and iHH12, are widely used to detect recent positive selection. Existing implementations extend haplotypes outwards from each core locus, making their computational cost dependent on the extent of haplotype homozygosity, particularly around selective sweeps. Here, we introduce a new algorithm that computes EHH-based statistics exactly using the positional Burrows-Wheeler transform (PBWT), requiring only one sweep along each chromosome in each direction. By exploiting the relationship between adjacent haplotype matches in the PBWT and the match lengths of all haplotype pairs, we recover EHH curves in time linear in the number of haplotypes, largely independently of the distance over which homozygosity persists. The approach supports within-population and cross-population statistics, including analyses of unphased genotypes, while preserving the definitions and conventions of selscan. We implement the algorithm in a shared C++ library with two interfaces: tidygensel, an R package operating on tidypopgen file-backed genotype matrices, and gensel, a command-line tool operating directly on VCF files. Both implementations reproduce selscan v3.1.0 wherever EHH is defined, with only negligible numerical differences. Across benchmarks using whole human chromosomes and simulated data, gensel was 10-420 times faster than selscan when including input processing (median 27-fold). These improvements make EHH-based selection scans substantially more efficient, particularly for large genomic datasets and simulation-intensive analyses.",
+  "authors": [
+    "Han, J.-X.",
+    "Manica, A."
+  ],
+  "doi": "10.64898/2026.12.15.774234",
+  "first_seen": "2026-12-17",
+  "id": "biorxiv:10.64898/2026.12.15.774234",
+  "metadata": {
+    "abstract": "Statistics based on extended haplotype homozygosity (EHH), including iHS, nSL, XP-EHH, XP-nSL and iHH12, are widely used to detect recent positive selection. Existing implementations extend haplotypes outwards from each core locus, making their computational cost dependent on the extent of haplotype homozygosity, particularly around selective sweeps. Here, we introduce a new algorithm that computes EHH-based statistics exactly using the positional Burrows-Wheeler transform (PBWT), requiring only one sweep along each chromosome in each direction. By exploiting the relationship between adjacent haplotype matches in the PBWT and the match lengths of all haplotype pairs, we recover EHH curves in time linear in the number of haplotypes, largely independently of the distance over which homozygosity persists. The approach supports within-population and cross-population statistics, including analyses of unphased genotypes, while preserving the definitions and conventions of selscan. We implement the algorithm in a shared C++ library with two interfaces: tidygensel, an R package operating on tidypopgen file-backed genotype matrices, and gensel, a command-line tool operating directly on VCF files. Both implementations reproduce selscan v3.1.0 wherever EHH is defined, with only negligible numerical differences. Across benchmarks using whole human chromosomes and simulated data, gensel was 10-420 times faster than selscan when including input processing (median 27-fold). These improvements make EHH-based selection scans substantially more efficient, particularly for large genomic datasets and simulation-intensive analyses.",
+    "author_corresponding": "Andrea Manica",
+    "author_corresponding_institution": "University of Cambridge",
+    "authors": "Han, J.-X.; Manica, A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-16",
+    "doi": "10.64898/2026.12.15.774234",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/16/2026.12.15.774234.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "tidygensel and gensel: exact EHH-based selection scans with the positional Burrows-Wheeler transform",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Cambridge",
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "biorxiv",
+  "summary": "Exact PBWT-based algorithm computing EHH selection statistics (iHS, nSL, XP-EHH) in linear time, with R and CLI tools matching selscan and 10-420x speedups.",
+  "title": "tidygensel and gensel: exact EHH-based selection scans with the positional Burrows-Wheeler transform",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.15.774234"
+}

@@ -1,0 +1,30 @@
+{
+  "abstract": "Multi-channel time series such as EEG, ECG, and EMG are commonly modeled by attention-based architectures that tokenize signal segments. Adjacent channels record similar waveforms, and even distant ones capture the same underlying sources, yielding many near-duplicate tokens. As attention averages each token over the others, this redundant majority dominates the mixing and dilutes the discriminative evidence carried by a few channels or brief intervals. To bridge this gap, we propose ForceMixer, an interaction-regulated token mixer inspired by the social force model. It recasts token updating as a particle system under three forces. A drive binds each token to its own evidence, an attraction gathers related tokens, and a repulsion separates near-duplicates, preserving global context without homogenizing local evidence. We further derive a closed-form relaxation that evaluates the interaction field at the initial token state, avoiding an explicit iterative rollout while retaining the $O(N^2)$ asymptotic scaling of attention. Across six multi-channel benchmarks, ForceMixer surpasses convolutional and attention-based models and remains competitive with recent state-of-the-art methods. Representation-level analysis shows that it aggregates related tokens selectively while maintaining higher representational diversity than standard mixing. By regulating token interaction intrinsically, ForceMixer provides an effective and interpretable inductive bias for redundant multi-channel time series.",
+  "authors": [
+    "Jun Ye",
+    "Yuting Li"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.25973",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "q-bio.NC"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.25973v1</ns0:id>\n    <ns0:title>ForceMixer: Interaction-Regulated Token Mixing for Redundant Multi-Channel Time Series</ns0:title>\n    <ns0:updated>2026-12-16T06:18:54Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.25973v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.25973v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Multi-channel time series such as EEG, ECG, and EMG are commonly modeled by attention-based architectures that tokenize signal segments. Adjacent channels record similar waveforms, and even distant ones capture the same underlying sources, yielding many near-duplicate tokens. As attention averages each token over the others, this redundant majority dominates the mixing and dilutes the discriminative evidence carried by a few channels or brief intervals. To bridge this gap, we propose ForceMixer, an interaction-regulated token mixer inspired by the social force model. It recasts token updating as a particle system under three forces. A drive binds each token to its own evidence, an attraction gathers related tokens, and a repulsion separates near-duplicates, preserving global context without homogenizing local evidence. We further derive a closed-form relaxation that evaluates the interaction field at the initial token state, avoiding an explicit iterative rollout while retaining the $O(N^2)$ asymptotic scaling of attention. Across six multi-channel benchmarks, ForceMixer surpasses convolutional and attention-based models and remains competitive with recent state-of-the-art methods. Representation-level analysis shows that it aggregates related tokens selectively while maintaining higher representational diversity than standard mixing. By regulating token interaction intrinsically, ForceMixer provides an effective and interpretable inductive bias for redundant multi-channel time series.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-16T06:18:54Z</ns0:published>\n    <ns1:comment>Accepted at AAAI 2027. 9 pages, 3 figures, 5 tables</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Jun Ye</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yuting Li</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "ForceMixer: particle-inspired token mixer for redundant multi-channel biosignals (EEG/ECG/EMG); beats CNN and attention baselines.",
+  "title": "ForceMixer: Interaction-Regulated Token Mixing for Redundant Multi-Channel Time Series",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.25973v1"
+}
