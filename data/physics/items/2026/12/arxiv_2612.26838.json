@@ -1,0 +1,33 @@
+{
+  "abstract": "Quantum error correction workflows face two persistent bottlenecks: a physics gap, where fast Pauli-frame simulators rely on distorting Pauli twirls to approximate realistic non-Pauli device noise, and a fragmentation gap across separate simulators, detector error model (DEM) builders, decoders, and noise-calibration tools. We present \\texttt{qliff}, a library that compiles a Clifford circuit and its physical noise model once into a unified program. Without twirling, its frame sampler tracks reset branches (amplitude damping), leakage, atom loss, hidden-state correlated noise, and coherent over-rotations up to fourth order, falling back to a stratified quasi-probability tableau sampler for signed-weight channels. The same program drives twirl-free DEM generation with reusable structure across parameter updates, multiple integrated decoders, rare-event estimators, fault analysis and circuit rewriting, and we use it to fit noise models to the shots of devices. On single-threaded benchmarks for a distance-11, 11-round surface-code memory, \\texttt{qliff} outperforms reference implementations across every stage: frame sampling is $7.3\\times$ faster than \\texttt{Stim}; matching decoders are up to $2\\times$ faster than \\texttt{PyMatching}; BP+OSD is $39\\times$ faster than \\texttt{ldpc}; and $A^*$ search is $35\\times$ faster than \\texttt{tesseract-decoder}. At distance 7, its fault-distance search is $180\\times$ faster than \\texttt{Stim}, establishing a unified, high-throughput foundation for realistic fault-tolerance studies.",
+  "authors": [
+    "Manav Seksaria",
+    "Anil Prabhakar"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-17",
+  "id": "arxiv:2612.26838",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.MS",
+      "physics.comp-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.26838v1</ns0:id>\n    <ns0:title>Clifford simulator for quantum error correction under non-Pauli device noise</ns0:title>\n    <ns0:updated>2026-12-16T15:50:17Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.26838v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.26838v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Quantum error correction workflows face two persistent bottlenecks: a physics gap, where fast Pauli-frame simulators rely on distorting Pauli twirls to approximate realistic non-Pauli device noise, and a fragmentation gap across separate simulators, detector error model (DEM) builders, decoders, and noise-calibration tools. We present \\texttt{qliff}, a library that compiles a Clifford circuit and its physical noise model once into a unified program. Without twirling, its frame sampler tracks reset branches (amplitude damping), leakage, atom loss, hidden-state correlated noise, and coherent over-rotations up to fourth order, falling back to a stratified quasi-probability tableau sampler for signed-weight channels. The same program drives twirl-free DEM generation with reusable structure across parameter updates, multiple integrated decoders, rare-event estimators, fault analysis and circuit rewriting, and we use it to fit noise models to the shots of devices. On single-threaded benchmarks for a distance-11, 11-round surface-code memory, \\texttt{qliff} outperforms reference implementations across every stage: frame sampling is $7.3\\times$ faster than \\texttt{Stim}; matching decoders are up to $2\\times$ faster than \\texttt{PyMatching}; BP+OSD is $39\\times$ faster than \\texttt{ldpc}; and $A^*$ search is $35\\times$ faster than \\texttt{tesseract-decoder}. At distance 7, its fault-distance search is $180\\times$ faster than \\texttt{Stim}, establishing a unified, high-throughput foundation for realistic fault-tolerance studies.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.MS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-16T15:50:17Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Manav Seksaria</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Anil Prabhakar</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "other-physics"
+  ],
+  "source": "arxiv",
+  "summary": "qliff is a unified library compiling Clifford circuits with non-Pauli noise into one program for frame sampling, DEM generation, decoding and fault analysis in…",
+  "title": "Clifford simulator for quantum error correction under non-Pauli device noise",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.26838v1"
+}
