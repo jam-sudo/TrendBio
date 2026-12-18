@@ -1,0 +1,33 @@
+{
+  "abstract": "Simulating the dynamics of an operator on a two-dimensional lattice is a compromise among memory, speed, and the accuracy of the observables we want to compute and, eventually, measure in practice. We use tensor networks and our own GPU-native implementation to investigate three things: the performance available from the several GPUs of a single node, the role of the precision of the linear-algebra routines, and the numerical quirks and pitfalls that appear as the lattice grows toward the scale of today's largest quantum processors, about a thousand qubits. A mixed-precision SVD and QR make a step about 5x faster on one card and closer to double precision; two and three cards add about 1.7x and 2.5x. We follow lattices of up to 21x21 sites for tens of Trotter steps (epsilon=0.1), and 1024 qubits for a short perturbed-coupling scan. Where the estimate of the Pauli weight fails, the simulation shows it from the inside: the weight map jumps in one step while the autocorrelation stays smooth. Exact contractions on strips of two to five rows show that the exact weight of the stored state has no jump, and we trace ours to two causes: a shortcut of the estimate, which keeps only the diagonal terms of the sum and whose exact value goes wrong on a lattice with loops, and our restart of a few messages, which moved the belief propagation onto it. With the messages kept the jump is gone. What remains is a quiet difference between the belief propagation with vector messages and the one with matrix messages, which we measure and leave open.",
+  "authors": [
+    "Paolo D'Alberto"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-18",
+  "id": "arxiv:2612.27778",
+  "metadata": {
+    "arxiv_primary_category": "cs.MS",
+    "categories": [
+      "cs.MS",
+      "cs.DC",
+      "physics.comp-ph",
+      "quant-ph"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.27778v1</ns0:id>\n    <ns0:title>A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight</ns0:title>\n    <ns0:updated>2026-12-17T02:30:20Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.27778v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.27778v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Simulating the dynamics of an operator on a two-dimensional lattice is a compromise among memory, speed, and the accuracy of the observables we want to compute and, eventually, measure in practice. We use tensor networks and our own GPU-native implementation to investigate three things: the performance available from the several GPUs of a single node, the role of the precision of the linear-algebra routines, and the numerical quirks and pitfalls that appear as the lattice grows toward the scale of today's largest quantum processors, about a thousand qubits. A mixed-precision SVD and QR make a step about 5x faster on one card and closer to double precision; two and three cards add about 1.7x and 2.5x. We follow lattices of up to 21x21 sites for tens of Trotter steps (epsilon=0.1), and 1024 qubits for a short perturbed-coupling scan. Where the estimate of the Pauli weight fails, the simulation shows it from the inside: the weight map jumps in one step while the autocorrelation stays smooth. Exact contractions on strips of two to five rows show that the exact weight of the stored state has no jump, and we trace ours to two causes: a shortcut of the estimate, which keeps only the diagonal terms of the sum and whose exact value goes wrong on a lattice with loops, and our restart of a few messages, which moved the belief propagation onto it. With the messages kept the jump is gone. What remains is a quiet difference between the belief propagation with vector messages and the one with matrix messages, which we measure and leave open.</ns0:summary>\n    <ns0:category term=\"cs.MS\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"physics.comp-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-17T02:30:20Z</ns0:published>\n    <ns1:comment>27 pages, 8 Tables, 12 Figures</ns1:comment>\n    <ns1:primary_category term=\"cs.MS\" />\n    <ns0:author>\n      <ns0:name>Paolo D'Alberto</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-17",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "condensed-matter"
+  ],
+  "source": "arxiv",
+  "summary": "GPU-native tensor-network study of 2D operator dynamics on up to 21x21 lattices and 1024 qubits; mixed-precision SVD/QR gives ~5x speedup, and Pauli weight…",
+  "title": "A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.27778v1"
+}
