@@ -1,0 +1,45 @@
+{
+  "abstract": "Cell-perturbation foundation models are trained on chemical screens that contain dose series, but whether the concentration written in a prompt is used as a dose has not been tested inside the model's own training domain. We pre-registered an in-domain test of CellGemma's concentration field. On the `tahoe` decoder and its bundled A549 baseline we varied only the `Concentration` value (0.04-10 uM, six points) for 40 compounds sampled from L1000 (GSE70138, A549, 24 h) and generated 546 responses: 40 compounds x 6 doses x 2 seeds (480), plus 6 third-seed pilot runs and 60 weak-control runs (10 compounds x 6 doses, seed A). The pre-registered primary endpoint asked whether the predicted down-set at dose d matched the measured response at that same dose better than at the other five doses. The mean dose-matching advantage was 0.0023 (95% CI -0.0024 to 0.0071; one-sided permutation P = 0.145; 23/40 compounds positive), so the endpoint was not met. The concentration field nevertheless changed the predicted output: changing the dose altered the predicted down-set far more than changing the seed (mean Jaccard 0.112 between 0.04 and 10 uM against 0.602 between seeds; 40/40 compounds), and the difference persisted after controlling for output length (J_dose 0.115 vs J_seed 0.537 among runs that reached the 1,024-token cap). Accuracy against the measured z-scores was near chance and flat across dose (mean AUC 0.515; mean per-compound Spearman with dose -0.057). In this read-out, the concentration token changed the answer without making it more dose-specific.",
+  "authors": [
+    "Dong, Y.",
+    "Li, M.",
+    "Wang, Q.",
+    "Yin, M.",
+    "Xie, C.",
+    "Li, L."
+  ],
+  "doi": "10.64898/2026.12.16.774690",
+  "first_seen": "2026-12-18",
+  "id": "biorxiv:10.64898/2026.12.16.774690",
+  "metadata": {
+    "abstract": "Cell-perturbation foundation models are trained on chemical screens that contain dose series, but whether the concentration written in a prompt is used as a dose has not been tested inside the model's own training domain. We pre-registered an in-domain test of CellGemma's concentration field. On the `tahoe` decoder and its bundled A549 baseline we varied only the `Concentration` value (0.04-10 uM, six points) for 40 compounds sampled from L1000 (GSE70138, A549, 24 h) and generated 546 responses: 40 compounds x 6 doses x 2 seeds (480), plus 6 third-seed pilot runs and 60 weak-control runs (10 compounds x 6 doses, seed A). The pre-registered primary endpoint asked whether the predicted down-set at dose d matched the measured response at that same dose better than at the other five doses. The mean dose-matching advantage was 0.0023 (95% CI -0.0024 to 0.0071; one-sided permutation P = 0.145; 23/40 compounds positive), so the endpoint was not met. The concentration field nevertheless changed the predicted output: changing the dose altered the predicted down-set far more than changing the seed (mean Jaccard 0.112 between 0.04 and 10 uM against 0.602 between seeds; 40/40 compounds), and the difference persisted after controlling for output length (J_dose 0.115 vs J_seed 0.537 among runs that reached the 1,024-token cap). Accuracy against the measured z-scores was near chance and flat across dose (mean AUC 0.515; mean per-compound Spearman with dose -0.057). In this read-out, the concentration token changed the answer without making it more dose-specific.",
+    "author_corresponding": "Linxi Li",
+    "author_corresponding_institution": "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University, Zhejiang Engineering Research Center for Innovation and Application",
+    "authors": "Dong, Y.; Li, M.; Wang, Q.; Yin, M.; Xie, C.; Li, L.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-17",
+    "doi": "10.64898/2026.12.16.774690",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/17/2026.12.16.774690.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Dose moves the output, not the accuracy: a pre-registered in-domain test of a cell-perturbation foundation model",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University, Zhejiang Engineering Research Center for Innovation and Application",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-17",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Pre-registered test of CellGemma's concentration input on L1000 A549 data: dose changed predicted outputs strongly but did not improve dose-specific accuracy,…",
+  "title": "Dose moves the output, not the accuracy: a pre-registered in-domain test of a cell-perturbation foundation model",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.16.774690"
+}
