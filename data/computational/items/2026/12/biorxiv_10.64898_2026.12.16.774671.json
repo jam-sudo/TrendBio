@@ -1,0 +1,47 @@
+{
+  "abstract": "Single-cell foundation models (scFMs) learn representations of gene expression by treating cells as sequences of gene tokens, often ordered by expression rank. These models perform competitively in benchmarks of cell-type classification, yet they often provide limited improvements over simpler methods for regulatory network inference and perturbation prediction. Here we investigate whether these limitations relate to the gene relationships learned during pretraining. Specifically, we distinguish co-occurrence, reflecting shared rank contexts across cells, from co-variation, reflecting coordinated changes in expression levels. Two genes can occupy distant positions in expression-ranked sequences yet co-vary as a result of regulatory interactions. We thus test which relationships rank-based models learn and whether these model representations provide regulatory information beyond these statistical associations. During training, rank-tokenized transformers aligned their gene geometry with rank co-occurrence rather than co-variation, whereas expression-based approaches aligned substantially better. In GRN inference evaluation, rank-tokenized models recovered the simulated GRN at near-chance levels, while expression-aware approaches achieved higher recovery. In real single-cell data, pretrained embeddings recovered ChIP-seq interactions comparably to atlas-scale PCA and co-occurrence. Across T-cell states, changes in model-derived gene similarities showed little correspondence with changes in CRISPRi effects. Their representations also did not improve over a simple mean baseline in perturbation-response prediction, compared to substantially larger gains from external gene knowledge. Thus, capturing ranking-derived associations did not translate into substantial additional performance for regulatory prediction. These findings show that rank-tokenized training can reinforce gene co-occurrence without capturing co-variation caused by gene regulation. We identify expression encoding and training objectives as joint priorities for improving scFMs for regulatory inference and perturbation prediction. Our study exposes a limitation of adapting language-model formulations to single-cell data. Progress towards mechanistic cell modeling should therefore be assessed by whether alternative encoding approaches capture state-dependent gene regulatory effects, beyond their performance in cell-level classification and transfer.",
+  "authors": [
+    "Xue, Z.",
+    "Gao, Y.",
+    "Jia, Y.",
+    "Casale, F. P.",
+    "Theis, F. J.",
+    "Wang, W.",
+    "Kotlarz, D."
+  ],
+  "doi": "10.64898/2026.12.16.774671",
+  "first_seen": "2026-12-18",
+  "id": "biorxiv:10.64898/2026.12.16.774671",
+  "metadata": {
+    "abstract": "Single-cell foundation models (scFMs) learn representations of gene expression by treating cells as sequences of gene tokens, often ordered by expression rank. These models perform competitively in benchmarks of cell-type classification, yet they often provide limited improvements over simpler methods for regulatory network inference and perturbation prediction. Here we investigate whether these limitations relate to the gene relationships learned during pretraining. Specifically, we distinguish co-occurrence, reflecting shared rank contexts across cells, from co-variation, reflecting coordinated changes in expression levels. Two genes can occupy distant positions in expression-ranked sequences yet co-vary as a result of regulatory interactions. We thus test which relationships rank-based models learn and whether these model representations provide regulatory information beyond these statistical associations. During training, rank-tokenized transformers aligned their gene geometry with rank co-occurrence rather than co-variation, whereas expression-based approaches aligned substantially better. In GRN inference evaluation, rank-tokenized models recovered the simulated GRN at near-chance levels, while expression-aware approaches achieved higher recovery. In real single-cell data, pretrained embeddings recovered ChIP-seq interactions comparably to atlas-scale PCA and co-occurrence. Across T-cell states, changes in model-derived gene similarities showed little correspondence with changes in CRISPRi effects. Their representations also did not improve over a simple mean baseline in perturbation-response prediction, compared to substantially larger gains from external gene knowledge. Thus, capturing ranking-derived associations did not translate into substantial additional performance for regulatory prediction. These findings show that rank-tokenized training can reinforce gene co-occurrence without capturing co-variation caused by gene regulation. We identify expression encoding and training objectives as joint priorities for improving scFMs for regulatory inference and perturbation prediction. Our study exposes a limitation of adapting language-model formulations to single-cell data. Progress towards mechanistic cell modeling should therefore be assessed by whether alternative encoding approaches capture state-dependent gene regulatory effects, beyond their performance in cell-level classification and transfer.",
+    "author_corresponding": "Daniel Kotlarz",
+    "author_corresponding_institution": "Institute of Translational Genomics, Helmholtz Zentrum Muenchen - German Research Center for Environmental Health, Neuherberg, Germany; Department of Pediatrics",
+    "authors": "Xue, Z.; Gao, Y.; Jia, Y.; Casale, F. P.; Theis, F. J.; Wang, W.; Kotlarz, D.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-17",
+    "doi": "10.64898/2026.12.16.774671",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/17/2026.12.16.774671.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Cells are not sentences: rank-based tokenization in single-cell foundation models limits the capture of gene regulation",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Institute of Translational Genomics, Helmholtz Zentrum Muenchen - German Research Center for Environmental Health, Neuherberg, Germany; Department of Pediatrics",
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-17",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "systems"
+  ],
+  "source": "biorxiv",
+  "summary": "Shows rank-tokenized single-cell foundation models learn gene co-occurrence rather than co-variation, limiting GRN inference and perturbation prediction versus…",
+  "title": "Cells are not sentences: rank-based tokenization in single-cell foundation models limits the capture of gene regulation",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.16.774671"
+}

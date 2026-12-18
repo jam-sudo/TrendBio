@@ -1,0 +1,42 @@
+{
+  "abstract": "Motivation: AlphaFold 3 (AF3) predicts biomolecular structures with high accuracy, but its inference memory grows quadratically with input length, so long proteins and large complexes exceed the memory of most GPUs. CUDA unified memory can accommodate larger inputs, at a substantial cost in inference time. Results: We present AlphaFit, a drop-in framework for the official AF3 that runs inference as four separately compiled stages, using compiler estimates to fit each stage to the available GPU memory. AlphaFit increased the largest input from 1,152 to 2,944 tokens with an 8 GB memory budget, from 2,048 to 4,736 with 16 GB and from 3,072 to 7,424 on a 40 GB GPU. Above the original limits AlphaFit was faster than AF3 with unified memory, with median speed-ups of 1.6-5.3-fold per budget and 7-11-fold for the longest inputs that both completed. For models paired by seed and sample, AlphaFit and AF3 had median TM-scores of 0.993-0.999, higher than the corresponding medians between AF3 predictions from different seeds or samples (0.891-0.955). Within an 8 GB budget, AlphaFit folded inputs for which original AF3 needed a 40 GB GPU. Availability and implementation: AlphaFit is available at https://github.com/hemmati-mo/AlphaFit under CC BY-NC-SA 4.0. It contains no model parameters; AF3 weights are obtained from Google DeepMind.",
+  "authors": [
+    "Hemmati, M.",
+    "Zarringhalam, K."
+  ],
+  "doi": "10.64898/2026.12.16.774640",
+  "first_seen": "2026-12-18",
+  "id": "biorxiv:10.64898/2026.12.16.774640",
+  "metadata": {
+    "abstract": "Motivation: AlphaFold 3 (AF3) predicts biomolecular structures with high accuracy, but its inference memory grows quadratically with input length, so long proteins and large complexes exceed the memory of most GPUs. CUDA unified memory can accommodate larger inputs, at a substantial cost in inference time. Results: We present AlphaFit, a drop-in framework for the official AF3 that runs inference as four separately compiled stages, using compiler estimates to fit each stage to the available GPU memory. AlphaFit increased the largest input from 1,152 to 2,944 tokens with an 8 GB memory budget, from 2,048 to 4,736 with 16 GB and from 3,072 to 7,424 on a 40 GB GPU. Above the original limits AlphaFit was faster than AF3 with unified memory, with median speed-ups of 1.6-5.3-fold per budget and 7-11-fold for the longest inputs that both completed. For models paired by seed and sample, AlphaFit and AF3 had median TM-scores of 0.993-0.999, higher than the corresponding medians between AF3 predictions from different seeds or samples (0.891-0.955). Within an 8 GB budget, AlphaFit folded inputs for which original AF3 needed a 40 GB GPU. Availability and implementation: AlphaFit is available at https://github.com/hemmati-mo/AlphaFit under CC BY-NC-SA 4.0. It contains no model parameters; AF3 weights are obtained from Google DeepMind.",
+    "author_corresponding": "Kourosh Zarringhalam",
+    "author_corresponding_institution": "University of Massachusetts Boston",
+    "authors": "Hemmati, M.; Zarringhalam, K.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-17",
+    "doi": "10.64898/2026.12.16.774640",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/17/2026.12.16.774640.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "AlphaFit: Memory-efficient AlphaFold 3 for long proteins and complexes on small GPUs",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Massachusetts Boston",
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-12-17",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "tools-infra",
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "AlphaFit is a drop-in framework for AlphaFold 3 that splits inference into compiled stages to fit small GPUs, enabling longer inputs with faster runtimes and…",
+  "title": "AlphaFit: Memory-efficient AlphaFold 3 for long proteins and complexes on small GPUs",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.16.774640"
+}

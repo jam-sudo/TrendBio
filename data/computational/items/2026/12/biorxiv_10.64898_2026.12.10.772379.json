@@ -1,0 +1,43 @@
+{
+  "abstract": "Weight-Space Programming (WSP) is the emerging concept of treating neural network parameters as a readable, editable, and writable program rather than an opaque byproduct of optimization. Although WSP as a concept does not rule out gradients, initial gradient-free demonstrations using reasoning agents have reported striking successes on low-dimensional games, control policies, and small language models. Whether weight-space operations transfer to complex biological sequence modeling remains largely unexplored. Here, we systematically evaluate three weight-space paradigms (strict-blind reading, audit-guided spectral editing, and biophysics compiled 1D priors) on the canonical immunoinformatics challenge of T-cell receptor-peptide-MHC (TCR-pMHC) binding prediction, where published models perform well on familiar viral epitopes yet collapse near random chance on unseen antigens. Our experiments reveal a sharp operational boundary. First, weight-space reading is highly effective for model diagnosis: under strict blindness (zero model names, biological labels, or test scores), isolated LLM auditors achieved 7 out of 7 author-adjudicated blind diagnoses of dominant failure mechanisms across published pretrained models with 0 deterministic verification errors (tolerance [&le;] 10e-3) and uncovered previously unreported structural flaws in 5 of 7 checkpoints, including 10 near-duplicate twin fold pairs in NetTCR-2.2 (with one bit-identical pair, t.0.v.3 == t.3.v.1) whose deduplication halves inference cost while preserving ensemble epistemic spread at statistically indistinguishable unseen-epitope accuracy (observed shift +0.0088 macro pAUC0.1, 0.52036 to 0.52915). Second, audit-guided, gradient-free spectral editing fails to improve pretrained generalization: split-hygienic low-rank surgical patching on Locked-14 IMMREP23 produced no statistically significant unseen-epitope gains across all 6 epitope-conditioned models (5 with rank-shifting edits; all p [&ge;] 0.26, with TCR-only SCEPTR serving as a constant-output sanity check), with Frobenius-matched random and uniform L2 shrinkage controls exposing false positives in TITAN and PanPep, while ablating verified shortcuts collapsed memorized viral epitopes (ERGO-II GILGFVFTL -0.112). Third, hand-compiled 1D biophysical priors plateau inside 0.496-0.521 unseen pAUC 0.1 across every sequence-only regime, consistent with fixed 1D weights lacking per-complex 3D TCR-pMHC conformational geometry. Compiling canonical biophysical potentials ( Miyazawa-Jernigan contact energies and 8 physicochemical interaction rules) into a bilinear architecture without single-modality marginals reached 0.5177 unseen pAUC0.1 with zero data (exceeding 4 of 7 published models, including TCR-only SCEPTR); tuning three global scalars on Cal-6 (zero gradient steps) zeroed out the Miyazawa-Jernigan weight and reached 0.5211 from the 8-channel physicochemical rules alone (exceeding 5 of 7 unmodified pretrained checkpoints, including SCEPTR and published 20-fold NetTCR-2.2 before our fold deduplication), yet fine-tuning and residual extensions did not break this [~]0.52 ceiling. We conclude that scientists should adopt WSP for pre-deployment model auditing and compression, but should not rely on audit-guided low-rank spectral editing or hand- compiled 1D sequence weights to solve complex biological recognition problems.",
+  "authors": [
+    "Zhang, R. Y.",
+    "Tang, Y.",
+    "Kang, X.",
+    "Wang, T."
+  ],
+  "doi": "10.64898/2026.12.10.772379",
+  "first_seen": "2026-12-18",
+  "id": "biorxiv:10.64898/2026.12.10.772379",
+  "metadata": {
+    "abstract": "Weight-Space Programming (WSP) is the emerging concept of treating neural network parameters as a readable, editable, and writable program rather than an opaque byproduct of optimization. Although WSP as a concept does not rule out gradients, initial gradient-free demonstrations using reasoning agents have reported striking successes on low-dimensional games, control policies, and small language models. Whether weight-space operations transfer to complex biological sequence modeling remains largely unexplored. Here, we systematically evaluate three weight-space paradigms (strict-blind reading, audit-guided spectral editing, and biophysics compiled 1D priors) on the canonical immunoinformatics challenge of T-cell receptor-peptide-MHC (TCR-pMHC) binding prediction, where published models perform well on familiar viral epitopes yet collapse near random chance on unseen antigens. Our experiments reveal a sharp operational boundary. First, weight-space reading is highly effective for model diagnosis: under strict blindness (zero model names, biological labels, or test scores), isolated LLM auditors achieved 7 out of 7 author-adjudicated blind diagnoses of dominant failure mechanisms across published pretrained models with 0 deterministic verification errors (tolerance [&le;] 10e-3) and uncovered previously unreported structural flaws in 5 of 7 checkpoints, including 10 near-duplicate twin fold pairs in NetTCR-2.2 (with one bit-identical pair, t.0.v.3 == t.3.v.1) whose deduplication halves inference cost while preserving ensemble epistemic spread at statistically indistinguishable unseen-epitope accuracy (observed shift +0.0088 macro pAUC0.1, 0.52036 to 0.52915). Second, audit-guided, gradient-free spectral editing fails to improve pretrained generalization: split-hygienic low-rank surgical patching on Locked-14 IMMREP23 produced no statistically significant unseen-epitope gains across all 6 epitope-conditioned models (5 with rank-shifting edits; all p [&ge;] 0.26, with TCR-only SCEPTR serving as a constant-output sanity check), with Frobenius-matched random and uniform L2 shrinkage controls exposing false positives in TITAN and PanPep, while ablating verified shortcuts collapsed memorized viral epitopes (ERGO-II GILGFVFTL -0.112). Third, hand-compiled 1D biophysical priors plateau inside 0.496-0.521 unseen pAUC 0.1 across every sequence-only regime, consistent with fixed 1D weights lacking per-complex 3D TCR-pMHC conformational geometry. Compiling canonical biophysical potentials ( Miyazawa-Jernigan contact energies and 8 physicochemical interaction rules) into a bilinear architecture without single-modality marginals reached 0.5177 unseen pAUC0.1 with zero data (exceeding 4 of 7 published models, including TCR-only SCEPTR); tuning three global scalars on Cal-6 (zero gradient steps) zeroed out the Miyazawa-Jernigan weight and reached 0.5211 from the 8-channel physicochemical rules alone (exceeding 5 of 7 unmodified pretrained checkpoints, including SCEPTR and published 20-fold NetTCR-2.2 before our fold deduplication), yet fine-tuning and residual extensions did not break this [~]0.52 ceiling. We conclude that scientists should adopt WSP for pre-deployment model auditing and compression, but should not rely on audit-guided low-rank spectral editing or hand- compiled 1D sequence weights to solve complex biological recognition problems.",
+    "author_corresponding": "Tao Wang",
+    "author_corresponding_institution": "MD Anderson",
+    "authors": "Zhang, R. Y.; Tang, Y.; Kang, X.; Wang, T.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-16",
+    "doi": "10.64898/2026.12.10.772379",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/16/2026.12.10.772379.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "MD Anderson",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-16",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "structural"
+  ],
+  "source": "biorxiv",
+  "summary": "Evaluates weight-space programming on TCR-pMHC binding models: weight reading diagnoses shortcuts and redundant folds, but spectral editing and hand-compiled…",
+  "title": "Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.10.772379"
+}

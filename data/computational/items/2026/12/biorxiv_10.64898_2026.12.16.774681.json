@@ -1,0 +1,42 @@
+{
+  "abstract": "Tracking cells in live-microscopy videos is, to a large extent, a linking problem: deciding which detections in consecutive frames are the same cell, or its daughters. The best linking methods are neural networks trained on large sets of annotated lineages, and they have two limitations: (i) such annotations are scarce, especially in 3D, and (ii) every new organism, microscope or imaging setting requires fine-tuning. We introduce TabulaTrack, a cell tracking method that is never trained on tracking data. Every candidate link is written as a table row, a pretrained tabular foundation model, used as is, scores all rows in a single forward pass from a context of a few hundred labelled links, and an integer linear program assembles the scores into consistent lineages. Where trained methods fit their weights to annotated lineages, TabulaTrack learns in context: choosing the context replaces task-specific training, and we overrepresent the links that are hard to decide. On the hidden test set of the Cell Tracking Challenge, TabulaTrack ranks third on the official leaderboard (OP_CLB 0.916), within 0.014 of the best trained method, and first or tied first on 6 of 16 datasets. It runs with all nine tabular foundation models we tested, and its accuracy should improve as these models do. Most importantly, TabulaTrack needs very few annotations: on an out-of-distribution bacteria dataset, 34 interactively annotated links halve its tracking error and 56 reduce it by 75%, whereas a trained method fine-tuned on the same kind of annotations needs 134 links to halve its error and does not reach 75% within 400. This makes TabulaTrack well suited for interactive tracking of movies for which no ground truth exists.",
+  "authors": [
+    "Huijben, T. A. P. M.",
+    "Bragantini, J.",
+    "Royer, L. A."
+  ],
+  "doi": "10.64898/2026.12.16.774681",
+  "first_seen": "2026-12-18",
+  "id": "biorxiv:10.64898/2026.12.16.774681",
+  "metadata": {
+    "abstract": "Tracking cells in live-microscopy videos is, to a large extent, a linking problem: deciding which detections in consecutive frames are the same cell, or its daughters. The best linking methods are neural networks trained on large sets of annotated lineages, and they have two limitations: (i) such annotations are scarce, especially in 3D, and (ii) every new organism, microscope or imaging setting requires fine-tuning. We introduce TabulaTrack, a cell tracking method that is never trained on tracking data. Every candidate link is written as a table row, a pretrained tabular foundation model, used as is, scores all rows in a single forward pass from a context of a few hundred labelled links, and an integer linear program assembles the scores into consistent lineages. Where trained methods fit their weights to annotated lineages, TabulaTrack learns in context: choosing the context replaces task-specific training, and we overrepresent the links that are hard to decide. On the hidden test set of the Cell Tracking Challenge, TabulaTrack ranks third on the official leaderboard (OP_CLB 0.916), within 0.014 of the best trained method, and first or tied first on 6 of 16 datasets. It runs with all nine tabular foundation models we tested, and its accuracy should improve as these models do. Most importantly, TabulaTrack needs very few annotations: on an out-of-distribution bacteria dataset, 34 interactively annotated links halve its tracking error and 56 reduce it by 75%, whereas a trained method fine-tuned on the same kind of annotations needs 134 links to halve its error and does not reach 75% within 400. This makes TabulaTrack well suited for interactive tracking of movies for which no ground truth exists.",
+    "author_corresponding": "Loic Alain Royer",
+    "author_corresponding_institution": "Biohub, San Francisco",
+    "authors": "Huijben, T. A. P. M.; Bragantini, J.; Royer, L. A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-17",
+    "doi": "10.64898/2026.12.16.774681",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/17/2026.12.16.774681.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "TabulaTrack: Putting Few-Shot Cell Tracking on the Table",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Biohub, San Francisco",
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-17",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "biorxiv",
+  "summary": "TabulaTrack tracks cells in microscopy by scoring links with a pretrained tabular foundation model plus an ILP, needing no tracking-specific training and few…",
+  "title": "TabulaTrack: Putting Few-Shot Cell Tracking on the Table",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.16.774681"
+}
