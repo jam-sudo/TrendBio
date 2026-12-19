@@ -1,0 +1,43 @@
+{
+  "abstract": "Closed-loop TMS mapping evaluates the induced electric (E-)field for many coil placements during a session and needs millimeter accuracy in the mapped region. Finite-element (FEM) simulations take minutes per placement, and published neural surrogates reach relative errors of about 8-25% on unseen subjects. For a fixed head, however, the E-field is a linear function of the primary field of the coil, so a few simulations of a subject should determine the field of all other placements. We quantified this with 1.06 million FEM simulations of coil placements around the motor hand area in 100 head models at 0.7 mm resolution. Without any training, a per-subject linear model fitted to 20 simulations localized the hotspot to within a voxel, and with 50 simulations it closely reproduced the FEM reference (relative error 0.6%, hotspot error 0.12 mm). It extrapolated beyond the simulated region, its leave-one-out error indicated when enough simulations had been run, and it identified near-optimal coil placements for cortical targets. This efficiency reflects the low dimension of the fields: the fields of all placements of a subject are composed of 13-14 basic patterns to within 1%. At a second target (dorsolateral prefrontal cortex, five further subjects), the linear model was as accurate with up to 30 simulations but leveled off at 0.1-0.7% with more, and its error was predicted beforehand from the primary fields alone to within a factor of about 1.5. A network pretrained on 70 other subjects predicted the field of a new subject before any of its simulations (6.2% error), and, used as a prior corrected by the subject's simulations, it roughly halved the number of simulations needed. Thus, a few dozen simulations suffice for millimeter-accurate subject-specific E-fields in a given target region, and a pretrained network reduces them to a handful where the same target and coil are used across many subjects.",
+  "authors": [
+    "Schultheiss, D. L.",
+    "Turi, Z.",
+    "Vlachos, A.",
+    "Boedecker, J."
+  ],
+  "doi": "10.64898/2026.12.18.775103",
+  "first_seen": "2026-12-19",
+  "id": "biorxiv:10.64898/2026.12.18.775103",
+  "metadata": {
+    "abstract": "Closed-loop TMS mapping evaluates the induced electric (E-)field for many coil placements during a session and needs millimeter accuracy in the mapped region. Finite-element (FEM) simulations take minutes per placement, and published neural surrogates reach relative errors of about 8-25% on unseen subjects. For a fixed head, however, the E-field is a linear function of the primary field of the coil, so a few simulations of a subject should determine the field of all other placements. We quantified this with 1.06 million FEM simulations of coil placements around the motor hand area in 100 head models at 0.7 mm resolution. Without any training, a per-subject linear model fitted to 20 simulations localized the hotspot to within a voxel, and with 50 simulations it closely reproduced the FEM reference (relative error 0.6%, hotspot error 0.12 mm). It extrapolated beyond the simulated region, its leave-one-out error indicated when enough simulations had been run, and it identified near-optimal coil placements for cortical targets. This efficiency reflects the low dimension of the fields: the fields of all placements of a subject are composed of 13-14 basic patterns to within 1%. At a second target (dorsolateral prefrontal cortex, five further subjects), the linear model was as accurate with up to 30 simulations but leveled off at 0.1-0.7% with more, and its error was predicted beforehand from the primary fields alone to within a factor of about 1.5. A network pretrained on 70 other subjects predicted the field of a new subject before any of its simulations (6.2% error), and, used as a prior corrected by the subject's simulations, it roughly halved the number of simulations needed. Thus, a few dozen simulations suffice for millimeter-accurate subject-specific E-fields in a given target region, and a pretrained network reduces them to a handful where the same target and coil are used across many subjects.",
+    "author_corresponding": "David Luis Schultheiss",
+    "author_corresponding_institution": "University of Freiburg",
+    "authors": "Schultheiss, D. L.; Turi, Z.; Vlachos, A.; Boedecker, J.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-12-18",
+    "doi": "10.64898/2026.12.18.775103",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/18/2026.12.18.775103.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Sub-Millimeter Subject-Specific TMS Electric-Field Prediction from Few Simulations",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Freiburg",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-12-18",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "Shows that a per-subject linear model fitted to about 20-50 FEM simulations predicts TMS electric fields with sub-millimeter hotspot accuracy, aided by a…",
+  "title": "Sub-Millimeter Subject-Specific TMS Electric-Field Prediction from Few Simulations",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.18.775103"
+}
