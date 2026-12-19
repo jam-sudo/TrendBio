@@ -1,0 +1,44 @@
+{
+  "abstract": "Short-read metagenomic taxonomic classification increasingly relies on machine learning, but published comparisons differ in training data, tokenization, and evaluation design, and often evaluate reads simulated from the training reference genomes. We introduce KmerFormer, a transformer trained from scratch for genus-level short-read classification that extends MetaTransformer with up to 29 pre-norm layers, a two-layer classification head and reverse-complement augmentation. We compare KmerFormer with Nucleotide Transformer v2 (NT-v2), a pre-trained genomic foundation model adapted with LoRA, MetaTransformer, and Kraken 2. Evaluations cover gut and soil benchmarks, genomes with varying degrees of divergence from the training references within known genera, and community-level profiling under incomplete reference coverage. NT-v2 leads KmerFormer when labeled reads are scarce. At a 50M-read budget, however, KmerFormer using NT-v2's 6-mer tokenizer reaches 69.5% versus 67.1% for NT-v2 on reference-derived gut reads while storing 77x fewer parameters. The same shift in relative performance occurs between the tested low and high training budgets on soil. Exact 13-mer KmerFormer also outperforms MetaTransformer on reference-derived gut reads at the same 50M-read budget. Longer 13-mers yield higher in-distribution accuracy, but this advantage reverses as test genomes become more divergent from the training references, with 6-mers retaining substantially higher accuracy. As divergence increases, Kraken 2 increasingly leaves reads unassigned, whereas neural classifiers without confidence thresholds assign every read, highlighting distinct trade-offs among read classification, abundance estimation, and taxon detection. These results support KmerFormer as a practical from-scratch alternative when labeled data are abundant and show that model and tokenizer selection should account for divergence from the training references, computational resources, and the intended task.",
+  "authors": [
+    "Yang, M.-J.",
+    "Chen, C.-Y.",
+    "Yen, T.-Y.",
+    "Liu, J. T.-Y."
+  ],
+  "doi": "10.64898/2026.12.18.775114",
+  "first_seen": "2026-12-19",
+  "id": "biorxiv:10.64898/2026.12.18.775114",
+  "metadata": {
+    "abstract": "Short-read metagenomic taxonomic classification increasingly relies on machine learning, but published comparisons differ in training data, tokenization, and evaluation design, and often evaluate reads simulated from the training reference genomes. We introduce KmerFormer, a transformer trained from scratch for genus-level short-read classification that extends MetaTransformer with up to 29 pre-norm layers, a two-layer classification head and reverse-complement augmentation. We compare KmerFormer with Nucleotide Transformer v2 (NT-v2), a pre-trained genomic foundation model adapted with LoRA, MetaTransformer, and Kraken 2. Evaluations cover gut and soil benchmarks, genomes with varying degrees of divergence from the training references within known genera, and community-level profiling under incomplete reference coverage. NT-v2 leads KmerFormer when labeled reads are scarce. At a 50M-read budget, however, KmerFormer using NT-v2's 6-mer tokenizer reaches 69.5% versus 67.1% for NT-v2 on reference-derived gut reads while storing 77x fewer parameters. The same shift in relative performance occurs between the tested low and high training budgets on soil. Exact 13-mer KmerFormer also outperforms MetaTransformer on reference-derived gut reads at the same 50M-read budget. Longer 13-mers yield higher in-distribution accuracy, but this advantage reverses as test genomes become more divergent from the training references, with 6-mers retaining substantially higher accuracy. As divergence increases, Kraken 2 increasingly leaves reads unassigned, whereas neural classifiers without confidence thresholds assign every read, highlighting distinct trade-offs among read classification, abundance estimation, and taxon detection. These results support KmerFormer as a practical from-scratch alternative when labeled data are abundant and show that model and tokenizer selection should account for divergence from the training references, computational resources, and the intended task.",
+    "author_corresponding": "Joyce Tzu-Yu Liu",
+    "author_corresponding_institution": "National Taiwan University",
+    "authors": "Yang, M.-J.; Chen, C.-Y.; Yen, T.-Y.; Liu, J. T.-Y.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-18",
+    "doi": "10.64898/2026.12.18.775114",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/18/2026.12.18.775114.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "KmerFormer: k-mer Transformers for Short-Read Metagenomic Taxonomic Classification and Systematic Comparison with Genomic Foundation Models",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "National Taiwan University",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-18",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics",
+    "tools-infra"
+  ],
+  "source": "biorxiv",
+  "summary": "KmerFormer, a from-scratch transformer for genus-level short-read metagenomic classification, is benchmarked against NT-v2, MetaTransformer and Kraken 2 under…",
+  "title": "KmerFormer: k-mer Transformers for Short-Read Metagenomic Taxonomic Classification and Systematic Comparison with Genomic Foundation Models",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.18.775114"
+}
