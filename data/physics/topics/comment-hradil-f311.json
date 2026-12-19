@@ -772,30 +772,32 @@
   ],
   "findings": [
     {
-      "body": "An efficient classical algorithm estimates global quantum mean values for short-time dynamics with long-range interactions. It provides a classical baseline for this specific class of simulation tasks.",
-      "heading": "Classical estimates cover short-time long-range dynamics",
-      "item_ids": [
-        "arxiv:2612.26973"
-      ]
-    },
-    {
-      "body": "AI-based configuration recovery for sample-based quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware. Separately, SimplexFlow allocates a fixed measurement budget for estimating molecular Hamiltonian observables.",
-      "heading": "Sampling methods target molecular Hamiltonian calculations",
+      "body": "AI-based configuration recovery for sample-based quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware. Separately, SimplexFlow allocates a fixed measurement budget to estimate molecular Hamiltonian observables.",
+      "heading": "Sampling methods target molecular Hamiltonian costs",
       "item_ids": [
         "arxiv:2612.18880",
         "arxiv:2612.27102"
       ]
     },
     {
-      "body": "A generalized Pauli-Lindblad model incorporates quasistatic fluctuators to learn and mitigate non-Markovian processor noise. In a two-qubit system, a graybox neural model learns control-dependent noise from dynamical decoupling data and guides genetic-algorithm control.",
-      "heading": "Learned noise models inform mitigation and control",
+      "body": "A generalized Pauli-Lindblad model incorporates quasistatic fluctuators to learn and mitigate non-Markovian noise. A separate graybox model learns control-dependent noise from dynamical decoupling data in a two-qubit system. For photonic simulation, a noise-aware compiler selects circuits for anharmonic water vibrations.",
+      "heading": "Noise models inform mitigation and circuit selection",
       "item_ids": [
+        "arxiv:2612.24250",
         "arxiv:2612.25327",
         "arxiv:2612.27455"
       ]
+    },
+    {
+      "body": "An efficient classical algorithm estimates global quantum mean values for short-time dynamics with long-range interactions. Separately, information-theoretic lower bounds and explicit Clifford+T constructions characterize resources for quantum block encoding.",
+      "heading": "Classical dynamics and block encoding receive resource bounds",
+      "item_ids": [
+        "arxiv:2612.20863",
+        "arxiv:2612.26973"
+      ]
     }
   ],
-  "headline": "Classical dynamics algorithms and noise-aware methods sharpen quantum simulation",
+  "headline": "New methods target sampling costs and hardware noise in quantum simulation",
   "history": [
     {
       "attached_item_ids": [],
@@ -1721,19 +1723,55 @@
         "rise_ratio": 1.9259259259259258,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 10,
+      "date": "2026-12-19",
+      "item_ids": [
+        "arxiv:2612.18517",
+        "arxiv:2612.18880",
+        "arxiv:2612.20863",
+        "arxiv:2612.21910",
+        "arxiv:2612.24250",
+        "arxiv:2612.25327",
+        "arxiv:2612.26973",
+        "arxiv:2612.27102",
+        "arxiv:2612.27455",
+        "arxiv:2612.28270"
+      ],
+      "rank": 8,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.05103234454998199,
+        "rise": 1.9259259259259258,
+        "total": 0.9696145464496578,
+        "volume": 0.6098681622198213
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 10,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.9259259259259258,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.18517": "A model-free causal-graph framework uses independence tests to characterize and calibrate superconducting quantum chips.",
-    "arxiv:2612.18880": "AI-based configuration recovery for sample-based quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware.",
-    "arxiv:2612.20863": "Information-theoretic lower bounds and explicit Clifford+T constructions establish resource laws for quantum block encoding.",
+    "arxiv:2612.18880": "AI-based configuration recovery for quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware.",
+    "arxiv:2612.20863": "Information-theoretic lower bounds and Clifford+T constructions establish resource laws for quantum block encoding.",
     "arxiv:2612.21910": "The Y-EPR framework maps bare- and normal-mode Hamiltonians in superconducting circuits using admittance-derived participation ratios.",
-    "arxiv:2612.24250": "A noise-aware compiler selects photonic circuits for simulating anharmonic molecular vibrations of water.",
-    "arxiv:2612.25327": "A generalized Pauli-Lindblad model with quasistatic fluctuators learns and mitigates non-Markovian noise in quantum processors.",
+    "arxiv:2612.24250": "A noise-aware photonic compiler selects circuits for simulating anharmonic molecular vibrations of water.",
+    "arxiv:2612.25327": "A generalized Pauli-Lindblad model incorporates quasistatic fluctuators to learn and mitigate non-Markovian processor noise.",
     "arxiv:2612.26973": "An efficient classical algorithm estimates global quantum mean values for short-time dynamics with long-range interactions.",
-    "arxiv:2612.27102": "SimplexFlow allocates a fixed measurement budget to estimate molecular Hamiltonian observables at scale.",
-    "arxiv:2612.27455": "A graybox neural model learns control-dependent noise in a two-qubit system and guides genetic-algorithm control.",
-    "arxiv:2612.28270": "Iterative Krylov-based Quantum Sampling is a non-variational optimization method incorporating conditional sampling."
+    "arxiv:2612.27102": "SimplexFlow allocates a fixed measurement budget for estimating molecular Hamiltonian observables.",
+    "arxiv:2612.27455": "A graybox model learns control-dependent noise in a two-qubit system from dynamical decoupling data and guides a genetic algorithm.",
+    "arxiv:2612.28270": "Iterative Krylov-based Quantum Sampling is a non-variational approach to combinatorial optimization using conditional sampling."
   },
   "label": "Quantum Simulation And Noise",
   "related": [
@@ -1743,8 +1781,8 @@
   ],
   "secondary_categories": [],
   "slug": "comment-hradil-f311",
-  "summary": "Efficient classical estimates of global observables provide a baseline for short-time quantum dynamics with long-range interactions.",
-  "synthesis": "An efficient classical algorithm estimates global quantum mean values for short-time dynamics with long-range interactions. It provides a classical baseline for this specific class of simulation tasks.\n\nAI-based configuration recovery for sample-based quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware. Separately, SimplexFlow allocates a fixed measurement budget for estimating molecular Hamiltonian observables.\n\nA generalized Pauli-Lindblad model incorporates quasistatic fluctuators to learn and mitigate non-Markovian processor noise. In a two-qubit system, a graybox neural model learns control-dependent noise from dynamical decoupling data and guides genetic-algorithm control.",
+  "summary": "Noise-aware compilation and processor noise models address hardware errors, while improved sampling targets molecular simulation costs.",
+  "synthesis": "AI-based configuration recovery for sample-based quantum diagonalization is benchmarked on 760 molecules using 20–120 qubits on IBM hardware. Separately, SimplexFlow allocates a fixed measurement budget to estimate molecular Hamiltonian observables.\n\nA generalized Pauli-Lindblad model incorporates quasistatic fluctuators to learn and mitigate non-Markovian noise. A separate graybox model learns control-dependent noise from dynamical decoupling data in a two-qubit system. For photonic simulation, a noise-aware compiler selects circuits for anharmonic water vibrations.\n\nAn efficient classical algorithm estimates global quantum mean values for short-time dynamics with long-range interactions. Separately, information-theoretic lower bounds and explicit Clifford+T constructions characterize resources for quantum block encoding.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-18"
+  "synthesized_on": "2026-12-19"
 }

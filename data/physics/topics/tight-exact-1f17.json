@@ -770,7 +770,32 @@
     -0.012091045267879963,
     -0.04341097176074982
   ],
-  "headline": "Sharp lower bounds and exact constructions delimit quantum circuit and estimation power",
+  "findings": [
+    {
+      "body": "A closed-form classical sampler matches parity moments and few-qubit marginals of trained IQP circuits with one- and two-body gates at their training precision. Separately, Anchored Block Gibbs denoising uses training-free post-processing to correct hardware noise in IQP Born-machine samples.",
+      "heading": "Classical methods address IQP noise and sampling",
+      "item_ids": [
+        "arxiv:2612.17940",
+        "arxiv:2612.25784"
+      ]
+    },
+    {
+      "body": "A quantum generative model is trained classically and deployed on superconducting processors with up to 102 qubits for spin-ensemble thermometry.",
+      "heading": "A generative model targets spin-ensemble thermometry",
+      "item_ids": [
+        "arxiv:2612.23165"
+      ]
+    },
+    {
+      "body": "A first-quantized interaction-picture circuit for Coulomb systems has gate count polylogarithmic in basis size. A separate proposal addresses HiPPO memory ODEs using Schrödingerization, LCHS and QSVT, with exact block-encodings and resource limits.",
+      "heading": "Quantum algorithms target chemistry and state-space memory",
+      "item_ids": [
+        "arxiv:2612.23667",
+        "arxiv:2612.26402"
+      ]
+    }
+  ],
+  "headline": "Classical sampler matches trained IQP models at their training precision",
   "history": [
     {
       "attached_item_ids": [],
@@ -1611,10 +1636,47 @@
         "rise_ratio": 1.7777777777777777,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 5,
+      "date": "2026-12-19",
+      "item_ids": [
+        "arxiv:2612.17940",
+        "arxiv:2612.23165",
+        "arxiv:2612.23667",
+        "arxiv:2612.25784",
+        "arxiv:2612.26402"
+      ],
+      "rank": 11,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.7777777777777777,
+        "total": 0.9308560120640406,
+        "volume": 0.4557067470936043
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.7777777777777777,
+        "star_gain_7d": 0
+      }
     }
   ],
-  "item_one_liners": {},
-  "label": "Tight Quantum Complexity Bounds",
+  "item_one_liners": {
+    "arxiv:2612.17940": "Introduces training-free Anchored Block Gibbs post-processing to correct hardware noise in IQP Born-machine samples.",
+    "arxiv:2612.23165": "Proposes a classically trained quantum generative model for spin-ensemble thermometry, deployed on up to 102 superconducting qubits.",
+    "arxiv:2612.23667": "Presents a first-quantized interaction-picture circuit for Coulomb-system simulation with gate count polylogarithmic in basis size.",
+    "arxiv:2612.25784": "Constructs a classical sampler for trained one- and two-body IQP circuits that matches parity moments and few-qubit marginals.",
+    "arxiv:2612.26402": "Proposes a quantum algorithm for HiPPO memory ODEs using Schrödingerization, LCHS, QSVT and exact block-encodings."
+  },
+  "label": "Quantum Generative Models And Simulation",
   "related": [
     "entanglement-purification-universal-56ea",
     "memories-networks-realistic-48a0",
@@ -1622,8 +1684,8 @@
   ],
   "secondary_categories": [],
   "slug": "tight-exact-1f17",
-  "summary": "Five preprints from 25 Nov to 1 Dec pair a QAC0 separation and an estimator barrier with tighter Hamiltonian simulation, testing and shallow-circuit constructions.",
-  "synthesis": "The items share a focus on sharply delimiting what bounded quantum resources can do, using lower bounds and constructions that match them. One preprint proves AC0 is not contained in BQAC0/qpoly through sublinear-degree Pauli approximation of QAC0 acceptance operators. Another gives a representation-independent second-moment barrier for nonadaptive cyclic-Forrelation estimators, with a Cartesian scale N^{1-2/k} unavoidable. On the algorithmic side, product formulae cancel error terms across time steps so error is exponentially small in q, and a block-encoding of an unknown Hamiltonian from its time evolution enables Pauli-spectrum sampling and tolerant Hamiltonian testing. A further result shows bounded-arity Clifford+T circuits of depth D have exact constant-depth implementations with fanout, via measurement-based gate constructions. The new element is representation-independent or exact statements, not only asymptotic gaps.",
-  "synthesis_model": "claude-sonnet-5-5",
-  "synthesized_on": "2026-12-02"
+  "summary": "For trained IQP circuits with one- and two-body gates, a classical sampler matches parity moments and few-qubit marginals.",
+  "synthesis": "A closed-form classical sampler matches parity moments and few-qubit marginals of trained IQP circuits with one- and two-body gates at their training precision. Separately, Anchored Block Gibbs denoising uses training-free post-processing to correct hardware noise in IQP Born-machine samples.\n\nA quantum generative model is trained classically and deployed on superconducting processors with up to 102 qubits for spin-ensemble thermometry.\n\nA first-quantized interaction-picture circuit for Coulomb systems has gate count polylogarithmic in basis size. A separate proposal addresses HiPPO memory ODEs using Schrödingerization, LCHS and QSVT, with exact block-encodings and resource limits.",
+  "synthesis_model": "gpt-6.1-terra",
+  "synthesized_on": "2026-12-19"
 }
