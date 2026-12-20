@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "FASTR combines each nucleotide and quality score into a lossless numeric value, reporting up to 4.42-fold smaller files. For string collections, optBWT reorders strings to construct a Burrows–Wheeler transform with a guaranteed minimum number of runs; on read data, its r-index is up to 6.36-fold smaller.",
-      "heading": "Sequence representations reduce storage and index size",
+      "body": "FASTR losslessly combines each nucleotide and quality score into a numeric value, reporting up to 4.42-fold smaller files and faster compression and processing. For string collections, optBWT reorders strings to guarantee a minimum-run Burrows–Wheeler transform; its r-index is up to 6.36-fold smaller on read data.",
+      "heading": "Compact representations reduce sequencing storage and index size",
       "item_ids": [
         "arxiv:2612.23375",
         "pubmed:10.1093/bioinformatics/btag946"
       ]
     },
     {
-      "body": "AlphaFit divides AlphaFold 3 inference into compiled stages, enabling longer protein and complex inputs on small GPUs while reporting faster runtimes.",
+      "body": "AlphaFit splits AlphaFold 3 inference into compiled stages, allowing longer proteins and complexes to fit on small GPUs while reporting faster runtimes.",
       "heading": "Staged inference extends AlphaFold 3 to smaller GPUs",
       "item_ids": [
         "biorxiv:10.64898/2026.12.16.774640"
       ]
     },
     {
-      "body": "FastCrossMap combines BITS search with streaming for genome coordinate liftover, reporting substantial speedups and lower memory use than CrossMap.",
+      "body": "FastCrossMap combines BITS search with streaming for genome coordinate liftover. The Rust-based tool reports substantial speedups and lower memory use than CrossMap.",
       "heading": "Streaming accelerates coordinate liftover",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag953"
       ]
     }
   ],
-  "headline": "New representations and staged inference reduce computational demands in omics",
+  "headline": "Efficient data structures and staged inference reduce computational demands",
   "history": [
     {
       "attached_item_ids": [],
@@ -2533,13 +2533,46 @@
         "rise_ratio": 1.0769230769230769,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 4,
+      "date": "2026-12-20",
+      "item_ids": [
+        "arxiv:2612.23375",
+        "biorxiv:10.64898/2026.12.16.774640",
+        "pubmed:10.1093/bioinformatics/btag946",
+        "pubmed:10.1093/bioinformatics/btag953"
+      ],
+      "rank": 21,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.040820020257966536,
+        "rise": 1.4,
+        "total": 0.7755803849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.4,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "biorxiv:10.64898/2026.12.16.774640": "AlphaFit stages AlphaFold 3 inference to reduce GPU memory use, enabling longer inputs and faster runtimes on small GPUs.",
-    "pubmed:10.1093/bioinformatics/btag953": "FastCrossMap uses BITS search and streaming for genome coordinate liftover, reporting speedups and lower memory use than CrossMap."
+    "biorxiv:10.64898/2026.12.16.774640": "AlphaFit stages AlphaFold 3 inference to fit small GPUs, enabling longer protein and complex inputs while reporting faster runtimes.",
+    "pubmed:10.1093/bioinformatics/btag953": "FastCrossMap uses BITS search and streaming for genome coordinate liftover, reporting faster execution and lower memory use than CrossMap."
   },
-  "label": "Efficient Computational Omics Tools",
+  "label": "Computational Omics Efficiency",
   "related": [
     "alignment-memory-bb92",
     "bacterial-genetic-32fc",
@@ -2549,8 +2582,8 @@
     "structural"
   ],
   "slug": "learning-causation-2f3a",
-  "summary": "Compact sequencing representations and staged AlphaFold 3 inference address storage and GPU memory constraints in large-scale omics.",
-  "synthesis": "FASTR combines each nucleotide and quality score into a lossless numeric value, reporting up to 4.42-fold smaller files. For string collections, optBWT reorders strings to construct a Burrows–Wheeler transform with a guaranteed minimum number of runs; on read data, its r-index is up to 6.36-fold smaller.\n\nAlphaFit divides AlphaFold 3 inference into compiled stages, enabling longer protein and complex inputs on small GPUs while reporting faster runtimes.\n\nFastCrossMap combines BITS search with streaming for genome coordinate liftover, reporting substantial speedups and lower memory use than CrossMap.",
+  "summary": "Optimized string ordering reduces r-index size by up to 6.36-fold on read data while guaranteeing a minimum-run transform.",
+  "synthesis": "FASTR losslessly combines each nucleotide and quality score into a numeric value, reporting up to 4.42-fold smaller files and faster compression and processing. For string collections, optBWT reorders strings to guarantee a minimum-run Burrows–Wheeler transform; its r-index is up to 6.36-fold smaller on read data.\n\nAlphaFit splits AlphaFold 3 inference into compiled stages, allowing longer proteins and complexes to fit on small GPUs while reporting faster runtimes.\n\nFastCrossMap combines BITS search with streaming for genome coordinate liftover. The Rust-based tool reports substantial speedups and lower memory use than CrossMap.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-19"
+  "synthesized_on": "2026-12-20"
 }

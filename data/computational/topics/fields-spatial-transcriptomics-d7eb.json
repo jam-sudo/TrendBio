@@ -772,30 +772,28 @@
   ],
   "findings": [
     {
-      "body": "A unified transformer achieved mean Dice of 0.602 versus 0.537 for nnU-Net across whole-body FDG, DOTATATE and PSMA PET/CT. The comparison evaluates a shared model across tracers rather than tracer-specific models.",
-      "heading": "One PET/CT model segments lesions across three tracers",
+      "body": "DeltaAudit uses local control-ring residuals in a lightweight logistic framework to verify longitudinal brain MRI changes under acquisition mismatch. The method targets change verification when scans differ in their acquisition.",
+      "heading": "Local control-ring evidence supports MRI change verification",
       "item_ids": [
-        "arxiv:2612.13994"
-      ]
-    },
-    {
-      "body": "SPICE uses contrastive patch embeddings for growth plate histology segmentation, achieving 0.80 accuracy versus 0.69 for a CNN baseline. A separate multiple-instance learning framework uses scale-normalized tiles to classify mouse estrous stages from vaginal cytology across stains.",
-      "heading": "Tile-based models classify histology and cytology",
-      "item_ids": [
-        "biorxiv:10.64898/2026.12.06.771734",
-        "biorxiv:10.64898/2026.12.11.773396"
-      ]
-    },
-    {
-      "body": "Neuron segmentation models trained on algorithmically generated masks generalized better across cultures and time-lapse microscopy. For longitudinal brain MRI, DeltaAudit uses local control-ring residuals to verify changes under acquisition mismatch.",
-      "heading": "Label design and acquisition mismatch affect generalization",
-      "item_ids": [
-        "arxiv:2612.16931",
         "biorxiv:10.64898/2026.12.12.773500"
+      ]
+    },
+    {
+      "body": "YOLO26, nnU-Net and MedSAM2 are evaluated for glioma segmentation on BraTioUS intraoperative ultrasound data. The YOLO26 approach includes a localization chain, with segmentation assessed using Dice.",
+      "heading": "Three approaches are evaluated for intraoperative glioma segmentation",
+      "item_ids": [
+        "arxiv:2612.20243"
+      ]
+    },
+    {
+      "body": "A thesis proposes self-supervised deep learning methods for multimodal and three-dimensional medical imaging spanning MRI, CT and X-ray. It also proposes genetic fusion for cross-modal analysis.",
+      "heading": "Self-supervised methods target multimodal medical imaging",
+      "item_ids": [
+        "arxiv:2612.20710"
       ]
     }
   ],
-  "headline": "Imaging models target segmentation and robustness across modalities",
+  "headline": "Brain imaging methods target tumor segmentation and longitudinal change verification",
   "history": [
     {
       "attached_item_ids": [],
@@ -1594,16 +1592,46 @@
         "rise_ratio": 0.8275862068965517,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 3,
+      "date": "2026-12-20",
+      "item_ids": [
+        "arxiv:2612.20243",
+        "arxiv:2612.20710",
+        "biorxiv:10.64898/2026.12.12.773500"
+      ],
+      "rank": 9,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 2.0,
+        "total": 1.0153874303166646,
+        "volume": 0.3525828687777642
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.0,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.16246": "DGCA-UNet uses decoder-guided attention and 0.245 million parameters to segment curvilinear biomedical structures.",
     "arxiv:2612.16931": "Neuron segmentation models trained with algorithmically generated masks generalize better across cultures and time-lapse microscopy.",
-    "arxiv:2612.20243": "A BraTioUS study evaluates YOLO26, nnU-Net and MedSAM2 for intraoperative ultrasound glioma segmentation, including YOLO26 localization chaining.",
+    "arxiv:2612.20243": "Evaluates YOLO26, nnU-Net and MedSAM2 for glioma segmentation in BraTioUS intraoperative ultrasound data.",
+    "arxiv:2612.20710": "Proposes self-supervised methods for multimodal and 3D medical imaging, including genetic fusion for cross-modal analysis.",
     "biorxiv:10.64898/2026.12.11.773396": "A scale-normalized, tile-based multiple-instance learning framework classifies mouse estrous stages from vaginal cytology across stains.",
-    "biorxiv:10.64898/2026.12.12.773500": "DeltaAudit uses local control-ring residuals in a logistic model to verify longitudinal brain MRI changes under acquisition mismatch."
+    "biorxiv:10.64898/2026.12.12.773500": "Uses local control-ring residuals to verify longitudinal brain MRI changes under acquisition mismatch."
   },
-  "label": "Medical Image Segmentation And Classification",
+  "label": "Medical Image Analysis",
   "related": [
     "atlas-transcriptomic-4a4f",
     "coherence-optical-cc9c",
@@ -1611,8 +1639,8 @@
   ],
   "secondary_categories": [],
   "slug": "fields-spatial-transcriptomics-d7eb",
-  "summary": "A unified PET/CT model segments lesions across three tracers, outperforming nnU-Net in the reported evaluation.",
-  "synthesis": "A unified transformer achieved mean Dice of 0.602 versus 0.537 for nnU-Net across whole-body FDG, DOTATATE and PSMA PET/CT. The comparison evaluates a shared model across tracers rather than tracer-specific models.\n\nSPICE uses contrastive patch embeddings for growth plate histology segmentation, achieving 0.80 accuracy versus 0.69 for a CNN baseline. A separate multiple-instance learning framework uses scale-normalized tiles to classify mouse estrous stages from vaginal cytology across stains.\n\nNeuron segmentation models trained on algorithmically generated masks generalized better across cultures and time-lapse microscopy. For longitudinal brain MRI, DeltaAudit uses local control-ring residuals to verify changes under acquisition mismatch.",
+  "summary": "Local control-ring evidence supports verification of longitudinal brain MRI changes under acquisition mismatch.",
+  "synthesis": "DeltaAudit uses local control-ring residuals in a lightweight logistic framework to verify longitudinal brain MRI changes under acquisition mismatch. The method targets change verification when scans differ in their acquisition.\n\nYOLO26, nnU-Net and MedSAM2 are evaluated for glioma segmentation on BraTioUS intraoperative ultrasound data. The YOLO26 approach includes a localization chain, with segmentation assessed using Dice.\n\nA thesis proposes self-supervised deep learning methods for multimodal and three-dimensional medical imaging spanning MRI, CT and X-ray. It also proposes genetic fusion for cross-modal analysis.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-16"
+  "synthesized_on": "2026-12-20"
 }

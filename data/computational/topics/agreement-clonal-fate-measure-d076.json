@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "RSER improves yeast gene-deletion phenotype prediction in sparsely represented response regions across ten datasets. A separate approach, target-aligned retrieval, predicts responses to unseen single-gene perturbations by weighting observed effects using gene similarity sources.",
-      "heading": "Perturbation prediction targets sparse and unseen responses",
+      "body": "RSER improves yeast gene-deletion phenotype prediction in sparsely represented response regions across ten datasets. Separately, target-aligned retrieval predicts responses to unseen single-gene perturbations by weighting observed perturbation effects using gene similarity sources.",
+      "heading": "Reweighting and retrieval address perturbation prediction",
       "item_ids": [
         "arxiv:2612.17759",
         "biorxiv:10.64898/2026.12.14.773845"
       ]
     },
     {
-      "body": "GatedFusion uses a BiLSTM with learned gating over promoter motif counts and biological context embeddings. It predicts whether genes are up- or down-regulated in response to drought across rice varieties.",
-      "heading": "Motifs and context predict drought-responsive regulation in rice",
+      "body": "GatedFusion predicts drought-responsive up- or down-regulation across rice varieties. Its BiLSTM uses learned gating to combine promoter motif counts with biological context embeddings.",
+      "heading": "Gated fusion predicts drought-responsive regulation in rice",
       "item_ids": [
         "arxiv:2612.18528"
       ]
     },
     {
-      "body": "Phi-HDB combines sequence and k-mer graph features in a physics-informed framework for continuous promoter-strength prediction. The model also addresses promoter grammar interpretation in prokaryotes.",
+      "body": "Phi-HDB predicts continuous prokaryotic promoter strength from sequence and k-mer graph features. The physics-informed framework also addresses interpretation of promoter grammar.",
       "heading": "A dual-branch model predicts prokaryotic promoter strength",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag949"
       ]
     }
   ],
-  "headline": "Models target gene perturbation responses and promoter activity",
+  "headline": "Models target sparse perturbation responses and promoter-driven regulation",
   "history": [
     {
       "attached_item_ids": [],
@@ -1369,17 +1369,51 @@
         "rise_ratio": 1.75,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-20",
+      "item_ids": [
+        "arxiv:2612.17759",
+        "arxiv:2612.18528",
+        "biorxiv:10.64898/2026.12.14.773845",
+        "pubmed:10.1093/bioinformatics/btag949"
+      ],
+      "rank": 11,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05132002025796654,
+        "rise": 1.8666666666666667,
+        "total": 0.9750803849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "single-cell",
+        "systems"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.8666666666666667,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.15808": "CellDev-LLM uses frozen Gemma 3 4B embeddings of cell histories, optionally with images, to predict C. elegans embryonic fate and division timing.",
-    "arxiv:2612.17759": "RSER reweights data to improve yeast gene-deletion phenotype prediction in sparse response regions across ten datasets.",
-    "arxiv:2612.18528": "GatedFusion combines promoter motif counts and biological context embeddings to predict drought-responsive regulation across rice varieties.",
+    "arxiv:2612.17759": "RSER reweights training data to improve yeast gene-deletion phenotype prediction in sparse response regions across ten datasets.",
+    "arxiv:2612.18528": "GatedFusion combines promoter motif counts and biological context embeddings to predict drought-responsive gene regulation across rice varieties.",
     "biorxiv:10.64898/2026.12.05.771564": "BurstKin estimates per-cell burst frequency and size to derive RNA velocity fields, with competitive benchmark performance.",
-    "biorxiv:10.64898/2026.12.14.773845": "Target-aligned retrieval weights observed perturbation effects by gene similarity to predict responses to unseen single-gene perturbations.",
+    "biorxiv:10.64898/2026.12.14.773845": "Target-aligned retrieval predicts unseen single-gene perturbation responses by weighting observed effects using gene similarity sources.",
     "pubmed:10.1093/bioinformatics/btag949": "Phi-HDB combines sequence and k-mer graph features to predict prokaryotic promoter strength and interpret promoter grammar."
   },
-  "label": "Gene Regulation And Perturbation Modeling",
+  "label": "Gene Regulation And Perturbation Prediction",
   "related": [
     "omics-biopsies-9eab",
     "feedback-hysteresis-0fed",
@@ -1390,8 +1424,8 @@
     "systems"
   ],
   "slug": "agreement-clonal-fate-measure-d076",
-  "summary": "Reweighting improves yeast gene-deletion phenotype prediction in sparsely represented response regions across ten datasets.",
-  "synthesis": "RSER improves yeast gene-deletion phenotype prediction in sparsely represented response regions across ten datasets. A separate approach, target-aligned retrieval, predicts responses to unseen single-gene perturbations by weighting observed effects using gene similarity sources.\n\nGatedFusion uses a BiLSTM with learned gating over promoter motif counts and biological context embeddings. It predicts whether genes are up- or down-regulated in response to drought across rice varieties.\n\nPhi-HDB combines sequence and k-mer graph features in a physics-informed framework for continuous promoter-strength prediction. The model also addresses promoter grammar interpretation in prokaryotes.",
+  "summary": "Reweighting improves yeast gene-deletion phenotype prediction in sparsely represented regions of the response space.",
+  "synthesis": "RSER improves yeast gene-deletion phenotype prediction in sparsely represented response regions across ten datasets. Separately, target-aligned retrieval predicts responses to unseen single-gene perturbations by weighting observed perturbation effects using gene similarity sources.\n\nGatedFusion predicts drought-responsive up- or down-regulation across rice varieties. Its BiLSTM uses learned gating to combine promoter motif counts with biological context embeddings.\n\nPhi-HDB predicts continuous prokaryotic promoter strength from sequence and k-mer graph features. The physics-informed framework also addresses interpretation of promoter grammar.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-19"
+  "synthesized_on": "2026-12-20"
 }

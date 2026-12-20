@@ -772,31 +772,31 @@
   ],
   "findings": [
     {
-      "body": "FastSD decomposes centromeric monomers up to 736-fold faster with similar accuracy. For pairwise genome alignment, hspZ accelerates LASTZ high-scoring segment pair processing 50-fold using GPUs. A parallel balanced minimum evolution implementation supports phylogenetic inference for more than 100,000 taxa and is available in scikit-bio.",
-      "heading": "Sparse and parallel algorithms accelerate large-scale analysis",
+      "body": "FastSD uses sparse wraparound dynamic programming for centromeric monomer decomposition, reporting up to 736-fold speedup with similar accuracy. For pairwise genome alignment, hspZ accelerates LASTZ high-scoring segment pair processing 50-fold on GPUs. Pandia addresses a different alignment preparation problem by rotating and orienting circular genomes in a common frame using a k-mer neighbor-joining order and variation graphs.",
+      "heading": "Genome analysis methods accelerate decomposition and alignment",
       "item_ids": [
         "biorxiv:10.64898/2026.12.09.772726",
         "biorxiv:10.64898/2026.12.12.773488",
+        "biorxiv:10.64898/2026.12.17.774946"
+      ]
+    },
+    {
+      "body": "Panmap uses a phylogeny-guided k-mer index for read placement, alignment and genotyping on million-genome pangenomes, reducing index size and runtime. A parallel balanced minimum evolution implementation supports phylogenetic inference for more than 100,000 taxa and is available in scikit-bio.",
+      "heading": "Phylogeny-guided methods scale to large genome collections",
+      "item_ids": [
+        "pubmed:10.1038/s43588-026-01100-y",
         "pubmed:10.1093/gigascience/giag107"
       ]
     },
     {
-      "body": "Pandia uses a k-mer neighbor-joining order and variation graphs to rotate and orient circular genomes before multiple alignment. Panmap uses a phylogeny-guided k-mer index for read placement, alignment and genotyping on million-genome pangenomes, with reduced index size and runtime.",
-      "heading": "Graph and phylogeny-guided methods organize genome alignment",
-      "item_ids": [
-        "biorxiv:10.64898/2026.12.17.774946",
-        "pubmed:10.1038/s43588-026-01100-y"
-      ]
-    },
-    {
-      "body": "EAlign combines amino-acid and 3Di substitution evidence with geometry in a local-to-global transformation search.",
-      "heading": "Protein structure alignment incorporates evolutionary evidence",
+      "body": "EAlign combines amino-acid and 3Di substitution evidence with geometry in a local-to-global transformation search and is faster than DeepAlign.",
+      "heading": "Evolutionary evidence informs protein structure alignment",
       "item_ids": [
         "biorxiv:10.64898/2026.12.17.774830"
       ]
     }
   ],
-  "headline": "Sparse and parallel methods accelerate genome and phylogenetic analysis",
+  "headline": "New algorithms accelerate genome alignment and large-scale phylogenomic analysis",
   "history": [
     {
       "attached_item_ids": [],
@@ -2354,15 +2354,50 @@
         "rise_ratio": 1.125,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 6,
+      "date": "2026-12-20",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.09.772726",
+        "biorxiv:10.64898/2026.12.12.773488",
+        "biorxiv:10.64898/2026.12.17.774830",
+        "biorxiv:10.64898/2026.12.17.774946",
+        "pubmed:10.1038/s43588-026-01100-y",
+        "pubmed:10.1093/gigascience/giag107"
+      ],
+      "rank": 30,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03450729924081622,
+        "rise": 1.0909090909090908,
+        "total": 0.6556386855755082,
+        "volume": 0.49491262604822334
+      },
+      "secondary_categories": [
+        "genomics"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.0909090909090908,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "biorxiv:10.64898/2026.12.07.772078": "PlastBurstAlign parallelizes marker extraction and alignment across thousands of plastid genomes, reducing runtime.",
     "biorxiv:10.64898/2026.12.08.772175": "SATIVA-epang uses EPA-ng and subset placement to detect mislabelled references 11-fold faster on GTDB 16S data.",
     "biorxiv:10.64898/2026.12.09.771494": "Fillet combines KrakenUniq screening, damage-aware LAST alignment and RELIC-LCA taxonomic assignment for ancient metagenomes.",
-    "biorxiv:10.64898/2026.12.12.773488": "hspZ accelerates LASTZ seed-and-filter processing on GPUs, with a Nextflow pipeline for sensitive pairwise genome alignment.",
-    "biorxiv:10.64898/2026.12.17.774830": "EAlign combines amino-acid and 3Di substitution evidence with geometry for evolution-informed protein structure alignment.",
-    "biorxiv:10.64898/2026.12.17.774946": "Pandia orients circular genomes for multiple alignment using a k-mer neighbor-joining order and vg giraffe variation graphs.",
+    "biorxiv:10.64898/2026.12.12.773488": "hspZ accelerates LASTZ seed-and-filter processing on GPUs, with a Nextflow pipeline for pairwise genome alignment.",
+    "biorxiv:10.64898/2026.12.17.774830": "EAlign combines amino-acid and 3Di substitution evidence with geometry for protein structure alignment and is faster than DeepAlign.",
+    "biorxiv:10.64898/2026.12.17.774946": "Pandia rotates and orients circular genomes before multiple alignment using a k-mer neighbor-joining order and variation graphs.",
     "pubmed:10.1093/molbev/msag307": "Guide-tree choice biases whole-genome alignment and phylogenomic trees; a consensus Progressive Cactus workflow improves alignment accuracy."
   },
   "label": "Scalable Sequence And Phylogenomic Analysis",
@@ -2375,8 +2410,8 @@
     "genomics"
   ],
   "slug": "discovery-database-1f96",
-  "summary": "A phylogeny-guided k-mer index reduces runtime and index size for read placement, alignment and genotyping on million-genome pangenomes.",
-  "synthesis": "FastSD decomposes centromeric monomers up to 736-fold faster with similar accuracy. For pairwise genome alignment, hspZ accelerates LASTZ high-scoring segment pair processing 50-fold using GPUs. A parallel balanced minimum evolution implementation supports phylogenetic inference for more than 100,000 taxa and is available in scikit-bio.\n\nPandia uses a k-mer neighbor-joining order and variation graphs to rotate and orient circular genomes before multiple alignment. Panmap uses a phylogeny-guided k-mer index for read placement, alignment and genotyping on million-genome pangenomes, with reduced index size and runtime.\n\nEAlign combines amino-acid and 3Di substitution evidence with geometry in a local-to-global transformation search.",
+  "summary": "Sparse dynamic programming speeds centromeric monomer decomposition up to 736-fold while retaining similar accuracy.",
+  "synthesis": "FastSD uses sparse wraparound dynamic programming for centromeric monomer decomposition, reporting up to 736-fold speedup with similar accuracy. For pairwise genome alignment, hspZ accelerates LASTZ high-scoring segment pair processing 50-fold on GPUs. Pandia addresses a different alignment preparation problem by rotating and orienting circular genomes in a common frame using a k-mer neighbor-joining order and variation graphs.\n\nPanmap uses a phylogeny-guided k-mer index for read placement, alignment and genotyping on million-genome pangenomes, reducing index size and runtime. A parallel balanced minimum evolution implementation supports phylogenetic inference for more than 100,000 taxa and is available in scikit-bio.\n\nEAlign combines amino-acid and 3Di substitution evidence with geometry in a local-to-global transformation search and is faster than DeepAlign.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-19"
+  "synthesized_on": "2026-12-20"
 }
