@@ -773,7 +773,7 @@
   "findings": [
     {
       "body": "GUESSER predicts stability changes and uncertainty for single and double mutations, while NecTo ranks folding and binding effects using local atomic contributions. FoldXPro repairs backbone geometry and improves ΔΔG prediction; AlphaFold-3 and Boltz-2 structures showed less bond-geometry variability than atomic X-ray structures.",
-      "heading": "Mutation scoring incorporates uncertainty and structural geometry",
+      "heading": "Mutation-effect models incorporate uncertainty and local structure",
       "item_ids": [
         "biorxiv:10.64898/2026.12.09.771351",
         "biorxiv:10.64898/2026.12.09.771872",
@@ -781,8 +781,8 @@
       ]
     },
     {
-      "body": "Alchemical calculations predicted the direction of open–closed equilibrium shifts for five of six tested MAD2 mutants. SOLARIS derives calibrated binding free-energy changes from a short wild-type explicit-solvent simulation. An antibody-design benchmark evaluates five generative methods against MD-derived MM/PBSA energies in anti-TIGIT MG1131 redesign.",
-      "heading": "Dynamics and free-energy methods probe conformational and binding effects",
+      "body": "Alchemical calculations predicted the direction of open–closed equilibrium shifts for five of six tested MAD2 mutants. SOLARIS derives binding free-energy changes from a short wild-type explicit-solvent ensemble. An antibody-design benchmark evaluates five generative methods against MD-derived MM/PBSA energies for anti-TIGIT MG1131 redesign.",
+      "heading": "Dynamics calculations probe conformational and binding energetics",
       "item_ids": [
         "biorxiv:10.64898/2026.12.11.773289",
         "biorxiv:10.64898/2026.12.16.774716",
@@ -790,15 +790,15 @@
       ]
     },
     {
-      "body": "HydratedDock jointly predicts ligand poses and pocket hydration sites, improving PoseBusters docking accuracy over SigmaDock. A separate 3D U-Net predicts hydration thermodynamics across antibody conformations and transfers to 67 other proteins without retraining.",
-      "heading": "Hydration models address docking and conformational variation",
+      "body": "HydratedDock jointly predicts ligand poses and pocket hydration sites, improving PoseBusters docking accuracy over SigmaDock. A 3D U-Net predicts hydration thermodynamics across antibody conformations and transfers to 67 other proteins without retraining.",
+      "heading": "Hydration models address docking and antibody conformations",
       "item_ids": [
         "biorxiv:10.64898/2026.12.10.772941",
         "biorxiv:10.64898/2026.12.12.773618"
       ]
     }
   ],
-  "headline": "Physical and machine-learning models predict protein stability and binding",
+  "headline": "Models link mutation effects, conformational dynamics and hydration energetics",
   "history": [
     {
       "attached_item_ids": [],
@@ -1695,18 +1695,52 @@
         "rise_ratio": 1.9130434782608696,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 8,
+      "date": "2026-12-20",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.09.771351",
+        "biorxiv:10.64898/2026.12.09.771872",
+        "biorxiv:10.64898/2026.12.09.772578",
+        "biorxiv:10.64898/2026.12.10.772941",
+        "biorxiv:10.64898/2026.12.11.773289",
+        "biorxiv:10.64898/2026.12.12.773618",
+        "biorxiv:10.64898/2026.12.16.774716",
+        "biorxiv:10.64898/2026.12.18.774847"
+      ],
+      "rank": 4,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.059421492848465575,
+        "rise": 2.3157894736842106,
+        "total": 1.129008364120846,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 8,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.3157894736842106,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "biorxiv:10.64898/2026.12.09.771351": "GUESSER predicts stability changes and uncertainty for single and double mutations using a physicochemical graph neural network.",
-    "biorxiv:10.64898/2026.12.09.771872": "FoldXPro repairs backbone geometry and improves ΔΔG prediction for AI-generated structures with reduced bond-geometry variability.",
-    "biorxiv:10.64898/2026.12.09.772578": "NecTo uses local atomic contributions to rank mutation effects on folding and binding, outperforming 15 methods.",
+    "biorxiv:10.64898/2026.12.09.771351": "GUESSER predicts stability changes and uncertainty for single and double protein mutations using an evidential graph neural network.",
+    "biorxiv:10.64898/2026.12.09.771872": "FoldXPro repairs backbone geometry and improves ΔΔG prediction for AI-generated structures, which show reduced bond-geometry variability versus X-ray structures.",
+    "biorxiv:10.64898/2026.12.09.772578": "NecTo ranks mutation effects on folding and binding using local atomic contributions, outperforming 15 methods.",
     "biorxiv:10.64898/2026.12.10.772941": "HydratedDock jointly predicts ligand poses and pocket hydration sites, improving PoseBusters docking accuracy over SigmaDock.",
-    "biorxiv:10.64898/2026.12.11.773289": "Alchemical calculations predict MAD2 mutations that shift its open–closed equilibrium; five of six tested mutants shifted the equilibrium.",
+    "biorxiv:10.64898/2026.12.11.773289": "Alchemical calculations predicted the direction of open–closed equilibrium shifts for five of six tested MAD2 mutants.",
     "biorxiv:10.64898/2026.12.11.773404": "Sparse autoencoders recover interpretable thermostability determinants from protein design and foundation model representations.",
     "biorxiv:10.64898/2026.12.15.774273": "MT-dG predicts conformational free-energy differences from short molecular dynamics trajectories at multiple temperatures.",
     "biorxiv:10.64898/2026.12.16.774716": "Five generative antibody design methods are benchmarked against MD-derived MM/PBSA binding energies in anti-TIGIT MG1131 redesign.",
-    "biorxiv:10.64898/2026.12.18.774847": "SOLARIS derives calibrated binding free-energy changes from a short wild-type explicit-solvent MD ensemble without fitted parameters."
+    "biorxiv:10.64898/2026.12.18.774847": "SOLARIS derives calibrated binding free-energy changes from a short wild-type explicit-solvent MD ensemble, evaluated across 544 cases."
   },
   "label": "Protein Energetics And Conformation",
   "related": [
@@ -1717,7 +1751,7 @@
   "secondary_categories": [],
   "slug": "untitled-topic-af7b",
   "summary": "Alchemical calculations predicted the direction of conformational equilibrium shifts for five of six tested MAD2 mutants.",
-  "synthesis": "GUESSER predicts stability changes and uncertainty for single and double mutations, while NecTo ranks folding and binding effects using local atomic contributions. FoldXPro repairs backbone geometry and improves ΔΔG prediction; AlphaFold-3 and Boltz-2 structures showed less bond-geometry variability than atomic X-ray structures.\n\nAlchemical calculations predicted the direction of open–closed equilibrium shifts for five of six tested MAD2 mutants. SOLARIS derives calibrated binding free-energy changes from a short wild-type explicit-solvent simulation. An antibody-design benchmark evaluates five generative methods against MD-derived MM/PBSA energies in anti-TIGIT MG1131 redesign.\n\nHydratedDock jointly predicts ligand poses and pocket hydration sites, improving PoseBusters docking accuracy over SigmaDock. A separate 3D U-Net predicts hydration thermodynamics across antibody conformations and transfers to 67 other proteins without retraining.",
+  "synthesis": "GUESSER predicts stability changes and uncertainty for single and double mutations, while NecTo ranks folding and binding effects using local atomic contributions. FoldXPro repairs backbone geometry and improves ΔΔG prediction; AlphaFold-3 and Boltz-2 structures showed less bond-geometry variability than atomic X-ray structures.\n\nAlchemical calculations predicted the direction of open–closed equilibrium shifts for five of six tested MAD2 mutants. SOLARIS derives binding free-energy changes from a short wild-type explicit-solvent ensemble. An antibody-design benchmark evaluates five generative methods against MD-derived MM/PBSA energies for anti-TIGIT MG1131 redesign.\n\nHydratedDock jointly predicts ligand poses and pocket hydration sites, improving PoseBusters docking accuracy over SigmaDock. A 3D U-Net predicts hydration thermodynamics across antibody conformations and transfers to 67 other proteins without retraining.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-19"
+  "synthesized_on": "2026-12-20"
 }
