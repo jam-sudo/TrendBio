@@ -772,8 +772,8 @@
   ],
   "findings": [
     {
-      "body": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed responses by gene similarity. K-Nexus instead uses a gene-to-cell graph and attention to predict expression distributions for unseen perturbations. FusePert combines gene descriptions, knowledge graphs, and expression profiles for CRISPR response prediction, while PertVC explicitly models both single-gene and combinatorial perturbations.",
-      "heading": "Genetic perturbation models predict different aspects of the response",
+      "body": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed responses according to gene similarity. K-Nexus instead uses a gene-to-cell graph with attention to predict single-cell expression distributions under unseen perturbations. FusePert integrates gene descriptions, knowledge graphs, and expression profiles for CRISPR response prediction, while PertVC models both single-gene and combinatorial perturbations.",
+      "heading": "Retrieval and graph models predict responses to unseen perturbations",
       "item_ids": [
         "biorxiv:10.64898/2026.12.13.773655",
         "biorxiv:10.64898/2026.12.14.773845",
@@ -782,7 +782,7 @@
       ]
     },
     {
-      "body": "EPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking to adjust control cells toward predicted treated profiles.",
+      "body": "EPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking to adjust control-cell profiles toward predicted treated profiles.",
       "heading": "Chemical response models use database priors or recalibrate control cells",
       "item_ids": [
         "biorxiv:10.64898/2026.12.11.773245",
@@ -790,14 +790,14 @@
       ]
     },
     {
-      "body": "Rank-tokenized single-cell foundation models captured gene co-occurrence rather than expression co-variation. In the simulated network evaluation, the co-occurrence patterns they learned did not translate into reliable recovery of gene regulation.",
+      "body": "In a simulated gene regulatory network evaluation, rank-tokenized single-cell foundation models captured gene co-occurrence rather than expression co-variation. The learned co-occurrence patterns did not support reliable recovery of the simulated networks.",
       "heading": "Rank-tokenized models recover simulated regulatory networks near chance",
       "item_ids": [
         "biorxiv:10.64898/2026.12.16.774671"
       ]
     }
   ],
-  "headline": "Models predict single-cell responses to unseen genetic and chemical perturbations",
+  "headline": "Retrieval and graph models predict responses to unseen perturbations",
   "history": [
     {
       "attached_item_ids": [],
@@ -1537,6 +1537,41 @@
         "rise_ratio": 3.2,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 9,
+      "date": "2026-12-21",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.10.773078",
+        "biorxiv:10.64898/2026.12.11.773245",
+        "biorxiv:10.64898/2026.12.13.773655",
+        "biorxiv:10.64898/2026.12.13.773759",
+        "biorxiv:10.64898/2026.12.14.773845",
+        "biorxiv:10.64898/2026.12.15.774442",
+        "biorxiv:10.64898/2026.12.16.774647",
+        "biorxiv:10.64898/2026.12.16.774671",
+        "biorxiv:10.64898/2026.12.16.774720"
+      ],
+      "rank": 1,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.07951720601588316,
+        "rise": 3.2,
+        "total": 1.51082691430178,
+        "volume": 0.5856274687844196
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 9,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 3.2,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1547,29 +1582,29 @@
     "biorxiv:10.64898/2026.12.09.772584": "DrugZip compresses 3,200-dimensional Chemical Checker bioactivity profiles into task-agnostic embeddings that preserve bioactivity-space geometry.",
     "biorxiv:10.64898/2026.12.09.772780": "Pertscan and the gpAE autoencoder use perturbation-specific gene priorities to improve effect detection and representation learning in CRISPR screens.",
     "biorxiv:10.64898/2026.12.10.773108": "CentiGraph learns single-cell embeddings from spatial proteomics with a self-supervised cell-centric graph Transformer instead of image-patch training.",
-    "biorxiv:10.64898/2026.12.11.773245": "EPPT combines single-cell foundation models with database priors to predict gene expression changes after chemical perturbation.",
+    "biorxiv:10.64898/2026.12.11.773245": "EPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation.",
     "biorxiv:10.64898/2026.12.12.773531": "The 266M-parameter UltraProt model supports tandem mass spectrum database search, de novo sequencing and adaptive rescoring.",
     "biorxiv:10.64898/2026.12.13.773541": "ScaleST predicts spatial gene expression from H&E at spot resolution and at 8 µm, with higher accuracy than iStar in breast cancer and skin datasets.",
     "biorxiv:10.64898/2026.12.13.773655": "FusePert integrates gene descriptions, knowledge graphs, and expression profiles to predict transcriptional responses to CRISPR perturbations.",
-    "biorxiv:10.64898/2026.12.13.773759": "PertRake uses calibrated Poisson raking to adjust control cells toward predicted treated profiles after chemical perturbation.",
+    "biorxiv:10.64898/2026.12.13.773759": "PertRake uses calibrated Poisson raking to adjust control-cell profiles toward predicted profiles after chemical treatment.",
     "biorxiv:10.64898/2026.12.14.773845": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed responses according to gene similarity.",
     "biorxiv:10.64898/2026.12.15.774177": "GeneFacet improves disease gene prioritization by generating query-specific gene embeddings from a frozen Gene Ontology and expression graph.",
-    "biorxiv:10.64898/2026.12.15.774442": "K-Nexus uses a gene-to-cell graph and attention model to predict single-cell expression distributions for unseen perturbations.",
-    "biorxiv:10.64898/2026.12.16.774647": "Rotation, scaling, and translation align transcriptomic autoencoder embeddings for batch correction and cross-modal cancer data projection.",
-    "biorxiv:10.64898/2026.12.16.774671": "Rank-tokenized single-cell foundation models captured gene co-occurrence rather than co-variation and recovered simulated regulatory networks near chance.",
-    "biorxiv:10.64898/2026.12.16.774720": "PertVC uses biologically informed deep learning to predict single-cell transcriptional responses to single-gene and combinatorial perturbations.",
+    "biorxiv:10.64898/2026.12.15.774442": "K-Nexus uses a gene-to-cell graph and attention to predict single-cell expression distributions for unseen perturbations.",
+    "biorxiv:10.64898/2026.12.16.774647": "Rotation, scaling, and translation align cancer transcriptomic embeddings for batch correction and cross-modal projection.",
+    "biorxiv:10.64898/2026.12.16.774671": "Rank-tokenized models learned gene co-occurrence rather than expression co-variation and recovered simulated regulatory networks near chance.",
+    "biorxiv:10.64898/2026.12.16.774720": "PertVC predicts single-cell transcriptional responses to both single-gene and combinatorial genetic perturbations.",
     "biorxiv:10.64898/2026.12.17.773713": "scAIR uses a multi-objective Transformer to integrate scRNA-seq datasets across batches while balancing batch correction and biological variation."
   },
   "label": "Single Cell Perturbation Modeling",
   "related": [
     "gland-development-mll4-4b67",
     "transcription-topic-0c3b",
-    "classification-single-gene-set-2d4b"
+    "dynamics-somatic-l1-19d0"
   ],
   "secondary_categories": [],
   "slug": "pathway-correlation-function-b6ad",
-  "summary": "Rank-tokenized single-cell models recovered simulated gene regulatory networks near chance despite capturing gene co-occurrence.",
-  "synthesis": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed responses by gene similarity. K-Nexus instead uses a gene-to-cell graph and attention to predict expression distributions for unseen perturbations. FusePert combines gene descriptions, knowledge graphs, and expression profiles for CRISPR response prediction, while PertVC explicitly models both single-gene and combinatorial perturbations.\n\nEPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking to adjust control cells toward predicted treated profiles.\n\nRank-tokenized single-cell foundation models captured gene co-occurrence rather than expression co-variation. In the simulated network evaluation, the co-occurrence patterns they learned did not translate into reliable recovery of gene regulation.",
+  "summary": "Rank-tokenized single-cell models captured gene co-occurrence but recovered simulated regulatory networks at near-chance levels.",
+  "synthesis": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed responses according to gene similarity. K-Nexus instead uses a gene-to-cell graph with attention to predict single-cell expression distributions under unseen perturbations. FusePert integrates gene descriptions, knowledge graphs, and expression profiles for CRISPR response prediction, while PertVC models both single-gene and combinatorial perturbations.\n\nEPPT combines single-cell foundation models with database priors to predict expression changes after chemical perturbation. PertRake instead uses calibrated Poisson raking to adjust control-cell profiles toward predicted treated profiles.\n\nIn a simulated gene regulatory network evaluation, rank-tokenized single-cell foundation models captured gene co-occurrence rather than expression co-variation. The learned co-occurrence patterns did not support reliable recovery of the simulated networks.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2026-12-20"
+  "synthesized_on": "2026-12-21"
 }
