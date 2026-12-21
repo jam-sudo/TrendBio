@@ -772,31 +772,31 @@
   ],
   "findings": [
     {
-      "body": "Relational support stratifies ranking gains and error tails according to how test pairs relate to the training data. A separate drug–target interaction benchmark compares performance among nine models under random, cold-drug, cold-protein and radial splits, and includes a natural-product test set.",
-      "heading": "Relational support separates ranking gains from large errors",
+      "body": "Relational support stratifies ranking gains and error tails by how test pairs relate to training data. A separate benchmark compares performance among nine models on random, cold-drug, cold-protein, and radial splits and includes a natural-product test set.",
+      "heading": "Drug–target ranking gains and error tails vary with training support",
       "item_ids": [
         "arxiv:2612.28193",
         "pubmed:10.1021/acs.jcim.6c03292"
       ]
     },
     {
-      "body": "The candidate-pool benchmark compares transductive adaptation with probes, feature transforms and LoRA under distribution and prevalence shifts. AbLab separately evaluates a shared sequence encoder for 35 antibody developability endpoints using out-of-distribution splits and about 97,000 measurements.",
-      "heading": "Antibody developability is tested under candidate-pool shift",
+      "body": "One benchmark compares transductive adaptation to the antibody candidate pool with probes, feature transforms, and LoRA under distribution and prevalence shifts. AbLab separately evaluates a shared sequence encoder for 35 developability endpoints using about 97,000 measurements and out-of-distribution splits.",
+      "heading": "Antibody benchmarks test candidate-pool adaptation and shared prediction under shift",
       "item_ids": [
         "biorxiv:10.64898/2026.12.15.774388",
         "biorxiv:10.64898/2026.12.16.773401"
       ]
     },
     {
-      "body": "Cyc-GBE reduces group-weighted mean absolute error relative to the strongest single model for cyclic peptide PAMPA permeability. For half-life rather than permeability, PHCNet combines peptide and protein sequence embeddings with modification and experimental-context features.",
-      "heading": "Group-balanced ensembling lowers cyclic peptide permeability error",
+      "body": "Cyc-GBE lowers group-weighted mean absolute error relative to the strongest single model for cyclic peptide PAMPA permeability. For half-life instead, PHCNet combines peptide and protein sequence embeddings with modification and experimental-context features.",
+      "heading": "Group balancing lowers error for cyclic peptide PAMPA permeability",
       "item_ids": [
         "biorxiv:10.64898/2026.12.12.773509",
         "pubmed:10.1021/acs.jcim.6c03486"
       ]
     }
   ],
-  "headline": "Drug–target benchmarks test transfer beyond random splits",
+  "headline": "Drug–target and antibody developability models face tests beyond random splits",
   "history": [
     {
       "attached_item_ids": [],
@@ -5078,6 +5078,46 @@
         "rise_ratio": 2.8,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 11,
+      "date": "2026-12-21",
+      "item_ids": [
+        "arxiv:2612.28193",
+        "biorxiv:10.64898/2026.12.11.773458",
+        "biorxiv:10.64898/2026.12.12.773509",
+        "biorxiv:10.64898/2026.12.15.774388",
+        "biorxiv:10.64898/2026.12.16.773401",
+        "pubmed:10.1021/acs.jcim.6c02891",
+        "pubmed:10.1021/acs.jcim.6c02986",
+        "pubmed:10.1021/acs.jcim.6c03292",
+        "pubmed:10.1021/acs.jcim.6c03486",
+        "pubmed:10.1093/bioinformatics/btag916",
+        "pubmed:10.1093/bioinformatics/btag931"
+      ],
+      "rank": 2,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.06348998636111866,
+        "rise": 2.3333333333333335,
+        "total": 1.2063097408612544,
+        "volume": 0.6319981814824864
+      },
+      "secondary_categories": [
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 6,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.3333333333333335,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -5086,36 +5126,36 @@
     "arxiv:2612.24153": "Exponentially tilted joint diffusion models solve a data-regularized entropic optimal transport problem, with molecular and single-cell applications.",
     "arxiv:2612.28193": "Relational support stratifies drug–target ranking gains and error tails by how test pairs relate to the training data.",
     "biorxiv:10.64898/2026.12.09.772584": "DrugZip compresses Chemical Checker bioactivity profiles into task-agnostic drug embeddings while preserving neighborhood geometry.",
-    "biorxiv:10.64898/2026.12.11.773458": "LRTox pairs an rsLoRA-adapted ESM2 encoder with a label-query decoder that models relations among protein toxicity labels.",
+    "biorxiv:10.64898/2026.12.11.773458": "LRTox combines an rsLoRA-adapted ESM2 encoder with a label-query decoder that models relations among protein toxicity labels.",
     "biorxiv:10.64898/2026.12.12.773509": "Cyc-GBE lowers group-weighted MAE relative to the strongest single model for cyclic peptide permeability measured by PAMPA.",
     "biorxiv:10.64898/2026.12.14.773747": "AEGIS-DTI combines frozen ChemBERTa and ESM-2 encoders; calibration fitted on validation data reduces drug–target prediction calibration error.",
-    "biorxiv:10.64898/2026.12.15.774388": "Benchmarks probes, feature transforms, LoRA and transductive adaptation for antibody developability under distribution and prevalence shifts.",
-    "biorxiv:10.64898/2026.12.16.773401": "AbLab uses a shared sequence encoder to predict 35 antibody developability endpoints from about 97,000 measurements, with out-of-distribution splits.",
+    "biorxiv:10.64898/2026.12.15.774388": "Benchmarks probes, feature transforms, LoRA, and transductive adaptation for antibody developability under distribution and prevalence shifts.",
+    "biorxiv:10.64898/2026.12.16.773401": "AbLab uses a shared sequence encoder for 35 antibody developability endpoints, with about 97,000 measurements and out-of-distribution evaluation.",
     "biorxiv:10.64898/2026.12.18.775133": "BoltzDock combines UniDock poses, Boltz-2 affinity scores and a surrogate model for faster billion-compound ranking and higher early enrichment.",
     "pubmed:10.1021/acs.jcim.6c02396": "In the prospective CACHE #4 challenge, predictions from 23 teams yielded two validated CBLB ligands, one novel.",
     "pubmed:10.1021/acs.jcim.6c02429": "BALLROOM A and S benchmark affinity scoring with PDB structures and ChEMBL measurements; docking scores do not beat a molecular-weight baseline.",
     "pubmed:10.1021/acs.jcim.6c02673": "DeepChem-DEL provides a reproducible framework for DNA-encoded library denoising, enrichment prediction, and benchmarking on KinDEL.",
     "pubmed:10.1021/acs.jcim.6c02746": "LigQ2 retrieves ligands and ranks ZINC compounds for protein FASTA queries using sequence-, neighbor- and domain-based strategies.",
     "pubmed:10.1021/acs.jcim.6c02790": "An MLP combines interaction energies and poses from targeted and generative blind docking across protein conformations to prioritize putative LRH-1 binders.",
-    "pubmed:10.1021/acs.jcim.6c02891": "MERIT uses drug–protein, protein–metabolite and immune maps to predict trial outcomes and nominate indications for failed drugs.",
-    "pubmed:10.1021/acs.jcim.6c03292": "Compares drug–target interaction prediction among nine models, including BioCMB-DTI, across random, cold-drug and cold-protein splits and a transfer set.",
-    "pubmed:10.1021/acs.jcim.6c03486": "PHCNet predicts peptide and protein half-life from frozen protein language model embeddings, modifications and experimental context.",
-    "pubmed:10.1093/bioinformatics/btag916": "ConfMux-DTA uses confidence-aware LightGBM regression to predict three binding-affinity endpoints from over two million BindingDB records.",
-    "pubmed:10.1093/bioinformatics/btag931": "Trimole-Hybrid selects ADMET predictors task by task from models using SMILES, molecular graphs, 3D structures or descriptors.",
+    "pubmed:10.1021/acs.jcim.6c02891": "MERIT uses drug–protein, protein–metabolite, and immune maps to predict trial outcomes and nominate indications for failed drugs.",
+    "pubmed:10.1021/acs.jcim.6c03292": "Compares nine drug–target interaction models across random, cold-drug, cold-protein, and radial splits and on a natural-product test set.",
+    "pubmed:10.1021/acs.jcim.6c03486": "PHCNet predicts peptide and protein half-life from frozen ESM2 or ProtBERT embeddings, modifications, and experimental context.",
+    "pubmed:10.1093/bioinformatics/btag916": "ConfMux-DTA uses confidence-aware LightGBM regression for three drug–target affinity endpoints, drawing on over two million BindingDB records.",
+    "pubmed:10.1093/bioinformatics/btag931": "Trimole-Hybrid selects an ADMET predictor for each task from models using SMILES, molecular graphs, 3D representations, or descriptors.",
     "pubmed:10.1093/bioinformatics/btag940": "ToxKAN integrates chemical structure and gene expression with adverse outcome pathway knowledge for mechanistic drug toxicity prediction."
   },
-  "label": "Drug Binding And Developability Prediction",
+  "label": "Drug Binding And Developability",
   "related": [
     "colored-indexes-832d",
-    "sequences-promoter-38cf",
+    "proteins-language-models-c2f7",
     "conformational-protein-8241"
   ],
   "secondary_categories": [
     "structural"
   ],
   "slug": "space-protein-7885",
-  "summary": "Training-relative support shows where drug–target ranking gains and large errors occur, complementing tests on held-out drugs and proteins.",
-  "synthesis": "Relational support stratifies ranking gains and error tails according to how test pairs relate to the training data. A separate drug–target interaction benchmark compares performance among nine models under random, cold-drug, cold-protein and radial splits, and includes a natural-product test set.\n\nThe candidate-pool benchmark compares transductive adaptation with probes, feature transforms and LoRA under distribution and prevalence shifts. AbLab separately evaluates a shared sequence encoder for 35 antibody developability endpoints using out-of-distribution splits and about 97,000 measurements.\n\nCyc-GBE reduces group-weighted mean absolute error relative to the strongest single model for cyclic peptide PAMPA permeability. For half-life rather than permeability, PHCNet combines peptide and protein sequence embeddings with modification and experimental-context features.",
+  "summary": "Training-relative evaluation shows how drug–target ranking gains and large errors vary with the test pairs’ relationships to the training data.",
+  "synthesis": "Relational support stratifies ranking gains and error tails by how test pairs relate to training data. A separate benchmark compares performance among nine models on random, cold-drug, cold-protein, and radial splits and includes a natural-product test set.\n\nOne benchmark compares transductive adaptation to the antibody candidate pool with probes, feature transforms, and LoRA under distribution and prevalence shifts. AbLab separately evaluates a shared sequence encoder for 35 developability endpoints using about 97,000 measurements and out-of-distribution splits.\n\nCyc-GBE lowers group-weighted mean absolute error relative to the strongest single model for cyclic peptide PAMPA permeability. For half-life instead, PHCNet combines peptide and protein sequence embeddings with modification and experimental-context features.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2026-12-20"
+  "synthesized_on": "2026-12-21"
 }

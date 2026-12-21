@@ -1,0 +1,42 @@
+{
+  "abstract": "Background. Portable nanopore sequencing could bring genotyping of the rice blast fungus Pyricularia oryzae to the field, but variant callers such as Clair3 ship human or bacterial models; none exists for a haploid filamentous fungus. Methods. We fine-tuned Clair3's bacterial model on public R9.4.1-era nanopore reads from five P. oryzae isolates, with truth variants from their assemblies against 70-15. As six of seven assemblies are ONT-only, we built an independent Illumina truth set for five isolates and used it to clean training labels and as the primary benchmark on a held-out isolate. Results. Assembly-derived SNPs were 98.4-99.7% Illumina-confirmed, but only 47.5-50.0% of indels in ONT MinION assemblies were (84-85% for PacBio/PromethION). On a held-out isolate, the cleaned-label model reached SNP F1 0.953, indistinguishable from Clair3's chemistry-matched R9.4.1 model and its bacterial model, and indel F1 0.813 versus 0.754 for the R9.4.1 model, 0.724 for uncleaned labels and 0.27-0.61 for R10.4.1 models, through precision (0.93 versus 0.79 for the R9.4.1 model). The hardest lesson came from a model that called only 1 of 276 true deletions: an off-by-one in Clair3's training-region test, combined with depth-masked truth regions, had silently removed every true deletion from training. We also report six Clair3 training defects exposed by non-human data. Conclusions. Existing Clair3 models already call fungal SNPs at our benchmark's ceiling; fine-tuning pays off for indels, and only once the training labels have been cleaned of assembly errors and checked for what they actually contain. The model weights are archived on Zenodo (doi:10.5281/zenodo.25050397); the ready-to-run capsule CAPS-2026-00016 calls variants with this model in the cloud and reproduces every result of this paper.",
+  "authors": [
+    "Gorbenko, R. A.",
+    "Lagunin, A. A."
+  ],
+  "doi": "10.64898/2026.12.12.773510",
+  "first_seen": "2026-12-21",
+  "id": "biorxiv:10.64898/2026.12.12.773510",
+  "metadata": {
+    "abstract": "Background. Portable nanopore sequencing could bring genotyping of the rice blast fungus Pyricularia oryzae to the field, but variant callers such as Clair3 ship human or bacterial models; none exists for a haploid filamentous fungus. Methods. We fine-tuned Clair3's bacterial model on public R9.4.1-era nanopore reads from five P. oryzae isolates, with truth variants from their assemblies against 70-15. As six of seven assemblies are ONT-only, we built an independent Illumina truth set for five isolates and used it to clean training labels and as the primary benchmark on a held-out isolate. Results. Assembly-derived SNPs were 98.4-99.7% Illumina-confirmed, but only 47.5-50.0% of indels in ONT MinION assemblies were (84-85% for PacBio/PromethION). On a held-out isolate, the cleaned-label model reached SNP F1 0.953, indistinguishable from Clair3's chemistry-matched R9.4.1 model and its bacterial model, and indel F1 0.813 versus 0.754 for the R9.4.1 model, 0.724 for uncleaned labels and 0.27-0.61 for R10.4.1 models, through precision (0.93 versus 0.79 for the R9.4.1 model). The hardest lesson came from a model that called only 1 of 276 true deletions: an off-by-one in Clair3's training-region test, combined with depth-masked truth regions, had silently removed every true deletion from training. We also report six Clair3 training defects exposed by non-human data. Conclusions. Existing Clair3 models already call fungal SNPs at our benchmark's ceiling; fine-tuning pays off for indels, and only once the training labels have been cleaned of assembly errors and checked for what they actually contain. The model weights are archived on Zenodo (doi:10.5281/zenodo.25050397); the ready-to-run capsule CAPS-2026-00016 calls variants with this model in the cloud and reproduces every result of this paper.",
+    "author_corresponding": "Roman A Gorbenko",
+    "author_corresponding_institution": "Pirogov Russian National Research Medical University, Moscow, Russia",
+    "authors": "Gorbenko, R. A.; Lagunin, A. A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-20",
+    "doi": "10.64898/2026.12.12.773510",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/20/2026.12.12.773510.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Fine-tuning a nanopore variant caller for the haploid rice blast fungus Pyricularia oryzae: label quality decides indel accuracy",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Pirogov Russian National Research Medical University, Moscow, Russia",
+  "preprint_id": null,
+  "primary_category": "genomics",
+  "published_at": "2026-12-20",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "tools-infra"
+  ],
+  "source": "biorxiv",
+  "summary": "Fine-tunes Clair3 nanopore variant caller for haploid fungus P. oryzae; cleaned Illumina-validated labels improve indel F1 (0.813 vs 0.754), with released…",
+  "title": "Fine-tuning a nanopore variant caller for the haploid rice blast fungus Pyricularia oryzae: label quality decides indel accuracy",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.12.773510"
+}
