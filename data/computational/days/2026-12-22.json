@@ -6,173 +6,80 @@
       "category": "single-cell",
       "findings": [
         {
-          "body": "Observed responses can be reused for unseen targets or new cellular contexts. Target-Aligned Retrieval weights measured effects by gene similarity for unseen single-gene perturbations. CLAMP instead combines prior measurements, gene attributes, and basal transcriptomes for zero-shot knockdown prediction across cell types. Theorema-Cell-1 combines perturbation data with curated annotations and also addresses gene combinations.",
-          "heading": "Measured perturbations support distinct forms of transfer",
+          "body": "PING outperforms foundation-model baselines on single-cell perturbation prediction benchmarks while training faster than competing methods. For chemical perturbations, PertRake takes a different approach: it reweights control cells with calibrated Poisson raking to match a population target predicted by a neural model.",
+          "heading": "Pooled Gaussian models beat foundation-model baselines",
           "item_ids": [
-            "arxiv:2612.29454",
-            "arxiv:2612.32901",
-            "biorxiv:10.64898/2026.12.14.773845"
+            "biorxiv:10.64898/2026.12.18.775337",
+            "biorxiv:10.64898/2026.12.13.773759"
           ]
         },
         {
-          "body": "Quorum links predictive gains to both the extent to which knockdowns share responses and the coverage of existing measurements. It uses that relationship to prioritize the next knockdowns to assay in a perturbation atlas, shifting the decision from predicting with a fixed measurement set to choosing where to collect additional data.",
-          "heading": "Response sharing helps prioritize which knockdowns to measure",
+          "body": "Target-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed effects according to gene similarity. Theorema-Cell-1 combines perturbation measurements with curated annotations and addresses transfer across cell contexts as well as prediction for unseen genes and gene combinations.",
+          "heading": "Observed perturbation effects support prediction for unseen genes",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.18.775408"
+            "biorxiv:10.64898/2026.12.14.773845",
+            "arxiv:2612.29454"
+          ]
+        },
+        {
+          "body": "BioVirtualCellBench evaluates whether LLM agents with code execution can predict genetic perturbation responses on 100 single- and two-gene tasks drawn from 15 public single-cell datasets.",
+          "heading": "A shared benchmark tests agents on single- and two-gene perturbations",
+          "item_ids": [
+            "arxiv:2612.30162"
           ]
         }
       ],
-      "headline": "Perturbation models test transfer to unseen genes and cell contexts",
+      "headline": "Pooled Gaussian models outperform foundation baselines in perturbation prediction",
       "rank": 1,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
         "penalty": 0.0,
-        "rise": 3.5294117647058822,
-        "total": 1.8110886679847495,
-        "volume": 0.6523558257806837
+        "rise": 4.0,
+        "total": 2.028312702065039,
+        "volume": 0.6887513471002596
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 10,
+        "preprint": 12,
         "published": 2,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 3.5294117647058822,
+        "rise_ratio": 4.0,
         "star_gain_7d": 0
       },
       "slug": "archaea-duplication-d927",
-      "summary": "Prior perturbation measurements and gene attributes support prediction for unmeasured targets, addressing gaps in single-cell perturbation atlases.",
-      "synthesis": "Observed responses can be reused for unseen targets or new cellular contexts. Target-Aligned Retrieval weights measured effects by gene similarity for unseen single-gene perturbations. CLAMP instead combines prior measurements, gene attributes, and basal transcriptomes for zero-shot knockdown prediction across cell types. Theorema-Cell-1 combines perturbation data with curated annotations and also addresses gene combinations.\n\nQuorum links predictive gains to both the extent to which knockdowns share responses and the coverage of existing measurements. It uses that relationship to prioritize the next knockdowns to assay in a perturbation atlas, shifting the decision from predicting with a fixed measurement set to choosing where to collect additional data."
-    },
-    {
-      "category": "ml-ai",
-      "findings": [
-        {
-          "body": "Ranking gains and the largest errors differ across test pairs stratified by their relationships to training data. A separate benchmark compares performance among nine models under random, cold-drug, cold-protein and radial splits, with an additional natural-product test set.",
-          "heading": "Drug–target ranking gains vary with relational support",
-          "item_ids": [
-            "arxiv:2612.28193",
-            "pubmed:10.1021/acs.jcim.6c03292"
-          ]
-        },
-        {
-          "body": "AbLab evaluates a shared sequence encoder across 35 antibody developability endpoints using about 97,000 measurements and out-of-distribution splits. For cyclic peptides, GSGE instead uses fragment graphs and reaches a mean absolute error of 0.329 on the PAMPA permeability benchmark.",
-          "heading": "Developability models are tested on distinct endpoints",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.16.773401",
-            "pubmed:10.1021/acs.jcim.6c01407"
-          ]
-        },
-        {
-          "body": "Close analogs in simulated training spectra inflate de novo structure recovery on MassSpecGym. In ProteinGym mutation-effect prediction, random splits mislead layer selection, whereas the final ESM-2 and SaProt layers are near-optimal under leakage-free evaluation.",
-          "heading": "Leakage distorts structure recovery and protein model layer selection",
-          "item_ids": [
-            "arxiv:2612.31335",
-            "pubmed:10.1093/bioinformatics/btag943"
-          ]
-        }
-      ],
-      "headline": "Drug–target benchmarks test generalization beyond training-set relationships",
-      "rank": 2,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.07864266869335514,
-        "rise": 3.0,
-        "total": 1.4942107051737474,
-        "volume": 0.6523558257806837
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 6,
-        "published": 6,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 3.0,
-        "star_gain_7d": 0
-      },
-      "slug": "space-protein-7885",
-      "summary": "Relational support shows how drug–target ranking gains and the largest errors vary with test pairs’ relationships to training data.",
-      "synthesis": "Ranking gains and the largest errors differ across test pairs stratified by their relationships to training data. A separate benchmark compares performance among nine models under random, cold-drug, cold-protein and radial splits, with an additional natural-product test set.\n\nAbLab evaluates a shared sequence encoder across 35 antibody developability endpoints using about 97,000 measurements and out-of-distribution splits. For cyclic peptides, GSGE instead uses fragment graphs and reaches a mean absolute error of 0.329 on the PAMPA permeability benchmark.\n\nClose analogs in simulated training spectra inflate de novo structure recovery on MassSpecGym. In ProteinGym mutation-effect prediction, random splits mislead layer selection, whereas the final ESM-2 and SaProt layers are near-optimal under leakage-free evaluation."
-    },
-    {
-      "category": "structural",
-      "findings": [
-        {
-          "body": "ZHMolRLIS outperformed native docking scores at ranking RNA–small-molecule poses by combining geometry with statistical energies. Separately, a nine-method RNA docking benchmark identified scoring as a bottleneck in an evaluation spanning affinity correlation, pose prediction, and virtual screening.",
-          "heading": "A learned scorer improves RNA docking pose rankings",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.11.773432",
-            "pubmed:10.1021/acs.jcim.6c03038"
-          ]
-        },
-        {
-          "body": "HydratedDock reported improved PoseBusters and F1 results in its evaluation on WaterMap-based datasets. The generative model predicts ligand poses and hydration sites together, making water placement an explicit docking output.",
-          "heading": "Joint pose and hydration prediction improves docking metrics",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.10.772941"
-          ]
-        },
-        {
-          "body": "BoltzDock reported faster ranking and higher early enrichment in its ultra-large virtual screening evaluation. The pipeline uses UniDock to generate poses, Boltz-2 to score affinity, and a learned surrogate to scale ranking to billion-compound libraries.",
-          "heading": "BoltzDock accelerates library ranking and improves early enrichment",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.18.775133"
-          ]
-        }
-      ],
-      "headline": "Learned scoring improves RNA pose ranking and large-library enrichment",
-      "rank": 3,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.06207077744445458,
-        "rise": 2.2857142857142856,
-        "total": 1.1793447714446368,
-        "volume": 0.5856274687844196
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 6,
-        "published": 3,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 2.2857142857142856,
-        "star_gain_7d": 0
-      },
-      "slug": "3d-molecular-b0b7",
-      "summary": "A nine-method RNA docking benchmark identifies scoring as a bottleneck, while a learned scorer improves pose ranking over native docking scores.",
-      "synthesis": "ZHMolRLIS outperformed native docking scores at ranking RNA–small-molecule poses by combining geometry with statistical energies. Separately, a nine-method RNA docking benchmark identified scoring as a bottleneck in an evaluation spanning affinity correlation, pose prediction, and virtual screening.\n\nHydratedDock reported improved PoseBusters and F1 results in its evaluation on WaterMap-based datasets. The generative model predicts ligand poses and hydration sites together, making water placement an explicit docking output.\n\nBoltzDock reported faster ranking and higher early enrichment in its ultra-large virtual screening evaluation. The pipeline uses UniDock to generate poses, Boltz-2 to score affinity, and a learned surrogate to scale ranking to billion-compound libraries."
+      "summary": "PING trains faster than competing methods and outperforms foundation-model baselines on single-cell perturbation prediction benchmarks.",
+      "synthesis": "PING outperforms foundation-model baselines on single-cell perturbation prediction benchmarks while training faster than competing methods. For chemical perturbations, PertRake takes a different approach: it reweights control cells with calibrated Poisson raking to match a population target predicted by a neural model.\n\nTarget-Aligned Retrieval predicts responses to unseen single-gene perturbations by weighting observed effects according to gene similarity. Theorema-Cell-1 combines perturbation measurements with curated annotations and addresses transfer across cell contexts as well as prediction for unseen genes and gene combinations.\n\nBioVirtualCellBench evaluates whether LLM agents with code execution can predict genetic perturbation responses on 100 single- and two-gene tasks drawn from 15 public single-cell datasets."
     },
     {
       "category": "epigenomics",
       "findings": [
         {
-          "body": "TREDNet models jointly score SNVs and INDELs at immune-associated GWAS loci where SNVs dominate. Prioritized regulatory INDELs were evaluated against MPRA effects in K562 cells, providing an assay-based assessment in that cell setting.",
-          "heading": "Shift-aware scoring prioritizes regulatory INDELs",
+          "body": "Shift-aware TREDNet models prioritize regulatory INDELs by scoring them alongside SNVs at immune-associated GWAS loci dominated by SNVs. The prioritized INDELs were evaluated against MPRA effects measured in K562 cells.",
+          "heading": "Joint scoring prioritizes INDELs at SNV-dominated immune loci",
           "item_ids": [
             "biorxiv:10.64898/2026.12.12.773111"
           ]
         },
         {
-          "body": "epiCOGS integrates a B-cell 3D regulatory roadmap with GWAS of seven B-cell malignancies to fine-map variants and prioritize target genes. In glaucoma, fine-mapping and multiomics prioritize 285 effector genes across 495 loci, with single-cell analyses mapping cellular contexts.",
-          "heading": "Cell-specific regulatory maps prioritize disease genes",
+          "body": "epiCOGS combines a B-cell 3D regulatory roadmap with GWAS of seven B-cell malignancies to fine-map variants and prioritize target genes. In glaucoma, a multitrait GWAS identifies 495 loci; fine-mapping and multiomics prioritize 285 effector genes, while single-cell analyses map cellular contexts.",
+          "heading": "Disease-specific epigenomic maps prioritize candidate effector genes",
           "item_ids": [
             "biorxiv:10.64898/2026.12.12.773537",
             "pubmed:10.1038/s41588-026-02880-9"
           ]
         },
         {
-          "body": "An integrated accessibility atlas of 526,082 nuclei from 98 human islet donors combines a semi-supervised VAE with ChromBPNet to nominate PBX1 in beta-cell type 2 diabetes biology.",
-          "heading": "An islet atlas nominates PBX1 in beta-cell diabetes biology",
+          "body": "PBX1 is nominated in beta-cell type 2 diabetes biology through analysis of a human islet snATAC-seq atlas comprising 526,082 nuclei from 98 donors. The analysis uses a semi-supervised variational autoencoder and ChromBPNet.",
+          "heading": "An islet accessibility atlas nominates PBX1 in beta cells",
           "item_ids": [
             "biorxiv:10.64898/2026.12.15.774143"
           ]
         }
       ],
-      "headline": "Variant scoring and cell-specific epigenomics refine GWAS interpretation",
-      "rank": 4,
+      "headline": "Epigenomic maps prioritize regulatory variants, effector genes and cell contexts",
+      "rank": 2,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -191,61 +98,102 @@
         "star_gain_7d": 0
       },
       "slug": "pangenome-graphs-bd3e",
-      "summary": "Shift-aware scoring addresses INDEL prioritization at SNV-dominated immune GWAS loci, with MPRA assessment in K562 cells.",
-      "synthesis": "TREDNet models jointly score SNVs and INDELs at immune-associated GWAS loci where SNVs dominate. Prioritized regulatory INDELs were evaluated against MPRA effects in K562 cells, providing an assay-based assessment in that cell setting.\n\nepiCOGS integrates a B-cell 3D regulatory roadmap with GWAS of seven B-cell malignancies to fine-map variants and prioritize target genes. In glaucoma, fine-mapping and multiomics prioritize 285 effector genes across 495 loci, with single-cell analyses mapping cellular contexts.\n\nAn integrated accessibility atlas of 526,082 nuclei from 98 human islet donors combines a semi-supervised VAE with ChromBPNet to nominate PBX1 in beta-cell type 2 diabetes biology."
+      "summary": "Joint scoring of SNVs and INDELs prioritizes regulatory INDELs at immune GWAS loci, with predictions evaluated against MPRA effects in K562 cells.",
+      "synthesis": "Shift-aware TREDNet models prioritize regulatory INDELs by scoring them alongside SNVs at immune-associated GWAS loci dominated by SNVs. The prioritized INDELs were evaluated against MPRA effects measured in K562 cells.\n\nepiCOGS combines a B-cell 3D regulatory roadmap with GWAS of seven B-cell malignancies to fine-map variants and prioritize target genes. In glaucoma, a multitrait GWAS identifies 495 loci; fine-mapping and multiomics prioritize 285 effector genes, while single-cell analyses map cellular contexts.\n\nPBX1 is nominated in beta-cell type 2 diabetes biology through analysis of a human islet snATAC-seq atlas comprising 526,082 nuclei from 98 donors. The analysis uses a semi-supervised variational autoencoder and ChromBPNet."
     },
     {
-      "category": "single-cell",
+      "category": "structural",
       "findings": [
         {
-          "body": "PING outperformed 16 methods, including foundation-model baselines, while training substantially faster. PertRake predicts chemical responses by reweighting control cells to a neural population target. K-Nexus predicts response distributions across cell contexts; PertVC uses biological priors and DEG-aware learning for genetic perturbations.",
-          "heading": "Perturbation predictors span reweighting, graph models and pooled statistics",
+          "body": "A free-energy-inspired tokenizer with sequence and distogram consistency objectives improves Binding-lDDT for antibody–antigen complexes. EPIC instead uses predicted geometry and protein language model embeddings to infer residue-pair contacts, paratopes, and epitopes from sequence. The tokenizer learns a representation of complex structures; EPIC targets interface prediction from sequence inputs.",
+          "heading": "Antibody–antigen models use geometry for distinct interface tasks",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.13.773759",
-            "biorxiv:10.64898/2026.12.15.774442",
-            "biorxiv:10.64898/2026.12.16.774720",
-            "biorxiv:10.64898/2026.12.18.775337"
+            "arxiv:2612.23719",
+            "arxiv:2612.23929"
           ]
         },
         {
-          "body": "The rank-tokenized foundation models studied captured gene co-occurrence rather than expression co-variation, limiting regulatory network inference and perturbation prediction. Separately, scHLC compressed scGPT and scFoundation to approximately 21–24% of their parameters while retaining most downstream performance.",
-          "heading": "Rank tokenization limits regulatory inference",
+          "body": "MuLAN learns from mutation-induced binding-affinity changes to predict interaction sites from single protein sequences. NecTo instead recovers masked amino acids from protein structures and attributes predicted mutation effects on folding and binding to individual atoms.",
+          "heading": "Mutation effects support site prediction and atom-level attribution",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774671",
-            "pubmed:10.1371/journal.pcbi.1015027"
-          ]
-        },
-        {
-          "body": "Simplex-Conformal controls false discoveries in RNA-based surface protein prediction across eight cohorts. QUASAR provides confidence estimates and prediction intervals for cell-type deconvolution.",
-          "heading": "Calibration targets uncertainty in protein prediction and deconvolution",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.13.773636",
-            "biorxiv:10.64898/2026.12.18.775067"
+            "biorxiv:10.64898/2026.12.09.772578",
+            "pubmed:10.1371/journal.pcbi.1015003"
           ]
         }
       ],
-      "headline": "Single-cell models predict perturbation responses and quantify uncertainty",
-      "rank": 5,
+      "headline": "Structural geometry and mutation effects inform protein interface prediction",
+      "rank": 3,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
-        "penalty": 0.054157344549981994,
-        "rise": 1.9259259259259258,
-        "total": 1.028989546449658,
+        "penalty": 0.0,
+        "rise": 1.8571428571428572,
+        "total": 1.052194510047259,
         "volume": 0.6098681622198213
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 8,
-        "published": 2,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.9259259259259258,
+        "preprint": 6,
+        "published": 4,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.8571428571428572,
         "star_gain_7d": 0
       },
-      "slug": "feedback-hysteresis-0fed",
-      "summary": "Perturbation models address prediction of single-cell responses, while rank-based tokenization can limit regulatory inference.",
-      "synthesis": "PING outperformed 16 methods, including foundation-model baselines, while training substantially faster. PertRake predicts chemical responses by reweighting control cells to a neural population target. K-Nexus predicts response distributions across cell contexts; PertVC uses biological priors and DEG-aware learning for genetic perturbations.\n\nThe rank-tokenized foundation models studied captured gene co-occurrence rather than expression co-variation, limiting regulatory network inference and perturbation prediction. Separately, scHLC compressed scGPT and scFoundation to approximately 21–24% of their parameters while retaining most downstream performance.\n\nSimplex-Conformal controls false discoveries in RNA-based surface protein prediction across eight cohorts. QUASAR provides confidence estimates and prediction intervals for cell-type deconvolution."
+      "slug": "mutation-learning-d69a",
+      "summary": "Mutation-informed training on binding-affinity changes enables interaction-site prediction from single protein sequences.",
+      "synthesis": "A free-energy-inspired tokenizer with sequence and distogram consistency objectives improves Binding-lDDT for antibody–antigen complexes. EPIC instead uses predicted geometry and protein language model embeddings to infer residue-pair contacts, paratopes, and epitopes from sequence. The tokenizer learns a representation of complex structures; EPIC targets interface prediction from sequence inputs.\n\nMuLAN learns from mutation-induced binding-affinity changes to predict interaction sites from single protein sequences. NecTo instead recovers masked amino acids from protein structures and attributes predicted mutation effects on folding and binding to individual atoms."
+    },
+    {
+      "category": "ml-ai",
+      "findings": [
+        {
+          "body": "Relational support assesses ranking gains and error tails according to test-pair relationships to training data. A separate benchmark evaluates nine approaches across random, cold-drug, cold-protein and radial splits, as well as a natural-product set. AEGIS-DTI uses frozen chemical and protein encoders and reduces calibration error with validation-only calibration.",
+          "heading": "Drug–target evaluations probe training relationships and split design",
+          "item_ids": [
+            "arxiv:2612.28193",
+            "biorxiv:10.64898/2026.12.14.773747",
+            "pubmed:10.1021/acs.jcim.6c03292"
+          ]
+        },
+        {
+          "body": "For mutation-effect prediction, random splits mislead layer selection, while the final layer is near-optimal under leakage-free splits. In protein function prediction, a reevaluation identifies leakage and length effects; DIAMOND outperforms a ProteinBERT cosine model on twilight-zone sequences.",
+          "heading": "Leakage-free splits change protein model assessment",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.18.775253",
+            "pubmed:10.1093/bioinformatics/btag943"
+          ]
+        },
+        {
+          "body": "Simulated-spectra augmentation introduces close analogs into MassSpecGym tests, inflating structure-recovery performance. The study also introduces AURIC, a screened resource.",
+          "heading": "Close analogs inflate apparent de novo structure recovery",
+          "item_ids": [
+            "arxiv:2612.31335"
+          ]
+        }
+      ],
+      "headline": "Leakage-aware benchmarks reassess molecular and protein prediction",
+      "rank": 4,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05521655727374985,
+        "rise": 2.0,
+        "total": 1.0491145882012471,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.0,
+        "star_gain_7d": 0
+      },
+      "slug": "space-protein-7885",
+      "summary": "Training-set relationships and close-analog leakage complicate tests of drug–target prediction and de novo structure recovery.",
+      "synthesis": "Relational support assesses ranking gains and error tails according to test-pair relationships to training data. A separate benchmark evaluates nine approaches across random, cold-drug, cold-protein and radial splits, as well as a natural-product set. AEGIS-DTI uses frozen chemical and protein encoders and reduces calibration error with validation-only calibration.\n\nFor mutation-effect prediction, random splits mislead layer selection, while the final layer is near-optimal under leakage-free splits. In protein function prediction, a reevaluation identifies leakage and length effects; DIAMOND outperforms a ProteinBERT cosine model on twilight-zone sequences.\n\nSimulated-spectra augmentation introduces close analogs into MassSpecGym tests, inflating structure-recovery performance. The study also introduces AURIC, a screened resource."
     },
     {
       "category": "structural",
@@ -274,7 +222,7 @@
         }
       ],
       "headline": "Protein models inform bacterial antigen discovery and phage phenotypes",
-      "rank": 6,
+      "rank": 5,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -295,6 +243,57 @@
       "slug": "benchmarking-missingness-biological-inference-4de5",
       "summary": "In ΦX174, large-effect destabilizing mutations predict inviability, but no single model captures all mutational outcomes.",
       "synthesis": "Population-level protein search databases improve mass-spectrometry-based bacterial antigen discovery across genomic diversity. Separately, an ML-assisted reverse-vaccinology workflow ranks Elizabethkingia miricola antigens and proposes a multi-epitope vaccine construct.\n\nLarge-effect destabilizing mutations predict inviability across a ΦX174 mutant library, but no single tested model predicts every mutational outcome. The evaluation includes FoldX, PyRosetta and substitution matrices.\n\nAn extension of PhageHostLearn predicts Klebsiella phage adsorption from individual receptor-binding proteins. Analysis of the models indicates that they primarily capture host range."
+    },
+    {
+      "category": "proteomics",
+      "findings": [
+        {
+          "body": "REPLICA improves de novo peptide recall with limited labeled data by generating synthetic tandem spectra. Ionara predicts spectra across post-translational modifications and HLA peptides and adapts to DIA using LoRA. UltraProt links peptides and tandem spectra in a multimodal foundation model, with run-adaptive rescoring for immunopeptidomics.",
+          "heading": "Synthetic and adaptive models extend spectrum analysis",
+          "item_ids": [
+            "arxiv:2612.34350",
+            "biorxiv:10.64898/2026.12.12.773531",
+            "biorxiv:10.64898/2026.12.18.774881"
+          ]
+        },
+        {
+          "body": "ProteoMaker generates bottom-up data from user-defined proteoform ground truth for peptide-to-protein quantification benchmarks. Oktoberfest 1.0 extends rescoring to multiple candidates per spectrum, combines search-engine results, and localizes phosphosites.",
+          "heading": "Proteoform simulation and rescoring expand analysis workflows",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.16.774726",
+            "biorxiv:10.64898/2026.12.18.775167"
+          ]
+        },
+        {
+          "body": "Radiant DIA reports fourfold faster processing and tenfold lower cloud costs while maintaining false discovery rate control in quantitative proteomics.",
+          "heading": "Radiant DIA reports faster, lower-cost processing",
+          "item_ids": [
+            "pubmed:10.1021/acs.jproteome.6c00616"
+          ]
+        }
+      ],
+      "headline": "Synthetic spectra and adaptive models advance proteomics analysis",
+      "rank": 6,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.050461844695361684,
+        "rise": 1.8,
+        "total": 0.958775049211872,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.8,
+        "star_gain_7d": 0
+      },
+      "slug": "machine-learning-assisted-83b8",
+      "summary": "Synthetic spectra improve de novo peptide recall with limited labeled data, while proteoform simulations provide ground truth for quantification benchmarks.",
+      "synthesis": "REPLICA improves de novo peptide recall with limited labeled data by generating synthetic tandem spectra. Ionara predicts spectra across post-translational modifications and HLA peptides and adapts to DIA using LoRA. UltraProt links peptides and tandem spectra in a multimodal foundation model, with run-adaptive rescoring for immunopeptidomics.\n\nProteoMaker generates bottom-up data from user-defined proteoform ground truth for peptide-to-protein quantification benchmarks. Oktoberfest 1.0 extends rescoring to multiple candidates per spectrum, combines search-engine results, and localizes phosphosites.\n\nRadiant DIA reports fourfold faster processing and tenfold lower cloud costs while maintaining false discovery rate control in quantitative proteomics."
     },
     {
       "category": "structural",
@@ -450,82 +449,189 @@
       "synthesis": "MeCoGen combines a stochastic regulatory model with discrete diffusion and flow matching to forecast single-cell transcriptomic states. SCALER links cell-state dynamics and perturbation responses to tissue-level morphogenesis in a virtual embryo framework. For a more restricted setting, g-PRISM models expression kinetics along linear maturation trajectories and is applied to iPSC-derived megakaryocytes.\n\nA Bayesian-network decomposition learns sparse analytical equations for local conditional distributions in hematopoietic single-cell data. Separately, Epione unifies 24 chromatin tools, while ACESO uses RNA to infer chromatin accessibility and variant effects.\n\nUnsupervised deep learning of 4D cardiac imaging in 78,113 UK Biobank participants produces latent motion traits. GWAS of those traits identifies 39 loci and implicates non-myocyte regulatory programmes."
     },
     {
-      "category": "proteomics",
+      "category": "ml-ai",
       "findings": [
         {
-          "body": "UltraProt links peptides and tandem mass spectra in a 266-million-parameter model, with run-adaptive rescoring for immunopeptidomics. Ionara instead predicts spectra through a fragment-centric framework, generalizing across post-translational modifications and HLA peptides and adapting to DIA through LoRA.",
-          "heading": "Spectrum models extend prediction and rescoring",
+          "body": "Single-pass clustering limits annotation accuracy for end-to-end agents across 73 cancer scRNA-seq datasets. In rare-disease gene prioritisation, an evaluation framework examines HPO annotation overlap and publication-level dependence and finds inflated performance for curated tools. Codar-Bio-Bench evaluates reports from 20 open-ended bioinformatics studies using evidence-grounded multimodal scoring.",
+          "heading": "Benchmarks expose workflow and evaluation limits",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.12.773531",
-            "biorxiv:10.64898/2026.12.18.774881"
+            "arxiv:2612.25928",
+            "arxiv:2612.33757",
+            "biorxiv:10.64898/2026.12.14.773953"
           ]
         },
         {
-          "body": "ProteoMaker generates bottom-up proteomics data from user-defined proteoform ground truth to benchmark peptide-to-protein quantification. Oktoberfest 1.0 extends rescoring to multiple candidates per spectrum, merges search-engine results and supports phosphosite localization.",
-          "heading": "Simulation and integrated analysis address quantification workflows",
+          "body": "MetaLM generates and executes metagenomic pipelines from natural-language goals and reproduces published findings. MADDIE supports human-supervised analysis and interpretation of untargeted metabolomics data, while an adaptive-context system extracts cyclic peptide structures and properties from articles.",
+          "heading": "Agents execute domain-specific analysis workflows",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774726",
-            "biorxiv:10.64898/2026.12.18.775167"
+            "biorxiv:10.64898/2026.12.12.773540",
+            "biorxiv:10.64898/2026.12.14.774042",
+            "biorxiv:10.64898/2026.12.15.774124"
           ]
         },
         {
-          "body": "The DIA search engine reports fourfold faster processing and tenfold lower cloud costs while maintaining false discovery rate control, using a modular cloud-scale pipeline.",
-          "heading": "Radiant DIA reports faster, lower-cost processing",
+          "body": "DiME improves bioinformatics benchmark performance using evolving external memory with a fixed language model. Separately, interpretable classifier teachers are used to post-train a model for context-dependent cancer perturbation response prediction.",
+          "heading": "Memory and training target different sources of improvement",
           "item_ids": [
-            "pubmed:10.1021/acs.jproteome.6c00616"
+            "arxiv:2612.24873",
+            "arxiv:2612.33432"
           ]
         }
       ],
-      "headline": "Proteomics tools expand spectrum modeling, rescoring and DIA analysis",
+      "headline": "Biomedical agents expand analysis workflows while benchmarks expose limits",
       "rank": 10,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.04566780060320204,
-        "rise": 1.6,
-        "total": 0.8676882114608386,
-        "volume": 0.4557067470936043
+        "diversity": 0.25,
+        "penalty": 0.04669901121664866,
+        "rise": 1.7333333333333334,
+        "total": 0.8872812131163246,
+        "volume": 0.6098681622198213
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 4,
-        "published": 1,
+        "preprint": 10,
+        "published": 0,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.6,
+        "rise_ratio": 1.7333333333333334,
         "star_gain_7d": 0
       },
-      "slug": "machine-learning-assisted-83b8",
-      "summary": "Proteoform-defined simulations enable benchmarking of peptide-to-protein quantification against known ground truth.",
-      "synthesis": "UltraProt links peptides and tandem mass spectra in a 266-million-parameter model, with run-adaptive rescoring for immunopeptidomics. Ionara instead predicts spectra through a fragment-centric framework, generalizing across post-translational modifications and HLA peptides and adapting to DIA through LoRA.\n\nProteoMaker generates bottom-up proteomics data from user-defined proteoform ground truth to benchmark peptide-to-protein quantification. Oktoberfest 1.0 extends rescoring to multiple candidates per spectrum, merges search-engine results and supports phosphosite localization.\n\nThe DIA search engine reports fourfold faster processing and tenfold lower cloud costs while maintaining false discovery rate control, using a modular cloud-scale pipeline."
+      "slug": "single-brings-9b39",
+      "summary": "Cancer single-cell benchmarks indicate that single-pass clustering can limit end-to-end agent annotation accuracy.",
+      "synthesis": "Single-pass clustering limits annotation accuracy for end-to-end agents across 73 cancer scRNA-seq datasets. In rare-disease gene prioritisation, an evaluation framework examines HPO annotation overlap and publication-level dependence and finds inflated performance for curated tools. Codar-Bio-Bench evaluates reports from 20 open-ended bioinformatics studies using evidence-grounded multimodal scoring.\n\nMetaLM generates and executes metagenomic pipelines from natural-language goals and reproduces published findings. MADDIE supports human-supervised analysis and interpretation of untargeted metabolomics data, while an adaptive-context system extracts cyclic peptide structures and properties from articles.\n\nDiME improves bioinformatics benchmark performance using evolving external memory with a fixed language model. Separately, interpretable classifier teachers are used to post-train a model for context-dependent cancer perturbation response prediction."
+    },
+    {
+      "category": "ml-ai",
+      "findings": [
+        {
+          "body": "CLAMP predicts gene knockdown responses across cell types in a zero-shot setting by combining molecular priors with basal transcriptomes. Quorum links response sharing and measurement coverage to predictive gains, providing a framework for selecting which knockdowns to measure next in perturbation atlases.",
+          "heading": "Perturbation models address unmeasured knockdowns",
+          "item_ids": [
+            "arxiv:2612.32901",
+            "biorxiv:10.64898/2026.12.18.775408"
+          ]
+        },
+        {
+          "body": "LiveGeneBench evaluates LLM agents on time-locked human genetic discovery, variant prioritization and mechanistic translation. ATLAS-Evo instead benchmarks condition-aware cis-regulatory prediction, separating independent or context evidence from related-branch and prediction-derived evidence.",
+          "heading": "Benchmarks separate prospective discovery and evidence tiers",
+          "item_ids": [
+            "arxiv:2612.34691",
+            "pubmed:10.1186/s12859-026-06805-5"
+          ]
+        },
+        {
+          "body": "Recursive refinement increased mean held-out R² across eight virtual organ models based on physical laws. Cell-RSI applies a separate agent framework with Executor, Verifier and Monitor roles to gate updates in virtual embryo modeling.",
+          "heading": "Verifier-gated refinement is applied to virtual biology",
+          "item_ids": [
+            "arxiv:2612.29735",
+            "arxiv:2612.32220"
+          ]
+        }
+      ],
+      "headline": "Perturbation predictors and evidence-tiered benchmarks target biological generalization",
+      "rank": 11,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.04517923599970951,
+        "rise": 1.565217391304348,
+        "total": 0.8584054839944806,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.565217391304348,
+        "star_gain_7d": 0
+      },
+      "slug": "proteins-language-models-c2f7",
+      "summary": "Zero-shot knockdown prediction and measurement selection address gaps in perturbation atlases across cell types.",
+      "synthesis": "CLAMP predicts gene knockdown responses across cell types in a zero-shot setting by combining molecular priors with basal transcriptomes. Quorum links response sharing and measurement coverage to predictive gains, providing a framework for selecting which knockdowns to measure next in perturbation atlases.\n\nLiveGeneBench evaluates LLM agents on time-locked human genetic discovery, variant prioritization and mechanistic translation. ATLAS-Evo instead benchmarks condition-aware cis-regulatory prediction, separating independent or context evidence from related-branch and prediction-derived evidence.\n\nRecursive refinement increased mean held-out R² across eight virtual organ models based on physical laws. Cell-RSI applies a separate agent framework with Executor, Verifier and Monitor roles to gate updates in virtual embryo modeling."
+    },
+    {
+      "category": "structural",
+      "findings": [
+        {
+          "body": "A wet-lab benchmark tests 2,445 nanobody designs from six open-source generative methods against 17 targets by surface plasmon resonance. A separate study filters designs from five methods using MM/PBSA binding energies from molecular dynamics, including anti-TIGIT redesign. Latent-X3 reports zero-shot binders to targets including GPCRs and ion channels, while AbI coordinates antibody optimization tools through natural language.",
+          "heading": "Antibody designs face experimental and computed-energy benchmarks",
+          "item_ids": [
+            "arxiv:2612.28900",
+            "biorxiv:10.64898/2026.12.14.773835",
+            "biorxiv:10.64898/2026.12.16.774716",
+            "biorxiv:10.64898/2026.12.17.774732"
+          ]
+        },
+        {
+          "body": "Across 1,600 AstroPep models spanning eight target-epitope systems, overall interface scores can obscure pocket-specific contacts. SCoPETCR addresses a different peptide-ranking problem, combining backbone conformational clustering and BLOSUM62 similarity for TCR cross-reactive HLA-A*02:01 peptides.",
+          "heading": "Peptide analyses resolve pocket contacts and TCR cross-reactivity",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.14.773932",
+            "biorxiv:10.64898/2026.12.16.774492"
+          ]
+        },
+        {
+          "body": "A nine-method benchmark evaluates affinity correlation, pose prediction and virtual screening for RNA–small-molecule complexes. Separately, RxDock score components rank four SARS-CoV-2 SL4 regions divergently when screening 2,003 compounds.",
+          "heading": "RNA docking studies examine scoring across binding sites",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.11.773432",
+            "biorxiv:10.64898/2026.12.20.775582"
+          ]
+        }
+      ],
+      "headline": "Antibody Benchmarks and Pocket-Level Analyses Probe Binder Design",
+      "rank": 12,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.5714285714285714,
+        "total": 0.8534674509542739,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 8,
+        "published": 0,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.5714285714285714,
+        "star_gain_7d": 0
+      },
+      "slug": "antibody-prediction-8fd1",
+      "summary": "Pocket-specific analysis shows that overall interface scores can obscure contacts in designed peptides.",
+      "synthesis": "A wet-lab benchmark tests 2,445 nanobody designs from six open-source generative methods against 17 targets by surface plasmon resonance. A separate study filters designs from five methods using MM/PBSA binding energies from molecular dynamics, including anti-TIGIT redesign. Latent-X3 reports zero-shot binders to targets including GPCRs and ion channels, while AbI coordinates antibody optimization tools through natural language.\n\nAcross 1,600 AstroPep models spanning eight target-epitope systems, overall interface scores can obscure pocket-specific contacts. SCoPETCR addresses a different peptide-ranking problem, combining backbone conformational clustering and BLOSUM62 similarity for TCR cross-reactive HLA-A*02:01 peptides.\n\nA nine-method benchmark evaluates affinity correlation, pose prediction and virtual screening for RNA–small-molecule complexes. Separately, RxDock score components rank four SARS-CoV-2 SL4 regions divergently when screening 2,003 compounds."
     },
     {
       "category": "systems",
       "findings": [
         {
-          "body": "A sequence-to-function model predicts cytokine-induced gene expression from DNA sequence and STAT signaling dynamics. It uses both inputs to examine regulatory logic specific to STAT responses, rather than modeling sequence alone.",
-          "heading": "STAT dynamics inform sequence-to-expression prediction",
+          "body": "A sequence-to-function model predicts cytokine-induced gene expression using DNA sequence and STAT signaling dynamics. It identifies motif-level regulatory logic associated with STAT-specific responses, linking sequence features to the dynamics of the input.",
+          "heading": "STAT dynamics inform sequence-based expression prediction",
           "item_ids": [
             "biorxiv:10.64898/2026.12.13.773671"
           ]
         },
         {
-          "body": "Phi-HDB predicts continuous promoter strength in prokaryotes using a physics-informed dual-branch architecture. Its sequence and k-mer graph features also support interpretation of promoter grammar.",
-          "heading": "Sequence and graph features model prokaryotic promoter strength",
+          "body": "A dynamical-systems input-output framework shows how downstream binding loads upstream regulatory modules through retroactivity. This provides an explanation for paradoxical regulation in interconnected systems rather than treating each regulatory module in isolation.",
+          "heading": "Downstream binding can produce paradoxical regulation",
           "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag949"
+            "biorxiv:10.64898/2026.12.18.775398"
           ]
         },
         {
-          "body": "MechaGRN applies a mechanism-guided graph neural network to gene regulatory network inference. It combines self-attention and direction-aware propagation with higher-order information to model regulatory relationships.",
-          "heading": "Directional graph propagation supports regulatory network inference",
+          "body": "Coreceptors inhibit signaling more often than they promote it in simulations of TGF-β ligand–receptor systems. The study also validates ligand competition effects, examining a mechanism by which coreceptors can alter signaling responses.",
+          "heading": "Coreceptors often inhibit simulated TGF-β signaling",
           "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag951"
+            "pubmed:10.1016/j.cels.2026.101815"
           ]
         }
       ],
-      "headline": "Mechanism-informed models predict regulatory activity and network direction",
-      "rank": 11,
+      "headline": "Models reveal STAT-specific regulatory logic and network competition",
+      "rank": 13,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -537,15 +643,15 @@
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 1,
-        "published": 2,
+        "preprint": 2,
+        "published": 1,
         "rise_baseline": "four_week_mean",
         "rise_ratio": 1.6,
         "star_gain_7d": 0
       },
       "slug": "agreement-clonal-fate-measure-d076",
-      "summary": "Integrating STAT dynamics with DNA sequence addresses prediction of cytokine-induced gene expression.",
-      "synthesis": "A sequence-to-function model predicts cytokine-induced gene expression from DNA sequence and STAT signaling dynamics. It uses both inputs to examine regulatory logic specific to STAT responses, rather than modeling sequence alone.\n\nPhi-HDB predicts continuous promoter strength in prokaryotes using a physics-informed dual-branch architecture. Its sequence and k-mer graph features also support interpretation of promoter grammar.\n\nMechaGRN applies a mechanism-guided graph neural network to gene regulatory network inference. It combines self-attention and direction-aware propagation with higher-order information to model regulatory relationships."
+      "summary": "Integrating STAT dynamics with DNA sequence helps predict cytokine-induced expression and identify motif-level regulatory logic.",
+      "synthesis": "A sequence-to-function model predicts cytokine-induced gene expression using DNA sequence and STAT signaling dynamics. It identifies motif-level regulatory logic associated with STAT-specific responses, linking sequence features to the dynamics of the input.\n\nA dynamical-systems input-output framework shows how downstream binding loads upstream regulatory modules through retroactivity. This provides an explanation for paradoxical regulation in interconnected systems rather than treating each regulatory module in isolation.\n\nCoreceptors inhibit signaling more often than they promote it in simulations of TGF-β ligand–receptor systems. The study also validates ligand competition effects, examining a mechanism by which coreceptors can alter signaling responses."
     },
     {
       "category": "genomics",
@@ -577,7 +683,7 @@
         }
       ],
       "headline": "Haplotype-aware methods and personalized references refine genomic inference",
-      "rank": 12,
+      "rank": 14,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -598,6 +704,58 @@
       "slug": "long-zero-2365",
       "summary": "Donor-specific diploid assemblies detect at least 20% more somatic structural variants in cancer cell lines.",
       "synthesis": "Diploid donor-specific assemblies detect at least 20% more somatic structural variants in cancer cell lines, alongside the introduction of EchoSV. For long-read genotyping, SVTP uses a pangenome and reports at least 10% gains over existing tools and 44–55% lower runtime.\n\nBRAID resolves loss-of-function alleles across variants on shared haplotypes, with synthetic-data validation. A separate catalog provides phased MHC variants and high-resolution HLA calls for 5,352 individuals. An empirical NARAC analysis evaluates minor allele frequency thresholds among four haplotype block partitioning methods.\n\nAn exact PBWT algorithm matches selscan statistics with reported 10–420-fold speedups. Separately, a multi-tissue cattle regulatory atlas integrates chromatin and promoter interaction data with population genomics to prioritize noncoding variation."
+    },
+    {
+      "category": "structural",
+      "findings": [
+        {
+          "body": "HydratedDock jointly predicts ligand poses and hydration sites, while surface-weighted training improves hydration free-energy correlation across antibody conformers. SOLARIS derives calibrated binding ΔΔG landscapes from a short explicit-solvent ensemble and was validated on 544 substitutions.",
+          "heading": "Hydration and dynamics inform binding predictions",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.10.772941",
+            "biorxiv:10.64898/2026.12.12.773618",
+            "biorxiv:10.64898/2026.12.18.774847"
+          ]
+        },
+        {
+          "body": "BoltzDock combines docking poses, Boltz-2 affinity scoring and a surrogate model for billion-compound ranking, reporting faster screening and higher early enrichment. For RNA–small-molecule poses, ZHMolRLIS integrates geometry and statistical energies and outperforms native docking rankings.",
+          "heading": "Learned scoring targets screening and RNA pose ranking",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.18.775133",
+            "pubmed:10.1021/acs.jcim.6c03038"
+          ]
+        },
+        {
+          "body": "IterFold-v0.8 outperforms IsoDDE and OpenDDE on FoldBench and guides VHH design against GPCRs. Separately, a retrospective benchmark compares λ-dynamics with FEP/REST for VRC01-class antibody alanine-scan mutations against HIV-1 gp120.",
+          "heading": "Antibody studies address interfaces and mutation energetics",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.12.769985",
+            "pubmed:10.1021/acs.jcim.6c03272"
+          ]
+        }
+      ],
+      "headline": "Binding prediction incorporates hydration, dynamics and learned scoring",
+      "rank": 15,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.4285714285714286,
+        "total": 0.8471882883321399,
+        "volume": 0.5288743031666463
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 2,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.4285714285714286,
+        "star_gain_7d": 0
+      },
+      "slug": "structure-structural-4eb2",
+      "summary": "Joint ligand–water prediction and conformer-aware hydration modeling address solvent effects in binding-site characterization.",
+      "synthesis": "HydratedDock jointly predicts ligand poses and hydration sites, while surface-weighted training improves hydration free-energy correlation across antibody conformers. SOLARIS derives calibrated binding ΔΔG landscapes from a short explicit-solvent ensemble and was validated on 544 substitutions.\n\nBoltzDock combines docking poses, Boltz-2 affinity scoring and a surrogate model for billion-compound ranking, reporting faster screening and higher early enrichment. For RNA–small-molecule poses, ZHMolRLIS integrates geometry and statistical energies and outperforms native docking rankings.\n\nIterFold-v0.8 outperforms IsoDDE and OpenDDE on FoldBench and guides VHH design against GPCRs. Separately, a retrospective benchmark compares λ-dynamics with FEP/REST for VRC01-class antibody alanine-scan mutations against HIV-1 gp120."
     },
     {
       "category": "single-cell",
@@ -626,7 +784,7 @@
         }
       ],
       "headline": "Imaging methods resolve cell trajectories and dynamic morphology",
-      "rank": 13,
+      "rank": 16,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -649,57 +807,53 @@
       "synthesis": "TL2-track combines division-aware segmentation with combinatorial optimization and reports state-of-the-art accuracy in public 2D evaluations. Separately, a dataset of 135 HeLa–MRC-5 tumor–fibroblast spheroids combines live confocal and fixed light-sheet 3D imaging with nuclear segmentation.\n\nEMERGE provides an interactive database connecting 3D cell morphology features with single-cell RNA-seq expression during C. elegans embryogenesis. Resolved lineage places morphological dynamics in the context of developmental ancestry.\n\nDynamic survival modelling of live-cell imaging data identifies a time-varying stabilizing effect of syntaxin on insulin-granule residence at the membrane."
     },
     {
-      "category": "ml-ai",
+      "category": "tools-infra",
       "findings": [
         {
-          "body": "DiME improves bioinformatics benchmark performance through evolving external memory while its underlying LLM remains fixed. Codar-Bio-Bench evaluates reports from 20 open-ended studies using evidence-grounded multimodal scoring; BioSecBench-Structure tests structural reasoning in 58 evaluations involving experimental and predicted pathogen structures.",
-          "heading": "Memory improves agents as benchmarks broaden evaluation",
+          "body": "No single tool is best across a benchmark of eight functional annotation pipelines for prokaryotic and eukaryotic genomes. The comparison uses curated RefSeq references, placing the finding within that reference-based evaluation.",
+          "heading": "No annotation pipeline dominates the reference benchmark",
           "item_ids": [
-            "arxiv:2612.24873",
-            "arxiv:2612.25928",
-            "biorxiv:10.64898/2026.12.04.771521"
+            "biorxiv:10.64898/2026.12.11.772635"
           ]
         },
         {
-          "body": "MetaLM converts natural-language goals into metagenomic pipelines and reproduces published findings, while Sequora coordinates 75 bioinformatics tools for evidence-linked functional annotation. Another agent system mines public biological data for leads, including nucleases and inteins verified in the study.",
-          "heading": "Agents execute analyses and identify biological leads",
+          "body": "GeneStructor improves rice gene-model selection by ranking isoforms using AlphaFold-derived structural plausibility, conservation and machine learning. In a separate gut microbiome catalog analysis, closed-end Prodigal prediction generates antisense shadow candidates that make up a substantial share of orphan genes.",
+          "heading": "Gene-model selection and prediction affect catalog content",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.15.774124",
-            "biorxiv:10.64898/2026.12.17.774882",
-            "biorxiv:10.64898/2026.12.18.774608"
+            "biorxiv:10.64898/2026.12.15.773676",
+            "biorxiv:10.64898/2026.12.18.775322"
           ]
         },
         {
-          "body": "Protein language model embeddings detect generated sequences with mean AUROC 0.968 and attribute them among 30 generators with 78.96% balanced accuracy. A separate benchmark examines ProtGPT2 and EvoDiff sequences against SwissProt using physicochemical features and ESM-2 embeddings.",
-          "heading": "Generated proteins carry detectable sequence signatures",
+          "body": "Structural and compositional analysis divides 1,898 conserved tardigrade dark proteins by disorder and identifies candidate lipid-pocket models.",
+          "heading": "Conserved tardigrade dark proteins show distinct disorder profiles",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.11.773477",
-            "biorxiv:10.64898/2026.12.18.774794"
+            "biorxiv:10.64898/2026.12.14.773776"
           ]
         }
       ],
-      "headline": "AI agents execute bioinformatics studies and mine biological data for discoveries",
-      "rank": 14,
+      "headline": "Genome annotation benchmarks and gene-model refinement expose sources of error",
+      "rank": 17,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
-        "penalty": 0.04351720601588316,
-        "rise": 1.6,
-        "total": 0.8268269143017799,
-        "volume": 0.5856274687844196
+        "penalty": 0.0,
+        "rise": 1.5555555555555556,
+        "total": 0.8239004051593307,
+        "volume": 0.4093360343955374
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 9,
+        "preprint": 4,
         "published": 0,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.6,
+        "rise_ratio": 1.5555555555555556,
         "star_gain_7d": 0
       },
-      "slug": "single-brings-9b39",
-      "summary": "Agent benchmarks and evidence-linked workflows address how to evaluate open-ended bioinformatics analyses beyond fixed tasks.",
-      "synthesis": "DiME improves bioinformatics benchmark performance through evolving external memory while its underlying LLM remains fixed. Codar-Bio-Bench evaluates reports from 20 open-ended studies using evidence-grounded multimodal scoring; BioSecBench-Structure tests structural reasoning in 58 evaluations involving experimental and predicted pathogen structures.\n\nMetaLM converts natural-language goals into metagenomic pipelines and reproduces published findings, while Sequora coordinates 75 bioinformatics tools for evidence-linked functional annotation. Another agent system mines public biological data for leads, including nucleases and inteins verified in the study.\n\nProtein language model embeddings detect generated sequences with mean AUROC 0.968 and attribute them among 30 generators with 78.96% balanced accuracy. A separate benchmark examines ProtGPT2 and EvoDiff sequences against SwissProt using physicochemical features and ESM-2 embeddings."
+      "slug": "research-end-0315",
+      "summary": "Closed-end gene prediction generates antisense shadow candidates that account for a substantial share of gut microbiome catalog orphan genes.",
+      "synthesis": "No single tool is best across a benchmark of eight functional annotation pipelines for prokaryotic and eukaryotic genomes. The comparison uses curated RefSeq references, placing the finding within that reference-based evaluation.\n\nGeneStructor improves rice gene-model selection by ranking isoforms using AlphaFold-derived structural plausibility, conservation and machine learning. In a separate gut microbiome catalog analysis, closed-end Prodigal prediction generates antisense shadow candidates that make up a substantial share of orphan genes.\n\nStructural and compositional analysis divides 1,898 conserved tardigrade dark proteins by disorder and identifies candidate lipid-pocket models."
     },
     {
       "category": "ml-ai",
@@ -728,7 +882,7 @@
         }
       ],
       "headline": "Structured representations support prediction and integration across biological data",
-      "rank": 15,
+      "rank": 18,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -779,7 +933,7 @@
         }
       ],
       "headline": "Protein models probe conformational ensembles, stability and peptide properties",
-      "rank": 16,
+      "rank": 19,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -827,7 +981,7 @@
         }
       ],
       "headline": "Covariate controls and task-specific models shape clinical prediction performance",
-      "rank": 17,
+      "rank": 20,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -875,7 +1029,7 @@
         }
       ],
       "headline": "Protein language models expose features linked to activity and allostery",
-      "rank": 18,
+      "rank": 21,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -896,54 +1050,6 @@
       "slug": "molecular-neural-de2a",
       "summary": "Single-sequence attention maps reveal allosteric coupling signals without requiring an alignment or structure.",
       "synthesis": "Protein language model attention maps reveal signals of allosteric coupling using a single sequence, without an alignment or structure. The signals are also used to guide experiments.\n\nContrastively refined ESM embeddings support prediction of antimicrobial peptide minimum inhibitory concentration against E. coli. A multilayer perceptron produces the activity predictions, while a sparse autoencoder provides features for interpreting them.\n\nProteinMoE uses a sparse mixture-of-experts architecture at 16 billion parameters to produce efficient, interpretable protein representations."
-    },
-    {
-      "category": "tools-infra",
-      "findings": [
-        {
-          "body": "No single tool performs best across a benchmark of eight genome functional annotation pipelines. The comparison uses curated RefSeq references and covers both prokaryotic and eukaryotic genomes, making the result relevant to pipeline selection across those settings.",
-          "heading": "No annotation pipeline leads across the benchmark",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.11.772635"
-          ]
-        },
-        {
-          "body": "DRAM2 provides scalable annotation of microbial genomes alongside inference of 28 metabolic traits. It also profiles community metabolic functions across ecosystems, extending the analysis from individual genomes to community-level functions.",
-          "heading": "DRAM2 links microbial annotation to metabolic traits",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.15.774208"
-          ]
-        },
-        {
-          "body": "Comp2GPR automates gene-protein-reaction rule reconstruction by combining sequence similarity with curated protein complex data. Its focus is the relationship between genes, protein complexes and reactions, rather than general genome annotation.",
-          "heading": "Comp2GPR reconstructs gene-protein-reaction rules from sequences",
-          "item_ids": [
-            "pubmed:10.1371/journal.pcbi.1015020"
-          ]
-        }
-      ],
-      "headline": "Genome annotation benchmarks and tools advance metabolic reconstruction",
-      "rank": 19,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 1.3333333333333333,
-        "total": 0.7778874303166646,
-        "volume": 0.3525828687777642
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 2,
-        "published": 1,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.3333333333333333,
-        "star_gain_7d": 0
-      },
-      "slug": "research-end-0315",
-      "summary": "A RefSeq-based benchmark finds that no single functional annotation pipeline performs best across the studied genomes.",
-      "synthesis": "No single tool performs best across a benchmark of eight genome functional annotation pipelines. The comparison uses curated RefSeq references and covers both prokaryotic and eukaryotic genomes, making the result relevant to pipeline selection across those settings.\n\nDRAM2 provides scalable annotation of microbial genomes alongside inference of 28 metabolic traits. It also profiles community metabolic functions across ecosystems, extending the analysis from individual genomes to community-level functions.\n\nComp2GPR automates gene-protein-reaction rule reconstruction by combining sequence similarity with curated protein complex data. Its focus is the relationship between genes, protein complexes and reactions, rather than general genome annotation."
     },
     {
       "category": "tools-infra",
@@ -974,7 +1080,7 @@
         }
       ],
       "headline": "Language models structure and ground biological literature and curation data",
-      "rank": 20,
+      "rank": 22,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -997,35 +1103,35 @@
       "synthesis": "ROOTS uses Scallop logic to verify LLM-generated summaries against a knowledge graph built from Comparative Toxicogenomics Database data. OPHELIA extracts ontology-grounded proteomics metadata linked to evidence in papers and was benchmarked against human curation. The approaches address different curation tasks: summary verification and metadata extraction.\n\nAn LLM workflow constructs a knowledge graph from 70 Podospora anserina papers. At a broader study scale, MR-KG extracts evidence from more than 15,000 Mendelian randomization studies to support synthesis and reproducibility analysis.\n\nMalusSage uses retrieval over literature and multi-omics records for apple biology question answering. Separately, AcylationDB organizes disease-centred, site-resolved human protein acylation data."
     },
     {
-      "category": "structural",
+      "category": "ml-ai",
       "findings": [
         {
-          "body": "Surface-shell weighting improves hydration ΔG correlation across antibody conformers. Separately, SOLARIS derives calibrated binding ΔΔG landscapes from a short explicit-solvent MD ensemble and was validated on 544 substitutions. A retrospective study benchmarks λ-dynamics against FEP/REST for alanine-scan mutations in VRC01-class antibodies binding HIV-1 gp120.",
-          "heading": "Antibody energetics are assessed across conformations and mutations",
+          "body": "LoQI uses stereochemistry-aware diffusion alongside ChEMBL3D, a dataset of 280 million geometries for 1.8 million drug-like compounds. BIF instead combines bidirectional atom–geometry interactions, time-aware spectral encoding and UniPC sampling for 3D conformer generation.",
+          "heading": "Diffusion targets low-energy molecular conformers",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.12.773618",
-            "biorxiv:10.64898/2026.12.18.774847",
-            "pubmed:10.1021/acs.jcim.6c03272"
-          ]
-        },
-        {
-          "body": "Nucleic2smol transfers protein–ligand knowledge to RNA and DNA pockets using a Bayesian flow-based generator. MAPLE-Drug combines docking and implicit-solvent free-energy scoring in model-agnostic active learning for drug discovery.",
-          "heading": "Ligand design extends to nucleic-acid pockets and physics-informed learning",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774698",
-            "pubmed:10.1021/acs.jcim.6c03101"
-          ]
-        },
-        {
-          "body": "ChEMBL3D contains 280 million geometries for 1.8 million drug-like compounds. LoQI uses stereochemistry-aware diffusion to generate low-energy molecular conformers with the aim of quantum-mechanical accuracy.",
-          "heading": "Large-scale conformer data support stereochemistry-aware generation",
-          "item_ids": [
+            "pubmed:10.1021/acs.jcim.6c02736",
             "pubmed:10.1038/s43588-026-01072-z"
+          ]
+        },
+        {
+          "body": "A fingerprint-based penalty incorporates diversity into REINVENT reinforcement learning using linear-scaling iSIM and BitBIRCH clustering. Separately, an invertible SMILES autoencoder uses an N-ary contrastive loss and BitBIRCH cluster weak supervision to shape its chemical-space representation.",
+          "heading": "Diversity metrics enter molecular design and representation learning",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.14.773882",
+            "biorxiv:10.64898/2026.12.16.774526"
+          ]
+        },
+        {
+          "body": "Exponentially tilted joint diffusion solves a data-regularized entropic optimal transport problem, with molecular detoxification among its applications. A variational quantum circuit instead models higher-order protein fitness dependencies through pairwise phase interactions.",
+          "heading": "Transport and quantum models address distinct biological tasks",
+          "item_ids": [
+            "arxiv:2612.24153",
+            "arxiv:2612.34612"
           ]
         }
       ],
-      "headline": "Physics-informed models and simulations advance structure-based molecular design",
-      "rank": 21,
+      "headline": "Diffusion models advance molecular conformer generation and design",
+      "rank": 23,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1037,15 +1143,15 @@
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 3,
-        "published": 3,
+        "preprint": 4,
+        "published": 2,
         "rise_baseline": "field_median",
         "rise_ratio": 1.2857142857142858,
         "star_gain_7d": 0
       },
-      "slug": "structure-structural-4eb2",
-      "summary": "A retrospective benchmark compares λ-dynamics with FEP/REST for affinity screening of HIV-1 antibody mutations.",
-      "synthesis": "Surface-shell weighting improves hydration ΔG correlation across antibody conformers. Separately, SOLARIS derives calibrated binding ΔΔG landscapes from a short explicit-solvent MD ensemble and was validated on 544 substitutions. A retrospective study benchmarks λ-dynamics against FEP/REST for alanine-scan mutations in VRC01-class antibodies binding HIV-1 gp120.\n\nNucleic2smol transfers protein–ligand knowledge to RNA and DNA pockets using a Bayesian flow-based generator. MAPLE-Drug combines docking and implicit-solvent free-energy scoring in model-agnostic active learning for drug discovery.\n\nChEMBL3D contains 280 million geometries for 1.8 million drug-like compounds. LoQI uses stereochemistry-aware diffusion to generate low-energy molecular conformers with the aim of quantum-mechanical accuracy."
+      "slug": "models-networks-79d7",
+      "summary": "Large-scale conformer data and stereochemistry-aware diffusion target low-energy structures of drug-like compounds.",
+      "synthesis": "LoQI uses stereochemistry-aware diffusion alongside ChEMBL3D, a dataset of 280 million geometries for 1.8 million drug-like compounds. BIF instead combines bidirectional atom–geometry interactions, time-aware spectral encoding and UniPC sampling for 3D conformer generation.\n\nA fingerprint-based penalty incorporates diversity into REINVENT reinforcement learning using linear-scaling iSIM and BitBIRCH clustering. Separately, an invertible SMILES autoencoder uses an N-ary contrastive loss and BitBIRCH cluster weak supervision to shape its chemical-space representation.\n\nExponentially tilted joint diffusion solves a data-regularized entropic optimal transport problem, with molecular detoxification among its applications. A variational quantum circuit instead models higher-order protein fitness dependencies through pairwise phase interactions."
     },
     {
       "category": "genomics",
@@ -1075,7 +1181,7 @@
         }
       ],
       "headline": "Label quality and technology fusion improve variant calling in evaluated settings",
-      "rank": 22,
+      "rank": 24,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1098,135 +1204,32 @@
       "synthesis": "Cleaned Illumina-validated training labels raise indel F1 from 0.754 to 0.813 when fine-tuning the nanopore caller Clair3 for haploid Pyricularia oryzae. Separately, late fusion of unmodified Illumina and ONT DeepVariant models with lightweight heads reduces misclassified candidates at low coverage, including from 9,825 to 3,420.\n\nA transformer trained from scratch is evaluated for genus-level metagenomic classification alongside NT-v2, MetaTransformer and Kraken 2.\n\nLENS uses limited experimental labels and ridge logistic regression to calibrate scores from three microbial network methods. For differential abundance, Bayesian negative binomial softmax regression uses a CLR-equivalent log-ratio estimand and a Laplace approximation."
     },
     {
-      "category": "ml-ai",
-      "findings": [
-        {
-          "body": "A deep learning framework combines multi-omics integration with CoxPH and NCA to predict survival and drug response in ovarian cancer. Its data sources include TCGA, GDSC and GEO.",
-          "heading": "Multi-omics modeling targets ovarian cancer survival and drug response",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.10.772832"
-          ]
-        },
-        {
-          "body": "PETIL uses clinical features with random forest and support vector machine models to predict tumor-infiltrating lymphocyte expansion for adoptive cell immunotherapy. The study reports a test AUC of 0.740.",
-          "heading": "PETIL predicts lymphocyte expansion in bladder cancer",
-          "item_ids": [
-            "pubmed:10.1371/journal.pcbi.1015024"
-          ]
-        },
-        {
-          "body": "CoMMpass Explorer enables multiple myeloma cohort comparisons across clinical, genomic, bulk-expression and single-cell data. Separately, kaleidoCell identifies reproducible single-cell meta-programs using GPU-accelerated consensus NMF and is reported as twice as fast as geneNMF.",
-          "heading": "Tumor profiling tools support cohort comparison and single-cell analysis",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.17.774253",
-            "pubmed:10.1093/bioinformatics/btag941"
-          ]
-        }
-      ],
-      "headline": "Cancer models predict drug response and lymphocyte expansion",
-      "rank": 23,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 1.2727272727272727,
-        "total": 0.7591276778866034,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 2,
-        "published": 2,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2727272727272727,
-        "star_gain_7d": 0
-      },
-      "slug": "bifurcation-topic-8fba",
-      "summary": "PETIL addresses prediction of tumor-infiltrating lymphocyte expansion in bladder cancer, reporting a test AUC of 0.740.",
-      "synthesis": "A deep learning framework combines multi-omics integration with CoxPH and NCA to predict survival and drug response in ovarian cancer. Its data sources include TCGA, GDSC and GEO.\n\nPETIL uses clinical features with random forest and support vector machine models to predict tumor-infiltrating lymphocyte expansion for adoptive cell immunotherapy. The study reports a test AUC of 0.740.\n\nCoMMpass Explorer enables multiple myeloma cohort comparisons across clinical, genomic, bulk-expression and single-cell data. Separately, kaleidoCell identifies reproducible single-cell meta-programs using GPU-accelerated consensus NMF and is reported as twice as fast as geneNMF."
-    },
-    {
-      "category": "ml-ai",
-      "findings": [
-        {
-          "body": "ScaleST predicts expression from H&E histology at spot and 8 µm resolution, while MorEST combines Visium data, histology and single-cell references to reconstruct cell-resolved transcriptomes across tissue sections. STITCH instead imputes spatial gaps and damaged regions without external atlases. CS2 predicts niche-associated expression changes from neighboring cell descriptions.",
-          "heading": "Spatial models infer expression at finer resolution and across gaps",
-          "item_ids": [
-            "arxiv:2612.33516",
-            "biorxiv:10.64898/2026.12.13.773541",
-            "biorxiv:10.64898/2026.12.15.774075",
-            "pubmed:10.1371/journal.pcbi.1015028"
-          ]
-        },
-        {
-          "body": "MisLocus benchmarks representations of variant-induced protein mislocalization using roughly 3.3 million single-cell images, 250 reference proteins and 1,291 variants. FractalTME links subcellular protein patterns to tissue architecture without segmentation; MagnifAI infers high-magnification cell images from high-throughput liquid biopsy microscopy.",
-          "heading": "Imaging methods connect cellular detail to tissue context",
-          "item_ids": [
-            "arxiv:2612.29218",
-            "arxiv:2612.32586",
-            "biorxiv:10.64898/2026.12.17.775012"
-          ]
-        },
-        {
-          "body": "A spatial transcriptomics benchmark assesses 371 preprocessing workflows across 45 datasets and 11 platforms. For single-cell transcriptomics, CAMP uses coreset-based metacell partitioning and runs faster than competitors on a 504,028-cell fetal dataset.",
-          "heading": "Workflow benchmarking and metacells address analysis scale",
-          "item_ids": [
-            "pubmed:10.1038/s43588-026-01086-7",
-            "pubmed:10.1101/gr.282335.126"
-          ]
-        }
-      ],
-      "headline": "Models infer spatial gene expression and cellular features across scales",
-      "rank": 24,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.03983139520507234,
-        "rise": 1.2972972972972974,
-        "total": 0.7567965088963744,
-        "volume": 0.5856274687844196
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 6,
-        "published": 3,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2972972972972974,
-        "star_gain_7d": 0
-      },
-      "slug": "basal-ganglia-29a7",
-      "summary": "Histology-guided models address limited spatial resolution by predicting gene expression below spot scale.",
-      "synthesis": "ScaleST predicts expression from H&E histology at spot and 8 µm resolution, while MorEST combines Visium data, histology and single-cell references to reconstruct cell-resolved transcriptomes across tissue sections. STITCH instead imputes spatial gaps and damaged regions without external atlases. CS2 predicts niche-associated expression changes from neighboring cell descriptions.\n\nMisLocus benchmarks representations of variant-induced protein mislocalization using roughly 3.3 million single-cell images, 250 reference proteins and 1,291 variants. FractalTME links subcellular protein patterns to tissue architecture without segmentation; MagnifAI infers high-magnification cell images from high-throughput liquid biopsy microscopy.\n\nA spatial transcriptomics benchmark assesses 371 preprocessing workflows across 45 datasets and 11 platforms. For single-cell transcriptomics, CAMP uses coreset-based metacell partitioning and runs faster than competitors on a 504,028-cell fetal dataset."
-    },
-    {
       "category": "systems",
       "findings": [
         {
-          "body": "POLECAT incorporates compartmentalized protein allocation into protein-constrained eukaryotic metabolic models and addresses the yeast Crabtree effect. Separately, SPFmix predicts protein subcellular localization from spatial proteomics data using semi-supervised functional mixture modeling. SPFmix is available as an open-source R package.",
-          "heading": "Compartment-aware methods model allocation and protein localization",
+          "body": "POLECAT incorporates compartment-specific protein allocation into protein-constrained eukaryotic metabolic models. Its application to yeast connects the modeling framework to the Crabtree effect, extending the representation of proteome constraints beyond an undifferentiated cellular pool.",
+          "heading": "Compartmentalized protein constraints address the yeast Crabtree effect",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.10.771907",
+            "biorxiv:10.64898/2026.12.10.771907"
+          ]
+        },
+        {
+          "body": "Comp2GPR reconstructs gene-protein-reaction rules by combining curated protein complex data with sequence similarity. At the microbial community scale, DRAM2 annotates genomes, infers 28 metabolic traits and profiles community metabolic functions across ecosystems. The tools address different levels of metabolic interpretation.",
+          "heading": "Genome annotation supports metabolic reconstruction",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.15.774208",
+            "pubmed:10.1371/journal.pcbi.1015020"
+          ]
+        },
+        {
+          "body": "SPFmix uses semi-supervised functional mixture modeling to predict protein localization from spatial proteomics data. The method is available as an open-source R package.",
+          "heading": "Spatial proteomics predicts subcellular protein niches",
+          "item_ids": [
             "pubmed:10.1371/journal.pcbi.1015021"
-          ]
-        },
-        {
-          "body": "A matroid-theoretic framework characterizes sparse steady-state invariants in general chemical reaction networks. Its applications include identifying concentration robustness in E. coli.",
-          "heading": "Sparse invariants expose reaction-network robustness",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.17.774977"
-          ]
-        },
-        {
-          "body": "A three-parameter extension of persistent homology uses sparse landscapes to characterize spatiotemporal trajectories. The method is applied to swarm simulations and C. elegans cell-tracking data.",
-          "heading": "Persistent homology captures spatiotemporal trajectories",
-          "item_ids": [
-            "arxiv:2612.31211"
           ]
         }
       ],
-      "headline": "Models resolve cellular compartments, reaction robustness and trajectory topology",
+      "headline": "Protein allocation and sequence annotation refine metabolic models",
       "rank": 25,
       "scores": {
         "code_velocity": 0.0,
@@ -1239,66 +1242,15 @@
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 3,
-        "published": 1,
+        "preprint": 2,
+        "published": 2,
         "rise_baseline": "four_week_mean",
         "rise_ratio": 1.2727272727272727,
         "star_gain_7d": 0
       },
       "slug": "expanding-glycomics-0644",
-      "summary": "Compartmentalized protein allocation extends yeast metabolic models to address the Crabtree effect.",
-      "synthesis": "POLECAT incorporates compartmentalized protein allocation into protein-constrained eukaryotic metabolic models and addresses the yeast Crabtree effect. Separately, SPFmix predicts protein subcellular localization from spatial proteomics data using semi-supervised functional mixture modeling. SPFmix is available as an open-source R package.\n\nA matroid-theoretic framework characterizes sparse steady-state invariants in general chemical reaction networks. Its applications include identifying concentration robustness in E. coli.\n\nA three-parameter extension of persistent homology uses sparse landscapes to characterize spatiotemporal trajectories. The method is applied to swarm simulations and C. elegans cell-tracking data."
-    },
-    {
-      "category": "structural",
-      "findings": [
-        {
-          "body": "An SPR benchmark compares six open-source nanobody design methods using 2,445 designs across 17 targets. A separate benchmark evaluates five generative antibody methods using molecular-dynamics-derived MM/PBSA binding energies and redesigns an anti-TIGIT antibody.",
-          "heading": "Antibody generators are tested experimentally and by computed binding energy",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774716",
-            "biorxiv:10.64898/2026.12.17.774732"
-          ]
-        },
-        {
-          "body": "Latent-X3 reports zero-shot binders against targets including GPCRs, ion channels and KRAS peptide–MHC complexes, as well as bispecific binders. AbI coordinates computational tools through natural language to optimize antibody binding and developability, with experimental validation.",
-          "heading": "Zero-shot design and agentic optimization target therapeutic antibodies",
-          "item_ids": [
-            "arxiv:2612.28900",
-            "biorxiv:10.64898/2026.12.14.773835"
-          ]
-        },
-        {
-          "body": "Across 1,600 AstroPep models in eight target–epitope systems, overall interface scores can obscure pocket-specific contacts. Separately, SCoPETCR ranks HLA-A*02:01-presented peptides for TCR cross-reactivity using backbone conformational clustering and BLOSUM62 similarity.",
-          "heading": "Peptide specificity requires more than global interface scores",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.14.773932",
-            "biorxiv:10.64898/2026.12.16.774492"
-          ]
-        }
-      ],
-      "headline": "Generative antibody designs face experimental and energy-based evaluation",
-      "rank": 26,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.0,
-        "rise": 1.2857142857142858,
-        "total": 0.7153083224786622,
-        "volume": 0.49491262604822334
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 6,
-        "published": 0,
-        "rise_baseline": "field_median",
-        "rise_ratio": 1.2857142857142858,
-        "star_gain_7d": 0
-      },
-      "slug": "antibody-prediction-8fd1",
-      "summary": "An SPR benchmark tests 2,445 nanobody designs across 17 targets, providing a comparison of six open-source generative methods.",
-      "synthesis": "An SPR benchmark compares six open-source nanobody design methods using 2,445 designs across 17 targets. A separate benchmark evaluates five generative antibody methods using molecular-dynamics-derived MM/PBSA binding energies and redesigns an anti-TIGIT antibody.\n\nLatent-X3 reports zero-shot binders against targets including GPCRs, ion channels and KRAS peptide–MHC complexes, as well as bispecific binders. AbI coordinates computational tools through natural language to optimize antibody binding and developability, with experimental validation.\n\nAcross 1,600 AstroPep models in eight target–epitope systems, overall interface scores can obscure pocket-specific contacts. Separately, SCoPETCR ranks HLA-A*02:01-presented peptides for TCR cross-reactivity using backbone conformational clustering and BLOSUM62 similarity."
+      "summary": "Compartment-specific protein allocation helps model the yeast Crabtree effect within protein-constrained metabolism.",
+      "synthesis": "POLECAT incorporates compartment-specific protein allocation into protein-constrained eukaryotic metabolic models. Its application to yeast connects the modeling framework to the Crabtree effect, extending the representation of proteome constraints beyond an undifferentiated cellular pool.\n\nComp2GPR reconstructs gene-protein-reaction rules by combining curated protein complex data with sequence similarity. At the microbial community scale, DRAM2 annotates genomes, infers 28 metabolic traits and profiles community metabolic functions across ecosystems. The tools address different levels of metabolic interpretation.\n\nSPFmix uses semi-supervised functional mixture modeling to predict protein localization from spatial proteomics data. The method is available as an open-source R package."
     },
     {
       "category": "single-cell",
@@ -1328,7 +1280,7 @@
         }
       ],
       "headline": "Single-cell atlases and spatial models resolve cellular states and signaling",
-      "rank": 27,
+      "rank": 26,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1376,7 +1328,7 @@
         }
       ],
       "headline": "Capsule-based single-cell sequencing resolves microbial genomes and transcriptomes",
-      "rank": 28,
+      "rank": 27,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1424,7 +1376,7 @@
         }
       ],
       "headline": "Faster Liftover and RNA-Seq Sampling Complement Memory-Efficient AlphaFold 3",
-      "rank": 29,
+      "rank": 28,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1473,7 +1425,7 @@
         }
       ],
       "headline": "Machine learning links spectral annotation with metabolic inference",
-      "rank": 30,
+      "rank": 29,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1523,7 +1475,7 @@
         }
       ],
       "headline": "New models map expression QTLs and reveal biases in human genetic estimates",
-      "rank": 31,
+      "rank": 30,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1544,6 +1496,103 @@
       "slug": "telomere-centromere-2432",
       "summary": "Simulations show that nonrandom mating and vertical transmission can distort heritability and GWAS estimates.",
       "synthesis": "MAGEPRO combines multi-ancestry eQTL summary data to predict cis-genetic expression and outperforms existing tools. GRN.jl jointly reconstructs regulatory networks and maps eQTLs, running faster than ssemQr. CORE-QTL uses latent-variable generalized estimating equations to map single-cell co-expression QTLs while accounting for technical noise.\n\nSimulations show that nonrandom mating and vertical environmental transmission can distort heritability and GWAS estimates. The study introduces the forward-time simulator xftsim for testing these effects.\n\nHOTSPOTS uses wavelets to detect mutation hotspots across 54,773 genomes, highlighting a prominent role for maternal mutagenesis."
+    },
+    {
+      "category": "tools-infra",
+      "findings": [
+        {
+          "body": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered test on L1000 A549 data. The result distinguishes sensitivity to dose from accurate dose-specific prediction in this in-domain setting.",
+          "heading": "Dose-responsive predictions did not reliably identify dose",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.16.774690"
+          ]
+        },
+        {
+          "body": "Cross-study patient-versus-healthy comparisons in integrated expression atlases mostly reflected study batch effects. A separate five-gate framework benchmarks molecular transition-boundary audits on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.",
+          "heading": "Study design limits disease comparisons",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.10.772996",
+            "biorxiv:10.64898/2026.12.19.775430"
+          ]
+        },
+        {
+          "body": "The hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
+          "heading": "Spatial reconstruction is benchmarked against tissue evidence",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.12.773614"
+          ]
+        }
+      ],
+      "headline": "Biological benchmarks expose limits in dose prediction and disease inference",
+      "rank": 31,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 1.2173913043478262,
+        "total": 0.6717264921158524,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2173913043478262,
+        "star_gain_7d": 0
+      },
+      "slug": "associated-oyster-3ec6",
+      "summary": "In A549 L1000 data, dose changed CellGemma predictions, but matching predictions to dose was near chance.",
+      "synthesis": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered test on L1000 A549 data. The result distinguishes sensitivity to dose from accurate dose-specific prediction in this in-domain setting.\n\nCross-study patient-versus-healthy comparisons in integrated expression atlases mostly reflected study batch effects. A separate five-gate framework benchmarks molecular transition-boundary audits on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.\n\nThe hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei."
+    },
+    {
+      "category": "structural",
+      "findings": [
+        {
+          "body": "Persistent local path Laplacian descriptors represent protein–ligand interactions through directed molecular graphs for machine-learning binding-affinity prediction. The approach focuses on local interaction patterns as inputs to an affinity model.",
+          "heading": "Local path descriptors encode protein–ligand interactions",
+          "item_ids": [
+            "arxiv:2612.24693"
+          ]
+        },
+        {
+          "body": "LigQ2 retrieves ligands for protein FASTA queries using sequence, neighbor and domain strategies, then ranks ZINC ligands. Its open-source modular framework connects protein sequence queries with chemical retrieval and prioritization.",
+          "heading": "LigQ2 prioritizes ligands from protein sequences",
+          "item_ids": [
+            "pubmed:10.1021/acs.jcim.6c02746"
+          ]
+        },
+        {
+          "body": "dMaSIF surface fingerprints identify subtype-divergent hotspots at transmembrane–lipid interfaces. The receptor-pair comparison spans 163 pairs of class A GPCRs and focuses on differences in their interface features.",
+          "heading": "Surface fingerprints locate divergent GPCR lipid interfaces",
+          "item_ids": [
+            "pubmed:10.1021/acs.jcim.6c03223"
+          ]
+        }
+      ],
+      "headline": "Protein sequences and molecular descriptors guide ligand and interface analysis",
+      "rank": 32,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.034608657230118946,
+        "rise": 1.1428571428571428,
+        "total": 0.6575644873722599,
+        "volume": 0.3525828687777642
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 1,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.1428571428571428,
+        "star_gain_7d": 0
+      },
+      "slug": "3d-molecular-b0b7",
+      "summary": "Sequence-guided retrieval addresses ligand prioritization from protein FASTA queries, while surface fingerprints compare GPCR lipid interfaces.",
+      "synthesis": "Persistent local path Laplacian descriptors represent protein–ligand interactions through directed molecular graphs for machine-learning binding-affinity prediction. The approach focuses on local interaction patterns as inputs to an affinity model.\n\nLigQ2 retrieves ligands for protein FASTA queries using sequence, neighbor and domain strategies, then ranks ZINC ligands. Its open-source modular framework connects protein sequence queries with chemical retrieval and prioritization.\n\ndMaSIF surface fingerprints identify subtype-divergent hotspots at transmembrane–lipid interfaces. The receptor-pair comparison spans 163 pairs of class A GPCRs and focuses on differences in their interface features."
     },
     {
       "category": "systems",
@@ -1571,7 +1620,7 @@
         }
       ],
       "headline": "Neural Connectivity and Critical Dynamics Reorganize",
-      "rank": 32,
+      "rank": 33,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1594,39 +1643,39 @@
       "synthesis": "Population activity transitions from one-mode to many-mode criticality as inhibition matures. The finding combines longitudinal calcium imaging of developing cortex with a sparse excitatory–inhibitory network model, linking developmental reorganization of activity to inhibitory maturation in the studied setting.\n\nA Bayesian theory derives closed-form connectivity weight distributions and identifies specialized subpopulations. The result characterizes how learning shapes connectivity within low-rank recurrent neural networks.\n\nA review connects Kuramoto synchronization models with Wilson–Cowan mean-field descriptions of population dynamics, including effects of finite-size noise. It places these approaches within a statistical-physics account of brain dynamics."
     },
     {
-      "category": "genomics",
+      "category": "systems",
       "findings": [
         {
-          "body": "Geass deterministically decomposes molecular graphs into candidate biosynthetic units across 36,387 microbial natural products. Separately, classifiers predict starter-unit aromaticity, size and beta-hydroxylation from bacterial nonribosomal peptide condensation starter domains. The approaches address chemical building blocks and domain-associated starter properties, respectively.",
-          "heading": "Chemical decomposition and domain classifiers target biosynthetic units",
+          "body": "Calibrated bounds quantify uncertainty in predictions from reweighted virtual populations for model-informed drug development, with coverage guarantees. Separately, a treatment-response GWAS study identifies three design choices that can undermine inference: proportional percentage-change models, baseline adjustment that induces collider bias, and selection of treated individuals only.",
+          "heading": "Drug predictions and treatment-response analyses face distinct inference risks",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.08.772264",
-            "biorxiv:10.64898/2026.12.13.773687"
+            "arxiv:2612.27632",
+            "arxiv:2612.35057"
           ]
         },
         {
-          "body": "A catalog of 9,025 species-level genomes spans 50 phyla in 259 Xinjiang desert soil metagenomes. The study also mines these data for biosynthetic gene clusters.",
-          "heading": "Desert metagenomes expand the catalog of microbial genomes",
+          "body": "Exact-likelihood calibration of a saturating-removal aging model uses survival data to examine identifiability, profile intervals and intervention effects. The study also reports a benchmark of 1,776.",
+          "heading": "Survival-data calibration exposes aging-model identifiability limits",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774411"
+            "biorxiv:10.64898/2026.12.13.769411"
           ]
         },
         {
-          "body": "Structural and compositional analysis partitions 1,898 conserved tardigrade proteins by disorder and identifies candidate lipid-pocket models.",
-          "heading": "Tardigrade dark-proteome analysis identifies candidate lipid pockets",
+          "body": "RedKinNet selects maximum sets of unrelated individuals from kinship networks using exact dynamic programming. Its selection probabilities characterize uncertainty in the chosen set, while composition targets support selection with specified characteristics.",
+          "heading": "Kinship-network selection incorporates composition targets and uncertainty",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.14.773776"
+            "biorxiv:10.64898/2026.12.18.775252"
           ]
         }
       ],
-      "headline": "Molecular graphs and domain classifiers probe natural product biosynthesis",
-      "rank": 33,
+      "headline": "Calibration and study design sharpen biomedical predictions",
+      "rank": 34,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
-        "penalty": 0.033586324605792625,
-        "rise": 1.2173913043478262,
-        "total": 0.6381401675100599,
+        "penalty": 0.0,
+        "rise": 1.12,
+        "total": 0.6279004051593308,
         "volume": 0.4093360343955374
       },
       "signals": {
@@ -1635,104 +1684,12 @@
         "preprint": 4,
         "published": 0,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2173913043478262,
+        "rise_ratio": 1.12,
         "star_gain_7d": 0
       },
-      "slug": "biomedical-cohorts-longitudinal-multi-61bd",
-      "summary": "Candidate biosynthetic units and starter-domain classifiers address how microbial natural products are assembled from chemical building blocks.",
-      "synthesis": "Geass deterministically decomposes molecular graphs into candidate biosynthetic units across 36,387 microbial natural products. Separately, classifiers predict starter-unit aromaticity, size and beta-hydroxylation from bacterial nonribosomal peptide condensation starter domains. The approaches address chemical building blocks and domain-associated starter properties, respectively.\n\nA catalog of 9,025 species-level genomes spans 50 phyla in 259 Xinjiang desert soil metagenomes. The study also mines these data for biosynthetic gene clusters.\n\nStructural and compositional analysis partitions 1,898 conserved tardigrade proteins by disorder and identifies candidate lipid-pocket models."
-    },
-    {
-      "category": "tools-infra",
-      "findings": [
-        {
-          "body": "BananaSeg segments mitochondria, endoplasmic reticulum and nuclei in electron microscopy without training, matching trained networks. TomoSegNet instead trains a cryo-electron tomography membrane segmentation model on synthetic data generated by a biophysical membrane simulator. The approaches address different structures and imaging settings.",
-          "heading": "Organelle and membrane segmentation use generative or simulated data",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.15.774033",
-            "pubmed:10.1038/s41592-026-03409-y"
-          ]
-        },
-        {
-          "body": "PhantEM generates paired noisy and noise-free volumes for evaluating denoisers. Its browser-based generator uses spectrum-matched correlated noise, providing a controlled comparison against a noise-free counterpart.",
-          "heading": "Simulated pairs provide a benchmark for volumetric EM denoising",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.15.774264"
-          ]
-        },
-        {
-          "body": "MX-CNN brings diverse CNN cell-boundary models into MorphoGraphX, where segmentation can be followed by curation and cell-size quantification within one environment.",
-          "heading": "CNN cell-boundary models enter a tissue-analysis workflow",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.18.775307"
-          ]
-        }
-      ],
-      "headline": "Generative and simulated data methods advance microscopy image analysis",
-      "rank": 34,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 1.0,
-        "total": 0.6364004051593306,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 3,
-        "published": 1,
-        "rise_baseline": "field_median",
-        "rise_ratio": 1.0,
-        "star_gain_7d": 0
-      },
-      "slug": "electron-microscopy-63ac",
-      "summary": "Training-free organelle segmentation matches trained networks in electron microscopy, offering an alternative to task-specific model training.",
-      "synthesis": "BananaSeg segments mitochondria, endoplasmic reticulum and nuclei in electron microscopy without training, matching trained networks. TomoSegNet instead trains a cryo-electron tomography membrane segmentation model on synthetic data generated by a biophysical membrane simulator. The approaches address different structures and imaging settings.\n\nPhantEM generates paired noisy and noise-free volumes for evaluating denoisers. Its browser-based generator uses spectrum-matched correlated noise, providing a controlled comparison against a noise-free counterpart.\n\nMX-CNN brings diverse CNN cell-boundary models into MorphoGraphX, where segmentation can be followed by curation and cell-size quantification within one environment."
-    },
-    {
-      "category": "structural",
-      "findings": [
-        {
-          "body": "A free-energy-inspired structure tokenizer improves Binding-lDDT for antibody-antigen complexes while incorporating sequence and distogram consistency objectives. EPIC instead predicts antibody-antigen contacts, paratopes and epitopes from sequence using protein language model embeddings in a geometry-aware, multitask framework. The two approaches address complementary representations of the interface.",
-          "heading": "Antibody-antigen models target interface structure and contacts",
-          "item_ids": [
-            "arxiv:2612.23719",
-            "arxiv:2612.23929"
-          ]
-        },
-        {
-          "body": "NecTo scores mutation effects on folding and binding by recovering masked amino acids from protein structures, with atom-level contributions. MuLAN is trained on binding affinity changes and predicts interaction sites from single protein sequences, supporting a proteome-scale interaction grammar. These models have distinct inputs and targets: structural environments for mutation scoring versus sequences for site prediction.",
-          "heading": "Mutation-informed learning addresses effects and interaction sites",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.09.772578",
-            "pubmed:10.1371/journal.pcbi.1015003"
-          ]
-        }
-      ],
-      "headline": "Models Predict Protein Interfaces and Mutation Effects",
-      "rank": 35,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 1.0,
-        "total": 0.6364004051593306,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 3,
-        "published": 1,
-        "rise_baseline": "field_median",
-        "rise_ratio": 1.0,
-        "star_gain_7d": 0
-      },
-      "slug": "mutation-learning-d69a",
-      "summary": "Protein models address antibody-antigen interface prediction and mutation effects on folding and binding.",
-      "synthesis": "A free-energy-inspired structure tokenizer improves Binding-lDDT for antibody-antigen complexes while incorporating sequence and distogram consistency objectives. EPIC instead predicts antibody-antigen contacts, paratopes and epitopes from sequence using protein language model embeddings in a geometry-aware, multitask framework. The two approaches address complementary representations of the interface.\n\nNecTo scores mutation effects on folding and binding by recovering masked amino acids from protein structures, with atom-level contributions. MuLAN is trained on binding affinity changes and predicts interaction sites from single protein sequences, supporting a proteome-scale interaction grammar. These models have distinct inputs and targets: structural environments for mutation scoring versus sequences for site prediction."
+      "slug": "size-detection-antimicrobial-da52",
+      "summary": "Calibrated bounds and study-design analyses address uncertainty and bias in drug-development and treatment-response predictions.",
+      "synthesis": "Calibrated bounds quantify uncertainty in predictions from reweighted virtual populations for model-informed drug development, with coverage guarantees. Separately, a treatment-response GWAS study identifies three design choices that can undermine inference: proportional percentage-change models, baseline adjustment that induces collider bias, and selection of treated individuals only.\n\nExact-likelihood calibration of a saturating-removal aging model uses survival data to examine identifiability, profile intervals and intervention effects. The study also reports a benchmark of 1,776.\n\nRedKinNet selects maximum sets of unrelated individuals from kinship networks using exact dynamic programming. Its selection probabilities characterize uncertainty in the chosen set, while composition targets support selection with specified characteristics."
     },
     {
       "category": "systems",
@@ -1762,7 +1719,7 @@
         }
       ],
       "headline": "Perturbation, simulation and spatial methods refine network inference",
-      "rank": 36,
+      "rank": 35,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1812,7 +1769,7 @@
         }
       ],
       "headline": "Neural activity models expose alternative explanations and measurement confounds",
-      "rank": 37,
+      "rank": 36,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1861,7 +1818,7 @@
         }
       ],
       "headline": "Experiments and simulations resolve flexible protein ensembles and binding transitions",
-      "rank": 38,
+      "rank": 37,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1909,7 +1866,7 @@
         }
       ],
       "headline": "Genome resources expand pangenome exploration and ontology mapping",
-      "rank": 39,
+      "rank": 38,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1932,52 +1889,101 @@
       "synthesis": "Genomint-GKG connects omics data to a Ganoderma pangenome variation graph through a Neo4j knowledge graph. The fungal resource provides a query interface and an AI assistant for exploring annotated pangenome diversity.\n\nEnsembl reports 8,185 genomes alongside migration to a new web platform and an updated core data model. The update also introduces a sequence view for structural variation.\n\nMaptology supports interactive mapping of tabular fields and values to ontology terms. The open-source web application exports mappings in LinkML and SSSOM formats."
     },
     {
+      "category": "genomics",
+      "findings": [
+        {
+          "body": "A mucosal age gap estimated from normal colonoscopy images was associated with subsequent polyp and adenoma detection. The GutAge clock was trained on 104,598 images; the association concerns later detection rather than an established causal effect.",
+          "heading": "Mucosal age gap associates with subsequent colorectal findings",
+          "item_ids": [
+            "arxiv:2612.21782"
+          ]
+        },
+        {
+          "body": "In Brazilian cancer cohorts, DTreePred and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four. Separately, a weighted estimator was proposed to correct mutation prevalence bias and inflated type I error arising from imperfect somatic mutation detection in heterogeneous tumors.",
+          "heading": "Computational methods address germline classification and somatic detection bias",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.11.773425",
+            "pubmed:10.1093/bioinformatics/btag945"
+          ]
+        },
+        {
+          "body": "A mechanistic population model linked short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. The reported relationship concerns associations with progression under immunotherapy.",
+          "heading": "cfDNA fragment dynamics associate with progression under immunotherapy",
+          "item_ids": [
+            "pubmed:10.1371/journal.pcbi.1015017"
+          ]
+        }
+      ],
+      "headline": "Imaging and sequencing models inform cancer risk and progression",
+      "rank": 39,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.031044158189001015,
+        "rise": 0.9655172413793104,
+        "total": 0.5898390055910193,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 0.9655172413793104,
+        "star_gain_7d": 0
+      },
+      "slug": "automated-microscopy-2e31",
+      "summary": "A weighted estimator addresses mutation prevalence bias and inflated type I error caused by imperfect detection in heterogeneous tumors.",
+      "synthesis": "A mucosal age gap estimated from normal colonoscopy images was associated with subsequent polyp and adenoma detection. The GutAge clock was trained on 104,598 images; the association concerns later detection rather than an established causal effect.\n\nIn Brazilian cancer cohorts, DTreePred and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four. Separately, a weighted estimator was proposed to correct mutation prevalence bias and inflated type I error arising from imperfect somatic mutation detection in heterogeneous tumors.\n\nA mechanistic population model linked short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. The reported relationship concerns associations with progression under immunotherapy."
+    },
+    {
       "category": "transcriptomics",
       "findings": [
         {
-          "body": "A computational framework identifies 21 three-nucleotide and five two-nucleotide micro-exons, including in an analysis of complex RPS24 splicing. It combines pseudogene masking, modified two-pass STAR alignment and detection of insertion signatures.",
-          "heading": "Alignment changes reveal ultra-short exons",
+          "body": "A computational framework identifies 21 three-nucleotide and five two-nucleotide micro-exons, exposing transcript diversity at lengths that are difficult to resolve. It combines a pseudogene-masked genome, modified two-pass STAR alignment and insertion-signature detection.",
+          "heading": "Alignment and insertion signatures reveal ultra-short exons",
           "item_ids": [
             "biorxiv:10.64898/2026.12.11.773398"
           ]
         },
         {
-          "body": "LORIS fine-tunes splicing models on long non-coding RNAs to reduce codon-driven reading-frame bias. Splice-variant effect prediction improves in 22 of 25 cases.",
-          "heading": "Long non-coding RNA training reduces reading-frame bias",
+          "body": "LORIS improves splice-variant effect prediction in 22 of 25 reported cases by fine-tuning splicing models on long non-coding RNAs. The approach targets codon-driven reading-frame bias in the models.",
+          "heading": "Non-coding RNA fine-tuning reduces reading-frame bias",
           "item_ids": [
             "biorxiv:10.64898/2026.12.14.773968"
           ]
         },
         {
-          "body": "LeafCutter2 measures unproductive, nonsense-mediated decay-linked splicing from short-read RNA-seq. It supports differential splicing and splicing QTL analyses across human and six species.",
+          "body": "LeafCutter2 measures unproductive, nonsense-mediated decay-linked splicing from short-read RNA-seq. It supports differential and QTL analyses across human data and data from six species.",
           "heading": "LeafCutter2 quantifies unproductive splicing",
           "item_ids": [
             "pubmed:10.1038/s41588-026-02874-7"
           ]
         }
       ],
-      "headline": "Computational methods expose overlooked splicing and improve variant prediction",
+      "headline": "New methods expose overlooked splice events and improve variant prediction",
       "rank": 40,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
-        "penalty": 0.03084427119143733,
-        "rise": 0.9411764705882353,
-        "total": 0.5860411526373093,
-        "volume": 0.4557067470936043
+        "penalty": 0.024776724457009704,
+        "rise": 0.7058823529411765,
+        "total": 0.47075776468318437,
+        "volume": 0.3525828687777642
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 4,
+        "preprint": 2,
         "published": 1,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 0.9411764705882353,
+        "rise_ratio": 0.7058823529411765,
         "star_gain_7d": 0
       },
       "slug": "scalable-commodity-1353",
-      "summary": "New methods address missed ultra-short exons and reading-frame bias in splice-variant prediction.",
-      "synthesis": "A computational framework identifies 21 three-nucleotide and five two-nucleotide micro-exons, including in an analysis of complex RPS24 splicing. It combines pseudogene masking, modified two-pass STAR alignment and detection of insertion signatures.\n\nLORIS fine-tunes splicing models on long non-coding RNAs to reduce codon-driven reading-frame bias. Splice-variant effect prediction improves in 22 of 25 cases.\n\nLeafCutter2 measures unproductive, nonsense-mediated decay-linked splicing from short-read RNA-seq. It supports differential splicing and splicing QTL analyses across human and six species."
+      "summary": "New computational approaches address missed ultra-short exons, reading-frame bias and unproductive splicing in RNA-seq analysis.",
+      "synthesis": "A computational framework identifies 21 three-nucleotide and five two-nucleotide micro-exons, exposing transcript diversity at lengths that are difficult to resolve. It combines a pseudogene-masked genome, modified two-pass STAR alignment and insertion-signature detection.\n\nLORIS improves splice-variant effect prediction in 22 of 25 reported cases by fine-tuning splicing models on long non-coding RNAs. The approach targets codon-driven reading-frame bias in the models.\n\nLeafCutter2 measures unproductive, nonsense-mediated decay-linked splicing from short-read RNA-seq. It supports differential and QTL analyses across human data and data from six species."
     }
   ],
   "run": {
@@ -1986,17 +1992,17 @@
     ],
     "backfilled": false,
     "finished": "2026-12-22T05:39:55.183968Z",
-    "model_cost_usd": 0.29623519999999814,
+    "model_cost_usd": 0.43397510000000494,
     "notes": [],
     "source_status": {
-      "arxiv": "failed",
+      "arxiv": "ok",
       "biorxiv": "ok",
       "github": "ok",
       "pubmed": "ok",
       "rss": "ok"
     },
     "started": "2026-12-22T05:32:24.545823Z",
-    "status": "degraded",
+    "status": "ok",
     "synthesis_model": "gpt-6.2-sol"
   }
 }
