@@ -1,0 +1,42 @@
+{
+  "abstract": "High-throughput sequencing assays generate count vectors that are inherently compositional: given the library size, only the relative abundances of the features are identified, which makes differential abundance analysis sensitive to normalisation choices and to global shifts in the measured system. We present negative binomial softmax regression (NBSR) as a Bayesian generative model for compositional sequencing counts that combines a negative binomial likelihood with a softmax link constraining the fitted proportions to the simplex. The softmax link is algebraically equivalent to the inverse centred log-ratio (CLR) map applied to the centred linear predictor, which establishes NBSR as a count-scale log-ratio model and identifies the CLR contrast as the estimand for inference. We fit under the additive log-ratio (ALR) constraint, the convenient parameterisation for optimisation and sampling, and transform the posterior draws to CLR coordinates. NBSR models the negative binomial dispersion as a function of the fitted relative abundance, allowing it to vary across features, experimental conditions, and samples. We show that this approach provides natural regularisation for low-abundance features with many zero counts. NBSR estimates the compositional shift within every joint posterior draw, propagating its uncertainty to absolute-abundance effects. We use an efficient Gaussian-draw Laplace approximation and derive test statistics for the shift-adjusted effects from posterior sign probabilities and Benjamini--Hochberg-adjusted posterior-z statistics. In miRNA-calibrated simulations NBSR achieved the highest power among methods whose realised FDR stayed near the nominal level, with the lowest log-fold-change root mean square error (RMSE) at every sample size. Against Hamiltonian Monte Carlo (HMC) as the reference, the Laplace approximation preserved feature rankings and point estimates at a small fraction of the runtime, with slightly narrower posteriors at the smallest sample size. In microbiome-calibrated simulations containing feature covariance absent from every fitted model, NBSR had the highest power at matched FDR and the lowest log-fold-change RMSE. In a selective-growth experiment, NBSR recovered most of the characterised variants and made no calls against the experimental mechanism, and its results remained stable under random subsampling.",
+  "authors": [
+    "Jun, S.-H.",
+    "Chen, X."
+  ],
+  "doi": "10.64898/2026.12.12.773594",
+  "first_seen": "2026-12-22",
+  "id": "biorxiv:10.64898/2026.12.12.773594",
+  "metadata": {
+    "abstract": "High-throughput sequencing assays generate count vectors that are inherently compositional: given the library size, only the relative abundances of the features are identified, which makes differential abundance analysis sensitive to normalisation choices and to global shifts in the measured system. We present negative binomial softmax regression (NBSR) as a Bayesian generative model for compositional sequencing counts that combines a negative binomial likelihood with a softmax link constraining the fitted proportions to the simplex. The softmax link is algebraically equivalent to the inverse centred log-ratio (CLR) map applied to the centred linear predictor, which establishes NBSR as a count-scale log-ratio model and identifies the CLR contrast as the estimand for inference. We fit under the additive log-ratio (ALR) constraint, the convenient parameterisation for optimisation and sampling, and transform the posterior draws to CLR coordinates. NBSR models the negative binomial dispersion as a function of the fitted relative abundance, allowing it to vary across features, experimental conditions, and samples. We show that this approach provides natural regularisation for low-abundance features with many zero counts. NBSR estimates the compositional shift within every joint posterior draw, propagating its uncertainty to absolute-abundance effects. We use an efficient Gaussian-draw Laplace approximation and derive test statistics for the shift-adjusted effects from posterior sign probabilities and Benjamini--Hochberg-adjusted posterior-z statistics. In miRNA-calibrated simulations NBSR achieved the highest power among methods whose realised FDR stayed near the nominal level, with the lowest log-fold-change root mean square error (RMSE) at every sample size. Against Hamiltonian Monte Carlo (HMC) as the reference, the Laplace approximation preserved feature rankings and point estimates at a small fraction of the runtime, with slightly narrower posteriors at the smallest sample size. In microbiome-calibrated simulations containing feature covariance absent from every fitted model, NBSR had the highest power at matched FDR and the lowest log-fold-change RMSE. In a selective-growth experiment, NBSR recovered most of the characterised variants and made no calls against the experimental mechanism, and its results remained stable under random subsampling.",
+    "author_corresponding": "Seong-Hwan Jun",
+    "author_corresponding_institution": "University of Rochester Medical Center",
+    "authors": "Jun, S.-H.; Chen, X.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-21",
+    "doi": "10.64898/2026.12.12.773594",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/21/2026.12.12.773594.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Bayesian Differential Abundance Analysis with Negative Binomial Softmax Regression",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Rochester Medical Center",
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-21",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics",
+    "systems"
+  ],
+  "source": "biorxiv",
+  "summary": "Bayesian negative binomial softmax regression (NBSR) for compositional sequencing counts, using a CLR-equivalent log-ratio estimand, Laplace approximation, and…",
+  "title": "Bayesian Differential Abundance Analysis with Negative Binomial Softmax Regression",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.12.773594"
+}

@@ -772,34 +772,29 @@
   ],
   "findings": [
     {
-      "body": "MILSyn integrates molecular structure, omics and language-model embeddings to predict drug-pair synergy. An ovarian cancer framework combines multi-omics data with CoxPH and NCA for survival and drug-response prediction using TCGA, GDSC and GEO. Separately, HerbNetSpace prioritizes Cuscuta chinensis as an atezolizumab adjunct and reports validation.",
-      "heading": "Multimodal models target drug combinations and ovarian cancer response",
+      "body": "A deep learning framework combines multi-omics integration with CoxPH and NCA to predict survival and drug response in ovarian cancer. Its data sources include TCGA, GDSC and GEO.",
+      "heading": "Multi-omics modeling targets ovarian cancer survival and drug response",
       "item_ids": [
-        "biorxiv:10.64898/2026.12.09.772751",
-        "biorxiv:10.64898/2026.12.10.772832",
-        "pubmed:10.1021/acs.jcim.6c02622"
+        "biorxiv:10.64898/2026.12.10.772832"
       ]
     },
     {
-      "body": "Tumor-genomic similarity learning identifies patient relationships in breast and pan-cancer cohorts. KITE uses reference-free k-mers for biomarker discovery, including NPM1 mutation prediction in 1,298 AML samples. AdaPro addresses a different measurement problem by combining predictors to infer protein abundance from transcriptome-only single-cell data.",
-      "heading": "Transcriptomic and genomic models support molecular characterization",
+      "body": "PETIL uses clinical features with random forest and support vector machine models to predict tumor-infiltrating lymphocyte expansion for adoptive cell immunotherapy. The study reports a test AUC of 0.740.",
+      "heading": "PETIL predicts lymphocyte expansion in bladder cancer",
       "item_ids": [
-        "pubmed:10.1016/j.cell.2026.11.017",
-        "pubmed:10.1093/nargab/lqag144",
-        "pubmed:10.1101/gr.281694.125"
+        "pubmed:10.1371/journal.pcbi.1015024"
       ]
     },
     {
-      "body": "A LightGBM ensemble uses pseudonegative sampling for miRNA–mRNA binding prediction. ASTER models miRNA–disease associations and reports an AUC of approximately 0.95 on HMDD v3.2, while GCNHNDA uses RNA embeddings and hard negatives for tsRNA–disease prediction.",
-      "heading": "Graph and ensemble models predict RNA interactions and disease associations",
+      "body": "CoMMpass Explorer enables multiple myeloma cohort comparisons across clinical, genomic, bulk-expression and single-cell data. Separately, kaleidoCell identifies reproducible single-cell meta-programs using GPU-accelerated consensus NMF and is reported as twice as fast as geneNMF.",
+      "heading": "Tumor profiling tools support cohort comparison and single-cell analysis",
       "item_ids": [
-        "pubmed:10.1021/acs.jcim.6c03128",
-        "pubmed:10.1021/acs.jcim.6c03483",
-        "pubmed:10.1093/bioinformatics/btag932"
+        "biorxiv:10.64898/2026.12.17.774253",
+        "pubmed:10.1093/bioinformatics/btag941"
       ]
     }
   ],
-  "headline": "Multimodal models link molecular context to drug response and patient stratification",
+  "headline": "Cancer models predict drug response and lymphocyte expansion",
   "history": [
     {
       "attached_item_ids": [],
@@ -2327,6 +2322,41 @@
         "rise_ratio": 1.037037037037037,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2026-12-22",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.10.772832",
+        "biorxiv:10.64898/2026.12.17.774253",
+        "pubmed:10.1093/bioinformatics/btag941",
+        "pubmed:10.1371/journal.pcbi.1015024"
+      ],
+      "rank": 23,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.2727272727272727,
+        "total": 0.7591276778866034,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "single-cell",
+        "systems",
+        "tools-infra"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2727272727272727,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -2339,10 +2369,11 @@
     "pubmed:10.1021/acs.jcim.6c03128": "An ensemble of 100 LightGBM classifiers uses pseudonegative sampling and sequence features to predict miRNA–mRNA binding.",
     "pubmed:10.1021/acs.jcim.6c03483": "ASTER uses selective state-space modeling and attention-guided graph neighborhoods to predict miRNA–disease associations, reaching AUC approximately 0.95 on HMDD v3.2.",
     "pubmed:10.1093/bioinformatics/btag932": "GCNHNDA combines dual-graph learning, RNA-FM embeddings and SVD-based hard negative sampling to predict tsRNA–disease associations.",
+    "pubmed:10.1093/bioinformatics/btag941": "kaleidoCell uses GPU-accelerated consensus NMF to identify reproducible single-cell meta-programs and is reported as twice as fast as geneNMF.",
     "pubmed:10.1093/nargab/lqag144": "KITE uses reference-free k-mers, gradient boosting and SHAP for RNA-seq biomarker discovery, including NPM1 mutation prediction in 1,298 AML samples.",
     "pubmed:10.1101/gr.281694.125": "AdaPro adaptively reweights diverse base predictors to improve RNA-to-protein prediction in transcriptome-only single-cell data."
   },
-  "label": "Molecular Models For Drug Response",
+  "label": "Cancer Response And Tumor Profiling",
   "related": [
     "annular-mean-passage-f2b7",
     "metabolic-trait-robustness-microbial-e869",
@@ -2354,8 +2385,8 @@
     "tools-infra"
   ],
   "slug": "bifurcation-topic-8fba",
-  "summary": "Integrating drug and molecular features aims to improve response prediction in cancer, where treatment effects depend on cellular context.",
-  "synthesis": "MILSyn integrates molecular structure, omics and language-model embeddings to predict drug-pair synergy. An ovarian cancer framework combines multi-omics data with CoxPH and NCA for survival and drug-response prediction using TCGA, GDSC and GEO. Separately, HerbNetSpace prioritizes Cuscuta chinensis as an atezolizumab adjunct and reports validation.\n\nTumor-genomic similarity learning identifies patient relationships in breast and pan-cancer cohorts. KITE uses reference-free k-mers for biomarker discovery, including NPM1 mutation prediction in 1,298 AML samples. AdaPro addresses a different measurement problem by combining predictors to infer protein abundance from transcriptome-only single-cell data.\n\nA LightGBM ensemble uses pseudonegative sampling for miRNA–mRNA binding prediction. ASTER models miRNA–disease associations and reports an AUC of approximately 0.95 on HMDD v3.2, while GCNHNDA uses RNA embeddings and hard negatives for tsRNA–disease prediction.",
+  "summary": "PETIL addresses prediction of tumor-infiltrating lymphocyte expansion in bladder cancer, reporting a test AUC of 0.740.",
+  "synthesis": "A deep learning framework combines multi-omics integration with CoxPH and NCA to predict survival and drug response in ovarian cancer. Its data sources include TCGA, GDSC and GEO.\n\nPETIL uses clinical features with random forest and support vector machine models to predict tumor-infiltrating lymphocyte expansion for adoptive cell immunotherapy. The study reports a test AUC of 0.740.\n\nCoMMpass Explorer enables multiple myeloma cohort comparisons across clinical, genomic, bulk-expression and single-cell data. Separately, kaleidoCell identifies reproducible single-cell meta-programs using GPU-accelerated consensus NMF and is reported as twice as fast as geneNMF.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-17"
+  "synthesized_on": "2026-12-22"
 }
