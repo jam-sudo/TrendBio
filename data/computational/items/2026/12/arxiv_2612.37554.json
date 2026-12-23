@@ -1,0 +1,38 @@
+{
+  "abstract": "Sequence-to-function models in genomics are now applied to whole cohorts, one haplotype at a time, although the haplotypes at a locus differ at only a few positions. We describe ContextOnce, an exact execution scheme for the convolutional layers of such models. A planning pass labels every activation with an integer that identifies the input sequence inside its receptive field; an execution pass then evaluates each label once per layer, no matter how many windows, haplotypes or offsets carry it. Each layer becomes a gather followed by a matrix product over distinct inputs, and a per-layer rule decides when to split the product by kernel tap. The plan is a function of sequence only, so one plan serves every model with the same layer geometry, and its size can be predicted from a VCF before any model is run (within 0.6% on SNV data). Attention layers and output heads are evaluated once per distinct window, which keeps hybrid models exact. For ChromBPNet on the 6,404 haplotypes of 1000 Genomes chromosome 6, the scheme runs 15.6x faster than compiled whole-window deduplication and 2.5-3.4x faster than an idealised form of per-window reuse against the reference, and agrees with the dense model to fp32 rounding. It needs no variant coordinates or alignment, and therefore applies unchanged to pangenome graph paths. The advantage persists at reduced precision and widens with cohort size. All 1.09 billion haplotype windows of the chromosome are scored in 6.4 minutes on two GPUs. Over 15 published convolutional and hybrid models, the gain against compiled baselines ranges from parity to 25x, with 1.7-7.9x for the hybrids Enformer, Borzoi and AlphaGenome.",
+  "authors": [
+    "Taolue Yang",
+    "Youyuan Liu",
+    "Bo Jiang",
+    "Qi Chen",
+    "Miao Yin",
+    "Xinghua Mindy Shi",
+    "Sian Jin"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-23",
+  "id": "arxiv:2612.37554",
+  "metadata": {
+    "arxiv_primary_category": "cs.DC",
+    "categories": [
+      "cs.DC",
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.37554v1</ns0:id>\n    <ns0:title>Computing Each Sequence Context Once: Content-Addressed Convolution for Cohort-Scale Genomic Sequence Models</ns0:title>\n    <ns0:updated>2026-12-22T17:36:53Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.37554v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.37554v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Sequence-to-function models in genomics are now applied to whole cohorts, one haplotype at a time, although the haplotypes at a locus differ at only a few positions. We describe ContextOnce, an exact execution scheme for the convolutional layers of such models. A planning pass labels every activation with an integer that identifies the input sequence inside its receptive field; an execution pass then evaluates each label once per layer, no matter how many windows, haplotypes or offsets carry it. Each layer becomes a gather followed by a matrix product over distinct inputs, and a per-layer rule decides when to split the product by kernel tap. The plan is a function of sequence only, so one plan serves every model with the same layer geometry, and its size can be predicted from a VCF before any model is run (within 0.6% on SNV data). Attention layers and output heads are evaluated once per distinct window, which keeps hybrid models exact. For ChromBPNet on the 6,404 haplotypes of 1000 Genomes chromosome 6, the scheme runs 15.6x faster than compiled whole-window deduplication and 2.5-3.4x faster than an idealised form of per-window reuse against the reference, and agrees with the dense model to fp32 rounding. It needs no variant coordinates or alignment, and therefore applies unchanged to pangenome graph paths. The advantage persists at reduced precision and widens with cohort size. All 1.09 billion haplotype windows of the chromosome are scored in 6.4 minutes on two GPUs. Over 15 published convolutional and hybrid models, the gain against compiled baselines ranges from parity to 25x, with 1.7-7.9x for the hybrids Enformer, Borzoi and AlphaGenome.</ns0:summary>\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-22T17:36:53Z</ns0:published>\n    <ns1:comment>13 pages, 7 figures, 9 tables</ns1:comment>\n    <ns1:primary_category term=\"cs.DC\" />\n    <ns0:author>\n      <ns0:name>Taolue Yang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Youyuan Liu</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Bo Jiang</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Qi Chen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Miao Yin</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Xinghua Mindy Shi</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Sian Jin</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "genomics",
+  "published_at": "2026-12-22",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "tools-infra"
+  ],
+  "source": "arxiv",
+  "summary": "ContextOnce: exact content-addressed convolution scheme that evaluates each distinct sequence context once, speeding cohort-scale genomic sequence models like…",
+  "title": "Computing Each Sequence Context Once: Content-Addressed Convolution for Cohort-Scale Genomic Sequence Models",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.37554v1"
+}

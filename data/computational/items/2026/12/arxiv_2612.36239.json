@@ -1,0 +1,38 @@
+{
+  "abstract": "Biobank analyses, such as PCA, repeatedly multiply a genotype matrix by a vector. The genotype representation graph compresses this matrix losslessly, and recent work expresses these products as sparse triangular solves and level-set sparse matrix-vector multiplies. Even with compression, these traversals dominate the runtime of PCA on GPUs. In this work, we introduce Kakuro, a wafer-scale design for genotype representation graph traversal that stores the compressed graph in the distributed SRAM of a Cerebras WSE-3 and solves it with a static, barrier-free schedule of row reductions and column broadcasts, executing the transposed solve by reversing the dataflow. The host-side graph reduction and latency-aware placement accelerate the solve by up to 3.3x. Because host transfers dominate individual solves on the CS-3, we co-design the graph traversals and the Lanczos eigensolver for PCA. Both traversals are fused over a single copy of the graph, and the Lanczos basis and vector updates remain on the wafer. On three simulated genotype graphs with up to one million haplotypes and Chromosome 1 of the public 1000 Genomes panel, Kakuro computes 30 principal components 11.5 to 18.3x faster than FP32 Lanczos on a single NVIDIA GH200, with both systems using resident graphs, identical starting vectors, and the same number of Lanczos iterations. The I/O model quantifies when successive on-wafer operator applications amortize host communication, and the cycle model predicts the solve cycles of 44 held-out graphs, including 1000 Genomes, with a maximum error of 1.5%.",
+  "authors": [
+    "Arman Margarian",
+    "Jefferson Zhou",
+    "Zenchang Sun",
+    "Yifan Li",
+    "Qingyao Sun",
+    "Luk Burchard",
+    "Max Xiaohang Zhao",
+    "Giulia Guidi"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-23",
+  "id": "arxiv:2612.36239",
+  "metadata": {
+    "arxiv_primary_category": "cs.DC",
+    "categories": [
+      "cs.DC",
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.36239v1</ns0:id>\n    <ns0:title>Sparse Triangular Solves on the Genotype Representation Graph at Wafer Scale</ns0:title>\n    <ns0:updated>2026-12-22T04:02:43Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.36239v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.36239v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Biobank analyses, such as PCA, repeatedly multiply a genotype matrix by a vector. The genotype representation graph compresses this matrix losslessly, and recent work expresses these products as sparse triangular solves and level-set sparse matrix-vector multiplies. Even with compression, these traversals dominate the runtime of PCA on GPUs. In this work, we introduce Kakuro, a wafer-scale design for genotype representation graph traversal that stores the compressed graph in the distributed SRAM of a Cerebras WSE-3 and solves it with a static, barrier-free schedule of row reductions and column broadcasts, executing the transposed solve by reversing the dataflow. The host-side graph reduction and latency-aware placement accelerate the solve by up to 3.3x. Because host transfers dominate individual solves on the CS-3, we co-design the graph traversals and the Lanczos eigensolver for PCA. Both traversals are fused over a single copy of the graph, and the Lanczos basis and vector updates remain on the wafer. On three simulated genotype graphs with up to one million haplotypes and Chromosome 1 of the public 1000 Genomes panel, Kakuro computes 30 principal components 11.5 to 18.3x faster than FP32 Lanczos on a single NVIDIA GH200, with both systems using resident graphs, identical starting vectors, and the same number of Lanczos iterations. The I/O model quantifies when successive on-wafer operator applications amortize host communication, and the cycle model predicts the solve cycles of 44 held-out graphs, including 1000 Genomes, with a maximum error of 1.5%.</ns0:summary>\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-22T04:02:43Z</ns0:published>\n    <ns1:primary_category term=\"cs.DC\" />\n    <ns0:author>\n      <ns0:name>Arman Margarian</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jefferson Zhou</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Zenchang Sun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Yifan Li</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Qingyao Sun</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Luk Burchard</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Max Xiaohang Zhao</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Giulia Guidi</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "genomics",
+  "published_at": "2026-12-22",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "tools-infra"
+  ],
+  "source": "arxiv",
+  "summary": "Kakuro maps genotype representation graph traversals and Lanczos PCA onto a Cerebras WSE-3 wafer, reporting 11.5-18.3x speedups over FP32 Lanczos on an NVIDIA…",
+  "title": "Sparse Triangular Solves on the Genotype Representation Graph at Wafer Scale",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.36239v1"
+}

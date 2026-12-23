@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered test on L1000 A549 data. The result distinguishes sensitivity to dose from accurate dose-specific prediction in this in-domain setting.",
-      "heading": "Dose-responsive predictions did not reliably identify dose",
+      "body": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered, in-domain test using L1000 A549 data. The result separates responsiveness to dose from accurate dose-specific prediction in this setting.",
+      "heading": "Dose sensitivity did not translate to dose-matching accuracy",
       "item_ids": [
         "biorxiv:10.64898/2026.12.16.774690"
       ]
     },
     {
-      "body": "Cross-study patient-versus-healthy comparisons in integrated expression atlases mostly reflected study batch effects. A separate five-gate framework benchmarks molecular transition-boundary audits on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.",
-      "heading": "Study design limits disease comparisons",
+      "body": "Cross-study patient–healthy comparisons in integrated expression atlases mostly reflected study batch effects, motivating a design-grading tool. Separately, a five-gate audit benchmarks molecular transition boundaries on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.",
+      "heading": "Disease inference audits target study design and transition boundaries",
       "item_ids": [
         "biorxiv:10.64898/2026.12.10.772996",
         "biorxiv:10.64898/2026.12.19.775430"
       ]
     },
     {
-      "body": "The hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
-      "heading": "Spatial reconstruction is benchmarked against tissue evidence",
+      "body": "The open hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
+      "heading": "Spatial reconstruction is benchmarked against tissue measurements",
       "item_ids": [
         "biorxiv:10.64898/2026.12.12.773614"
       ]
     }
   ],
-  "headline": "Biological benchmarks expose limits in dose prediction and disease inference",
+  "headline": "Audits expose limits in dose prediction and cross-study disease inference",
   "history": [
     {
       "attached_item_ids": [],
@@ -3077,14 +3077,48 @@
         "rise_ratio": 1.2173913043478262,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 4,
+      "date": "2026-12-23",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.10.772996",
+        "biorxiv:10.64898/2026.12.12.773614",
+        "biorxiv:10.64898/2026.12.16.774690",
+        "biorxiv:10.64898/2026.12.19.775430"
+      ],
+      "rank": 17,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.03935291499480864,
+        "rise": 1.4736842105263157,
+        "total": 0.7477053849013641,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "ml-ai",
+        "single-cell"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.4736842105263157,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "biorxiv:10.64898/2026.12.10.772996": "A five-gate audit benchmarked on synthetic panels with SEA-AD donor structure re-tests an astrocyte disease boundary.",
-    "biorxiv:10.64898/2026.12.12.773614": "hdbench benchmarks Visium HD cell reconstruction and metaspot pooling against pathology, IF, CODEX and hand-drawn nuclei.",
-    "biorxiv:10.64898/2026.12.19.775430": "Cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects."
+    "biorxiv:10.64898/2026.12.10.772996": "A five-gate audit is benchmarked on synthetic panels with SEA-AD donor structure and applied to an astrocyte disease boundary.",
+    "biorxiv:10.64898/2026.12.12.773614": "hdbench evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
+    "biorxiv:10.64898/2026.12.19.775430": "Cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects; a tool grades study designs."
   },
-  "label": "Biological Model Evaluation Audits",
+  "label": "Biological Inference And Reconstruction Audits",
   "related": [
     "visualization-exploration-8b6a",
     "gene-averages-241d",
@@ -3095,8 +3129,8 @@
     "single-cell"
   ],
   "slug": "associated-oyster-3ec6",
-  "summary": "In A549 L1000 data, dose changed CellGemma predictions, but matching predictions to dose was near chance.",
-  "synthesis": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered test on L1000 A549 data. The result distinguishes sensitivity to dose from accurate dose-specific prediction in this in-domain setting.\n\nCross-study patient-versus-healthy comparisons in integrated expression atlases mostly reflected study batch effects. A separate five-gate framework benchmarks molecular transition-boundary audits on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.\n\nThe hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
+  "summary": "In A549 L1000 data, dose changed CellGemma predictions, but dose-matching accuracy was near chance.",
+  "synthesis": "CellGemma’s concentration input strongly changed predicted gene down-sets, but dose-matching accuracy was near chance in a pre-registered, in-domain test using L1000 A549 data. The result separates responsiveness to dose from accurate dose-specific prediction in this setting.\n\nCross-study patient–healthy comparisons in integrated expression atlases mostly reflected study batch effects, motivating a design-grading tool. Separately, a five-gate audit benchmarks molecular transition boundaries on synthetic panels with SEA-AD donor structure and re-tests an astrocyte disease boundary.\n\nThe open hdbench framework evaluates Visium HD cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-22"
+  "synthesized_on": "2026-12-23"
 }
