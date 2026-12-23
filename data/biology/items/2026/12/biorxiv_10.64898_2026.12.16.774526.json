@@ -1,0 +1,44 @@
+{
+  "abstract": "Molecular fingerprints are arguably the most widely used molecular representation method in cheminformatics, but they are sparse, high-dimensional, and cannot be easily inverted, which makes them inconvenient as chemical space coordinates. A set of continuous, invertible coordinates would support many applications, such as molecule interpolation and property optimization. Autoencoders trained on SMILES strings are a natural way to provide this continuous and invertible alternative, but a reconstruction objective alone does not organize the resulting latent space, so structurally similar molecules are not guaranteed to be neighbors. Contrastive learning addresses this, but with a high cost, since established supervised contrastive methods require O(B2) time and memory for a batch of B samples, and need costly data augmentation methods and hand-tuned labeling procedures. Here, we propose an approach that bypasses these bottlenecks, through the use of specially constructed loss terms and a distinct weak supervision method. First, we introduce the N-ary MSD loss, which contrasts whole label groups through their sums, instead of comparing every pair of samples, reducing the algorithmic complexity to $O(B)$ on batch samples in certain regimes. Second, we replace explicit construction of labeled examples by BitBIRCH Cluster Weak Supervision (BBCWS), which assigns labels in O(N) time by clustering fingerprints directly, and which together with the N-ary MSD loss, reproduces the latent-space structure obtained by other labeling procedures. Finally, we introduce a Tanimoto weight that biases dissimilar pairs of fingerprints apart, which increases the Spearman rank correlation of the latent representations with respect to established contrastive approaches. All these methods are implemented in the open-source NaryCL package.",
+  "authors": [
+    "Pickering, I.",
+    "Surendran, A.",
+    "Pushpagiri, S. R.",
+    "Pasaylo, M. N. A.",
+    "Miranda Quintana, R. A."
+  ],
+  "doi": "10.64898/2026.12.16.774526",
+  "first_seen": "2026-12-23",
+  "id": "biorxiv:10.64898/2026.12.16.774526",
+  "metadata": {
+    "abstract": "Molecular fingerprints are arguably the most widely used molecular representation method in cheminformatics, but they are sparse, high-dimensional, and cannot be easily inverted, which makes them inconvenient as chemical space coordinates. A set of continuous, invertible coordinates would support many applications, such as molecule interpolation and property optimization. Autoencoders trained on SMILES strings are a natural way to provide this continuous and invertible alternative, but a reconstruction objective alone does not organize the resulting latent space, so structurally similar molecules are not guaranteed to be neighbors. Contrastive learning addresses this, but with a high cost, since established supervised contrastive methods require O(B2) time and memory for a batch of B samples, and need costly data augmentation methods and hand-tuned labeling procedures. Here, we propose an approach that bypasses these bottlenecks, through the use of specially constructed loss terms and a distinct weak supervision method. First, we introduce the N-ary MSD loss, which contrasts whole label groups through their sums, instead of comparing every pair of samples, reducing the algorithmic complexity to $O(B)$ on batch samples in certain regimes. Second, we replace explicit construction of labeled examples by BitBIRCH Cluster Weak Supervision (BBCWS), which assigns labels in O(N) time by clustering fingerprints directly, and which together with the N-ary MSD loss, reproduces the latent-space structure obtained by other labeling procedures. Finally, we introduce a Tanimoto weight that biases dissimilar pairs of fingerprints apart, which increases the Spearman rank correlation of the latent representations with respect to established contrastive approaches. All these methods are implemented in the open-source NaryCL package.",
+    "author_corresponding": "Ramon Alain Miranda Quintana",
+    "author_corresponding_institution": "University of Florida",
+    "authors": "Pickering, I.; Surendran, A.; Pushpagiri, S. R.; Pasaylo, M. N. A.; Miranda Quintana, R. A.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-21",
+    "doi": "10.64898/2026.12.16.774526",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/21/2026.12.16.774526.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Our Losses, Your Gain: GPU-powered contrastive learning protocols to dissect chemical space",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Florida",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-21",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Proposes N-ary MSD contrastive loss and BitBIRCH cluster weak supervision to build invertible, continuous SMILES autoencoder latent spaces for chemical space,…",
+  "title": "Our Losses, Your Gain: GPU-powered contrastive learning protocols to dissect chemical space",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.16.774526"
+}
