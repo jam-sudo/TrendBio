@@ -1,0 +1,31 @@
+{
+  "abstract": "Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error. In practice, however, counts are chosen heuristically and arithmetic is kept at full precision. Here we derive data-driven sampling counts and relate the required numerical precision to the loss attainable with finite data. Drawing as many reference samples as training points matches the worst-case standard error of the targets, while the effective dimensionality of the data under the kernel sets how many observables are needed. Most published IQP models we study use fewer reference samples and more observables than these scales prescribe. For the arithmetic, we show that training can use the low-precision tensor cores of modern graphics processing units (GPUs). Combining 16-bit (fp16) forward and 4-bit (NVFP4) backward inputs raises final $\\mathrm{MMD}^2$ by a median of at most 2.6% relative to fp32 across our benchmarks, while accelerating 1024-qubit training steps by $3.3\\times$ to $4.5\\times$ on NVIDIA Blackwell GPUs. Because the observable count applies to any sampled-observable MMD objective and mixed precision transfers to other classically trainable models, such as spectral Born machines, these results make large-scale classical training of quantum generative models practical on existing GPUs.",
+  "authors": [
+    "Oriol Balló-Gimbernat",
+    "Marcelo Sánchez",
+    "Fernando Vilariño"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-23",
+  "id": "arxiv:2612.35464",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.LG"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.35464v1</ns0:id>\n    <ns0:title>Statistical and numerical precision for scaling classical IQP training on GPUs</ns0:title>\n    <ns0:updated>2026-12-21T18:47:43Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.35464v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.35464v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error. In practice, however, counts are chosen heuristically and arithmetic is kept at full precision. Here we derive data-driven sampling counts and relate the required numerical precision to the loss attainable with finite data. Drawing as many reference samples as training points matches the worst-case standard error of the targets, while the effective dimensionality of the data under the kernel sets how many observables are needed. Most published IQP models we study use fewer reference samples and more observables than these scales prescribe. For the arithmetic, we show that training can use the low-precision tensor cores of modern graphics processing units (GPUs). Combining 16-bit (fp16) forward and 4-bit (NVFP4) backward inputs raises final $\\mathrm{MMD}^2$ by a median of at most 2.6% relative to fp32 across our benchmarks, while accelerating 1024-qubit training steps by $3.3\\times$ to $4.5\\times$ on NVIDIA Blackwell GPUs. Because the observable count applies to any sampled-observable MMD objective and mixed precision transfers to other classically trainable models, such as spectral Born machines, these results make large-scale classical training of quantum generative models practical on existing GPUs.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-21T18:47:43Z</ns0:published>\n    <ns1:comment>15 pages, 9 figures, 2 tables</ns1:comment>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Oriol Balló-Gimbernat</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Marcelo Sánchez</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Fernando Vilariño</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "quantum",
+  "published_at": "2026-12-21",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "Derives data-driven Monte Carlo sampling counts and numerical precision requirements for classical MMD training of IQP quantum circuits, enabling mixed…",
+  "title": "Statistical and numerical precision for scaling classical IQP training on GPUs",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.35464v1"
+}
