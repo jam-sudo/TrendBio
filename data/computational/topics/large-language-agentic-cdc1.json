@@ -772,30 +772,31 @@
   ],
   "findings": [
     {
-      "body": "ROOTS uses Scallop logic to verify LLM-generated summaries against a knowledge graph built from Comparative Toxicogenomics Database data. OPHELIA instead extracts ontology-grounded proteomics metadata linked to evidence in papers; its extraction was benchmarked against human curation.",
-      "heading": "Grounding supports distinct curation tasks",
+      "body": "ROOTS verifies LLM-generated summaries against a knowledge graph derived from the Comparative Toxicogenomics Database, using Scallop logic. OPHELIA extracts ontology-grounded proteomics metadata linked to evidence in papers and benchmarks extraction against human curation.",
+      "heading": "Grounding links generated curation to structured evidence",
       "item_ids": [
         "biorxiv:10.64898/2026.12.11.772282",
         "biorxiv:10.64898/2026.12.18.774841"
       ]
     },
     {
-      "body": "An LLM workflow constructs a knowledge graph from 70 Podospora anserina papers. At a broader study scale, MR-KG extracts evidence from more than 15,000 Mendelian randomization studies to support evidence synthesis and reproducibility analysis.",
-      "heading": "Literature graphs span organism and study-level evidence",
+      "body": "An LLM workflow constructs a literature knowledge graph from 70 Podospora anserina papers. MR-KG extracts evidence from more than 15,000 Mendelian randomization studies for synthesis and reproducibility analysis. Separately, KRAKEN integrates multiomic and wellness data in a provenance-tracked graph with approximately 26 million nodes and 121 million edges.",
+      "heading": "Literature extraction builds graphs at different scales",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.774469",
-        "pubmed:10.1093/bioinformatics/btag944"
+        "pubmed:10.1093/bioinformatics/btag944",
+        "pubmed:10.1093/nar/gkag1113"
       ]
     },
     {
-      "body": "MalusSage uses a 27B-parameter language model with retrieval over literature and multi-omics records for evidence-grounded question answering in apple biology.",
-      "heading": "Retrieval connects apple biology questions to source records",
+      "body": "MalusSage uses a 27B-parameter language model with retrieval over literature and multi-omics records to support evidence-grounded question answering in apple biology.",
+      "heading": "Retrieval grounds question answering in apple research",
       "item_ids": [
         "biorxiv:10.64898/2026.12.11.772858"
       ]
     }
   ],
-  "headline": "Language models ground biological curation in graphs and source evidence",
+  "headline": "Language models ground biological curation in ontologies and knowledge graphs",
   "history": [
     {
       "attached_item_ids": [],
@@ -967,14 +968,50 @@
         "rise_ratio": 1.4285714285714286,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 7,
+      "date": "2026-12-24",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.11.772282",
+        "biorxiv:10.64898/2026.12.11.772858",
+        "biorxiv:10.64898/2026.12.18.774469",
+        "biorxiv:10.64898/2026.12.18.774841",
+        "pubmed:10.1093/bioinformatics/btag944",
+        "pubmed:10.1093/nar/gkag1028",
+        "pubmed:10.1093/nar/gkag1113"
+      ],
+      "rank": 13,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.042359414416607,
+        "rise": 1.4285714285714286,
+        "total": 0.8048288739155329,
+        "volume": 0.5288743031666463
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 3,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.4285714285714286,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "biorxiv:10.64898/2026.12.11.772282": "A training-free pipeline uses Scallop logic to verify LLM summaries against a CTD-derived knowledge graph.",
-    "biorxiv:10.64898/2026.12.11.772858": "A 27B-parameter apple biology model retrieves literature and multi-omics records for evidence-grounded question answering.",
+    "biorxiv:10.64898/2026.12.11.772282": "ROOTS uses Scallop logic to verify LLM-generated toxicogenomics summaries against a CTD-derived knowledge graph.",
+    "biorxiv:10.64898/2026.12.11.772858": "MalusSage combines a 27B-parameter language model with retrieval over literature and multi-omics records for apple biology question answering.",
     "biorxiv:10.64898/2026.12.18.774469": "An LLM workflow builds a literature knowledge graph from 70 Podospora anserina papers, linking biological entities.",
-    "biorxiv:10.64898/2026.12.18.774841": "OPHELIA extracts ontology-grounded, evidence-linked proteomics metadata from papers and was benchmarked against human curation.",
-    "pubmed:10.1093/nar/gkag1028": "AcylationDB organizes disease-centred, site-resolved human protein acylation data for AI-ready use.",
+    "biorxiv:10.64898/2026.12.18.774841": "OPHELIA extracts ontology-grounded proteomics metadata linked to evidence in papers, with benchmarking against human curation.",
+    "pubmed:10.1093/nar/gkag1028": "AcylationDB organizes site-resolved human protein acylation data around disease.",
     "pubmed:10.1093/nar/gkag1113": "KRAKEN integrates multiomic and wellness data in a provenance-tracked knowledge graph with approximately 26 million nodes and 121 million edges."
   },
   "label": "Language Models For Biological Curation",
@@ -987,8 +1024,8 @@
     "ml-ai"
   ],
   "slug": "large-language-agentic-cdc1",
-  "summary": "Ontology grounding and graph-based checks address evidence linkage in proteomics metadata extraction and toxicogenomics summaries.",
-  "synthesis": "ROOTS uses Scallop logic to verify LLM-generated summaries against a knowledge graph built from Comparative Toxicogenomics Database data. OPHELIA instead extracts ontology-grounded proteomics metadata linked to evidence in papers; its extraction was benchmarked against human curation.\n\nAn LLM workflow constructs a knowledge graph from 70 Podospora anserina papers. At a broader study scale, MR-KG extracts evidence from more than 15,000 Mendelian randomization studies to support evidence synthesis and reproducibility analysis.\n\nMalusSage uses a 27B-parameter language model with retrieval over literature and multi-omics records for evidence-grounded question answering in apple biology.",
+  "summary": "Ontology-grounded extraction and graph-verified summaries address evidence traceability in proteomics and toxicogenomics curation.",
+  "synthesis": "ROOTS verifies LLM-generated summaries against a knowledge graph derived from the Comparative Toxicogenomics Database, using Scallop logic. OPHELIA extracts ontology-grounded proteomics metadata linked to evidence in papers and benchmarks extraction against human curation.\n\nAn LLM workflow constructs a literature knowledge graph from 70 Podospora anserina papers. MR-KG extracts evidence from more than 15,000 Mendelian randomization studies for synthesis and reproducibility analysis. Separately, KRAKEN integrates multiomic and wellness data in a provenance-tracked graph with approximately 26 million nodes and 121 million edges.\n\nMalusSage uses a 27B-parameter language model with retrieval over literature and multi-omics records to support evidence-grounded question answering in apple biology.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-23"
+  "synthesized_on": "2026-12-24"
 }
