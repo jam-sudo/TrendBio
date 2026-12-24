@@ -24,7 +24,7 @@ const checks = date ? placementChecks(field, date) : [];
 const issueUrl = pilotDate ? `/pilots/${field}/${pilotDate}/` : day ? `/${field}/day/${day.date}/` : undefined;
 const coverage = pilotDate && !reviewed ? pilotCoverage(field, pilotDate) : undefined;
 ---
-<Base edition={field} editionSources={pilotDate ? "the sources listed in this dated edition" : editionSources(day)} {landing} title={`${label}${date ? ` · ${date}` : ""} — TrendBio`} canonicalPath={path}
+<Base edition={field} editionSources={pilotDate ? "the sources listed in this dated edition" : editionSources(day)} {landing} title={`${label}${pilotDate && !landing ? " pilot" : ""} research trends${date && !landing ? ` · ${date}` : ""} — TrendBio`} canonicalPath={path}
   description={`${regular ? "Daily" : "Pilot"} ${label} research trends with the papers behind each ranking.`} lastRun={day?.run.finished}>
   {!landing && date && <EditionDayHeading {date} editions={issues} />}
   <section id={reviewed ? `ranking-review-${date}` : undefined} aria-label={`${label} rankings`}>

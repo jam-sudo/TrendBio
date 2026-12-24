@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "playwright";
 import { extractToolName, selectToolNames, TOOL_NAME_STOPLIST } from "../src/lib/tool-names";
 import { allTopics, loadDay, loadTaxonomy } from "../src/lib/data";
+import { topicTitle } from "../src/lib/metadata";
 import { dailyRows } from "../src/lib/leaderboard";
 import { rankPeriod } from "../src/lib/periods";
 import type { Item } from "../src/lib/types";
@@ -41,6 +42,13 @@ describe("paper title names", () => {
       { ...cohort[0], title: "Zulu: published", type: "published" },
       { ...cohort[0], title: "Omega: published", type: "published" },
     ], 1).map(({ name }) => name)).toEqual(["Omega", "Zulu", "Alpha"]);
+  });
+
+  it("adds tool names to a topic page title unless the headline already has them", () => {
+    const papers = ["FAMSA2: fast alignment", "ClinMAVE: a variant database"].map(title => ({ ...items[0], title, type: "published" as const }));
+    expect(topicTitle("Faster protein alignment", papers)).toBe("Faster protein alignment · ClinMAVE, FAMSA2 — TrendBio");
+    expect(topicTitle("famsa2 speeds up alignment", papers)).toBe("famsa2 speeds up alignment · ClinMAVE — TrendBio");
+    expect(topicTitle("No named tools", [])).toBe("No named tools — TrendBio");
   });
 
   it("uses the exact daily history and the latest history inside a period", () => {

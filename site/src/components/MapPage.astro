@@ -11,7 +11,7 @@ const label = field === "computational" ? "computational biology" : fieldLabel(f
 const domain = field;
 const map = loadMap(domain);
 ---
-<Base edition={field === "computational" ? undefined : field} description={`Explore connections between ${label} research topics on the TrendBio map.`} canonicalPath={`${prefix}/map/`} title="Map — TrendBio" lastRun={latestDay(domain)?.run.finished}>
+<Base edition={field === "computational" ? undefined : field} description={`Explore connections between ${label} research topics on the TrendBio map.`} canonicalPath={`${prefix}/map/`} title={`Map of ${label} research topics — TrendBio`} lastRun={latestDay(domain)?.run.finished}>
   <h1>Research map</h1>
   <p>Nearby topics share similar research. Lines link each topic to its three closest neighbours. Larger dots represent more distinct research items. An item recorded on two days counts once toward dot size and twice in the appearance count.</p>
   {map?.points.length ? <TopicMap {field} map={map} categories={loadTaxonomy(domain)} /> :

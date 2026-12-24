@@ -5,18 +5,18 @@ import { pilotIssues } from "../lib/pilot-topics";
 import { loadPeriods, topicPages } from "../lib/period-data";
 
 export const GET: APIRoute = ({ site }) => {
-  const { days, weeks, months, paperDays } = loadPeriods();
+  const { days, weeks, months } = loadPeriods();
   const today = new Date().toISOString().slice(0, 10);
   const entries = [
+    // The dated paper lists repeat the rankings and topic pages, so they are noindex and stay out.
     ...editions.flatMap(field => [
-      ...fieldPages(field).map(page => ({ path: `/${field}/${page.path ? page.path + "/" : ""}`, date: page.date ?? today })),
-      ...pilotIssues(field).flatMap(date => ["", "papers/"].map(suffix => ({ path: `/pilots/${field}/${date}/${suffix}`, date }))),
+      ...fieldPages(field).filter(page => page.view !== "papers").map(page => ({ path: `/${field}/${page.path ? page.path + "/" : ""}`, date: page.date ?? today })),
+      ...pilotIssues(field).map(date => ({ path: `/pilots/${field}/${date}/`, date })),
     ]),
     ...publicEditions.flatMap(field => Array.from(topicAppearances(field), ([slug, appearances]) =>
       ({ path: `/${field}/topic/${slug}/`, date: appearances[0].day.date }))),
     ...["/", "/fields/", "/collections/materials/", "/collections/energy/", "/topics/", "/map/", "/archive/", "/about/", "/week/", "/month/"].map(path => ({ path, date: today })),
     ...days.map(({ date }) => ({ path: `/day/${date}/`, date })),
-    ...paperDays.map(({ date }) => ({ path: `/day/${date}/papers/`, date })),
     ...([["week", weeks], ["month", months]] as const).flatMap(([kind, periods]) =>
       periods.map(period => ({ path: `/${kind}/${period.id}/`,
         date: days.find(({ date }) => date >= period.start && date <= period.end)!.date }))),

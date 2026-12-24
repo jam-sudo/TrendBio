@@ -1,4 +1,5 @@
 ---
+import { topicTitle } from "../../../lib/metadata";
 import { datedPapers } from "../../../lib/citations";
 import Base from "../../../layouts/Base.astro";
 import { tiedScore } from "../../../lib/leaderboard";
@@ -19,11 +20,12 @@ const appearances = topicAppearances(field).get(slug)!;
 const { day, row } = appearances[0];
 const category = loadTaxonomy(field).find(c => c.slug === row.category)?.label ?? row.category;
 const history = (loadTopic(field, slug)?.history ?? []).filter(entry => entry.date <= day.date);
+const papers = datedPapers(field, history.find(entry => entry.date === day.date));
 ---
-<Base edition={field} title={`${row.headline} — TrendBio`} description={row.summary || row.headline}
+<Base edition={field} title={topicTitle(row.headline, papers)} description={row.summary || row.headline}
   canonicalPath={`/${field}/topic/${slug}/`} lastRun={day.run.finished}>
   <article class="prose topic-page" data-pagefind-body data-pagefind-filter={`category:${category}`}>
-    <TopicIntro {field} papers={datedPapers(field, history.find(entry => entry.date === day.date))} singleSource={day.run.notes.includes(`synthesis-fallback:${slug}`)}
+    <TopicIntro {field} {papers} singleSource={day.run.notes.includes(`synthesis-fallback:${slug}`)}
       category={row.category} categoryLabel={category} rank={row.rank} tie={tiedScore(day, row)} title={row.headline} summary={row.summary}
       {history} signals={row.signals} signalDate={day.date} windowDays={day.run.window_days} date={day.date} backUrl={datedTopic(field, day.date, slug)} />
     <div class="topic-text">

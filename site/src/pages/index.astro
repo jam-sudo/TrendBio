@@ -8,6 +8,6 @@ const day = latestDay("computational");
 const topics = dailyRows(day).sort((a, b) => a.rank - b.rank);
 ---
 
-<Base description={`Today's leading computational biology topic: ${day?.ranked.find(({ rank }) => rank === 1)?.headline ?? "No topic cleared the bar today"}.`} canonicalPath="/" landing lastRun={day?.run.finished}>
+<Base title="TrendBio — Daily computational biology research trends" description={`Today's leading computational biology topic: ${day?.ranked.find(({ rank }) => rank === 1)?.headline ?? "No topic cleared the bar today"}.`} canonicalPath="/" landing lastRun={day?.run.finished}>
   <DayTopics {day} {topics} showMedals />
 </Base>

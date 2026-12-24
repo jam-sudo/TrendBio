@@ -17,7 +17,7 @@ const categories = new Map(loadTaxonomy(field).map(c => [c.slug, c.label]));
 const extra = regular ? Array.from(loadPeriods(field).supplemental.get(day.date)?.values() ?? [])
   .filter(topic => !day.ranked.some(row => row.slug === topic.slug)) : [];
 ---
-<Base edition={field} editionSources={editionSources(day)} title={`${label} papers · ${day.date} — TrendBio`} canonicalPath={`${path}papers/`}
+<Base edition={field} editionSources={editionSources(day)} title={`${label} papers · ${day.date} — TrendBio`} canonicalPath={`${path}papers/`} noindex
   description={`Topic summaries and supporting papers from the ${day.date} ${label} edition.`} lastRun={day.run.finished}>
   <article class="prose">
     <h1>{label} papers · <time datetime={day.date}>{day.date}</time></h1>

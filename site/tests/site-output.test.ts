@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { preview } from "astro";
 import { chromium, type Browser, type Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { getDataIndex, loadItems, loadTopic } from "../src/lib/data";
@@ -111,6 +112,47 @@ it("gives every page canonical, description and preview metadata", async () => {
   expect(read(`day/${days[0].date}/index.html`)).toContain(truncateDescription(`Top ${days[0].ranked.length} computational-biology topics on ${days[0].date}: ${days[0].ranked[0].headline}`));
 });
 
+it("keeps only search and the dated paper lists out of search indexes", () => {
+  const pages = readdirSync("dist", { recursive: true, encoding: "utf8" }).filter(path => path.endsWith("index.html"));
+  const hidden = pages.filter(path => read(path).includes('<meta name="robots" content="noindex">'));
+  expect(hidden.sort()).toEqual(pages.filter(path => path === "search/index.html" || path.endsWith("/papers/index.html")).sort());
+  for (const root of ["day/", "physics/day/", "pilots/math/"]) expect(hidden.some(path => path.startsWith(root)), root).toBe(true);
+});
+
+it("gives every indexed page outside the topic pages its own descriptive title", async () => {
+  const titles = new Map<string, string>();
+  for (const path of readdirSync("dist", { recursive: true, encoding: "utf8" })) {
+    if (!path.endsWith("index.html") || path.includes("topic/") || path.endsWith("/papers/index.html")) continue;
+    const title = read(path).match(/<title>(.*?)<\/title>/)![1];
+    expect(titles.get(title), `${path}: ${title}`).toBeUndefined();
+    titles.set(title, path);
+  }
+  expect(titles.get("TrendBio — Daily computational biology research trends")).toBe("index.html");
+  expect(titles.get("Research topics in computational biology — TrendBio")).toBe("topics/index.html");
+  expect(titles.get("Research topics in Physics — TrendBio")).toBe("physics/topics/index.html");
+});
+
+it("keeps the page in place when the web font replaces its fallback", async () => {
+  const server = await preview({ server: { host: "127.0.0.1" }, logLevel: "error" });
+  try {
+    const layout = async (path: string, blocked: boolean) => {
+      const phone = await browser.newPage({ viewport: { width: 412, height: 823 } });
+      if (blocked) await phone.route(/\.woff2?$/, route => route.abort());
+      await phone.goto(`http://127.0.0.1:${server.port}${path}`);
+      await phone.evaluate(() => document.fonts.ready);
+      const result = await phone.evaluate(() => ({ top: document.querySelector("main")!.getBoundingClientRect().top,
+        loaded: [...document.fonts].some(font => font.family.replace(/"/g, "") === "Inconsolata" && font.status === "loaded") }));
+      await phone.close();
+      return result;
+    };
+    for (const path of ["/", "/search/", "/biology/"]) {
+      const fallback = await layout(path, true), web = await layout(path, false);
+      expect([fallback.loaded, web.loaded], path).toEqual([false, true]);
+      expect(Math.abs(web.top - fallback.top), path).toBeLessThan(2);
+    }
+  } finally { await server.stop(); }
+});
+
 it("builds valid XML covering the index and every public HTML route with lastmod dates", async () => {
   const parsed = await page.evaluate(xml => {
     const doc = new DOMParser().parseFromString(xml, "application/xml");
@@ -131,17 +173,17 @@ it("builds valid XML covering the index and every public HTML route with lastmod
   for (const [url, date] of fieldTopics) expect(urls.get(url)).toBe(date);
   expect(urls.size).toBe(parsed.entries.length);
   const publicPaths = readdirSync("dist", { recursive: true, encoding: "utf8" })
-    .filter(path => path.endsWith("index.html") && path !== "search/index.html")
+    .filter(path => path.endsWith("index.html") && path !== "search/index.html" && !path.endsWith("/papers/index.html"))
     .map(path => "https://trendbio.dev/" + path.slice(0, -"index.html".length));
   expect(new Set(urls.keys())).toEqual(new Set(publicPaths));
   for (const field of editions) {
     for (const date of pilotDates(field)) {
-      for (const suffix of ["", "papers/"]) expect(urls.get(`https://trendbio.dev/pilots/${field}/${date}/${suffix}`)).toBe(date);
+      expect(urls.get(`https://trendbio.dev/pilots/${field}/${date}/`)).toBe(date);
     }
   }
   for (const field of publicEditions) {
     for (const path of ["topics/", "map/", "archive/", "week/", "month/"]) expect(urls.has(`https://trendbio.dev/${field}/${path}`)).toBe(true);
-    for (const day of getDataIndex(field).days) expect(urls.get(`https://trendbio.dev/${field}/day/${day.date}/papers/`)).toBe(day.date);
+    for (const day of getDataIndex(field).days) expect(urls.get(`https://trendbio.dev/${field}/day/${day.date}/`)).toBe(day.date);
     for (const [kind, periods] of [["week", loadPeriods(field).weeks], ["month", loadPeriods(field).months]] as const) {
       for (const period of periods) expect(urls.has(`https://trendbio.dev/${field}/${kind}/${period.id}/`)).toBe(true);
     }

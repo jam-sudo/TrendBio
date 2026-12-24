@@ -11,6 +11,7 @@ import EvidenceList from "../../components/EvidenceList.astro";
 import CrossCoverage from "../../components/CrossCoverage.astro";
 import { crossCoverage } from "../../lib/shared-papers";
 import { latestDay, loadDay, loadNote, loadTaxonomy, loadTopic } from "../../lib/data";
+import { topicTitle } from "../../lib/metadata";
 import { hasPapers, isPaper, laterPapers, topicEvidence, topicSnapshot, visibleEvidence } from "../../lib/citations";
 import { loadPeriods, topicPages } from "../../lib/period-data";
 import type { Topic } from "../../lib/types";
@@ -43,7 +44,7 @@ const archivedIds = new Set(later.length ? history.filter(day =>
 const movement = issue && editionChanges(issue.day)?.rows.get(topic.slug);
 ---
 
-<Base description={headline} canonicalPath={`/topic/${topic.slug}/`} title={`${headline} — TrendBio`} lastRun={latestDay(domain)?.run.finished}>
+<Base description={headline} canonicalPath={`/topic/${topic.slug}/`} title={topicTitle(headline, papers)} lastRun={latestDay(domain)?.run.finished}>
   <article class="prose topic-page" data-pagefind-body data-pagefind-filter={`category:${categoryLabel}`}>
     <TopicIntro field={domain} {papers} {highlight} singleSource={snapshot.singleSource}
       {category} {categoryLabel} rank={issue?.row.rank ?? entry?.rank} tie={issue && tiedScore(issue.day, issue.row)} title={headline} {summary}

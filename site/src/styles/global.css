@@ -1,3 +1,22 @@
+/* Inconsolata is 0.5em wide and these system fonts are 0.6em: matching them stops the page shifting when the web font loads. */
+@font-face {
+  font-family: "Inconsolata Fallback";
+  font-weight: 400;
+  src: local("Menlo"), local("Menlo-Regular"), local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("DejaVu Sans Mono"), local("Droid Sans Mono");
+  size-adjust: 83.33%;
+  ascent-override: 103%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inconsolata Fallback";
+  font-weight: 700;
+  src: local("Menlo Bold"), local("Menlo-Bold"), local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Liberation Mono Bold"), local("DejaVu Sans Mono Bold"), local("Droid Sans Mono");
+  size-adjust: 83.33%;
+  ascent-override: 103%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
 :root, [data-theme="dark"] {
   color-scheme: dark;
   --bg: oklch(14.5% 0 0);
@@ -21,7 +40,7 @@
   --icon-chroma: 0.12;
   --badge-fg: #f6cd83;
   --badge-bg: rgb(113 66 9 / 30%);
-  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "Inconsolata", "Inconsolata Fallback", monospace;
   font-size: 100%;
   line-height: 1.6;
   color: var(--fg);

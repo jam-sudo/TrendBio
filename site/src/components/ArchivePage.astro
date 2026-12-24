@@ -25,7 +25,7 @@ const months = [...new Set(days.map((day) => day.date.slice(0, 7)))].map((month)
   };
 });
 ---
-<Base edition={field === "computational" ? undefined : field} description={`Browse daily ${label} rankings by date in the TrendBio archive.`} canonicalPath={`${prefix}/archive/`} title="Archive — TrendBio" lastRun={days[0]?.run.finished}>
+<Base edition={field === "computational" ? undefined : field} description={`Browse daily ${label} rankings by date in the TrendBio archive.`} canonicalPath={`${prefix}/archive/`} title={`Archive of daily ${label} rankings — TrendBio`} lastRun={days[0]?.run.finished}>
   <h1>Archive</h1>
   <nav class="month-nav" aria-label="Archive months">
     {months.map(({ month, chip }) => <a href={`#month-${month}`}>{chip}</a>)}

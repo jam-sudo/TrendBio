@@ -11,7 +11,7 @@ const field = Astro.params.field as Edition, date = Astro.params.date!, label = 
 const path = `/pilots/${field}/${date}/`, reviewed = isReviewedSelection(field, date);
 const article = reviewed ? null : readFileSync(`pilot-editions/${field}/${date}.html`, "utf8");
 ---
-<Base edition={field} title={`${label} pilot papers · ${date} — TrendBio`} canonicalPath={`${path}papers/`}
+<Base edition={field} title={`${label} pilot papers · ${date} — TrendBio`} canonicalPath={`${path}papers/`} noindex
   description={`Supporting papers, summaries and editorial notes from the ${date} ${label} pilot.`} editionSources="the sources listed in this dated edition">
   <div class="prose"><p><a href={path}>View this edition’s rankings</a></p>
     {reviewed ? <><h1>{label} papers · <time datetime={date}>{date}</time></h1><h2>Reviewed topics</h2><ReviewedPapers /></> : <Fragment set:html={article} />}
