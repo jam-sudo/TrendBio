@@ -1,0 +1,30 @@
+{
+  "abstract": "Predicting unmeasured genes from measured ones is common in spatial transcriptomics, and neighbor-conditioned models are reported to benefit from spatial context. Such reports are hard to interpret when targets remain visible in neighboring spots, data are split by spot, and simple baselines are absent. We evaluated masked-gene prediction on Visium data from clear-cell renal cell carcinoma (two 12-case cohorts and an independent eight-donor study) and prostate cancer (44 patients), hiding targets in every spot, holding out whole patients, and pre-specifying decision rules. The largest shortcuts changed results by several times the true spatial effect: splitting by spot lowered error by 8-10%, and running our implementation of a prior multiview model under a within-sample protocol (with fewer trees) made it 14% more accurate, from worse than our baseline to 6-9% better. Without leakage, ridge regression on neighbor averages lowered root-mean-square error over a spot-only model by about 1.5% on average in kidney cancer, improving every held-out case, and by 1.1% in prostate cancer. In kidney cancer, it outperformed graph neural networks and three existing models. The gain required real neighbors; 124 of 166 testable genes improved significantly (FDR 10%) and none worsened significantly. The gain held across normalizations and after depth residualization, although a depth-covariate test was not significant in one cohort. Only ~15% of within-section variance was reproducible at half depth. Spatial imputation methods should be tested on held-out patients with targets hidden everywhere; for cohorts of this size, a simple linear model is a sufficient default.",
+  "authors": [
+    "Sadia Ruhama"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-24",
+  "id": "arxiv:2612.37767",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.GN",
+    "categories": [
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.37767v1</ns0:id>\n    <ns0:title>A simple neighborhood baseline is hard to beat: leakage-safe, patient-held-out evaluation of masked-gene prediction in spatial transcriptomics</ns0:title>\n    <ns0:updated>2026-12-22T16:26:26Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.37767v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.37767v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Predicting unmeasured genes from measured ones is common in spatial transcriptomics, and neighbor-conditioned models are reported to benefit from spatial context. Such reports are hard to interpret when targets remain visible in neighboring spots, data are split by spot, and simple baselines are absent. We evaluated masked-gene prediction on Visium data from clear-cell renal cell carcinoma (two 12-case cohorts and an independent eight-donor study) and prostate cancer (44 patients), hiding targets in every spot, holding out whole patients, and pre-specifying decision rules. The largest shortcuts changed results by several times the true spatial effect: splitting by spot lowered error by 8-10%, and running our implementation of a prior multiview model under a within-sample protocol (with fewer trees) made it 14% more accurate, from worse than our baseline to 6-9% better. Without leakage, ridge regression on neighbor averages lowered root-mean-square error over a spot-only model by about 1.5% on average in kidney cancer, improving every held-out case, and by 1.1% in prostate cancer. In kidney cancer, it outperformed graph neural networks and three existing models. The gain required real neighbors; 124 of 166 testable genes improved significantly (FDR 10%) and none worsened significantly. The gain held across normalizations and after depth residualization, although a depth-covariate test was not significant in one cohort. Only ~15% of within-section variance was reproducible at half depth. Spatial imputation methods should be tested on held-out patients with targets hidden everywhere; for cohorts of this size, a simple linear model is a sufficient default.</ns0:summary>\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-22T16:26:26Z</ns0:published>\n    <ns1:comment>19 pages (12 pages main text, 7 pages supplementary material), 5 figures, 5 tables. Code available at https://github.com/sadiaruhama/MaskAudit</ns1:comment>\n    <ns1:primary_category term=\"q-bio.GN\" />\n    <ns0:author>\n      <ns0:name>Sadia Ruhama</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "transcriptomics",
+  "published_at": "2026-12-22",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "Leakage-safe patient-held-out benchmark of masked-gene prediction in spatial transcriptomics; a simple neighbor-averaged ridge baseline beats GNNs and existing…",
+  "title": "A simple neighborhood baseline is hard to beat: leakage-safe, patient-held-out evaluation of masked-gene prediction in spatial transcriptomics",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.37767v1"
+}

@@ -1,0 +1,38 @@
+{
+  "abstract": "Electroencephalography (EEG) is central to diagnosing epilepsy and other neurological diseases, yet laborious to read and only moderately reproducible between experts. Foundation models could ease this burden by learning one representation reusable across many clinical tasks. Existing models, however, are limited in pretraining scale, rely on EEG-specific architectures and are often evaluated on data seen in pretraining. We pretrained a generic hierarchical vision transformer (EPI-250K), without EEG-specific tokenizers, by joint-embedding prediction on about 250,000 hours of clinical EEG from 8,352 patients at one epilepsy center, to our knowledge the largest single-site EEG pretraining corpus. Montages were reduced to six regional averages, each encoded separately and located by scalp coordinates. EPI-300K added 50,000 hours of generated paroxysmal EEG. Both models were evaluated frozen against five open foundation models on 21 public tasks unseen in pretraining. Both models exceeded the strongest comparator REVE in mean balanced accuracy (0.531 and 0.533 vs 0.528), and together had the highest AUROC on 5/9 clinical tasks, most clearly for Parkinson disease (0.802 vs 0.772). EPI-250K retained 93% of full-montage accuracy with one electrode (REVE 90%), and both models encoded less patient identity (0.59 and 0.62 vs 0.92). Generated data improved seizure discrimination (AUROC +0.053, P=0.001) as much as oversampling the real events from which they were generated. A generic transformer pretrained at single-site scale is competitive with specialized multi-site EEG models and generalizes across institutions. Raising the share of rare paroxysmal events in pretraining strengthens their encoding. The representation is a plausible basis for epilepsy diagnosis, seizure annotation and prognosis in neurodegenerative disease. We release the weights, evaluation framework and preprocessing tools.",
+  "authors": [
+    "Maximilian Kalcher",
+    "Mario Tachikawa",
+    "Murezi Capaul",
+    "Kristina Koenig",
+    "Debora Ledergerber",
+    "Mehmet Fatih Yanik",
+    "Lukas Imbach",
+    "Tena Dubcek"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-24",
+  "id": "arxiv:2612.38557",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "q-bio.NC"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.38557v1</ns0:id>\n    <ns0:title>An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center</ns0:title>\n    <ns0:updated>2026-12-23T08:22:58Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.38557v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.38557v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Electroencephalography (EEG) is central to diagnosing epilepsy and other neurological diseases, yet laborious to read and only moderately reproducible between experts. Foundation models could ease this burden by learning one representation reusable across many clinical tasks. Existing models, however, are limited in pretraining scale, rely on EEG-specific architectures and are often evaluated on data seen in pretraining. We pretrained a generic hierarchical vision transformer (EPI-250K), without EEG-specific tokenizers, by joint-embedding prediction on about 250,000 hours of clinical EEG from 8,352 patients at one epilepsy center, to our knowledge the largest single-site EEG pretraining corpus. Montages were reduced to six regional averages, each encoded separately and located by scalp coordinates. EPI-300K added 50,000 hours of generated paroxysmal EEG. Both models were evaluated frozen against five open foundation models on 21 public tasks unseen in pretraining. Both models exceeded the strongest comparator REVE in mean balanced accuracy (0.531 and 0.533 vs 0.528), and together had the highest AUROC on 5/9 clinical tasks, most clearly for Parkinson disease (0.802 vs 0.772). EPI-250K retained 93% of full-montage accuracy with one electrode (REVE 90%), and both models encoded less patient identity (0.59 and 0.62 vs 0.92). Generated data improved seizure discrimination (AUROC +0.053, P=0.001) as much as oversampling the real events from which they were generated. A generic transformer pretrained at single-site scale is competitive with specialized multi-site EEG models and generalizes across institutions. Raising the share of rare paroxysmal events in pretraining strengthens their encoding. The representation is a plausible basis for epilepsy diagnosis, seizure annotation and prognosis in neurodegenerative disease. We release the weights, evaluation framework and preprocessing tools.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.NC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-23T08:22:58Z</ns0:published>\n    <ns1:comment>41 pages, 3 figures, 2 tables, supplementary information included. Code: https://github.com/Swiss-Epilepsy-Center/epi-300k Weights: https://huggingface.co/SwissEpilepsyCenter</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Maximilian Kalcher</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mario Tachikawa</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Murezi Capaul</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Kristina Koenig</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Debora Ledergerber</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mehmet Fatih Yanik</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Lukas Imbach</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Tena Dubcek</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-23",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "Generic hierarchical vision transformer pretrained on ~250,000 hours of single-center clinical EEG as a frozen foundation model; competitive on 21 public…",
+  "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.38557v1"
+}

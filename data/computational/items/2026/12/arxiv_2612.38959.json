@@ -1,0 +1,32 @@
+{
+  "abstract": "Random forests (RF) grow trees greedily, choosing at every node the candidate split with the largest impurity decrease. We show that this max-selection step is a source of bias when features are correlated, and that the bias carries over to feature-importance (FI) scores. Correlated features induce similar candidate impurity decreases and therefore compete for splits as though they were fewer, whereas independent features keep the advantage of nearly independent draws. Consequently, independent noise features can win more splits, and be ranked as more important, than correlated signal features. We make this precise for a response that is independent of the features. Then every candidate split has the same marginal law, and the bias arises solely from the joint law of the competing decreases. For a decision stump with response-independent thresholds and a block of $c$ perfectly correlated features, we show that each independent feature is asymptotically selected $c$ times as often as each block feature. We use mean decrease in impurity (MDI), the built-in FI method of RF, to quantify the consequence for importance. Each independent feature earns asymptotically $c$ times the expected MDI of each block feature, and for jointly Gaussian and symmetric Bernoulli features this ratio is increasing in the correlation. In simulations and a genomic case study, the bias persists in RFs at low signal-to-noise ratio (SNR) and appears for MDI, permutation importance and TreeSHAP. Finally, we prove that local sample weighting, which decorrelates each candidate feature from the others, inflates the scale of the impurity decreases of correlated features. With a calibrated effective-sample-size threshold, the resulting importance is unbiased under an independent response in our simulations and substantially less biased at low SNR.",
+  "authors": [
+    "Alison Durst",
+    "Benedikt Fröhlich",
+    "Merle Behr"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-24",
+  "id": "arxiv:2612.38959",
+  "metadata": {
+    "arxiv_primary_category": "stat.ML",
+    "categories": [
+      "stat.ML",
+      "cs.LG",
+      "stat.ME"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.38959v1</ns0:id>\n    <ns0:title>When Independent Noise Outranks Correlated Signal: Max-Selection Bias in Random Forests</ns0:title>\n    <ns0:updated>2026-12-23T12:13:13Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.38959v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.38959v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Random forests (RF) grow trees greedily, choosing at every node the candidate split with the largest impurity decrease. We show that this max-selection step is a source of bias when features are correlated, and that the bias carries over to feature-importance (FI) scores. Correlated features induce similar candidate impurity decreases and therefore compete for splits as though they were fewer, whereas independent features keep the advantage of nearly independent draws. Consequently, independent noise features can win more splits, and be ranked as more important, than correlated signal features. We make this precise for a response that is independent of the features. Then every candidate split has the same marginal law, and the bias arises solely from the joint law of the competing decreases. For a decision stump with response-independent thresholds and a block of $c$ perfectly correlated features, we show that each independent feature is asymptotically selected $c$ times as often as each block feature. We use mean decrease in impurity (MDI), the built-in FI method of RF, to quantify the consequence for importance. Each independent feature earns asymptotically $c$ times the expected MDI of each block feature, and for jointly Gaussian and symmetric Bernoulli features this ratio is increasing in the correlation. In simulations and a genomic case study, the bias persists in RFs at low signal-to-noise ratio (SNR) and appears for MDI, permutation importance and TreeSHAP. Finally, we prove that local sample weighting, which decorrelates each candidate feature from the others, inflates the scale of the impurity decreases of correlated features. With a calibrated effective-sample-size threshold, the resulting importance is unbiased under an independent response in our simulations and substantially less biased at low SNR.</ns0:summary>\n    <ns0:category term=\"stat.ML\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"stat.ME\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-23T12:13:13Z</ns0:published>\n    <ns1:comment>49 pages, 15 figures, 1 table</ns1:comment>\n    <ns1:primary_category term=\"stat.ML\" />\n    <ns0:author>\n      <ns0:name>Alison Durst</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Benedikt Fröhlich</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Merle Behr</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "ml-ai",
+  "published_at": "2026-12-23",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [],
+  "source": "arxiv",
+  "summary": "Random forest max-selection favors independent over correlated features in splits and importance; local sample weighting corrects the bias.",
+  "title": "When Independent Noise Outranks Correlated Signal: Max-Selection Bias in Random Forests",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.38959v1"
+}

@@ -1,0 +1,38 @@
+{
+  "abstract": "Many modern genomic compressors, including recent tools, restrict their alphabet to ACGT or ACGTN, silently discarding the full IUPAC nucleotide code and risking data loss across genomic pipelines. We present GenZ, a universal preprocessing and compression framework that solves this problem without modifying any existing tool, operating in two complementary modes. In encoding mode, GenZ rewrites FASTA or FASTQ files into a standard ACGTN only representation by extracting non ACGTN bases and quality scores into a compact, reversible tag in the header, producing fully valid output that any existing compressor can process directly. GenZ then restores the original file exactly after decompression, including every IUPAC code, soft masked region, and line layout. In compression mode, GenZ is a standalone lossless compressor that packs ACGT bases at two bits per base while independently encoding case, IUPAC exceptions, and line structure, processing blocks in parallel through a reader, worker, and writer pipeline with deterministic output regardless of thread count. Evaluated on 3 reference genomes and 6 FASTQ datasets at five IUPAC rates (0 to 20%), across five FASTA compressors (pigz, NAF, FFC, JARVIS3, and Spring), five FASTQ compressors (pigz, RENANO, Spring, LEON, and CoLoRd), and FASTR, GenZ converts all lossy cases produced by five tools into fully lossless round trips, with at most 13% overhead to the downstream tool's runtime and at most 2.3% reduction in compression ratio. In standalone compression mode, GenZ achieves ratios of up to 4.26x on FASTA and 8.95x on FASTQ. Applying pigz as a secondary stage on the binary output improves ratios to 4.56x and 10.20x, up to 37x faster than running pigz directly on the original FASTA and up to 7.5x faster on FASTQ. GenZ is available at: https://github.com/ALSER-Lab/GenZ",
+  "authors": [
+    "Anushka Ravishankar Venkatdas",
+    "Adrian Tkachenko",
+    "Allison Kim",
+    "Aman Syed",
+    "Farah Silk",
+    "Jood Jumah",
+    "Isaiah Bryant",
+    "Mohammed Alser"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-24",
+  "id": "arxiv:2612.37945",
+  "metadata": {
+    "arxiv_primary_category": "cs.DC",
+    "categories": [
+      "cs.DC",
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.37945v1</ns0:id>\n    <ns0:title>GenZ: Universal Compression of FASTA, FASTQ, and FASTR representations</ns0:title>\n    <ns0:updated>2026-12-22T21:24:38Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.37945v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.37945v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Many modern genomic compressors, including recent tools, restrict their alphabet to ACGT or ACGTN, silently discarding the full IUPAC nucleotide code and risking data loss across genomic pipelines. We present GenZ, a universal preprocessing and compression framework that solves this problem without modifying any existing tool, operating in two complementary modes. In encoding mode, GenZ rewrites FASTA or FASTQ files into a standard ACGTN only representation by extracting non ACGTN bases and quality scores into a compact, reversible tag in the header, producing fully valid output that any existing compressor can process directly. GenZ then restores the original file exactly after decompression, including every IUPAC code, soft masked region, and line layout. In compression mode, GenZ is a standalone lossless compressor that packs ACGT bases at two bits per base while independently encoding case, IUPAC exceptions, and line structure, processing blocks in parallel through a reader, worker, and writer pipeline with deterministic output regardless of thread count. Evaluated on 3 reference genomes and 6 FASTQ datasets at five IUPAC rates (0 to 20%), across five FASTA compressors (pigz, NAF, FFC, JARVIS3, and Spring), five FASTQ compressors (pigz, RENANO, Spring, LEON, and CoLoRd), and FASTR, GenZ converts all lossy cases produced by five tools into fully lossless round trips, with at most 13% overhead to the downstream tool's runtime and at most 2.3% reduction in compression ratio. In standalone compression mode, GenZ achieves ratios of up to 4.26x on FASTA and 8.95x on FASTQ. Applying pigz as a secondary stage on the binary output improves ratios to 4.56x and 10.20x, up to 37x faster than running pigz directly on the original FASTA and up to 7.5x faster on FASTQ. GenZ is available at: https://github.com/ALSER-Lab/GenZ</ns0:summary>\n    <ns0:category term=\"cs.DC\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-22T21:24:38Z</ns0:published>\n    <ns1:primary_category term=\"cs.DC\" />\n    <ns0:author>\n      <ns0:name>Anushka Ravishankar Venkatdas</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Adrian Tkachenko</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Allison Kim</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Aman Syed</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Farah Silk</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Jood Jumah</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Isaiah Bryant</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Mohammed Alser</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-22",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genomics"
+  ],
+  "source": "arxiv",
+  "summary": "GenZ is a preprocessing and lossless compression framework that preserves full IUPAC codes, case, and line layout in FASTA/FASTQ files, working with existing…",
+  "title": "GenZ: Universal Compression of FASTA, FASTQ, and FASTR representations",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.37945v1"
+}
