@@ -208,56 +208,105 @@
       "synthesis": "Rank-tokenized single-cell foundation models capture gene co-occurrence more readily than co-variation, limiting regulatory-network inference and perturbation prediction. Separately, SPORE reports improved downstream transfer through semantic-aware post-training, while scHLC compresses scGPT and scFoundation to approximately 21–24% of their parameters while retaining most downstream performance.\n\nK-Nexus predicts single-cell response distributions across cell contexts, whereas PertVC uses biological priors and differentially expressed gene-aware learning to predict responses to genetic perturbations. CREST instead co-embeds perturbation queries and transcriptional responses for candidate retrieval, including on LINCS L1000 data.\n\nSTITCH imputes spatial transcriptomics gaps and damaged regions without external atlases. FractalTME links subcellular protein patterns to tissue architecture without segmentation, while CS2 predicts niche-associated expression changes from neighboring-cell descriptions."
     },
     {
-      "category": "single-cell",
+      "category": "genomics",
       "findings": [
         {
-          "body": "PING, a pooled Gaussian model for single-cell perturbation prediction, outperformed 16 methods, including foundation-model baselines, while training faster. Other approaches target generalization: CLAMP combines gene attributes and basal transcriptomes for zero-shot knockdown prediction across cell types, while Theorema-Cell-1 addresses unseen genes, contexts and combinations.",
-          "heading": "Pooled modeling competes with foundation-model baselines",
+          "body": "A weighted estimator corrects biased somatic mutation prevalence and inflated type I error associated with imperfect detection in heterogeneous tumors. Separately, DTreePred and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four in Brazilian cancer cohorts.",
+          "heading": "Variant analysis addresses detection and interpretation",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.18.775337",
-            "arxiv:2612.32901",
-            "arxiv:2612.29454"
+            "biorxiv:10.64898/2026.12.11.773425",
+            "pubmed:10.1093/bioinformatics/btag945"
           ]
         },
         {
-          "body": "GSR uses a label-free gate to incorporate frozen text-derived gene semantics into graph-based response predictions. Looped X-Cell instead predicts perturbation endpoints through recurrent, stage-wise gene-expression rollout.",
-          "heading": "Gene semantics and recurrent rollout alter response prediction",
+          "body": "Metabofon predicts tumor metabolite levels from gene expression and identifies de novo pyrimidine synthesis as a potential vulnerability. In glioblastoma, the GPU-accelerated kaleidoCell consensus NMF framework identifies reproducible single-cell meta-programs and runs twice as fast as geneNMF.",
+          "heading": "Expression-based tools map tumor programs and metabolic vulnerabilities",
           "item_ids": [
-            "arxiv:2612.38866",
-            "arxiv:2612.33491"
+            "pubmed:10.1016/j.celrep.2026.118517",
+            "pubmed:10.1093/bioinformatics/btag941"
           ]
         },
         {
-          "body": "BioVirtualCellBench evaluates code-executing LLM agents on 100 single- and two-gene tasks from 15 public single-cell datasets. Quorum links response sharing and measurement coverage to predictive gains, guiding the selection of knockdowns to measure in perturbation atlases.",
-          "heading": "Benchmarking and measurement selection target practical bottlenecks",
+          "body": "A mechanistic population model links short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. A six-week model parameter is associated with progression under immunotherapy.",
+          "heading": "cfDNA fragment dynamics associate with progression",
           "item_ids": [
-            "arxiv:2612.30162",
-            "biorxiv:10.64898/2026.12.18.775408"
+            "pubmed:10.1371/journal.pcbi.1015017"
           ]
         }
       ],
-      "headline": "Models extend single-cell perturbation prediction across genes and contexts",
+      "headline": "Models address mutation detection, tumor expression programs, and cfDNA dynamics",
       "rank": 5,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.05826498636111867,
-        "rise": 2.24,
-        "total": 1.1070347408612546,
-        "volume": 0.6319981814824864
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.9047619047619047,
+        "total": 1.061474002617854,
+        "volume": 0.5288743031666463
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 11,
-        "published": 0,
+        "preprint": 2,
+        "published": 5,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 2.24,
+        "rise_ratio": 1.9047619047619047,
         "star_gain_7d": 0
       },
-      "slug": "proteins-language-models-c2f7",
-      "summary": "Pooled Gaussian modeling outperformed foundation-model baselines on single-cell perturbation prediction while training faster.",
-      "synthesis": "PING, a pooled Gaussian model for single-cell perturbation prediction, outperformed 16 methods, including foundation-model baselines, while training faster. Other approaches target generalization: CLAMP combines gene attributes and basal transcriptomes for zero-shot knockdown prediction across cell types, while Theorema-Cell-1 addresses unseen genes, contexts and combinations.\n\nGSR uses a label-free gate to incorporate frozen text-derived gene semantics into graph-based response predictions. Looped X-Cell instead predicts perturbation endpoints through recurrent, stage-wise gene-expression rollout.\n\nBioVirtualCellBench evaluates code-executing LLM agents on 100 single- and two-gene tasks from 15 public single-cell datasets. Quorum links response sharing and measurement coverage to predictive gains, guiding the selection of knockdowns to measure in perturbation atlases."
+      "slug": "automated-microscopy-2e31",
+      "summary": "A weighted estimator addresses mutation prevalence bias and inflated type I error caused by imperfect detection in heterogeneous tumors.",
+      "synthesis": "A weighted estimator corrects biased somatic mutation prevalence and inflated type I error associated with imperfect detection in heterogeneous tumors. Separately, DTreePred and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four in Brazilian cancer cohorts.\n\nMetabofon predicts tumor metabolite levels from gene expression and identifies de novo pyrimidine synthesis as a potential vulnerability. In glioblastoma, the GPU-accelerated kaleidoCell consensus NMF framework identifies reproducible single-cell meta-programs and runs twice as fast as geneNMF.\n\nA mechanistic population model links short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. A six-week model parameter is associated with progression under immunotherapy."
+    },
+    {
+      "category": "systems",
+      "findings": [
+        {
+          "body": "ADAPRE infers causal gene regulatory networks from Perturb-seq using CRISPRi perturbations as instrumental variables in a Poisson-lognormal model. Its inference is formulated for this perturbation setting.",
+          "heading": "Perturbations support causal regulatory inference",
+          "item_ids": [
+            "pubmed:10.1101/gr.282235.126"
+          ]
+        },
+        {
+          "body": "GeneSPIDER2 provides a MATLAB workflow for simulating regulatory networks and expression data, inferring networks and benchmarking the results. A separate review covers bootstrapping and stability selection, including TIGRESS and NestBoot, for link stability and false-discovery control. For microbial networks, LENS instead calibrates scores from three methods using a small set of experimental labels.",
+          "heading": "Simulation and resampling assess network inference",
+          "item_ids": [
+            "arxiv:2612.27901",
+            "biorxiv:10.64898/2026.12.12.773499",
+            "biorxiv:10.64898/2026.12.17.774853"
+          ]
+        },
+        {
+          "body": "SpaGMD reduces false positives in spatially variable gene detection by denoising spatial data upstream of detection and co-expression module identification. Rawk tests local expression enrichment using biased random walks on human and mouse metabolic reaction networks.",
+          "heading": "Spatial denoising and reaction networks refine expression analysis",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.16.774667",
+            "pubmed:10.1371/journal.pcbi.1014973"
+          ]
+        }
+      ],
+      "headline": "Perturbation models and stability analysis strengthen network inference",
+      "rank": 6,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05544122969057084,
+        "rise": 2.0,
+        "total": 1.0533833641208459,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.0,
+        "star_gain_7d": 0
+      },
+      "slug": "protein-generation-b3ca",
+      "summary": "Perturb-seq instrumental-variable modeling addresses causal regulatory network inference from CRISPRi perturbations.",
+      "synthesis": "ADAPRE infers causal gene regulatory networks from Perturb-seq using CRISPRi perturbations as instrumental variables in a Poisson-lognormal model. Its inference is formulated for this perturbation setting.\n\nGeneSPIDER2 provides a MATLAB workflow for simulating regulatory networks and expression data, inferring networks and benchmarking the results. A separate review covers bootstrapping and stability selection, including TIGRESS and NestBoot, for link stability and false-discovery control. For microbial networks, LENS instead calibrates scores from three methods using a small set of experimental labels.\n\nSpaGMD reduces false positives in spatially variable gene detection by denoising spatial data upstream of detection and co-expression module identification. Rawk tests local expression enrichment using biased random walks on human and mouse metabolic reaction networks."
     },
     {
       "category": "structural",
@@ -288,7 +337,7 @@
         }
       ],
       "headline": "Structural models capture protein ensembles and improve RNA structure prediction",
-      "rank": 6,
+      "rank": 7,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -336,7 +385,7 @@
         }
       ],
       "headline": "Covariates and tailored models shape physiological prediction performance",
-      "rank": 7,
+      "rank": 8,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -362,86 +411,86 @@
       "category": "single-cell",
       "findings": [
         {
-          "body": "LongBench supplies matched multiplatform bulk, single-cell and single-nucleus data from lung cancer cell lines for long-read RNA-seq benchmarking. Separately, nanopore sequencing of primary human hepatocytes maps novel transcripts and isoform changes in healthy and MASLD/MASH samples.",
-          "heading": "Long-read resources support benchmarking and isoform discovery",
+          "body": "PING outperformed foundation-model baselines while training faster in single-cell perturbation prediction. CLAMP combines gene attributes and basal transcriptomes for zero-shot knockdown prediction across cell types. Theorema-Cell-1 uses perturbation data and curated annotations to target responses across contexts, unseen genes and combinations.",
+          "heading": "Statistical and multimodal models target responses beyond measured settings",
           "item_ids": [
-            "pubmed:10.1038/s41592-026-03353-x",
-            "biorxiv:10.64898/2026.12.18.775329"
+            "arxiv:2612.29454",
+            "arxiv:2612.32901",
+            "biorxiv:10.64898/2026.12.18.775337"
           ]
         },
         {
-          "body": "Learnable pseudobulking matches many-cell pseudobulk quality using fewer cells and improves enrichment. SenSeeQ derives cell-type-specific senescence signatures from human lung and brain single-cell and single-nucleus data. In glioblastoma, GPU-accelerated KaleidoCell identifies reproducible treatment-related meta-programs and is reported to run twice as fast as geneNMF.",
-          "heading": "Learned profiles recover cell-specific and aggregate expression patterns",
+          "body": "Looped X-Cell predicts perturbation endpoints through stage-wise gene expression rollout. GSR instead applies a label-free gate to incorporate frozen text-derived gene semantics into graph-based response predictions.",
+          "heading": "Recurrent rollout and semantic gating offer alternative prediction strategies",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.13.773755",
-            "biorxiv:10.64898/2026.12.13.773641",
-            "pubmed:10.1093/bioinformatics/btag941"
+            "arxiv:2612.33491",
+            "arxiv:2612.38866"
           ]
         },
         {
-          "body": "A single-cell ATAC-seq study compares three genomic footprinting methods for transcription-factor binding prediction and introduces an ensemble. A separate evaluation examines histology-guided methods that predict high-resolution spatial expression from lower-resolution inputs.",
-          "heading": "Benchmarks assess regulatory and spatial inference",
+          "body": "BioVirtualCellBench evaluates code-executing LLM agents on 100 single- and two-gene tasks from 15 public datasets. Quorum links response sharing and measurement coverage to predictive gains, guiding the selection of knockdowns to measure next.",
+          "heading": "Benchmarks and coverage models address evaluation and measurement selection",
           "item_ids": [
-            "pubmed:10.1016/j.cels.2026.101814",
-            "pubmed:10.1038/s41592-026-03396-0"
+            "arxiv:2612.30162",
+            "biorxiv:10.64898/2026.12.18.775408"
           ]
         }
       ],
-      "headline": "Matched references and learned profiles sharpen transcriptomic analysis",
-      "rank": 8,
+      "headline": "Models extend perturbation response prediction across genes and cell types",
+      "rank": 9,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.75,
-        "penalty": 0.046494478743155876,
-        "rise": 1.4545454545454546,
-        "total": 0.8833950961199617,
+        "diversity": 0.25,
+        "penalty": 0.05071720601588314,
+        "rise": 1.92,
+        "total": 0.9636269143017797,
         "volume": 0.5856274687844196
       },
       "signals": {
-        "code": 1,
+        "code": 0,
         "industry": 0,
-        "preprint": 4,
-        "published": 5,
+        "preprint": 9,
+        "published": 0,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.4545454545454546,
+        "rise_ratio": 1.92,
         "star_gain_7d": 0
       },
-      "slug": "bifurcation-topic-8fba",
-      "summary": "Matched lung cancer cell-line data support long-read RNA-seq comparisons across bulk, single-cell and single-nucleus protocols.",
-      "synthesis": "LongBench supplies matched multiplatform bulk, single-cell and single-nucleus data from lung cancer cell lines for long-read RNA-seq benchmarking. Separately, nanopore sequencing of primary human hepatocytes maps novel transcripts and isoform changes in healthy and MASLD/MASH samples.\n\nLearnable pseudobulking matches many-cell pseudobulk quality using fewer cells and improves enrichment. SenSeeQ derives cell-type-specific senescence signatures from human lung and brain single-cell and single-nucleus data. In glioblastoma, GPU-accelerated KaleidoCell identifies reproducible treatment-related meta-programs and is reported to run twice as fast as geneNMF.\n\nA single-cell ATAC-seq study compares three genomic footprinting methods for transcription-factor binding prediction and introduces an ensemble. A separate evaluation examines histology-guided methods that predict high-resolution spatial expression from lower-resolution inputs."
+      "slug": "proteins-language-models-c2f7",
+      "summary": "Cross-cell-type models and pooled statistical methods address prediction of perturbation responses beyond directly measured conditions.",
+      "synthesis": "PING outperformed foundation-model baselines while training faster in single-cell perturbation prediction. CLAMP combines gene attributes and basal transcriptomes for zero-shot knockdown prediction across cell types. Theorema-Cell-1 uses perturbation data and curated annotations to target responses across contexts, unseen genes and combinations.\n\nLooped X-Cell predicts perturbation endpoints through stage-wise gene expression rollout. GSR instead applies a label-free gate to incorporate frozen text-derived gene semantics into graph-based response predictions.\n\nBioVirtualCellBench evaluates code-executing LLM agents on 100 single- and two-gene tasks from 15 public datasets. Quorum links response sharing and measurement coverage to predictive gains, guiding the selection of knockdowns to measure next."
     },
     {
       "category": "genomics",
       "findings": [
         {
-          "body": "MAGEPRO combines multi-ancestry eQTL summary data to predict cis-genetic expression, outperforming existing tools. GRN.jl jointly reconstructs regulatory networks and maps eQTLs, with faster performance than ssemQr; CORE-QTL targets co-expression QTLs in single-cell data while accounting for technical noise. Separately, BRAID resolves loss-of-function alleles across variants on shared haplotypes, with validation on synthetic data.",
-          "heading": "Expression genetics methods extend across populations and regulatory phenotypes",
+          "body": "Analysis of TenK10K single-cell eQTLs identifies cell-type-specific effector genes across 69 diseases and 31 biomarkers using Mendelian randomization and colocalization. A glaucoma study identifies 495 loci and prioritizes 285 effector genes through fine-mapping and multiomics. CORE-QTL extends single-cell mapping to co-expression QTLs while modeling technical noise and within-individual dependence.",
+          "heading": "Single-cell genetics prioritizes trait-associated genes and cellular contexts",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.12.773600",
-            "biorxiv:10.64898/2026.12.17.774975",
             "biorxiv:10.64898/2026.12.18.775034",
-            "pubmed:10.1038/s41588-026-02864-9"
-          ]
-        },
-        {
-          "body": "A multitrait glaucoma GWAS identified 495 loci and prioritized 285 effector genes through fine-mapping and multiomics integration, with single-cell analyses mapping cellular contexts.",
-          "heading": "Glaucoma genetics prioritizes genes and cellular contexts",
-          "item_ids": [
+            "pubmed:10.1038/s41588-026-02876-5",
             "pubmed:10.1038/s41588-026-02880-9"
           ]
         },
         {
-          "body": "A cattle atlas integrates chromatin and population-genomic data to prioritize population-differentiated noncoding variants. PigBiobank 2.0 links genotypes to 617 traits and molecular QTLs across 66 tissues; EnhancerAtlas 3.0 covers enhancer annotation and target prediction across 1,627 tissue and cell types in 26 species.",
-          "heading": "Animal and cross-species resources expand regulatory annotation",
+          "body": "MAGEPRO combines eQTL summary data across ancestries to predict cis-genetic gene expression, outperforming existing tools. In cattle, a multi-tissue atlas integrates regulatory profiles with population genomics to prioritize population-differentiated noncoding variants.",
+          "heading": "Population-scale data improve interpretation of regulatory variation",
           "item_ids": [
-            "pubmed:10.1093/molbev/msag315",
+            "pubmed:10.1038/s41588-026-02864-9",
+            "pubmed:10.1093/molbev/msag315"
+          ]
+        },
+        {
+          "body": "BRAID resolves loss-of-function alleles across variants on shared haplotypes, with validation on synthetic data. PigBiobank 2.0 links genotypes to 617 traits and molecular QTLs across 66 tissues; EnhancerAtlas 3.0 covers 1,627 tissue and cell types across 26 species.",
+          "heading": "Resources expand haplotype and regulatory annotation",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.12.773600",
             "pubmed:10.1093/nar/gkag1196",
             "pubmed:10.1093/nar/gkag1277"
           ]
         }
       ],
-      "headline": "QTL methods and regulatory atlases sharpen links between variants and genes",
-      "rank": 9,
+      "headline": "Single-cell and cross-population genetics refine effector gene mapping",
+      "rank": 10,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -453,15 +502,15 @@
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 3,
-        "published": 5,
+        "preprint": 2,
+        "published": 6,
         "rise_baseline": "field_median",
         "rise_ratio": 1.5714285714285714,
         "star_gain_7d": 0
       },
       "slug": "interaction-signaling-7e0d",
-      "summary": "Multi-ancestry and single-cell methods address limitations in mapping genetic effects on expression across populations and cellular contexts.",
-      "synthesis": "MAGEPRO combines multi-ancestry eQTL summary data to predict cis-genetic expression, outperforming existing tools. GRN.jl jointly reconstructs regulatory networks and maps eQTLs, with faster performance than ssemQr; CORE-QTL targets co-expression QTLs in single-cell data while accounting for technical noise. Separately, BRAID resolves loss-of-function alleles across variants on shared haplotypes, with validation on synthetic data.\n\nA multitrait glaucoma GWAS identified 495 loci and prioritized 285 effector genes through fine-mapping and multiomics integration, with single-cell analyses mapping cellular contexts.\n\nA cattle atlas integrates chromatin and population-genomic data to prioritize population-differentiated noncoding variants. PigBiobank 2.0 links genotypes to 617 traits and molecular QTLs across 66 tissues; EnhancerAtlas 3.0 covers enhancer annotation and target prediction across 1,627 tissue and cell types in 26 species."
+      "summary": "Cell-type-specific eQTL analysis and multi-ancestry expression prediction help prioritize genes underlying complex traits.",
+      "synthesis": "Analysis of TenK10K single-cell eQTLs identifies cell-type-specific effector genes across 69 diseases and 31 biomarkers using Mendelian randomization and colocalization. A glaucoma study identifies 495 loci and prioritizes 285 effector genes through fine-mapping and multiomics. CORE-QTL extends single-cell mapping to co-expression QTLs while modeling technical noise and within-individual dependence.\n\nMAGEPRO combines eQTL summary data across ancestries to predict cis-genetic gene expression, outperforming existing tools. In cattle, a multi-tissue atlas integrates regulatory profiles with population genomics to prioritize population-differentiated noncoding variants.\n\nBRAID resolves loss-of-function alleles across variants on shared haplotypes, with validation on synthetic data. PigBiobank 2.0 links genotypes to 617 traits and molecular QTLs across 66 tissues; EnhancerAtlas 3.0 covers 1,627 tissue and cell types across 26 species."
     },
     {
       "category": "structural",
@@ -493,7 +542,7 @@
         }
       ],
       "headline": "Structure-based models improve binding pose scoring and guide molecular design",
-      "rank": 10,
+      "rank": 11,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -541,7 +590,7 @@
         }
       ],
       "headline": "Metagenomic methods target gene starts, read taxonomy and food ingredients",
-      "rank": 11,
+      "rank": 12,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -589,7 +638,7 @@
         }
       ],
       "headline": "Mechanistic models link neural dynamics to drugs and modulatory inputs",
-      "rank": 12,
+      "rank": 13,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -637,7 +686,7 @@
         }
       ],
       "headline": "Models resolve sex bias, ancestry junction dependence and Neolithic admixture",
-      "rank": 13,
+      "rank": 14,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -660,53 +709,54 @@
       "synthesis": "A phase-type distribution framework generalizes local ancestry tract-length inference to sex-biased migration and the X chromosome. Implemented in tracts 2.0, it extends ancestry modeling beyond models that do not distinguish migration by sex.\n\nAncestry junctions in admixed genomes remain associated for generations rather than immediately becoming independent. A theoretical framework and forward-time simulations characterize this persistence, with implications for interpreting junction counts.\n\nHunter-gatherer–farmer admixture increased with coexistence time and distance from Anatolia along the Continental Neolithic route. The result comes from spatially explicit simulations involving 335 Neolithic genomes."
     },
     {
-      "category": "genomics",
+      "category": "single-cell",
       "findings": [
         {
-          "body": "DTreePred ML and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four in Brazilian cancer cohorts. Separately, a weighted estimator addresses bias in somatic mutation prevalence and inflated type I error arising from imperfect detection in heterogeneous tumors.",
-          "heading": "Computational methods address distinct variant-assessment problems",
+          "body": "A model-based generalization denoises scRNA-seq profiles and improves enrichment while approaching the quality of pseudobulks built from more cells. Separately, a benchmark compares three genomic footprinting algorithms for transcription-factor binding prediction in single-cell ATAC data and introduces an ensemble evaluated against ChIP-seq.",
+          "heading": "Learnable pseudobulking approaches many-cell profile quality with fewer cells",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.11.773425",
-            "pubmed:10.1093/bioinformatics/btag945"
+            "biorxiv:10.64898/2026.12.13.773755",
+            "pubmed:10.1016/j.cels.2026.101814"
           ]
         },
         {
-          "body": "A mechanistic population model linked short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. The reported relationship concerns progression under immunotherapy.",
-          "heading": "cfDNA fragment dynamics are associated with immunotherapy progression",
+          "body": "SenSeeQ derives senescence signatures from human lung and brain single-cell and single-nucleus RNA-seq, with signatures linked to lung disease. In human airway epithelium, transcriptome and snATAC-seq profiling under IFNβ stimulation supports a gene regulatory network describing cell types and their distinct responses.",
+          "heading": "Cell-type-specific models resolve senescence and airway responses",
           "item_ids": [
-            "pubmed:10.1371/journal.pcbi.1015017"
+            "biorxiv:10.64898/2026.12.13.773641",
+            "pubmed:10.1016/j.celrep.2026.118487"
           ]
         },
         {
-          "body": "An open-source in silico pipeline scores tumor-suppressive miRNAs for potential restoration in solid tumors using expression, targeting, cancer hallmark and survival data.",
-          "heading": "A pipeline ranks miRNAs for therapeutic restoration",
+          "body": "Nanopore sequencing of primary human hepatocytes provides a resource of novel transcripts and isoform changes across healthy and MASLD/MASH samples.",
+          "heading": "Long-read sequencing maps hepatocyte isoform diversity",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.15.774147"
+            "biorxiv:10.64898/2026.12.18.775329"
           ]
         }
       ],
-      "headline": "Computational methods refine cancer variant assessment and biomarker modeling",
-      "rank": 14,
+      "headline": "Single-cell methods refine cell-state profiling and regulatory inference",
+      "rank": 15,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
+        "diversity": 0.75,
+        "penalty": 0.043566229690570835,
         "rise": 1.3333333333333333,
-        "total": 0.7864004051593306,
-        "volume": 0.4093360343955374
+        "total": 0.8277583641208459,
+        "volume": 0.5588306254094444
       },
       "signals": {
-        "code": 0,
+        "code": 1,
         "industry": 0,
-        "preprint": 2,
-        "published": 2,
+        "preprint": 3,
+        "published": 5,
         "rise_baseline": "four_week_mean",
         "rise_ratio": 1.3333333333333333,
         "star_gain_7d": 0
       },
-      "slug": "automated-microscopy-2e31",
-      "summary": "A weighted estimator addresses biased somatic mutation prevalence when intratumor heterogeneity impairs detection.",
-      "synthesis": "DTreePred ML and other in silico tools flagged eight novel germline variants as pathogenic and reclassified four in Brazilian cancer cohorts. Separately, a weighted estimator addresses bias in somatic mutation prevalence and inflated type I error arising from imperfect detection in heterogeneous tumors.\n\nA mechanistic population model linked short and long cfDNA fragment dynamics with tumor kinetics in 112 patients receiving checkpoint inhibitors. The reported relationship concerns progression under immunotherapy.\n\nAn open-source in silico pipeline scores tumor-suppressive miRNAs for potential restoration in solid tumors using expression, targeting, cancer hallmark and survival data."
+      "slug": "bifurcation-topic-8fba",
+      "summary": "Learnable pseudobulking approaches many-cell profile quality with fewer cells, addressing noise in single-cell RNA-seq.",
+      "synthesis": "A model-based generalization denoises scRNA-seq profiles and improves enrichment while approaching the quality of pseudobulks built from more cells. Separately, a benchmark compares three genomic footprinting algorithms for transcription-factor binding prediction in single-cell ATAC data and introduces an ensemble evaluated against ChIP-seq.\n\nSenSeeQ derives senescence signatures from human lung and brain single-cell and single-nucleus RNA-seq, with signatures linked to lung disease. In human airway epithelium, transcriptome and snATAC-seq profiling under IFNβ stimulation supports a gene regulatory network describing cell types and their distinct responses.\n\nNanopore sequencing of primary human hepatocytes provides a resource of novel transcripts and isoform changes across healthy and MASLD/MASH samples."
     },
     {
       "category": "ml-ai",
@@ -735,7 +785,7 @@
         }
       ],
       "headline": "Representation geometry supports prediction and alignment across biological contexts",
-      "rank": 15,
+      "rank": 16,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -756,6 +806,55 @@
       "slug": "stochastic-gene-96d7",
       "summary": "Representation methods address out-of-distribution gene-expression prediction and the alignment of multimodal cancer data.",
       "synthesis": "Structural Curvature Decomposition improves out-of-distribution gene-expression prediction by regularizing distortions from nonlinear dimensionality reduction. Separately, an autoencoder-based framework aligns multimodal cancer embedding spaces using orthogonal rotation, scaling and translation, supporting projection, batch correction and imputation.\n\nProtoCIL introduces training-free adaptive prototypes for class-incremental learning and benchmarks enzyme function prediction using frozen protein encoders. The evaluation addresses the addition of classes to existing representations rather than encoder retraining.\n\nAn N-ary MSD contrastive loss and BitBIRCH cluster-based weak supervision are applied to the latent space of an invertible SMILES autoencoder, providing a representation-learning approach for chemical space."
+    },
+    {
+      "category": "systems",
+      "findings": [
+        {
+          "body": "An ensemble outperforms BioPathNet for knowledge-graph gene prediction on unseen diseases spanning progeroid aging models, neurodegenerative disorders and monogenic metabolic disorders. Simple baselines are also competitive in this evaluation.",
+          "heading": "A CPU ensemble leads disease-holdout gene ranking",
+          "item_ids": [
+            "arxiv:2612.32820"
+          ]
+        },
+        {
+          "body": "A variational graph autoencoder reconstructs patient-specific glioblastoma recurrence protein networks from primary-tumor bulk RNA-seq, recovering emergent hubs. The target is a recurrence network rather than a ranked list of disease genes.",
+          "heading": "Primary-tumor RNA-seq supports recurrence-network reconstruction",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.11.773291"
+          ]
+        },
+        {
+          "body": "MechaGRN combines self-attention with direction-aware propagation to infer gene regulatory networks. Separately, FusStatGRA-MLoc uses gated residual attention to fuse heterogeneous miRNA networks and statistical features for multi-label subcellular localization prediction.",
+          "heading": "Directional and heterogeneous graphs address distinct regulatory tasks",
+          "item_ids": [
+            "pubmed:10.1093/bioinformatics/btag951",
+            "pubmed:10.1093/bioinformatics/btag957"
+          ]
+        }
+      ],
+      "headline": "Graph-based models predict disease genes, recurrence networks and RNA localization",
+      "rank": 17,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.2727272727272727,
+        "total": 0.7591276778866034,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 2,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2727272727272727,
+        "star_gain_7d": 0
+      },
+      "slug": "ai-agents-biological-4390",
+      "summary": "A CPU ensemble outperforms BioPathNet in ranking genes for diseases held out during evaluation, while simple baselines remain competitive.",
+      "synthesis": "An ensemble outperforms BioPathNet for knowledge-graph gene prediction on unseen diseases spanning progeroid aging models, neurodegenerative disorders and monogenic metabolic disorders. Simple baselines are also competitive in this evaluation.\n\nA variational graph autoencoder reconstructs patient-specific glioblastoma recurrence protein networks from primary-tumor bulk RNA-seq, recovering emergent hubs. The target is a recurrence network rather than a ranked list of disease genes.\n\nMechaGRN combines self-attention with direction-aware propagation to infer gene regulatory networks. Separately, FusStatGRA-MLoc uses gated residual attention to fuse heterogeneous miRNA networks and statistical features for multi-label subcellular localization prediction."
     },
     {
       "category": "structural",
@@ -786,7 +885,7 @@
         }
       ],
       "headline": "Binder design studies test generative models and interface evaluation",
-      "rank": 16,
+      "rank": 18,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -807,55 +906,6 @@
       "slug": "antibody-prediction-8fd1",
       "summary": "Experimental and computational benchmarks address how well designed binders and predicted epitopes can be evaluated.",
       "synthesis": "A wet-lab benchmark tests 2,445 nanobody designs from six open-source generative methods across 17 targets using surface plasmon resonance. Separately, five generative antibody design methods are evaluated using molecular-dynamics-derived MM/PBSA binding energies, including an anti-TIGIT redesign. Among 13 antibody-agnostic conformational epitope predictors, the best achieves an MCC of approximately 0.20 on new nonredundant datasets.\n\nAnalysis of 1,600 AstroPep peptide design models across eight target-epitope systems finds that aggregate interface scores can obscure contacts with the intended pocket. The result highlights the distinction between overall interface evaluation and pocket-directed assessment in iterative peptide design.\n\nLatent-X3 reports zero-shot binders to targets including GPCRs, ion channels and KRAS peptide–MHC. AbLab addresses a different design constraint: it predicts 35 antibody developability endpoints from sequence using a shared encoder trained on approximately 97,000 measurements, with out-of-distribution splits."
-    },
-    {
-      "category": "systems",
-      "findings": [
-        {
-          "body": "ADAPRE infers causal regulatory networks from Perturb-seq using CRISPRi perturbations as instrumental variables in a Poisson-lognormal model. MechaGRN instead uses a directional graph neural network with self-attention and direction-aware propagation. The approaches differ in their modeling strategies and, for ADAPRE, are formulated for a perturbation-data setting.",
-          "heading": "Perturbation and graph models address regulatory network inference",
-          "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag951",
-            "pubmed:10.1101/gr.282235.126"
-          ]
-        },
-        {
-          "body": "GeneSPIDER2 combines simulation of regulatory networks and expression data with network inference and benchmarking in a MATLAB toolbox and protocol.",
-          "heading": "GeneSPIDER2 supports simulated network benchmarking",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.12.773499"
-          ]
-        },
-        {
-          "body": "Rawk uses biased random walks on human and mouse metabolic reaction networks to test local enrichment of gene expression in metabolic pathways. Its focus is pathway enrichment rather than regulatory network inference.",
-          "heading": "Rawk tests local enrichment in metabolic networks",
-          "item_ids": [
-            "pubmed:10.1371/journal.pcbi.1014973"
-          ]
-        }
-      ],
-      "headline": "Perturbation models and directional networks advance regulatory inference",
-      "rank": 17,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.037956383894330176,
-        "rise": 1.2727272727272727,
-        "total": 0.7211712939922732,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 1,
-        "published": 3,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.2727272727272727,
-        "star_gain_7d": 0
-      },
-      "slug": "protein-generation-b3ca",
-      "summary": "ADAPRE uses CRISPRi perturbations to infer causal regulatory networks from Perturb-seq data.",
-      "synthesis": "ADAPRE infers causal regulatory networks from Perturb-seq using CRISPRi perturbations as instrumental variables in a Poisson-lognormal model. MechaGRN instead uses a directional graph neural network with self-attention and direction-aware propagation. The approaches differ in their modeling strategies and, for ADAPRE, are formulated for a perturbation-data setting.\n\nGeneSPIDER2 combines simulation of regulatory networks and expression data with network inference and benchmarking in a MATLAB toolbox and protocol.\n\nRawk uses biased random walks on human and mouse metabolic reaction networks to test local enrichment of gene expression in metabolic pathways. Its focus is pathway enrichment rather than regulatory network inference."
     },
     {
       "category": "structural",
@@ -884,7 +934,7 @@
         }
       ],
       "headline": "Protein modeling advances span complex prediction, design and cryo-EM density",
-      "rank": 18,
+      "rank": 19,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -932,7 +982,7 @@
         }
       ],
       "headline": "Topological descriptors and quantum circuits model binding and protein fitness",
-      "rank": 19,
+      "rank": 20,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -981,7 +1031,7 @@
         }
       ],
       "headline": "New tools link genomic data integration with interactive analysis",
-      "rank": 20,
+      "rank": 21,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1031,7 +1081,7 @@
         }
       ],
       "headline": "Segmentation and tracking methods span cellular and electron microscopy",
-      "rank": 21,
+      "rank": 22,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1081,7 +1131,7 @@
         }
       ],
       "headline": "Functional annotation benchmarks and protein models inform genome interpretation",
-      "rank": 22,
+      "rank": 23,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1107,99 +1157,140 @@
       "category": "transcriptomics",
       "findings": [
         {
-          "body": "Neighbor-averaged ridge regression outperforms GNNs in leakage-safe, patient-held-out masked-gene prediction in spatial transcriptomics. A separate benchmark evaluates eight methods for predicting unmeasured spatial genes from scRNA-seq references across five datasets.",
-          "heading": "A neighborhood baseline challenges spatial prediction models",
+          "body": "Neighbor-averaged ridge regression beats GNNs in a leakage-safe, patient-held-out benchmark of masked-gene prediction in spatial transcriptomics. A separate benchmark assesses predictive reliability and biological consistency among eight methods for imputing unmeasured genes from scRNA-seq references across five datasets.",
+          "heading": "A neighborhood baseline outperforms GNNs in held-out patients",
           "item_ids": [
             "arxiv:2612.30660",
             "arxiv:2612.37767"
           ]
         },
         {
-          "body": "Cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects, motivating a tool to grade study designs. In rare-disease gene prioritisation, a separate framework measures HPO annotation overlap with source publications and publication-level dependence, finding inflated performance for curated tools.",
-          "heading": "Benchmark dependence and study effects constrain disease inference",
-          "item_ids": [
-            "arxiv:2612.33757",
-            "biorxiv:10.64898/2026.12.19.775430"
-          ]
-        },
-        {
-          "body": "The open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei.",
+          "body": "The open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses these approaches to resolve a tumour-specific signalling niche.",
           "heading": "Visium HD reconstruction is evaluated against tissue evidence",
           "item_ids": [
             "biorxiv:10.64898/2026.12.12.773614"
           ]
+        },
+        {
+          "body": "accumap uses a Poisson transfer model with physical constraints to reconstruct bead positions in optics-free spatial transcriptomics, outperforming UMAP in the reported comparison.",
+          "heading": "A constrained transfer model reconstructs bead positions",
+          "item_ids": [
+            "pubmed:10.1093/bioinformatics/btag947"
+          ]
         }
       ],
-      "headline": "Evaluation designs expose limits in molecular prediction and disease inference",
-      "rank": 23,
+      "headline": "Spatial transcriptomics benchmarks test gene prediction and tissue reconstruction",
+      "rank": 24,
       "scores": {
         "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.03534280060320204,
-        "rise": 1.28,
-        "total": 0.6715132114608386,
+        "diversity": 0.5,
+        "penalty": 0.03452002025796654,
+        "rise": 1.12,
+        "total": 0.6558803849013642,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.12,
+        "star_gain_7d": 0
+      },
+      "slug": "associated-oyster-3ec6",
+      "summary": "Patient-held-out evaluation shows that a simple neighborhood baseline can outperform GNNs at masked-gene prediction.",
+      "synthesis": "Neighbor-averaged ridge regression beats GNNs in a leakage-safe, patient-held-out benchmark of masked-gene prediction in spatial transcriptomics. A separate benchmark assesses predictive reliability and biological consistency among eight methods for imputing unmeasured genes from scRNA-seq references across five datasets.\n\nThe open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses these approaches to resolve a tumour-specific signalling niche.\n\naccumap uses a Poisson transfer model with physical constraints to reconstruct bead positions in optics-free spatial transcriptomics, outperforming UMAP in the reported comparison."
+    },
+    {
+      "category": "genomics",
+      "findings": [
+        {
+          "body": "Bayesian structural equation modeling jointly reconstructs gene regulatory networks and maps eQTLs in GRN.jl. The tool is reported to run faster than ssemQr, addressing scalability in the joint analysis.",
+          "heading": "Joint network and eQTL inference scales beyond ssemQr",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.17.774975"
+          ]
+        },
+        {
+          "body": "AR-STR amortizes DNA mixture inference into reusable matrices for fast likelihood-ratio mixture-to-mixture search and is reported to match STRmix. In a different short-read setting, Neretva uses auto-encoding variational Bayes for allele-level genotyping of highly polymorphic genes, including CYP and KIR.",
+          "heading": "Neural inference targets DNA mixtures and polymorphic alleles",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.18.775090",
+            "pubmed:10.1093/bioinformatics/btag956"
+          ]
+        },
+        {
+          "body": "RedKinNet uses exact dynamic programming to select maximum sets of unrelated individuals from kinship networks. Selection probabilities characterize uncertainty in the chosen set, and composition targets allow selection with specified characteristics.",
+          "heading": "Exact kinship-network selection includes uncertainty and composition",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.18.775252"
+          ]
+        }
+      ],
+      "headline": "New methods target gene regulation, DNA mixtures and kinship-aware selection",
+      "rank": 25,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03452002025796654,
+        "rise": 1.12,
+        "total": 0.6558803849013642,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.12,
+        "star_gain_7d": 0
+      },
+      "slug": "size-detection-antimicrobial-da52",
+      "summary": "Exact selection from kinship networks identifies maximum unrelated sets while characterizing uncertainty in which individuals are selected.",
+      "synthesis": "Bayesian structural equation modeling jointly reconstructs gene regulatory networks and maps eQTLs in GRN.jl. The tool is reported to run faster than ssemQr, addressing scalability in the joint analysis.\n\nAR-STR amortizes DNA mixture inference into reusable matrices for fast likelihood-ratio mixture-to-mixture search and is reported to match STRmix. In a different short-read setting, Neretva uses auto-encoding variational Bayes for allele-level genotyping of highly polymorphic genes, including CYP and KIR.\n\nRedKinNet uses exact dynamic programming to select maximum sets of unrelated individuals from kinship networks. Selection probabilities characterize uncertainty in the chosen set, and composition targets allow selection with specified characteristics."
+    },
+    {
+      "category": "genomics",
+      "findings": [
+        {
+          "body": "Diploid donor-specific assemblies identify at least 20% more somatic structural variants in cancer cell lines. The study evaluates these assemblies as references for somatic detection and introduces EchoSV. The reported gain concerns detection in the evaluated cancer cell lines, rather than long-read genotyping.",
+          "heading": "Donor-specific assemblies improve somatic variant detection",
+          "item_ids": [
+            "pubmed:10.1038/s41592-026-03373-7"
+          ]
+        },
+        {
+          "body": "SVTP reports gains of at least 10% over existing structural variant genotyping tools, with 44–55% lower runtime. The method uses a pangenome to guide genotyping from long reads. Its reported comparison addresses genotyping performance and runtime, rather than somatic variant detection.",
+          "heading": "Pangenome guidance improves long-read genotyping",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.14.773774"
+          ]
+        }
+      ],
+      "headline": "Personalized references improve structural variant detection and genotyping",
+      "rank": 26,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03449538681009858,
+        "rise": 1.103448275862069,
+        "total": 0.6554123493918731,
         "volume": 0.4557067470936043
       },
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 5,
-        "published": 0,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.28,
-        "star_gain_7d": 0
-      },
-      "slug": "associated-oyster-3ec6",
-      "summary": "In spatial masked-gene prediction, a simple neighborhood baseline outperforms GNNs under patient-held-out evaluation.",
-      "synthesis": "Neighbor-averaged ridge regression outperforms GNNs in leakage-safe, patient-held-out masked-gene prediction in spatial transcriptomics. A separate benchmark evaluates eight methods for predicting unmeasured spatial genes from scRNA-seq references across five datasets.\n\nCross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects, motivating a tool to grade study designs. In rare-disease gene prioritisation, a separate framework measures HPO annotation overlap with source publications and publication-level dependence, finding inflated performance for curated tools.\n\nThe open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei."
-    },
-    {
-      "category": "transcriptomics",
-      "findings": [
-        {
-          "body": "SpaGMD removes spatially correlated noise before downstream analysis. The generalized matrix decomposition method reduces false positives in spatially variable gene detection and is also applied to spatial co-expression module identification.",
-          "heading": "Spatial denoising reduces variable-gene detection false positives",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.16.774667"
-          ]
-        },
-        {
-          "body": "phyloDE controls the false discovery rate better than limma and EVE in simulations of interspecies differential gene expression. It uses a regularized phylogenetic linear model for the comparison.",
-          "heading": "Phylogenetic regularization improves simulated FDR control",
-          "item_ids": [
-            "pubmed:10.1093/molbev/msag331"
-          ]
-        },
-        {
-          "body": "A review examines bootstrapping and stability selection for gene regulatory network inference, including TIGRESS and NestBoot. It discusses their use in assessing link stability and controlling false discoveries.",
-          "heading": "Bootstrapping addresses regulatory-link stability",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.17.774853"
-          ]
-        }
-      ],
-      "headline": "Denoising and regularization improve reliability in gene expression analysis",
-      "rank": 24,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.034608657230118946,
-        "rise": 1.1428571428571428,
-        "total": 0.6575644873722599,
-        "volume": 0.3525828687777642
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
         "preprint": 2,
-        "published": 1,
+        "published": 3,
         "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.1428571428571428,
+        "rise_ratio": 1.103448275862069,
         "star_gain_7d": 0
       },
-      "slug": "archaea-duplication-d927",
-      "summary": "Spatial denoising reduces false positives in variable-gene detection, while phylogenetic regularization improves simulated interspecies FDR control.",
-      "synthesis": "SpaGMD removes spatially correlated noise before downstream analysis. The generalized matrix decomposition method reduces false positives in spatially variable gene detection and is also applied to spatial co-expression module identification.\n\nphyloDE controls the false discovery rate better than limma and EVE in simulations of interspecies differential gene expression. It uses a regularized phylogenetic linear model for the comparison.\n\nA review examines bootstrapping and stability selection for gene regulatory network inference, including TIGRESS and NestBoot. It discusses their use in assessing link stability and controlling false discoveries."
+      "slug": "long-zero-2365",
+      "summary": "Donor-specific assemblies detect at least 20% more somatic structural variants in cancer cell lines.",
+      "synthesis": "Diploid donor-specific assemblies identify at least 20% more somatic structural variants in cancer cell lines. The study evaluates these assemblies as references for somatic detection and introduces EchoSV. The reported gain concerns detection in the evaluated cancer cell lines, rather than long-read genotyping.\n\nSVTP reports gains of at least 10% over existing structural variant genotyping tools, with 44–55% lower runtime. The method uses a pangenome to guide genotyping from long reads. Its reported comparison addresses genotyping performance and runtime, rather than somatic variant detection."
     },
     {
       "category": "proteomics",
@@ -1228,7 +1319,7 @@
         }
       ],
       "headline": "Synthetic proteomics data and integrated workflows support analysis and benchmarking",
-      "rank": 25,
+      "rank": 27,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1277,7 +1368,7 @@
         }
       ],
       "headline": "Biological predictors confront scaffold shift, shortcuts and uncertainty",
-      "rank": 26,
+      "rank": 28,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1326,7 +1417,7 @@
         }
       ],
       "headline": "Foundation models learn representations across brain recording modalities",
-      "rank": 27,
+      "rank": 29,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1375,7 +1466,7 @@
         }
       ],
       "headline": "Phased HLA variation links structural haplotypes to expression differences",
-      "rank": 28,
+      "rank": 30,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1425,7 +1516,7 @@
         }
       ],
       "headline": "Language models ground biological curation in ontologies and research literature",
-      "rank": 29,
+      "rank": 31,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1474,7 +1565,7 @@
         }
       ],
       "headline": "Sequence modeling advances target inference efficiency and protein prediction",
-      "rank": 30,
+      "rank": 32,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1500,30 +1591,30 @@
       "category": "ml-ai",
       "findings": [
         {
-          "body": "genZ combines engineered point spread functions with deep learning to reconstruct 16-plane fluorescence stacks from one or two 2D frames. The approach targets snapshot imaging of live cells.",
-          "heading": "PSF engineering enables snapshot 3D reconstruction",
+          "body": "ESM3Di predicts Foldseek 3Di structural states using a fine-tuned protein language model, enabling structural phylogenetics of viral proteins at metagenomic scale. Separately, AlphaFold-Multimer predictions provide 11,666 viral-host complex structures spanning 33 viral families as a viral-human interactome resource.",
+          "heading": "Viral structural analysis extends across metagenomes and host interactions",
           "item_ids": [
-            "arxiv:2612.32532"
+            "biorxiv:10.64898/2026.12.16.774483",
+            "pubmed:10.1038/s41592-026-03350-0"
           ]
         },
         {
-          "body": "A data-driven framework corrects intensity attenuation associated with axial and radial position in volumetric fluorescence images. Its application is 3D time-lapse imaging of C. elegans embryos.",
-          "heading": "A statistical model corrects position-dependent attenuation",
+          "body": "EVEREST quantifies the reliability of evolutionary mutation-effect predictions for individual protein and model combinations. Its calibration uses 45 deep mutational scanning datasets, providing a framework for assessing predictions in viruses.",
+          "heading": "Viral mutation-effect reliability is assessed by protein and model",
           "item_ids": [
-            "pubmed:10.1371/journal.pcbi.1014987"
+            "pubmed:10.1038/s41592-026-03256-x"
           ]
         },
         {
-          "body": "Support-constrained Fourier transform traction cytometry uses a Fourier-accelerated PCG algorithm to measure cellular traction forces. Separately, reference-free coordinate transforms learn anatomical priors from serial tissue sections to address z-shift during 3D reconstruction.",
-          "heading": "Computational methods address traction forces and tissue alignment",
+          "body": "More than a quarter of approximately 1.8 million sites show lineage-specific substitution-rate changes in an analysis spanning thousands of protein families. The result maps how evolutionary rates vary among sites across the tree of life.",
+          "heading": "Substitution rates shift across lineages at many protein sites",
           "item_ids": [
-            "biorxiv:10.64898/2026.12.13.770376",
-            "biorxiv:10.64898/2026.12.14.774000"
+            "pubmed:10.1093/molbev/msag329"
           ]
         }
       ],
-      "headline": "Computational methods reconstruct 3D images and correct volumetric attenuation",
-      "rank": 31,
+      "headline": "Protein models extend viral structural analysis and mutation-effect assessment",
+      "rank": 33,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1535,15 +1626,15 @@
       "signals": {
         "code": 0,
         "industry": 0,
-        "preprint": 3,
-        "published": 1,
-        "rise_baseline": "field_median",
+        "preprint": 1,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
         "rise_ratio": 1.0,
         "star_gain_7d": 0
       },
-      "slug": "single-biological-dynamics-df0d",
-      "summary": "Snapshot reconstruction targets the challenge of capturing 3D live-cell fluorescence from one or two 2D frames.",
-      "synthesis": "genZ combines engineered point spread functions with deep learning to reconstruct 16-plane fluorescence stacks from one or two 2D frames. The approach targets snapshot imaging of live cells.\n\nA data-driven framework corrects intensity attenuation associated with axial and radial position in volumetric fluorescence images. Its application is 3D time-lapse imaging of C. elegans embryos.\n\nSupport-constrained Fourier transform traction cytometry uses a Fourier-accelerated PCG algorithm to measure cellular traction forces. Separately, reference-free coordinate transforms learn anatomical priors from serial tissue sections to address z-shift during 3D reconstruction."
+      "slug": "lipid-composition-c3e1",
+      "summary": "Lineage-specific rate changes affect over a quarter of protein sites studied, complicating evolutionary comparisons.",
+      "synthesis": "ESM3Di predicts Foldseek 3Di structural states using a fine-tuned protein language model, enabling structural phylogenetics of viral proteins at metagenomic scale. Separately, AlphaFold-Multimer predictions provide 11,666 viral-host complex structures spanning 33 viral families as a viral-human interactome resource.\n\nEVEREST quantifies the reliability of evolutionary mutation-effect predictions for individual protein and model combinations. Its calibration uses 45 deep mutational scanning datasets, providing a framework for assessing predictions in viruses.\n\nMore than a quarter of approximately 1.8 million sites show lineage-specific substitution-rate changes in an analysis spanning thousands of protein families. The result maps how evolutionary rates vary among sites across the tree of life."
     },
     {
       "category": "structural",
@@ -1572,7 +1663,7 @@
         }
       ],
       "headline": "Generative Models Target Enzyme Transitions While Agents Simulate Metabolism",
-      "rank": 32,
+      "rank": 34,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1593,95 +1684,6 @@
       "slug": "biological-brain-types-006a",
       "summary": "Explicit transition-state generation addresses the challenge of modeling geometries along enzymatic reaction processes.",
       "synthesis": "ZymPro generates enzymatic transition-state geometries with a diffusion-based model and uses energy-based process supervision. Its focus is the geometry of enzymatic reaction processes.\n\nA perspective examines the integration of machine learning with enhanced-sampling methods to simulate rare molecular transitions in complex biomolecular systems. It addresses sampling rather than the explicit generation of enzyme transition-state geometries.\n\nVIMA combines AI with genome-scale metabolic models to specify and simulate experiments. Its evaluation covers 419 cases across five tasks, providing a benchmark for this distinct metabolic simulation setting."
-    },
-    {
-      "category": "genomics",
-      "findings": [
-        {
-          "body": "Diploid donor-specific assemblies detect at least 20% more somatic structural variants in cancer cell lines. The study evaluates these assemblies as references for somatic variant detection and introduces EchoSV. The reported increase concerns the cancer cell lines examined, rather than a general estimate across cancer genomes.",
-          "heading": "Donor-specific assemblies recover more somatic structural variants",
-          "item_ids": [
-            "pubmed:10.1038/s41592-026-03373-7"
-          ]
-        },
-        {
-          "body": "SVTP reports gains of at least 10% over existing structural variant genotyping tools and 44–55% lower runtime. Its approach uses a pangenome to guide genotyping from long reads, addressing structural variant inference with a different reference strategy from donor-specific assembly.",
-          "heading": "Pangenome guidance improves long-read genotyping",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.14.773774"
-          ]
-        }
-      ],
-      "headline": "Pangenome and donor-specific references improve structural variant analysis",
-      "rank": 33,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.031044158189001015,
-        "rise": 0.9655172413793104,
-        "total": 0.5898390055910193,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 3,
-        "published": 1,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 0.9655172413793104,
-        "star_gain_7d": 0
-      },
-      "slug": "long-zero-2365",
-      "summary": "Donor-specific diploid assemblies detect at least 20% more somatic structural variants in cancer cell lines.",
-      "synthesis": "Diploid donor-specific assemblies detect at least 20% more somatic structural variants in cancer cell lines. The study evaluates these assemblies as references for somatic variant detection and introduces EchoSV. The reported increase concerns the cancer cell lines examined, rather than a general estimate across cancer genomes.\n\nSVTP reports gains of at least 10% over existing structural variant genotyping tools and 44–55% lower runtime. Its approach uses a pangenome to guide genotyping from long reads, addressing structural variant inference with a different reference strategy from donor-specific assembly."
-    },
-    {
-      "category": "genomics",
-      "findings": [
-        {
-          "body": "Random splitting of bacterial isolates inflates antimicrobial resistance prediction performance and rule validity. Lineage-aware family splitting provides a more realistic test of generalization to unseen lineages across the bacterial pathogens studied.",
-          "heading": "Lineage-aware splits change resistance prediction evaluation",
-          "item_ids": [
-            "arxiv:2612.39329"
-          ]
-        },
-        {
-          "body": "A gene-centric framework treats blaKPC as the unit of inheritance and uses variation in Tn4401 and flanking context to construct isolate networks. The framework targets horizontal dissemination of this resistance gene rather than genome-wide lineage assignment.",
-          "heading": "Gene context supports blaKPC dissemination tracking",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.14.773100"
-          ]
-        },
-        {
-          "body": "KSSDstrain places genome sketches on reference phylogenetic trees to define reusable types for lineage tracking. Its evaluation covered 330 bacterial species and included comparisons with SARS-CoV-2 lineages.",
-          "heading": "Sketch-based placement defines reusable genome types",
-          "item_ids": [
-            "biorxiv:10.64898/2026.12.14.774067"
-          ]
-        }
-      ],
-      "headline": "Lineage-aware genomics sharpens resistance prediction and dissemination tracking",
-      "rank": 34,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.0,
-        "rise": 1.0434782608695652,
-        "total": 0.584952647707969,
-        "volume": 0.3525828687777642
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 3,
-        "published": 0,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.0434782608695652,
-        "star_gain_7d": 0
-      },
-      "slug": "design-principle-hypometabolism-df23",
-      "summary": "Lineage-aware evaluation exposes inflated antimicrobial resistance prediction performance from random bacterial isolate splits.",
-      "synthesis": "Random splitting of bacterial isolates inflates antimicrobial resistance prediction performance and rule validity. Lineage-aware family splitting provides a more realistic test of generalization to unseen lineages across the bacterial pathogens studied.\n\nA gene-centric framework treats blaKPC as the unit of inheritance and uses variation in Tn4401 and flanking context to construct isolate networks. The framework targets horizontal dissemination of this resistance gene rather than genome-wide lineage assignment.\n\nKSSDstrain places genome sketches on reference phylogenetic trees to define reusable types for lineage tracking. Its evaluation covered 330 bacterial species and included comparisons with SARS-CoV-2 lineages."
     },
     {
       "category": "systems",
@@ -1732,54 +1734,6 @@
       "synthesis": "The order of critical periods reduces feedforward interference in neural network models of connected sensory pathways. The effect protects modality-specific representations as they are learned across the modelled pathways.\n\nTemporal predictive coding provides a local Hebbian framework for learning complex temporal dependencies. Its analysis links the framework to backpropagation through time, reservoir computing and e-prop.\n\nFeedback Golgi inhibition aids trace learning in a computational cerebellar circuit model. The model compares feedforward and feedback inhibition and examines granule-cell coding sparsity in the context of stable, accurate learning."
     },
     {
-      "category": "single-cell",
-      "findings": [
-        {
-          "body": "A gene regulatory network characterizes human airway epithelial cell types and their distinct responses to interferon-β. The analysis combines single-cell transcriptomic profiling with single-nucleus ATAC-seq to study transcriptional and chromatin-associated regulation in this epithelial setting.",
-          "heading": "Regulatory networks resolve airway responses to interferon",
-          "item_ids": [
-            "pubmed:10.1016/j.celrep.2026.118487"
-          ]
-        },
-        {
-          "body": "TCR-GACGen uses gated attention to generate antigen-specific T-cell receptor candidates conditioned on single-cell gene expression. The approach connects receptor generation to transcriptional cell states rather than treating receptors independently of those states.",
-          "heading": "TCR generation is conditioned on single-cell expression",
-          "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag950"
-          ]
-        },
-        {
-          "body": "SIGMA uses Gaussian mixture models and user-defined target and exclusion genes to identify and extract cell types from AnnData scRNA-seq matrices. Its workflow makes cell selection dependent on the supplied signatures.",
-          "heading": "Gene signatures guide targeted cell extraction",
-          "item_ids": [
-            "pubmed:10.1093/gigascience/giag109"
-          ]
-        }
-      ],
-      "headline": "Single-cell models map interferon responses and generate T-cell receptors",
-      "rank": 36,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.25,
-        "penalty": 0.030314826061287777,
-        "rise": 1.0909090909090908,
-        "total": 0.5759816951644677,
-        "volume": 0.3525828687777642
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 0,
-        "published": 3,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.0909090909090908,
-        "star_gain_7d": 0
-      },
-      "slug": "association-adjusting-2e22",
-      "summary": "A human airway regulatory network resolves cell-type-specific responses to interferon-β using transcriptomic and chromatin data.",
-      "synthesis": "A gene regulatory network characterizes human airway epithelial cell types and their distinct responses to interferon-β. The analysis combines single-cell transcriptomic profiling with single-nucleus ATAC-seq to study transcriptional and chromatin-associated regulation in this epithelial setting.\n\nTCR-GACGen uses gated attention to generate antigen-specific T-cell receptor candidates conditioned on single-cell gene expression. The approach connects receptor generation to transcriptional cell states rather than treating receptors independently of those states.\n\nSIGMA uses Gaussian mixture models and user-defined target and exclusion genes to identify and extract cell types from AnnData scRNA-seq matrices. Its workflow makes cell selection dependent on the supplied signatures."
-    },
-    {
       "category": "tools-infra",
       "findings": [
         {
@@ -1805,7 +1759,7 @@
         }
       ],
       "headline": "Sequencing tools improve read sampling, variant calling and chromatogram handling",
-      "rank": 37,
+      "rank": 36,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1853,7 +1807,7 @@
         }
       ],
       "headline": "Epidemic models examine contact heterogeneity and time-varying assumptions",
-      "rank": 38,
+      "rank": 37,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1902,7 +1856,7 @@
         }
       ],
       "headline": "Genomic compression and indexing tools reduce storage and computing costs",
-      "rank": 39,
+      "rank": 38,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -1950,7 +1904,7 @@
         }
       ],
       "headline": "Models predict annotation success, chemical classes and peptide spectra",
-      "rank": 40,
+      "rank": 39,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -1971,6 +1925,55 @@
       "slug": "protein-golgi-1670",
       "summary": "Predicting annotation success and chemical class addresses distinct uncertainties in interpreting small-molecule tandem mass spectra.",
       "synthesis": "MScore predicts whether a tandem mass spectrum will yield a correct small-molecule annotation, reporting 72% balanced accuracy. Its target is annotation success rather than the identity of the molecule itself.\n\nMSClassifier predicts chemical classes from tandem mass spectra using a hierarchical classifier pretrained on more than one million molecular structures. The prediction target is chemical class rather than a specific molecular structure.\n\nIonara predicts mass spectra with a fragment-centric deep learning framework that generalizes across PTMs and HLA peptides. LoRA adapts the framework to DIA data, extending spectrum prediction beyond the settings used to assess generalization."
+    },
+    {
+      "category": "epigenomics",
+      "findings": [
+        {
+          "body": "Mechanistically distinct chromatinopathies share a hypomethylated probe signature at regulatory elements in a reanalysis of seven public methylation cohorts. The signature was also validated in embryonic stem cell models.",
+          "heading": "Chromatinopathies share a hypomethylated signature",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.13.772483"
+          ]
+        },
+        {
+          "body": "Strategies for handling missing background CpGs in Methylation Screening Array-based DunedinPACE were compared using 196 paired blood measurements with EPIC profiles. The evaluation addresses clock application when background CpGs are unavailable on the screening array.",
+          "heading": "Missing background CpGs affect methylation-clock assessment",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.13.773730"
+          ]
+        },
+        {
+          "body": "A rare-disease gene-prioritisation framework examines HPO annotation overlap and publication-level dependence, finding inflated benchmark results for curated tools. Separately, cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects; a grading tool assesses inference design.",
+          "heading": "Data dependence constrains benchmark and atlas comparisons",
+          "item_ids": [
+            "arxiv:2612.33757",
+            "biorxiv:10.64898/2026.12.19.775430"
+          ]
+        }
+      ],
+      "headline": "Shared methylation patterns emerge alongside limits on disease inference",
+      "rank": 40,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0,
+        "rise": 0.875,
+        "total": 0.5176504051593306,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 0.875,
+        "star_gain_7d": 0
+      },
+      "slug": "pangenome-graphs-bd3e",
+      "summary": "A shared hypomethylated signature links chromatinopathies, while study effects limit disease comparisons in integrated expression atlases.",
+      "synthesis": "Mechanistically distinct chromatinopathies share a hypomethylated probe signature at regulatory elements in a reanalysis of seven public methylation cohorts. The signature was also validated in embryonic stem cell models.\n\nStrategies for handling missing background CpGs in Methylation Screening Array-based DunedinPACE were compared using 196 paired blood measurements with EPIC profiles. The evaluation addresses clock application when background CpGs are unavailable on the screening array.\n\nA rare-disease gene-prioritisation framework examines HPO annotation overlap and publication-level dependence, finding inflated benchmark results for curated tools. Separately, cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects; a grading tool assesses inference design."
     }
   ],
   "run": {
@@ -1979,7 +1982,7 @@
     ],
     "backfilled": false,
     "finished": "2026-12-24T05:35:29.387148Z",
-    "model_cost_usd": 0.36230919999999855,
+    "model_cost_usd": 0.4302107000000035,
     "notes": [],
     "source_status": {
       "arxiv": "ok",
