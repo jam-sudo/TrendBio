@@ -1,0 +1,40 @@
+{
+  "abstract": "Distance-based phylogenetic inference is limited at large scales by an O(n^2) memory barrier for storing and updating pairwise distances among n taxa, which exact agglomerative methods like UPGMA and Neighbor Joining (NJ) cannot escape. Balanced Minimum Evolution (BME; Desper and Gascuel, 2002) offers superior accuracy and consistency, yet classical BME requires two O(n^2) matrices (input distances D and subtree averages Delta) and O(n^2 log n) average time. Here we eliminate both quadratic matrices across the entire BME pipeline. Matrix-free exact BME replaces Delta with O(n) distant-2 subtree averages, reproduces FastME 2.0 identically (nRF=0.0000), and lowers average time to O(n^2) on typical trees; a bounded-radius sparse companion provides O(n)-memory, O(n^2) worst-case single-pass streaming. We also eliminate Delta from refinement via matrix-free exact BNNI (O(n) memory) and heavy-light exact BSPR (O(n log n) memory, O(n^2) per round, collision-free batching). Combined with on-the-fly distances from alignments, sketches, or embeddings, the same O(n) algebra unifies exact phylogenetic placement, tree-fusing, and O(n log n) virtual-anchor divide-and-conquer in the open-source Python/Cython package bmel. On a single 16-core workstation across 100 to 10,000,000 simulated DNA taxa, exact BME uses 583x less memory and runs 11.7x faster than in-memory scikit-bio at n=50,000 (98.5 MiB vs. 56.0 GiB), completes exact BME plus BNNI at n=100,000 in 4.85 min (0.40 GiB RAM), accelerates exact BSPR 68x-104x at n=5,000, cuts RF error 2.5x-3.0x over NJ at n=10,000, and scales via divide-and-conquer to 1,000,000 taxa in 34-42 s and 10,000,000 taxa in 8.5-10.8 min.",
+  "authors": [
+    "Zhu, Q."
+  ],
+  "doi": "10.64898/2026.12.21.775864",
+  "first_seen": "2026-12-25",
+  "id": "biorxiv:10.64898/2026.12.21.775864",
+  "metadata": {
+    "abstract": "Distance-based phylogenetic inference is limited at large scales by an O(n^2) memory barrier for storing and updating pairwise distances among n taxa, which exact agglomerative methods like UPGMA and Neighbor Joining (NJ) cannot escape. Balanced Minimum Evolution (BME; Desper and Gascuel, 2002) offers superior accuracy and consistency, yet classical BME requires two O(n^2) matrices (input distances D and subtree averages Delta) and O(n^2 log n) average time. Here we eliminate both quadratic matrices across the entire BME pipeline. Matrix-free exact BME replaces Delta with O(n) distant-2 subtree averages, reproduces FastME 2.0 identically (nRF=0.0000), and lowers average time to O(n^2) on typical trees; a bounded-radius sparse companion provides O(n)-memory, O(n^2) worst-case single-pass streaming. We also eliminate Delta from refinement via matrix-free exact BNNI (O(n) memory) and heavy-light exact BSPR (O(n log n) memory, O(n^2) per round, collision-free batching). Combined with on-the-fly distances from alignments, sketches, or embeddings, the same O(n) algebra unifies exact phylogenetic placement, tree-fusing, and O(n log n) virtual-anchor divide-and-conquer in the open-source Python/Cython package bmel. On a single 16-core workstation across 100 to 10,000,000 simulated DNA taxa, exact BME uses 583x less memory and runs 11.7x faster than in-memory scikit-bio at n=50,000 (98.5 MiB vs. 56.0 GiB), completes exact BME plus BNNI at n=100,000 in 4.85 min (0.40 GiB RAM), accelerates exact BSPR 68x-104x at n=5,000, cuts RF error 2.5x-3.0x over NJ at n=10,000, and scales via divide-and-conquer to 1,000,000 taxa in 34-42 s and 10,000,000 taxa in 8.5-10.8 min.",
+    "author_corresponding": "Qiyun Zhu",
+    "author_corresponding_institution": "Arizona State University",
+    "authors": "Zhu, Q.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-22",
+    "doi": "10.64898/2026.12.21.775864",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/22/2026.12.21.775864.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Linear-Space, Asymptotically Faster Balanced Minimum Evolution for Million-Taxon Phylogenetics",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Arizona State University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-22",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "evolution"
+  ],
+  "source": "biorxiv",
+  "summary": "Introduces matrix-free exact Balanced Minimum Evolution phylogenetics with O(n) memory, reducing cost for million-taxon trees; implemented in open-source bmel…",
+  "title": "Linear-Space, Asymptotically Faster Balanced Minimum Evolution for Million-Taxon Phylogenetics",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.21.775864"
+}

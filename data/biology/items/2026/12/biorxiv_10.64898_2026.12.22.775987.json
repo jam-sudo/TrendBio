@@ -1,0 +1,42 @@
+{
+  "abstract": "Spiking neural networks (SNNs) are typically trained and simulated in discrete time at a fixed temporal resolution. For an SNN to run reliably on neuromorphic hardware, or serve as a valid biological model, its behaviour must be consistent across implementations and robust to refinements in the temporal resolution of simulation. We show that SNNs trained with surrogate gradients and backpropagation through time are adversely sensitive to the temporal resolution chosen at training, with recurrent architectures suffering the most. Across three widely used benchmarks, in both feedforward and recurrent architectures, networks trained at one time-step are less accurate when evaluated at another, even when time-step resolution is refined. We show how this arises from discretisation of leaky integrate-and-fire (LIF) models and from threshold non-linearities: because spike times are restricted to a discrete-time grid, networks trained at a given time-step can learn dt-specific inter-spike intervals that do not transfer across resolutions. We address this in specific cases, providing procedures for transforming SNN parameters and implementing exact discretisation. First, we derive a modified LIF model whose sub-threshold dynamics are preserved across compatible time-steps. Then, we show how the time-step affects training by analysing how the gradient and Hessian scale with dt refinement. Overall, our work shows that an SNN trained at a given time-step is fundamentally a distinct discrete-time system whose responses may not match those of the corresponding continuous-time model. Temporal discretisation is therefore a structural component of a trained SNN, not a detail of its simulation, and must be accounted for when networks are transferred across simulators and hardware.",
+  "authors": [
+    "Parthasarathy, P.",
+    "Burghi, T. B.",
+    "O'Leary, T."
+  ],
+  "doi": "10.64898/2026.12.22.775987",
+  "first_seen": "2026-12-25",
+  "id": "biorxiv:10.64898/2026.12.22.775987",
+  "metadata": {
+    "abstract": "Spiking neural networks (SNNs) are typically trained and simulated in discrete time at a fixed temporal resolution. For an SNN to run reliably on neuromorphic hardware, or serve as a valid biological model, its behaviour must be consistent across implementations and robust to refinements in the temporal resolution of simulation. We show that SNNs trained with surrogate gradients and backpropagation through time are adversely sensitive to the temporal resolution chosen at training, with recurrent architectures suffering the most. Across three widely used benchmarks, in both feedforward and recurrent architectures, networks trained at one time-step are less accurate when evaluated at another, even when time-step resolution is refined. We show how this arises from discretisation of leaky integrate-and-fire (LIF) models and from threshold non-linearities: because spike times are restricted to a discrete-time grid, networks trained at a given time-step can learn dt-specific inter-spike intervals that do not transfer across resolutions. We address this in specific cases, providing procedures for transforming SNN parameters and implementing exact discretisation. First, we derive a modified LIF model whose sub-threshold dynamics are preserved across compatible time-steps. Then, we show how the time-step affects training by analysing how the gradient and Hessian scale with dt refinement. Overall, our work shows that an SNN trained at a given time-step is fundamentally a distinct discrete-time system whose responses may not match those of the corresponding continuous-time model. Temporal discretisation is therefore a structural component of a trained SNN, not a detail of its simulation, and must be accounted for when networks are transferred across simulators and hardware.",
+    "author_corresponding": "Timothy O'Leary",
+    "author_corresponding_institution": "University of Cambridge",
+    "authors": "Parthasarathy, P.; Burghi, T. B.; O'Leary, T.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-12-23",
+    "doi": "10.64898/2026.12.22.775987",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/23/2026.12.22.775987.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Towards reliable spiking neural networks: why trained SNNs do not transfer across temporal resolutions",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Cambridge",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-23",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "neuroscience"
+  ],
+  "source": "biorxiv",
+  "summary": "Shows SNNs trained at one simulation time-step transfer poorly to other resolutions due to LIF discretisation and threshold effects; proposes fixes.",
+  "title": "Towards reliable spiking neural networks: why trained SNNs do not transfer across temporal resolutions",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.22.775987"
+}
