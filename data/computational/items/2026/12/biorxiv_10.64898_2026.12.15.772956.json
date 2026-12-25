@@ -1,0 +1,42 @@
+{
+  "abstract": "Gillespie's stochastic simulation algorithm (SSA) models cell signalling at low copy numbers, where molecular noise matters. Fitting single-cell data and sampling rare events require large trajectory ensembles whose cost grows with network size. Combinatorial complex formation in rule-based models often generates tens of thousands of reactions or networks too large to enumerate. Network-based simulators keep per-trajectory states growing with network size, limiting graphics processing unit (GPU) concurrency, whereas network-free simulators perform graph operations at every event. We present ezgillespz, an engine that accelerates exact network-based and network-free simulation through three core elements. First, a compact state stores partial propensities only for present species, so memory and work follow present species. Second, 64-bit fixed-point arithmetic exceeds double-precision choice accuracy at consumer-GPU speed without hardware double precision, running natively on NVIDIA CUDA and Apple Metal GPUs while reproducing CPU trajectories identically across platforms. Third, for rule-based models, including ungeneratable networks, a rule-level kernel computes rates over species counts and fills a shared dictionary on the fly, restricting graph operations to unseen species and reactant pairs. Past the gel point of aggregating systems, a graph store tracks molecules and bonds directly. Across BioNetGen and Systems Biology Markup Language (SBML) networks, CPU throughput stays nearly flat with network size, outpacing pSSAlib, bngsim, COPASI, libRoadRunner and JumpProcesses over tenfold on the largest networks. GPUs multiply that throughput 2 to 5 times on Apple Silicon and 3 to 71 times on NVIDIA GPUs, exceeding 10 billion events per second on both platforms. On network-free BioNetGen and Kappa benchmarks, the rule-level kernel beats NFsim, KaSim and RuleMonkey by geometric means of 36 to 224 times on CPU and 237 to 1,015 times on GPU. In aggregating systems, the graph store outperforms NFsim on CPU and by 7 to 48 times on GPU. Large exact ensembles thus become practical for large networks and combinatorially complex models.",
+  "authors": [
+    "Danko, R. P.",
+    "Kutuva, A. R.",
+    "Faeder, J. R."
+  ],
+  "doi": "10.64898/2026.12.15.772956",
+  "first_seen": "2026-12-25",
+  "id": "biorxiv:10.64898/2026.12.15.772956",
+  "metadata": {
+    "abstract": "Gillespie's stochastic simulation algorithm (SSA) models cell signalling at low copy numbers, where molecular noise matters. Fitting single-cell data and sampling rare events require large trajectory ensembles whose cost grows with network size. Combinatorial complex formation in rule-based models often generates tens of thousands of reactions or networks too large to enumerate. Network-based simulators keep per-trajectory states growing with network size, limiting graphics processing unit (GPU) concurrency, whereas network-free simulators perform graph operations at every event. We present ezgillespz, an engine that accelerates exact network-based and network-free simulation through three core elements. First, a compact state stores partial propensities only for present species, so memory and work follow present species. Second, 64-bit fixed-point arithmetic exceeds double-precision choice accuracy at consumer-GPU speed without hardware double precision, running natively on NVIDIA CUDA and Apple Metal GPUs while reproducing CPU trajectories identically across platforms. Third, for rule-based models, including ungeneratable networks, a rule-level kernel computes rates over species counts and fills a shared dictionary on the fly, restricting graph operations to unseen species and reactant pairs. Past the gel point of aggregating systems, a graph store tracks molecules and bonds directly. Across BioNetGen and Systems Biology Markup Language (SBML) networks, CPU throughput stays nearly flat with network size, outpacing pSSAlib, bngsim, COPASI, libRoadRunner and JumpProcesses over tenfold on the largest networks. GPUs multiply that throughput 2 to 5 times on Apple Silicon and 3 to 71 times on NVIDIA GPUs, exceeding 10 billion events per second on both platforms. On network-free BioNetGen and Kappa benchmarks, the rule-level kernel beats NFsim, KaSim and RuleMonkey by geometric means of 36 to 224 times on CPU and 237 to 1,015 times on GPU. In aggregating systems, the graph store outperforms NFsim on CPU and by 7 to 48 times on GPU. Large exact ensembles thus become practical for large networks and combinatorially complex models.",
+    "author_corresponding": "James R Faeder",
+    "author_corresponding_institution": "University of Pittsburgh",
+    "authors": "Danko, R. P.; Kutuva, A. R.; Faeder, J. R.",
+    "biorxiv_category": "systems biology",
+    "category": "systems biology",
+    "date": "2026-12-23",
+    "doi": "10.64898/2026.12.15.772956",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/23/2026.12.15.772956.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Efficient exact stochastic simulation of large biochemical networks and rule-based models on CPUs and GPUs",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Pittsburgh",
+  "preprint_id": null,
+  "primary_category": "systems",
+  "published_at": "2026-12-23",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "tools-infra"
+  ],
+  "source": "biorxiv",
+  "summary": "ezgillespz: an exact stochastic simulation engine for network-based and network-free biochemical models, with fixed-point GPU kernels and large speedups over…",
+  "title": "Efficient exact stochastic simulation of large biochemical networks and rule-based models on CPUs and GPUs",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.15.772956"
+}

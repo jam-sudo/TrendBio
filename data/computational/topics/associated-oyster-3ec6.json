@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "Neighbor-averaged ridge regression beats GNNs in a leakage-safe, patient-held-out benchmark of masked-gene prediction in spatial transcriptomics. A separate benchmark assesses predictive reliability and biological consistency among eight methods for imputing unmeasured genes from scRNA-seq references across five datasets.",
-      "heading": "A neighborhood baseline outperforms GNNs in held-out patients",
+      "body": "Neighbor-averaged ridge regression beats graph neural networks in a leakage-safe, patient-held-out benchmark of masked-gene prediction. A separate study evaluates predictive reliability and biological consistency among eight methods for imputing unmeasured genes from single-cell RNA-seq references across five datasets.",
+      "heading": "A simple baseline outperforms GNNs in held-out gene prediction",
       "item_ids": [
         "arxiv:2612.30660",
         "arxiv:2612.37767"
       ]
     },
     {
-      "body": "The open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses these approaches to resolve a tumour-specific signalling niche.",
+      "body": "The open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses reconstruction to resolve a tumour-specific signalling niche.",
       "heading": "Visium HD reconstruction is evaluated against tissue evidence",
       "item_ids": [
         "biorxiv:10.64898/2026.12.12.773614"
       ]
     },
     {
-      "body": "accumap uses a Poisson transfer model with physical constraints to reconstruct bead positions in optics-free spatial transcriptomics, outperforming UMAP in the reported comparison.",
-      "heading": "A constrained transfer model reconstructs bead positions",
+      "body": "accumap reconstructs bead positions using a Poisson transfer model with physical constraints and outperforms UMAP in the reported comparison.",
+      "heading": "A constrained model reconstructs optics-free spatial arrays",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag947"
       ]
     }
   ],
-  "headline": "Spatial transcriptomics benchmarks test gene prediction and tissue reconstruction",
+  "headline": "Spatial transcriptomics benchmarks test imputation and tissue reconstruction",
   "history": [
     {
       "attached_item_ids": [],
@@ -3144,31 +3144,64 @@
         "rise_ratio": 1.12,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "transcriptomics",
+      "count_7d": 4,
+      "date": "2026-12-25",
+      "item_ids": [
+        "arxiv:2612.30660",
+        "arxiv:2612.37767",
+        "biorxiv:10.64898/2026.12.12.773614",
+        "pubmed:10.1093/bioinformatics/btag947"
+      ],
+      "rank": 19,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03452002025796654,
+        "rise": 1.12,
+        "total": 0.6558803849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "tools-infra"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.12,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "arxiv:2612.30660": "Benchmarks eight methods for predicting unmeasured spatial genes from scRNA-seq references across five datasets.",
+    "arxiv:2612.30660": "Benchmarks eight reference-based gene imputation methods across five spatial transcriptomics datasets.",
     "arxiv:2612.33757": "Examines HPO annotation overlap and publication dependence in rare-disease gene prioritisation benchmarks, finding inflated performance for curated tools.",
-    "arxiv:2612.37767": "In a leakage-safe, patient-held-out benchmark, neighbor-averaged ridge regression outperforms GNNs at masked-gene prediction.",
+    "arxiv:2612.37767": "In leakage-safe patient-held-out masked-gene prediction, neighbor-averaged ridge regression outperforms GNNs.",
     "biorxiv:10.64898/2026.12.10.772996": "A five-gate audit is benchmarked on synthetic panels with SEA-AD donor structure and applied to an astrocyte disease boundary.",
-    "biorxiv:10.64898/2026.12.12.773614": "hdbench evaluates Visium HD cell reconstruction and metaspot pooling using pathology, IF, CODEX and hand-drawn nuclei.",
+    "biorxiv:10.64898/2026.12.12.773614": "The hdbench framework evaluates Visium HD reconstruction against imaging and pathology evidence and resolves a tumour-specific signalling niche.",
     "biorxiv:10.64898/2026.12.13.772483": "Seven methylation cohorts reveal a shared hypomethylated signature across chromatinopathies, validated in ESC models and held-out data.",
     "biorxiv:10.64898/2026.12.13.773730": "Missing-CpG strategies for MSA-based DunedinPACE are compared using 196 paired blood measurements and EPIC profiles.",
     "biorxiv:10.64898/2026.12.19.775430": "Cross-study patient–healthy comparisons in integrated expression atlases mostly reflect study batch effects; a tool grades study designs.",
     "pubmed:10.1093/bioinformatics/btag947": "accumap reconstructs bead positions in optics-free spatial transcriptomics using a physically constrained Poisson transfer model."
   },
-  "label": "Spatial Transcriptomics Benchmarking",
+  "label": "Spatial Transcriptomics Method Evaluation",
   "related": [
-    "gene-averages-241d",
     "basal-ganglia-29a7",
-    "geometry-govern-mutational-04ba"
+    "gene-averages-241d",
+    "proteins-language-models-c2f7"
   ],
   "secondary_categories": [
     "tools-infra"
   ],
   "slug": "associated-oyster-3ec6",
-  "summary": "Patient-held-out evaluation shows that a simple neighborhood baseline can outperform GNNs at masked-gene prediction.",
-  "synthesis": "Neighbor-averaged ridge regression beats GNNs in a leakage-safe, patient-held-out benchmark of masked-gene prediction in spatial transcriptomics. A separate benchmark assesses predictive reliability and biological consistency among eight methods for imputing unmeasured genes from scRNA-seq references across five datasets.\n\nThe open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses these approaches to resolve a tumour-specific signalling niche.\n\naccumap uses a Poisson transfer model with physical constraints to reconstruct bead positions in optics-free spatial transcriptomics, outperforming UMAP in the reported comparison.",
+  "summary": "Patient-held-out masked-gene prediction tests whether complex models outperform a simple spatial baseline without data leakage.",
+  "synthesis": "Neighbor-averaged ridge regression beats graph neural networks in a leakage-safe, patient-held-out benchmark of masked-gene prediction. A separate study evaluates predictive reliability and biological consistency among eight methods for imputing unmeasured genes from single-cell RNA-seq references across five datasets.\n\nThe open hdbench framework benchmarks cell reconstruction and metaspot pooling against pathology, immunofluorescence, CODEX and hand-drawn nuclei. The study uses reconstruction to resolve a tumour-specific signalling niche.\n\naccumap reconstructs bead positions using a Poisson transfer model with physical constraints and outperforms UMAP in the reported comparison.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-24"
+  "synthesized_on": "2026-12-25"
 }
