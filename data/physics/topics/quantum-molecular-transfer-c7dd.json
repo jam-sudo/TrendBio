@@ -772,28 +772,28 @@
   ],
   "findings": [
     {
-      "body": "Arbitrary local noise is twirled into depolarizing noise in SU(2)-equivariant circuits by randomly rotating the classical input on each shot. The randomization acts on the input rather than through additional quantum gates.",
-      "heading": "Classical input rotations implement an SU(2) noise twirl",
+      "body": "Arbitrary local noise becomes depolarizing after averaging over random classical input rotations in SU(2)-equivariant circuits. The rotations are sampled shot by shot, so the twirl is implemented at the input rather than by inserting additional quantum gates.",
+      "heading": "Classical input rotations twirl local noise without extra gates",
       "item_ids": [
         "arxiv:2612.33086"
       ]
     },
     {
-      "body": "An error lower bound constrains equivariant weight sharing when the weight is itself quantum. The bound is for the setting with dephasing symmetry and access to a single copy of the weight.",
-      "heading": "An error lower bound constrains single-copy weight sharing",
+      "body": "An error lower bound limits equivariant weight sharing in a quantum neural network with dephasing symmetry. The bound concerns access to a single copy of the quantum weight, rather than a setting with multiple copies.",
+      "heading": "An error lower bound constrains single-copy quantum weight sharing",
       "item_ids": [
         "arxiv:2612.30114"
       ]
     },
     {
-      "body": "Covariance, perfect recovery and secrecy cannot all hold in encrypted quantum cloning subject to U(1) charge conservation. The result rules out their conjunction, rather than any one requirement in isolation.",
-      "heading": "Charge-conserving encrypted cloning cannot meet three requirements at once",
+      "body": "Covariance, perfect recovery, and secrecy cannot all hold in encrypted quantum cloning subject to U(1) charge conservation. The incompatibility concerns the conjunction of the three requirements, not any one requirement in isolation.",
+      "heading": "Charge conservation rules out covariance, perfect recovery, and secrecy together",
       "item_ids": [
         "arxiv:2612.39675"
       ]
     }
   ],
-  "headline": "Random input rotations depolarize local noise in SU(2)-equivariant circuits",
+  "headline": "Classical input rotations depolarize local noise in SU(2)-equivariant circuits",
   "history": [
     {
       "attached_item_ids": [],
@@ -1249,13 +1249,43 @@
         "rise_ratio": 2.3333333333333335,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 4,
+      "date": "2026-12-26",
+      "item_ids": [
+        "arxiv:2612.30114",
+        "arxiv:2612.33086",
+        "arxiv:2612.35082",
+        "arxiv:2612.39675"
+      ],
+      "rank": 1,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.05869502025796654,
+        "rise": 2.3333333333333335,
+        "total": 1.1152053849013641,
+        "volume": 0.4093360343955374
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.3333333333333335,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "arxiv:2612.30114": "Derives an error lower bound for sharing a single-copy quantum weight in an equivariant neural network with dephasing symmetry.",
-    "arxiv:2612.33086": "Rotating the classical input at random on each shot twirls arbitrary local noise into depolarizing noise in SU(2)-equivariant circuits.",
-    "arxiv:2612.35082": "Derives a quantum neuron activation using Petz recovery and an Uhlmann unitary and solves it for bosonic Gaussian states.",
-    "arxiv:2612.39675": "Shows that covariance, perfect recovery and secrecy cannot all hold in encrypted quantum cloning under U(1) charge conservation."
+    "arxiv:2612.30114": "Derives an error lower bound for equivariant weight sharing under dephasing symmetry with access to a single copy of the quantum weight.",
+    "arxiv:2612.33086": "Randomly rotating the classical input on each shot twirls arbitrary local noise into depolarizing noise in SU(2)-equivariant circuits.",
+    "arxiv:2612.35082": "Derives a neuron activation via Bayesian retrodiction using Petz recovery and an Uhlmann unitary, with a solution for bosonic Gaussian states.",
+    "arxiv:2612.39675": "Shows that encrypted quantum cloning under U(1) charge conservation cannot simultaneously satisfy covariance, perfect recovery, and secrecy."
   },
   "label": "Symmetry In Quantum Information",
   "related": [
@@ -1265,8 +1295,8 @@
   ],
   "secondary_categories": [],
   "slug": "quantum-molecular-transfer-c7dd",
-  "summary": "In SU(2)-equivariant circuits, randomizing the classical input orientation shot by shot twirls arbitrary local noise without extra quantum gates.",
-  "synthesis": "Arbitrary local noise is twirled into depolarizing noise in SU(2)-equivariant circuits by randomly rotating the classical input on each shot. The randomization acts on the input rather than through additional quantum gates.\n\nAn error lower bound constrains equivariant weight sharing when the weight is itself quantum. The bound is for the setting with dephasing symmetry and access to a single copy of the weight.\n\nCovariance, perfect recovery and secrecy cannot all hold in encrypted quantum cloning subject to U(1) charge conservation. The result rules out their conjunction, rather than any one requirement in isolation.",
+  "summary": "Shot-by-shot input randomization twirls arbitrary local noise without extra quantum gates in SU(2)-equivariant circuits.",
+  "synthesis": "Arbitrary local noise becomes depolarizing after averaging over random classical input rotations in SU(2)-equivariant circuits. The rotations are sampled shot by shot, so the twirl is implemented at the input rather than by inserting additional quantum gates.\n\nAn error lower bound limits equivariant weight sharing in a quantum neural network with dephasing symmetry. The bound concerns access to a single copy of the quantum weight, rather than a setting with multiple copies.\n\nCovariance, perfect recovery, and secrecy cannot all hold in encrypted quantum cloning subject to U(1) charge conservation. The incompatibility concerns the conjunction of the three requirements, not any one requirement in isolation.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2026-12-25"
+  "synthesized_on": "2026-12-26"
 }

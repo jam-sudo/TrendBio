@@ -772,15 +772,15 @@
   ],
   "findings": [
     {
-      "body": "BLT combines a loss-aware factor graph with neural belief propagation for neutral-atom error correction. A separate surface-code decoder, BMPE, incorporates loss exclusivity through Pauli envelopes in belief-matching.",
-      "heading": "Loss-aware decoders target neutral-atom errors",
+      "body": "BLT combines a loss-aware factor graph with neural belief propagation for neutral-atom codes. For surface codes, belief-matching with Pauli envelopes incorporates loss exclusivity and reduces logical error.",
+      "heading": "Loss-aware decoders target neutral-atom error correction",
       "item_ids": [
         "arxiv:2612.30843",
         "arxiv:2612.40386"
       ]
     },
     {
-      "body": "Syndrome-verified neural pre-decoding reduces backend calls by 90–99.8%. A local matcher with neural fallback achieves 9–59 ns latency on an FPGA at p=0.001. Separately, GSMD uses linear-time streaming across surface, color and bivariate bicycle codes.",
+      "body": "Syndrome-verified neural pre-decoding reduces backend calls by 90–99.8%. A separate FPGA surface-code implementation combining local sparse matching with neural fallback reports 9–59 ns latency at p=0.001. GSMD instead uses linear-time streaming across surface, color and bivariate bicycle codes.",
       "heading": "Hybrid and streaming decoders target latency",
       "item_ids": [
         "arxiv:2612.33981",
@@ -789,7 +789,7 @@
       ]
     },
     {
-      "body": "Perturbed BP-FEED outperforms BP-OSD and Relay-BP under circuit-level noise, while GPU-based Sieving-GRAND reports competitive logical error rates under code-capacity noise. Exact integer-programming logical gaps provide a benchmark for decoder confidence.",
+      "body": "Perturbed BP-FEED outperforms BP-OSD and Relay-BP under circuit-level noise. GPU-based Sieving-GRAND reports competitive logical error rates for bivariate bicycle codes under code-capacity noise. Separately, exact integer-programming logical gaps benchmark decoder confidence.",
       "heading": "qLDPC studies compare decoding and confidence",
       "item_ids": [
         "arxiv:2612.31036",
@@ -798,7 +798,7 @@
       ]
     }
   ],
-  "headline": "Decoders Address Atom Loss, Streaming Latency and qLDPC Noise",
+  "headline": "Decoders address atom loss, real-time latency and qLDPC noise",
   "history": [
     {
       "attached_item_ids": [],
@@ -1934,6 +1934,40 @@
         "rise_ratio": 1.76,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 8,
+      "date": "2026-12-26",
+      "item_ids": [
+        "arxiv:2612.30843",
+        "arxiv:2612.31036",
+        "arxiv:2612.33981",
+        "arxiv:2612.34430",
+        "arxiv:2612.35012",
+        "arxiv:2612.35136",
+        "arxiv:2612.35166",
+        "arxiv:2612.40386"
+      ],
+      "rank": 12,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.04691622969057083,
+        "rise": 1.76,
+        "total": 0.8914083641208458,
+        "volume": 0.5588306254094444
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 8,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.76,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1941,15 +1975,15 @@
     "arxiv:2612.28191": "Diting uses deterministic correlated matching to reduce surface-code logical error rates without stochastic ensembles.",
     "arxiv:2612.28246": "Comp-BP is an ensemble belief-propagation decoder that improves on Relay-BP-5 and Tesseract for quantum stabilizer codes.",
     "arxiv:2612.29412": "A variational framework produces two reweighting algorithms that reduce logical error rates in correlated decoding.",
-    "arxiv:2612.30843": "BLT combines a loss-aware factor graph with neural belief propagation for real-time neutral-atom error correction.",
-    "arxiv:2612.31036": "Exact integer-programming logical gaps benchmark qLDPC decoder confidence, alongside a proposed anchored forced gap.",
-    "arxiv:2612.33981": "GSMD is a code-agnostic sparse Mamba decoder with linear-time streaming for surface, color and bivariate bicycle codes.",
-    "arxiv:2612.34430": "Syndrome-verified neural pre-decoding cuts backend calls by 90–99.8% and lowers logical error.",
+    "arxiv:2612.30843": "BLT combines a loss-aware factor graph with neural belief propagation for neutral-atom error correction.",
+    "arxiv:2612.31036": "Exact integer-programming logical gaps benchmark qLDPC decoder confidence; an anchored forced gap provides an alternative confidence measure.",
+    "arxiv:2612.33981": "GSMD streams decoding in linear time across surface, color and bivariate bicycle codes using a sparse Mamba neural network.",
+    "arxiv:2612.34430": "Syndrome-verified neural pre-decoding reduces backend decoder calls by 90–99.8% and lowers logical error.",
     "arxiv:2612.35012": "Perturbed BP-FEED outperforms BP-OSD and Relay-BP for qLDPC decoding under circuit-level noise.",
-    "arxiv:2612.35136": "GPU-based Sieving-GRAND achieves competitive logical error rates for bivariate bicycle codes under code-capacity noise.",
-    "arxiv:2612.35166": "An FPGA surface-code decoder combines local sparse matching with a neural fallback, achieving 9–59 ns latency at p=0.001.",
+    "arxiv:2612.35136": "GPU-based Sieving-GRAND achieves competitive logical error rates on bivariate bicycle qLDPC codes under code-capacity noise.",
+    "arxiv:2612.35166": "An FPGA surface-code decoder combining local sparse matching and neural fallback achieves 9–59 ns latency at p=0.001.",
     "arxiv:2612.35183": "Envelope-BP decodes delayed atom-loss erasures and Pauli errors in high-rate qLDPC codes on neutral-atom processors.",
-    "arxiv:2612.40386": "Belief-matching with Pauli envelopes incorporates loss exclusivity when decoding atom-loss errors on surface codes."
+    "arxiv:2612.40386": "Belief-matching with Pauli envelopes incorporates loss exclusivity for atom-loss decoding on surface codes, reducing logical error."
   },
   "label": "Quantum Error Correction Decoding",
   "related": [
@@ -1959,8 +1993,8 @@
   ],
   "secondary_categories": [],
   "slug": "quantum-adapted-fddb",
-  "summary": "Loss-aware decoding addresses atom-loss errors, while hybrid neural methods reduce backend calls or latency in quantum error correction.",
-  "synthesis": "BLT combines a loss-aware factor graph with neural belief propagation for neutral-atom error correction. A separate surface-code decoder, BMPE, incorporates loss exclusivity through Pauli envelopes in belief-matching.\n\nSyndrome-verified neural pre-decoding reduces backend calls by 90–99.8%. A local matcher with neural fallback achieves 9–59 ns latency on an FPGA at p=0.001. Separately, GSMD uses linear-time streaming across surface, color and bivariate bicycle codes.\n\nPerturbed BP-FEED outperforms BP-OSD and Relay-BP under circuit-level noise, while GPU-based Sieving-GRAND reports competitive logical error rates under code-capacity noise. Exact integer-programming logical gaps provide a benchmark for decoder confidence.",
+  "summary": "Loss-aware decoding targets atom loss, while streaming and FPGA implementations address real-time error-correction latency.",
+  "synthesis": "BLT combines a loss-aware factor graph with neural belief propagation for neutral-atom codes. For surface codes, belief-matching with Pauli envelopes incorporates loss exclusivity and reduces logical error.\n\nSyndrome-verified neural pre-decoding reduces backend calls by 90–99.8%. A separate FPGA surface-code implementation combining local sparse matching with neural fallback reports 9–59 ns latency at p=0.001. GSMD instead uses linear-time streaming across surface, color and bivariate bicycle codes.\n\nPerturbed BP-FEED outperforms BP-OSD and Relay-BP under circuit-level noise. GPU-based Sieving-GRAND reports competitive logical error rates for bivariate bicycle codes under code-capacity noise. Separately, exact integer-programming logical gaps benchmark decoder confidence.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-25"
+  "synthesized_on": "2026-12-26"
 }
