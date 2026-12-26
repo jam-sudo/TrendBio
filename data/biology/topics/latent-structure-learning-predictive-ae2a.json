@@ -772,7 +772,7 @@
   ],
   "findings": [
     {
-      "body": "g-PRISM models gene expression kinetics along principal maturation trajectories in iPSC-derived megakaryocytes and cardiomyocytes. SCOPE uses a generative Schrödinger Bridge to reconstruct cell fate trajectories and interpolate between unpaired single-cell transcriptomic snapshots.",
+      "body": "g-PRISM models gene expression kinetics along principal maturation trajectories in iPSC-derived megakaryocytes and cardiomyocytes. SCOPE instead uses a generative Schrödinger Bridge to reconstruct cell fate trajectories from unpaired single-cell RNA-seq snapshots, enabling interpolation between observed transcriptomic states.",
       "heading": "Models reconstruct maturation and cell fate trajectories",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.774546",
@@ -780,22 +780,22 @@
       ]
     },
     {
-      "body": "A model-based pseudobulking method denoises scRNA-seq profiles by pooling observations, matching the quality of many-cell pseudobulks with fewer observations. Separately, Bulk2STATE extends the STATE virtual cell model to predict perturbation responses from bulk transcriptomes.",
-      "heading": "Learnable pooling reduces the observations needed for pseudobulking",
+      "body": "A learnable pseudobulking method matches the quality of many-cell pseudobulk profiles with fewer single-cell observations. Separately, Bulk2STATE extends the STATE virtual cell model to predict perturbation responses from bulk transcriptomes rather than requiring single-cell transcriptomic input.",
+      "heading": "Pooling and generative modeling extend transcriptomic analysis",
       "item_ids": [
         "biorxiv:10.64898/2026.12.13.773755",
         "biorxiv:10.64898/2026.12.22.776085"
       ]
     },
     {
-      "body": "DeepDECONV uses a Transformer to infer transcription initiation events and single-RNA contributions from live-cell nascent RNA imaging.",
-      "heading": "Live-cell RNA signals are decoded into initiation events",
+      "body": "DeepDECONV uses a Transformer to infer transcription initiation events and individual RNA contributions from live-cell nascent RNA imaging, addressing transcriptional dynamics at a different measurement scale from transcriptome snapshots.",
+      "heading": "Live-cell RNA signals reveal inferred initiation events",
       "item_ids": [
         "biorxiv:10.64898/2026.12.21.775816"
       ]
     }
   ],
-  "headline": "Generative and kinetic models reconstruct cellular and transcriptional dynamics",
+  "headline": "Models infer cell trajectories and transcriptional events from RNA data",
   "history": [
     {
       "attached_item_ids": [],
@@ -1862,6 +1862,37 @@
         "rise_ratio": 1.28,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantitative",
+      "count_7d": 5,
+      "date": "2026-12-26",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.13.773755",
+        "biorxiv:10.64898/2026.12.18.774546",
+        "biorxiv:10.64898/2026.12.21.775627",
+        "biorxiv:10.64898/2026.12.21.775816",
+        "biorxiv:10.64898/2026.12.22.776085"
+      ],
+      "rank": 7,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.0444375374453073,
+        "rise": 1.6842105263157894,
+        "total": 0.8443132114608386,
+        "volume": 0.4557067470936043
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 5,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.6842105263157894,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1875,23 +1906,23 @@
     "biorxiv:10.64898/2026.12.11.773286": "Cancer cells suppress liver progenitors beyond two neighboring cell layers in organoids, implicating contact-independent signaling.",
     "biorxiv:10.64898/2026.12.13.773623": "Effect-field geometry is proposed as a quantitative framework for biological emergence across scales and tested on miRNA.",
     "biorxiv:10.64898/2026.12.13.773647": "Influenza infection and non-metastatic tumors induce a distinct quiescent state in muscle, FAP and neural stem cells.",
-    "biorxiv:10.64898/2026.12.13.773755": "A learnable pseudobulking method denoises scRNA-seq profiles and matches many-cell pseudobulk quality with fewer observations.",
+    "biorxiv:10.64898/2026.12.13.773755": "A learnable pseudobulking method denoises scRNA-seq profiles, matching many-cell pseudobulk quality with fewer observations.",
     "biorxiv:10.64898/2026.12.18.774546": "g-PRISM models gene expression kinetics along maturation trajectories in iPSC-derived megakaryocytes and cardiomyocytes.",
-    "biorxiv:10.64898/2026.12.21.775627": "SCOPE uses a generative Schrödinger Bridge model to reconstruct cell fate trajectories from unpaired scRNA-seq snapshots.",
-    "biorxiv:10.64898/2026.12.21.775816": "DeepDECONV uses a Transformer to infer transcription initiation events and single-RNA contributions from live-cell imaging.",
+    "biorxiv:10.64898/2026.12.21.775627": "SCOPE uses a generative Schrödinger Bridge to reconstruct cell fate trajectories and interpolate between unpaired scRNA-seq snapshots.",
+    "biorxiv:10.64898/2026.12.21.775816": "DeepDECONV uses a Transformer to infer transcription initiation events and single-RNA contributions from live-cell nascent RNA imaging.",
     "biorxiv:10.64898/2026.12.22.776085": "Bulk2STATE extends the STATE virtual cell model to predict perturbation responses from bulk transcriptomes.",
     "pubmed:10.1242/dev.206074": "Array-CNCC standardizes human cranial neural crest differentiation and migration for quantitative phenotyping and disease modeling."
   },
-  "label": "Modeling Transcriptome Dynamics",
+  "label": "Transcriptome Dynamics Modeling",
   "related": [
-    "live-metabolic-f02d",
+    "models-gene-d06a",
     "antigen-antibody-41dd",
-    "variant-regulatory-8ba2"
+    "alters-rna-65d1"
   ],
   "secondary_categories": [],
   "slug": "latent-structure-learning-predictive-ae2a",
-  "summary": "New models address sparse single-cell measurements and unpaired snapshots when studying transcriptome dynamics.",
-  "synthesis": "g-PRISM models gene expression kinetics along principal maturation trajectories in iPSC-derived megakaryocytes and cardiomyocytes. SCOPE uses a generative Schrödinger Bridge to reconstruct cell fate trajectories and interpolate between unpaired single-cell transcriptomic snapshots.\n\nA model-based pseudobulking method denoises scRNA-seq profiles by pooling observations, matching the quality of many-cell pseudobulks with fewer observations. Separately, Bulk2STATE extends the STATE virtual cell model to predict perturbation responses from bulk transcriptomes.\n\nDeepDECONV uses a Transformer to infer transcription initiation events and single-RNA contributions from live-cell nascent RNA imaging.",
+  "summary": "Model-based pseudobulking matches the quality of many-cell profiles using fewer single-cell observations.",
+  "synthesis": "g-PRISM models gene expression kinetics along principal maturation trajectories in iPSC-derived megakaryocytes and cardiomyocytes. SCOPE instead uses a generative Schrödinger Bridge to reconstruct cell fate trajectories from unpaired single-cell RNA-seq snapshots, enabling interpolation between observed transcriptomic states.\n\nA learnable pseudobulking method matches the quality of many-cell pseudobulk profiles with fewer single-cell observations. Separately, Bulk2STATE extends the STATE virtual cell model to predict perturbation responses from bulk transcriptomes rather than requiring single-cell transcriptomic input.\n\nDeepDECONV uses a Transformer to infer transcription initiation events and individual RNA contributions from live-cell nascent RNA imaging, addressing transcriptional dynamics at a different measurement scale from transcriptome snapshots.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-25"
+  "synthesized_on": "2026-12-26"
 }
