@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "QuadCoMS aligns molecular and tandem mass spectral embeddings in a four-branch contrastive framework, reporting Recall@1 of 25.9% for metabolite structure identification. MSClassifier instead predicts chemical classes from tandem mass spectra, using hierarchical classification pretrained on more than one million molecular structures.",
-      "heading": "Spectral models predict metabolite structures and chemical classes",
+      "body": "QuadCoMS reports Recall@1 of 25.9% for metabolite structure identification using a four-branch contrastive framework that aligns molecular and tandem mass spectral embeddings. MSClassifier targets chemical-class prediction instead, using hierarchical classification pretrained on more than one million molecular structures.",
+      "heading": "Spectral models target structures and chemical classes",
       "item_ids": [
         "arxiv:2612.30890",
         "biorxiv:10.64898/2026.12.18.775389"
       ]
     },
     {
-      "body": "BulkBridge predicts relative protein abundance from bulk transcriptomes by combining BulkFormer contextual gene embeddings with protein-specific regressors. Its prediction target is the proteome rather than metabolite levels.",
-      "heading": "Bulk RNA profiles support relative protein abundance prediction",
-      "item_ids": [
-        "biorxiv:10.64898/2026.12.17.774781"
-      ]
-    },
-    {
       "body": "Metabofon predicts tumor metabolite levels from gene-expression signatures and identifies de novo pyrimidine synthesis as an oncogenic vulnerability. The framework is also available as a web platform.",
-      "heading": "Tumor metabolome prediction points to a pyrimidine synthesis vulnerability",
+      "heading": "Tumor transcriptomes predict metabolite levels",
       "item_ids": [
         "pubmed:10.1016/j.celrep.2026.118517"
       ]
+    },
+    {
+      "body": "BulkBridge predicts relative protein abundance, rather than metabolite levels, from bulk RNA profiles. It combines BulkFormer contextual gene embeddings with protein-specific regressors.",
+      "heading": "Bulk transcriptomes support relative protein prediction",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.17.774781"
+      ]
     }
   ],
-  "headline": "Molecular models predict metabolite identities and cross-omic profiles",
+  "headline": "Models infer metabolite structures, chemical classes and molecular abundance",
   "history": [
     {
       "attached_item_ids": [],
@@ -1821,11 +1821,44 @@
         "rise_ratio": 1.4736842105263157,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "metabolomics",
+      "count_7d": 4,
+      "date": "2026-12-27",
+      "item_ids": [
+        "arxiv:2612.30890",
+        "biorxiv:10.64898/2026.12.17.774781",
+        "biorxiv:10.64898/2026.12.18.775389",
+        "pubmed:10.1016/j.celrep.2026.118517"
+      ],
+      "rank": 19,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.03557002025796654,
+        "rise": 1.1666666666666667,
+        "total": 0.6758303849013642,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.1666666666666667,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.15732": "Adaptation of DNABERT-2 and NT-100M preferentially improves regulatory-effect prediction shared across HepG2 and K562.",
-    "arxiv:2612.30890": "QuadCoMS aligns molecular and MS/MS spectral embeddings for metabolite structure identification, reporting Recall@1 of 25.9%.",
+    "arxiv:2612.30890": "QuadCoMS aligns molecular and MS/MS embeddings for metabolite structure identification, reporting Recall@1 of 25.9%.",
     "arxiv:2612.31348": "SCD regularizes nonlinear dimensionality-reduction distortions to improve out-of-distribution gene-expression prediction.",
     "arxiv:2612.37146": "Supervised optimal transport for Gaussian mixtures learns a latent ground metric and uses a diagonal GBW approximation to improve classification.",
     "arxiv:2612.38469": "ProtoCIL benchmarks class-incremental enzyme function prediction with frozen protein encoders and introduces training-free adaptive prototypes.",
@@ -1844,18 +1877,18 @@
     "pubmed:10.1093/bioinformatics/btag842": "PhenoEncoder compresses haplotype blocks with a phenotype-aware autoencoder designed to preserve epistasis for downstream analyses.",
     "pubmed:10.1371/journal.pcbi.1015014": "tensorOmics uses tensor factorisation to integrate longitudinal single- and multi-omics data for regression and classification."
   },
-  "label": "Molecular Prediction From Biological Data",
+  "label": "Molecular Prediction From Omics",
   "related": [
     "protein-golgi-1670",
-    "mutation-learning-d69a",
-    "density-minimizer-34df"
+    "density-minimizer-34df",
+    "networks-drug-repositioning-e0e6"
   ],
   "secondary_categories": [
     "ml-ai"
   ],
   "slug": "stochastic-gene-96d7",
-  "summary": "Tumor metabolite prediction from gene expression identifies de novo pyrimidine synthesis as an oncogenic vulnerability.",
-  "synthesis": "QuadCoMS aligns molecular and tandem mass spectral embeddings in a four-branch contrastive framework, reporting Recall@1 of 25.9% for metabolite structure identification. MSClassifier instead predicts chemical classes from tandem mass spectra, using hierarchical classification pretrained on more than one million molecular structures.\n\nBulkBridge predicts relative protein abundance from bulk transcriptomes by combining BulkFormer contextual gene embeddings with protein-specific regressors. Its prediction target is the proteome rather than metabolite levels.\n\nMetabofon predicts tumor metabolite levels from gene-expression signatures and identifies de novo pyrimidine synthesis as an oncogenic vulnerability. The framework is also available as a web platform.",
+  "summary": "Tandem mass spectral models address metabolite identification at both the structure and chemical-class levels.",
+  "synthesis": "QuadCoMS reports Recall@1 of 25.9% for metabolite structure identification using a four-branch contrastive framework that aligns molecular and tandem mass spectral embeddings. MSClassifier targets chemical-class prediction instead, using hierarchical classification pretrained on more than one million molecular structures.\n\nMetabofon predicts tumor metabolite levels from gene-expression signatures and identifies de novo pyrimidine synthesis as an oncogenic vulnerability. The framework is also available as a web platform.\n\nBulkBridge predicts relative protein abundance, rather than metabolite levels, from bulk RNA profiles. It combines BulkFormer contextual gene embeddings with protein-specific regressors.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

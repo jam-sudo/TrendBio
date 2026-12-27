@@ -772,28 +772,28 @@
   ],
   "findings": [
     {
-      "body": "ChromaMethyl outperformed larger models at predicting methylation at individual CpGs across human tissues and cancers. Its compact sequence decoders take 10-kb local chromatin context as input to predict methylation specific to the tissue or cancer context.",
+      "body": "ChromaMethyl outperformed larger models at predicting methylation at individual CpGs across human tissues and cancers. Its compact sequence decoders use 10-kb local chromatin context to make predictions specific to each tissue or cancer context.",
       "heading": "Compact chromatin-conditioned decoders outperform larger models",
       "item_ids": [
         "biorxiv:10.64898/2026.12.16.774684"
       ]
     },
     {
-      "body": "ASAHI outperformed baseline methods at reconstructing methylation profiles from low-depth whole-genome bisulfite sequencing. The self-supervised transformer corrects noisy observed values as well as filling in missing ones, rather than treating reconstruction as imputation alone.",
-      "heading": "Joint denoising and imputation recover low-depth methylation profiles",
+      "body": "ASAHI outperformed baseline methods at reconstructing methylation profiles from low-depth whole-genome bisulfite sequencing. The self-supervised transformer corrects noisy observed methylation values and estimates missing ones, treating both as part of profile reconstruction.",
+      "heading": "Joint denoising and imputation improve low-depth WGBS reconstruction",
       "item_ids": [
         "biorxiv:10.64898/2026.12.22.776055"
       ]
     },
     {
-      "body": "epiDELO resolved methylation variation within and between cells by grouping nanopore long reads with shared methylation patterns. Its output distinguishes groups of reads rather than reconstructing a single methylation profile.",
-      "heading": "Nanopore read patterns resolve methylation heterogeneity",
+      "body": "epiDELO resolved methylation variation within and between cells by grouping nanopore long reads with shared methylation patterns. It distinguishes groups of reads with different patterns rather than reconstructing a single methylation profile.",
+      "heading": "Nanopore read groups resolve methylation heterogeneity",
       "item_ids": [
         "biorxiv:10.64898/2026.12.21.775794"
       ]
     }
   ],
-  "headline": "Local chromatin improves CpG prediction, and low-depth sequencing profiles can be recovered",
+  "headline": "Local chromatin predicts CpG methylation across human tissues and cancers",
   "history": [
     {
       "attached_item_ids": [],
@@ -1333,6 +1333,42 @@
         "rise_ratio": 3.466666666666667,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "epigenomics",
+      "count_7d": 10,
+      "date": "2026-12-27",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.16.774684",
+        "biorxiv:10.64898/2026.12.18.775202",
+        "biorxiv:10.64898/2026.12.20.770038",
+        "biorxiv:10.64898/2026.12.21.775735",
+        "biorxiv:10.64898/2026.12.21.775794",
+        "biorxiv:10.64898/2026.12.22.776055",
+        "biorxiv:10.64898/2026.12.22.776192",
+        "pubmed:10.1016/j.cels.2026.101814",
+        "pubmed:10.1093/bioinformatics/btag950",
+        "pubmed:10.1093/gigascience/giag109"
+      ],
+      "rank": 1,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.07964754062841337,
+        "rise": 3.0588235294117645,
+        "total": 1.5133032719398538,
+        "volume": 0.6098681622198213
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 7,
+        "published": 3,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 3.0588235294117645,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1340,12 +1376,12 @@
     "biorxiv:10.64898/2026.12.09.772603": "ont-region-report integrates coverage, haplotype and site-level evidence for auditable regional 5mC and 5hmC profiles from nanopore sequencing.",
     "biorxiv:10.64898/2026.12.15.774305": "scVarSim generates scRNA-seq reads with cell-level ground truth for germline variants, somatic mutations and RNA editing.",
     "biorxiv:10.64898/2026.12.16.774678": "Wavelet analysis of 54,773 human genomes detects germline mutation hotspots at multiple scales and highlights maternal mutagenesis.",
-    "biorxiv:10.64898/2026.12.16.774684": "ChromaMethyl uses 10-kb local chromatin context to predict methylation at individual CpGs across human tissues and cancers, outperforming larger models.",
+    "biorxiv:10.64898/2026.12.16.774684": "ChromaMethyl uses 10-kb local chromatin context to predict single-CpG methylation across human tissues and cancers, outperforming larger models.",
     "biorxiv:10.64898/2026.12.18.775137": "ODam quantifies oxidative-style G>T and C>A mismatches in ancient and historical DNA reads, and an extension of SCAR simulates their effects.",
     "biorxiv:10.64898/2026.12.20.770038": "gkmPWM maps transcription factor binding sites from gkm-SVMs and deep neural networks trained on 1,644 human ENCODE chromatin accessibility datasets.",
     "biorxiv:10.64898/2026.12.21.775735": "3D-SC-EG Profiler uses supervised learning to combine 3D chromatin contacts with single-cell accessibility and map subpopulation-specific enhancer–gene pairs.",
     "biorxiv:10.64898/2026.12.21.775794": "epiDELO groups nanopore long reads by shared methylation patterns to resolve methylation heterogeneity within and between cells.",
-    "biorxiv:10.64898/2026.12.22.776055": "ASAHI outperformed baselines by jointly denoising and imputing low-depth whole-genome bisulfite sequencing profiles with a self-supervised transformer.",
+    "biorxiv:10.64898/2026.12.22.776055": "ASAHI is a self-supervised transformer that jointly denoises and imputes low-depth WGBS methylation profiles and outperforms baseline methods.",
     "biorxiv:10.64898/2026.12.22.776192": "REVEAL leverages recurrence across 9,094 low-pass sequenced breast tumor cells to call CNVs, SNVs and indels, identifying a MYC amplicon.",
     "pubmed:10.1016/j.cels.2026.101814": "The study benchmarks three footprinting methods for transcription factor binding-site prediction in single-cell ATAC data and introduces an ensemble model.",
     "pubmed:10.1038/s41467-026-79597-0": "SPICE quantifies uncertainty for individual copy-number events across equally plausible tumor phylogenies.",
@@ -1362,8 +1398,8 @@
   ],
   "secondary_categories": [],
   "slug": "automated-meta-literature-0c55",
-  "summary": "For low-depth whole-genome bisulfite sequencing, jointly denoising observed values and imputing missing ones improved methylation reconstruction over baselines.",
-  "synthesis": "ChromaMethyl outperformed larger models at predicting methylation at individual CpGs across human tissues and cancers. Its compact sequence decoders take 10-kb local chromatin context as input to predict methylation specific to the tissue or cancer context.\n\nASAHI outperformed baseline methods at reconstructing methylation profiles from low-depth whole-genome bisulfite sequencing. The self-supervised transformer corrects noisy observed values as well as filling in missing ones, rather than treating reconstruction as imputation alone.\n\nepiDELO resolved methylation variation within and between cells by grouping nanopore long reads with shared methylation patterns. Its output distinguishes groups of reads rather than reconstructing a single methylation profile.",
+  "summary": "Compact decoders using 10-kb local chromatin context outperform larger models at predicting methylation at individual CpGs across human tissues and cancers.",
+  "synthesis": "ChromaMethyl outperformed larger models at predicting methylation at individual CpGs across human tissues and cancers. Its compact sequence decoders use 10-kb local chromatin context to make predictions specific to each tissue or cancer context.\n\nASAHI outperformed baseline methods at reconstructing methylation profiles from low-depth whole-genome bisulfite sequencing. The self-supervised transformer corrects noisy observed methylation values and estimates missing ones, treating both as part of profile reconstruction.\n\nepiDELO resolved methylation variation within and between cells by grouping nanopore long reads with shared methylation patterns. It distinguishes groups of reads with different patterns rather than reconstructing a single methylation profile.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

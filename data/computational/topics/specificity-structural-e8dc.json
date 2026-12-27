@@ -772,28 +772,28 @@
   ],
   "findings": [
     {
-      "body": "Contrastive fine-tuning is evaluated for its effect on robustness to synonymous and missense edits. The comparison covers DNABERT-2 and Nucleotide Transformer v2, providing an edit-type-specific view of robustness within these genome language models.",
-      "heading": "Genome model robustness is tested against two classes of DNA edit",
+      "body": "Contrastive fine-tuning is evaluated against synonymous and missense DNA edits in DNABERT-2 and Nucleotide Transformer v2. The edit-type comparison distinguishes responses to synonymous changes from responses to missense changes within the two genome language models studied.",
+      "heading": "Genome model robustness is tested by edit type",
       "item_ids": [
         "arxiv:2612.29828"
       ]
     },
     {
-      "body": "LLM agents are tested on whether weights reveal training organisms, tasks and periods in DNA and protein language models. The evaluation also asks whether agents can identify residue-contact heads.",
-      "heading": "Sandboxed agents attempt to infer model properties from weights",
+      "body": "Sandboxed LLM agents are tested on whether they can infer training organisms, tasks and periods from DNA and protein language model weights. The evaluation also tests whether agents can identify residue-contact heads.",
+      "heading": "Agents probe what biomolecular model weights reveal",
       "item_ids": [
         "arxiv:2612.39780"
       ]
     },
     {
-      "body": "PLM-EditBench separates where parameter edits are applied from how updates are made. The benchmark evaluates LLM-guided modifications of protein language models, distinguishing these two components of the editing procedure.",
-      "heading": "Protein model editing is evaluated by location and update protocol",
+      "body": "PLM-EditBench separates where parameter edits are applied from how parameters are updated in LLM-guided protein language model modification. The benchmark distinguishes these components of the editing procedure rather than treating each edit as a single undifferentiated intervention.",
+      "heading": "Protein model editing is evaluated by location and update",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775061"
       ]
     }
   ],
-  "headline": "Studies probe genome model robustness and biomolecular model weights",
+  "headline": "Biomolecular model evaluations probe edit robustness and weight-based inference",
   "history": [
     {
       "attached_item_ids": [],
@@ -1459,12 +1459,41 @@
         "rise_ratio": 1.263157894736842,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 3,
+      "date": "2026-12-27",
+      "item_ids": [
+        "arxiv:2612.29828",
+        "arxiv:2612.39780",
+        "biorxiv:10.64898/2026.12.18.775061"
+      ],
+      "rank": 21,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.034190424147412184,
+        "rise": 1.263157894736842,
+        "total": 0.6496180588008315,
+        "volume": 0.3525828687777642
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.263157894736842,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "arxiv:2612.29828": "Evaluates contrastive fine-tuning for robustness to synonymous and missense edits in DNABERT-2 and Nucleotide Transformer v2.",
+    "arxiv:2612.29828": "Tests contrastive fine-tuning for robustness to synonymous and missense edits in DNABERT-2 and Nucleotide Transformer v2.",
     "arxiv:2612.39698": "Tests how GO, UniProt and biophysical descriptors contribute to small protein language models, with gains depending on knowledge provenance.",
-    "arxiv:2612.39780": "Tests whether LLM agents can infer training properties and residue-contact heads from DNA and protein model weights in a sandbox.",
+    "arxiv:2612.39780": "Tests whether sandboxed LLM agents can infer training attributes and residue-contact heads from DNA and protein model weights.",
     "biorxiv:10.64898/2026.12.05.771604": "LipidBoltz fine-tunes Boltz-1 on 1,839 lipid-protein complexes and improves lipid pose prediction over Boltz-1 and AlphaFold 3.",
     "biorxiv:10.64898/2026.12.06.771165": "Beam-search refinement of pretrained generative and structure models boosts laptop protein-design throughput in the iProteinStudio GUI.",
     "biorxiv:10.64898/2026.12.07.771309": "PartialCraft extends BindCraft with AlphaFold2 backpropagation for partial and modular binder design and is benchmarked against existing tools.",
@@ -1475,7 +1504,7 @@
     "biorxiv:10.64898/2026.12.11.773477": "Classifiers test whether ProtGPT2 and EvoDiff sequences can be distinguished from SwissProt using physicochemical features and ESM-2 embeddings.",
     "biorxiv:10.64898/2026.12.14.774073": "A standardized CRBN ternary-complex MD atlas covers 48 full-length and two isolated complexes across 150 trajectories totaling 75 µs.",
     "biorxiv:10.64898/2026.12.15.774151": "Intermediate protein language model layers and dynamic time warping improve homology-search sensitivity on SCOPe40.",
-    "biorxiv:10.64898/2026.12.18.775061": "Benchmarks LLM-guided protein model parameter edits, separating edit location from update protocol.",
+    "biorxiv:10.64898/2026.12.18.775061": "Benchmarks LLM-guided protein model edits by separating edit location from the parameter-update protocol.",
     "biorxiv:10.64898/2026.12.21.775736": "Presents OmegaRNA for microRNA precursor recognition across species and families, addressing the burden of screening candidate hairpins.",
     "pubmed:10.1021/acs.jcim.6c03068": "Among eight ML docking tools and AutoDock Vina tested on 210 enzyme-substrate complexes, co-folding models localize active sites but lack geometric accuracy.",
     "pubmed:10.1021/acs.jcim.6c03223": "dMaSIF surface fingerprints identify subtype-divergent protein-lipid interface hotspots across 163 class A GPCR pairs.",
@@ -1491,8 +1520,8 @@
   ],
   "secondary_categories": [],
   "slug": "specificity-structural-e8dc",
-  "summary": "The studies address whether genome models withstand DNA edits and whether parameter inspection can reveal properties of biomolecular models.",
-  "synthesis": "Contrastive fine-tuning is evaluated for its effect on robustness to synonymous and missense edits. The comparison covers DNABERT-2 and Nucleotide Transformer v2, providing an edit-type-specific view of robustness within these genome language models.\n\nLLM agents are tested on whether weights reveal training organisms, tasks and periods in DNA and protein language models. The evaluation also asks whether agents can identify residue-contact heads.\n\nPLM-EditBench separates where parameter edits are applied from how updates are made. The benchmark evaluates LLM-guided modifications of protein language models, distinguishing these two components of the editing procedure.",
+  "summary": "Edit-type comparisons test whether genome models respond differently to synonymous and missense changes.",
+  "synthesis": "Contrastive fine-tuning is evaluated against synonymous and missense DNA edits in DNABERT-2 and Nucleotide Transformer v2. The edit-type comparison distinguishes responses to synonymous changes from responses to missense changes within the two genome language models studied.\n\nSandboxed LLM agents are tested on whether they can infer training organisms, tasks and periods from DNA and protein language model weights. The evaluation also tests whether agents can identify residue-contact heads.\n\nPLM-EditBench separates where parameter edits are applied from how parameters are updated in LLM-guided protein language model modification. The benchmark distinguishes these components of the editing procedure rather than treating each edit as a single undifferentiated intervention.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

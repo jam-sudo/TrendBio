@@ -772,31 +772,30 @@
   ],
   "findings": [
     {
-      "body": "STITCH uses flow matching trained on the spatial transcriptomics dataset itself to impute gaps and damaged regions without an external atlas. A separate benchmark evaluates histology-guided super-resolution, which predicts expression at finer resolution from coarse measurements rather than filling gaps in an existing map.",
-      "heading": "Within-dataset learning fills gaps in spatial expression maps",
+      "body": "STITCH learns from the spatial transcriptomics dataset itself to impute gaps and damaged regions. This differs from the task in the histology-guided super-resolution benchmark, where methods predict gene expression at finer resolution from coarse spatial measurements.",
+      "heading": "Flow matching fills gaps without an external atlas",
       "item_ids": [
-        "pubmed:10.1038/s41592-026-03396-0",
-        "pubmed:10.1371/journal.pcbi.1015028"
+        "pubmed:10.1371/journal.pcbi.1015028",
+        "pubmed:10.1038/s41592-026-03396-0"
       ]
     },
     {
-      "body": "CS2 predicts niche-associated expression changes from descriptions of neighboring cells and reports zero-shot generalization. ComFlow instead uses supervised optimal transport to link spatial ligand–receptor communication to transcription factor and target-gene signaling within receiver cells in 2D and 3D tissue systems.",
-      "heading": "Spatial context supports two distinct regulatory predictions",
+      "body": "CS2 predicts niche-associated expression changes from text descriptions of neighboring cells. ComFlow targets a different output: it uses supervised optimal transport to link spatial ligand–receptor communication to transcription factor and target-gene signaling within receiver cells in 2D and 3D tissue systems.",
+      "heading": "Neighborhood models predict expression changes or link signaling across cells",
       "item_ids": [
         "arxiv:2612.33516",
         "biorxiv:10.64898/2026.12.18.775275"
       ]
     },
     {
-      "body": "FuseMap uses self-supervised learning to integrate spatial transcriptomics across seven mouse brain atlases spanning 18.6 million cells and 26,665 genes. Its unit of integration is a collection of atlases rather than missing regions within a single expression map.",
-      "heading": "FuseMap integrates seven mouse brain spatial atlases",
+      "body": "FuseMap learns a shared molecular representation across seven mouse brain spatial transcriptomics atlases spanning 18.6 million cells and 26,665 genes. The integration spans multiple atlases rather than reconstructing unmeasured regions within a single map.",
+      "heading": "Self-supervised learning integrates seven mouse brain atlases",
       "item_ids": [
-        "pubmed:10.1038/s41592-026-03322-4",
-        "pubmed:10.1371/journal.pcbi.1015028"
+        "pubmed:10.1038/s41592-026-03322-4"
       ]
     }
   ],
-  "headline": "Spatial models fill expression gaps and link cell neighborhoods to gene regulation",
+  "headline": "Spatial models fill gaps within maps and integrate expression across atlases",
   "history": [
     {
       "attached_item_ids": [],
@@ -2230,15 +2229,52 @@
         "rise_ratio": 1.9310344827586208,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 11,
+      "date": "2026-12-27",
+      "item_ids": [
+        "arxiv:2612.32586",
+        "arxiv:2612.33516",
+        "arxiv:2612.35868",
+        "biorxiv:10.64898/2026.12.14.773525",
+        "biorxiv:10.64898/2026.12.16.774206",
+        "biorxiv:10.64898/2026.12.18.775275",
+        "biorxiv:10.64898/2026.12.21.775554",
+        "pubmed:10.1038/s41592-026-03322-4",
+        "pubmed:10.1038/s41592-026-03396-0",
+        "pubmed:10.1101/gr.282335.126",
+        "pubmed:10.1371/journal.pcbi.1015028"
+      ],
+      "rank": 3,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.05443826222318762,
+        "rise": 1.9310344827586208,
+        "total": 1.0343269822405647,
+        "volume": 0.6319981814824864
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 7,
+        "published": 4,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.9310344827586208,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.19181": "MicroAtlas uses semi-supervised learning on 5 million unlabeled images for cell segmentation across microscopy modalities.",
     "arxiv:2612.29218": "MisLocus benchmarks image representations for variant-induced protein mislocalization across 3.3 million cells and 1,291 variants.",
-    "arxiv:2612.32586": "FractalTME uses self-supervised generative learning to link subcellular protein patterns to tumor tissue architecture without cell segmentation.",
-    "arxiv:2612.33516": "CS2 is a spatially post-trained language model that predicts niche-associated expression changes from descriptions of neighboring cells.",
+    "arxiv:2612.32586": "FractalTME links subcellular protein patterns to tumor tissue architecture using self-supervised generative learning without segmentation.",
+    "arxiv:2612.33516": "CS2 is a spatially post-trained language model that predicts niche-associated expression changes from text descriptions of neighboring cells.",
     "arxiv:2612.34783": "SPORE uses semantic-aware post-training to improve downstream transfer and produce a reusable single-cell model checkpoint.",
-    "arxiv:2612.35868": "MCRN-agent uses multiple language-model agents to prioritize ligand–receptor interactions across imputation and spatial signaling methods.",
+    "arxiv:2612.35868": "MCRN-agent uses multiple language-model agents to prioritize ligand–receptor interactions across imputation methods and spatial signaling models.",
     "arxiv:2612.38195": "CREST uses contrastive metric learning to retrieve perturbation candidates by co-embedding queries and transcriptional responses, including LINCS L1000 data.",
     "arxiv:2612.40632": "Spatial transcriptomics deconvolution supplies weak labels for predicting cell-type proportions from H&E patches.",
     "biorxiv:10.64898/2026.12.07.771939": "GRNBench supports reproducible gene regulatory network inference from scRNA-seq counts through held-out evaluation.",
@@ -2252,25 +2288,25 @@
     "biorxiv:10.64898/2026.12.13.772595": "A CNN identifies polyploid giant cancer cells in label-free phase-contrast images for breast cancer drug screening.",
     "biorxiv:10.64898/2026.12.13.773192": "MCFlow is an open-source desktop application for analyzing ratiometric fluorescent probes in multicolor flow cytometry.",
     "biorxiv:10.64898/2026.12.13.773541": "ScaleST predicts spatial gene expression from H&E images at spot and 8 µm resolution using neighborhood attention and spot-level supervision.",
-    "biorxiv:10.64898/2026.12.14.773525": "SIGMA integrates mosaic spatial multi-omics data with a variational autoencoder that adaptively weights microenvironment context.",
+    "biorxiv:10.64898/2026.12.14.773525": "SIGMA uses a multimodal variational autoencoder to adaptively weight microenvironment context when integrating mosaic spatial multi-omics data.",
     "biorxiv:10.64898/2026.12.15.774442": "K-Nexus predicts single-cell perturbation-response distributions across cell contexts using hierarchical graphs and attention.",
-    "biorxiv:10.64898/2026.12.16.774206": "STARE uses bounded-memory, tile-wise non-rigid registration for whole-slide multiplexed immunofluorescence without a GPU.",
+    "biorxiv:10.64898/2026.12.16.774206": "STARE uses bounded-memory, tile-wise nonrigid registration for whole-slide multiplexed immunofluorescence on conventional microscopes without GPUs.",
     "biorxiv:10.64898/2026.12.16.774671": "Rank-tokenized single-cell foundation models capture gene co-occurrence more readily than co-variation, limiting regulatory and perturbation inference.",
     "biorxiv:10.64898/2026.12.16.774720": "PertVC predicts transcriptional responses to genetic perturbations using prior-guided encoding and differentially expressed gene-aware learning.",
     "biorxiv:10.64898/2026.12.17.773713": "scAIR integrates single-cell atlases with a multi-objective Transformer, including a 584,944-cell lung dataset.",
     "biorxiv:10.64898/2026.12.18.775067": "QUASAR uses evidential deep learning to estimate cell-type proportions with confidence and prediction intervals and gene-level attributions.",
-    "biorxiv:10.64898/2026.12.18.775275": "ComFlow uses supervised optimal transport to link ligand–receptor communication to receiver-cell transcription factor and target-gene signaling.",
-    "biorxiv:10.64898/2026.12.21.775554": "Epione unifies 24 chromatin tools; ACESO uses sequence modeling to infer chromatin accessibility and variant effects from RNA.",
+    "biorxiv:10.64898/2026.12.18.775275": "ComFlow uses supervised optimal transport to link spatial ligand–receptor communication to receiver-cell TF and target-gene signaling in 2D and 3D.",
+    "biorxiv:10.64898/2026.12.21.775554": "Epione unifies 24 chromatin tools; ACESO is a sequence model that infers chromatin accessibility and variant effects from RNA.",
     "biorxiv:10.64898/2026.12.21.775946": "BLAIP adapts an LLM to a 126M-cell primate brain atlas corpus for cross-species annotation, embeddings, and perturbation-response prediction.",
     "pubmed:10.1021/acs.jproteome.6c00354": "NIFty uses top-scoring pairs for single-cell proteomics classification, handling missing data while avoiding double dipping.",
     "pubmed:10.1021/acs.jproteome.6c00575": "PTMsToPathways clusters PTM proteomics data and filters protein interaction and BioPlanet pathway networks to create exportable signaling networks.",
     "pubmed:10.1038/s41592-026-03322-4": "FuseMap uses self-supervised learning to integrate seven mouse brain spatial transcriptomics atlases spanning 18.6 million cells and 26,665 genes.",
-    "pubmed:10.1038/s41592-026-03396-0": "The benchmark evaluates histology-guided methods that predict finer-resolution gene expression from coarse spatial transcriptomics measurements.",
+    "pubmed:10.1038/s41592-026-03396-0": "A systematic benchmark evaluates histology-guided methods that predict finer-resolution spatial gene expression from coarse measurements.",
     "pubmed:10.1038/s43588-026-01086-7": "A benchmark evaluates 371 count-matrix preprocessing workflows across 45 datasets and 11 spatial transcriptomics platforms.",
     "pubmed:10.1038/s43588-026-01107-5": "DEPAF uses self-contrastive learning for fluorescence signal detection without explicitly modeling interference.",
-    "pubmed:10.1101/gr.282335.126": "CAMP uses coresets to accelerate metacell partitioning, running faster than competing methods on a 504,028-cell fetal dataset.",
+    "pubmed:10.1101/gr.282335.126": "CAMP uses coresets to accelerate metacell partitioning and ran faster than competing methods on a 504,028-cell fetal dataset.",
     "pubmed:10.1371/journal.pcbi.1015027": "scHLC compresses scGPT and scFoundation to approximately 21–24% of their parameters while retaining most downstream performance.",
-    "pubmed:10.1371/journal.pcbi.1015028": "STITCH uses flow matching trained on the dataset itself to impute gaps and damaged regions without an external atlas."
+    "pubmed:10.1371/journal.pcbi.1015028": "STITCH uses flow matching to impute gaps and damaged regions in spatial transcriptomics without an external atlas."
   },
   "label": "Spatial And Single Cell Modeling",
   "related": [
@@ -2280,8 +2316,8 @@
   ],
   "secondary_categories": [],
   "slug": "basal-ganglia-29a7",
-  "summary": "STITCH fills gaps in spatial transcriptomic maps by learning from the same dataset, without requiring an external reference atlas.",
-  "synthesis": "STITCH uses flow matching trained on the spatial transcriptomics dataset itself to impute gaps and damaged regions without an external atlas. A separate benchmark evaluates histology-guided super-resolution, which predicts expression at finer resolution from coarse measurements rather than filling gaps in an existing map.\n\nCS2 predicts niche-associated expression changes from descriptions of neighboring cells and reports zero-shot generalization. ComFlow instead uses supervised optimal transport to link spatial ligand–receptor communication to transcription factor and target-gene signaling within receiver cells in 2D and 3D tissue systems.\n\nFuseMap uses self-supervised learning to integrate spatial transcriptomics across seven mouse brain atlases spanning 18.6 million cells and 26,665 genes. Its unit of integration is a collection of atlases rather than missing regions within a single expression map.",
+  "summary": "Flow matching can fill gaps and damaged regions in a spatial transcriptomics map without relying on an external atlas.",
+  "synthesis": "STITCH learns from the spatial transcriptomics dataset itself to impute gaps and damaged regions. This differs from the task in the histology-guided super-resolution benchmark, where methods predict gene expression at finer resolution from coarse spatial measurements.\n\nCS2 predicts niche-associated expression changes from text descriptions of neighboring cells. ComFlow targets a different output: it uses supervised optimal transport to link spatial ligand–receptor communication to transcription factor and target-gene signaling within receiver cells in 2D and 3D tissue systems.\n\nFuseMap learns a shared molecular representation across seven mouse brain spatial transcriptomics atlases spanning 18.6 million cells and 26,665 genes. The integration spans multiple atlases rather than reconstructing unmeasured regions within a single map.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

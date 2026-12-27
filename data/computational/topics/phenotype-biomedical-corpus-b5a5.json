@@ -772,28 +772,28 @@
   ],
   "findings": [
     {
-      "body": "Kakuro maps genotype representation graph traversals and Lanczos PCA onto a Cerebras WSE-3 wafer. It reports 11.5–18.3x speedups relative to FP32 Lanczos on NVIDIA hardware for the evaluated computation.",
-      "heading": "Wafer-scale graph computation accelerates genomic PCA",
+      "body": "Kakuro maps genotype representation graph traversal and Lanczos PCA onto a Cerebras WSE-3 wafer. For the evaluated computation, it reports 11.5–18.3-fold speedups relative to FP32 Lanczos on NVIDIA hardware.",
+      "heading": "Wafer-scale genotype analysis outpaces an NVIDIA Lanczos baseline",
       "item_ids": [
         "arxiv:2612.36239"
       ]
     },
     {
-      "body": "ContextOnce uses exact content-addressed convolution to evaluate each distinct sequence context once, accelerating cohort-scale genomic sequence models. Its scope is sequence-model computation across a cohort rather than genotype graph traversal.",
-      "heading": "Repeated sequence contexts are computed once",
+      "body": "ContextOnce accelerates cohort-scale genomic sequence models by evaluating each distinct sequence context once. Its content-addressed convolution is exact and targets repeated sequence-model computation across a cohort.",
+      "heading": "Content-addressed convolution reuses sequence contexts across a cohort",
       "item_ids": [
         "arxiv:2612.37554"
       ]
     },
     {
-      "body": "ezgillespz provides exact stochastic simulation for large network-based and network-free biochemical models. It uses fixed-point GPU kernels and reports large speedups.",
-      "heading": "Exact biochemical simulation runs on CPUs and GPUs",
+      "body": "ezgillespz reports large speedups for exact stochastic simulation of large biochemical models. The engine supports both network-based and network-free models and uses fixed-point GPU kernels.",
+      "heading": "Exact biochemical simulation uses fixed-point GPU kernels",
       "item_ids": [
         "biorxiv:10.64898/2026.12.15.772956"
       ]
     }
   ],
-  "headline": "Specialized computation accelerates genomic and biochemical modeling",
+  "headline": "Specialized computation accelerates genomic analysis and biochemical simulation",
   "history": [
     {
       "attached_item_ids": [],
@@ -2915,11 +2915,43 @@
         "rise_ratio": 0.9230769230769231,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "genomics",
+      "count_7d": 3,
+      "date": "2026-12-27",
+      "item_ids": [
+        "arxiv:2612.36239",
+        "arxiv:2612.37554",
+        "biorxiv:10.64898/2026.12.15.772956"
+      ],
+      "rank": 24,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.032769371515833236,
+        "rise": 1.2,
+        "total": 0.6226180588008314,
+        "volume": 0.3525828687777642
+      },
+      "secondary_categories": [
+        "systems"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
-    "arxiv:2612.36239": "Kakuro maps genotype graph traversal and Lanczos PCA to a wafer-scale processor, reporting 11.5–18.3x speedups over FP32 Lanczos on NVIDIA hardware.",
-    "arxiv:2612.37554": "ContextOnce computes each distinct sequence context once using exact content-addressed convolution for cohort-scale genomic sequence models.",
+    "arxiv:2612.36239": "Kakuro maps genotype graph traversal and Lanczos PCA to a Cerebras WSE-3 wafer, reporting 11.5–18.3× speedups over FP32 Lanczos on NVIDIA hardware.",
+    "arxiv:2612.37554": "ContextOnce accelerates cohort-scale genomic sequence models by computing each distinct sequence context once using exact content-addressed convolution.",
     "arxiv:2612.37945": "GenZ provides lossless compression for FASTA, FASTQ and FASTR, preserving IUPAC codes, case and line layout in FASTA/FASTQ files.",
     "biorxiv:10.64898/2026.12.04.771268": "nf-core/oncoanalyser coordinates over 20 Hartwig WiGiTS tools for reproducible cancer DNA and RNA analysis and was tested on SEQC-II data.",
     "biorxiv:10.64898/2026.12.04.771412": "FoldJet speeds AlphaFold3-style inference by 3.9–6.6-fold versus compiled PyTorch on H100 GPUs using reusable kernels.",
@@ -2946,8 +2978,8 @@
     "systems"
   ],
   "slug": "phenotype-biomedical-corpus-b5a5",
-  "summary": "Wafer-scale genotype graph computation reduces runtime relative to FP32 Lanczos on NVIDIA hardware.",
-  "synthesis": "Kakuro maps genotype representation graph traversals and Lanczos PCA onto a Cerebras WSE-3 wafer. It reports 11.5–18.3x speedups relative to FP32 Lanczos on NVIDIA hardware for the evaluated computation.\n\nContextOnce uses exact content-addressed convolution to evaluate each distinct sequence context once, accelerating cohort-scale genomic sequence models. Its scope is sequence-model computation across a cohort rather than genotype graph traversal.\n\nezgillespz provides exact stochastic simulation for large network-based and network-free biochemical models. It uses fixed-point GPU kernels and reports large speedups.",
+  "summary": "Wafer-scale genotype graph traversal and Lanczos PCA run 11.5–18.3 times faster than FP32 Lanczos on NVIDIA hardware.",
+  "synthesis": "Kakuro maps genotype representation graph traversal and Lanczos PCA onto a Cerebras WSE-3 wafer. For the evaluated computation, it reports 11.5–18.3-fold speedups relative to FP32 Lanczos on NVIDIA hardware.\n\nContextOnce accelerates cohort-scale genomic sequence models by evaluating each distinct sequence context once. Its content-addressed convolution is exact and targets repeated sequence-model computation across a cohort.\n\nezgillespz reports large speedups for exact stochastic simulation of large biochemical models. The engine supports both network-based and network-free models and uses fixed-point GPU kernels.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

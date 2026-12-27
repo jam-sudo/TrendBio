@@ -772,28 +772,28 @@
   ],
   "findings": [
     {
-      "body": "Cellpose4 adapts pretrained transformer backbones from SAM v1 and DINO v3 to biological image segmentation. It improves generalization to unseen biological images within the Cellpose framework.",
-      "heading": "Pretrained transformers improve Cellpose generalization",
+      "body": "Cellpose4 adapts pretrained transformer backbones from SAM v1 and DINO v3 within the Cellpose framework. The reported improvement concerns generalization to biological images not seen during model development, rather than segmentation of a single specified tissue.",
+      "heading": "Cellpose4 improves generalization to unseen biological images",
       "item_ids": [
         "pubmed:10.1038/s41592-026-03283-8"
       ]
     },
     {
-      "body": "TARDIS-EM is an open-source transformer framework for automatic segmentation of filaments and membranes. It targets electron micrographs and tomograms rather than cell-boundary segmentation.",
-      "heading": "TARDIS-EM segments filaments and membranes",
+      "body": "TARDIS-EM uses an open-source transformer framework to automatically segment membranes and filaments in electron micrographs and tomograms. Its scope is structural segmentation in electron microscopy, distinct from cell-boundary segmentation in tissue analysis.",
+      "heading": "TARDIS-EM segments membranes and filaments in electron microscopy",
       "item_ids": [
         "pubmed:10.1038/s41592-026-03390-6"
       ]
     },
     {
-      "body": "MX-CNN integrates diverse cell-boundary CNN models into MorphoGraphX, providing one environment for segmentation and curation. The workflow also supports quantitative tissue analysis, including cell-size measurements.",
-      "heading": "MX-CNN links cell segmentation to tissue quantification",
+      "body": "MX-CNN brings diverse CNN cell-boundary models into MorphoGraphX, combining segmentation and curation with quantitative tissue analysis. The workflow supports measurements including cell size.",
+      "heading": "MX-CNN integrates cell-boundary models with tissue quantification",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775307"
       ]
     }
   ],
-  "headline": "Deep learning tools extend segmentation across biological imaging",
+  "headline": "Deep learning tools expand segmentation across cells and electron microscopy",
   "history": [
     {
       "attached_item_ids": [],
@@ -1055,15 +1055,47 @@
         "rise_ratio": 0.8571428571428571,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "tools-infra",
+      "count_7d": 3,
+      "date": "2026-12-27",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.18.775307",
+        "pubmed:10.1038/s41592-026-03283-8",
+        "pubmed:10.1038/s41592-026-03390-6"
+      ],
+      "rank": 30,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.031394371515833235,
+        "rise": 1.0,
+        "total": 0.5964930588008314,
+        "volume": 0.3525828687777642
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 1,
+        "published": 2,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.0,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "biorxiv:10.64898/2026.12.15.774033": "BananaSeg segments mitochondria, ER and nuclei in electron microscopy without training, matching trained networks.",
     "biorxiv:10.64898/2026.12.15.774264": "PhantEM generates simulated noisy and noise-free volumetric EM pairs with spectrum-matched correlated noise for denoising benchmarks.",
     "biorxiv:10.64898/2026.12.17.774792": "TL2-track combines division-aware segmentation and combinatorial optimization for 2D and 3D cell tracking, with evaluation on 11 public benchmarks.",
-    "biorxiv:10.64898/2026.12.18.775307": "MX-CNN integrates cell-boundary CNNs into MorphoGraphX for segmentation, curation and quantitative tissue analysis.",
-    "pubmed:10.1038/s41592-026-03283-8": "Cellpose4 adapts pretrained SAM v1 and DINO v3 transformer backbones to improve generalization to unseen biological images.",
-    "pubmed:10.1038/s41592-026-03390-6": "TARDIS-EM uses transformers to automatically segment filaments and membranes in electron micrographs and tomograms.",
+    "biorxiv:10.64898/2026.12.18.775307": "MX-CNN integrates cell-boundary CNN models into MorphoGraphX for segmentation, curation and quantitative tissue analysis.",
+    "pubmed:10.1038/s41592-026-03283-8": "Cellpose4 adapts SAM v1 and DINO v3 backbones to improve generalization to unseen biological images.",
+    "pubmed:10.1038/s41592-026-03390-6": "TARDIS-EM automatically segments membranes and filaments in electron micrographs and tomograms.",
     "pubmed:10.1038/s41592-026-03409-y": "TomoSegNet trains a cryo-electron tomography membrane segmentation model on data from a biophysical membrane simulator."
   },
   "label": "Biological Image Segmentation",
@@ -1076,8 +1108,8 @@
     "ml-ai"
   ],
   "slug": "electron-microscopy-63ac",
-  "summary": "Pretrained transformer backbones improve Cellpose generalization to unseen biological images, addressing a central segmentation challenge.",
-  "synthesis": "Cellpose4 adapts pretrained transformer backbones from SAM v1 and DINO v3 to biological image segmentation. It improves generalization to unseen biological images within the Cellpose framework.\n\nTARDIS-EM is an open-source transformer framework for automatic segmentation of filaments and membranes. It targets electron micrographs and tomograms rather than cell-boundary segmentation.\n\nMX-CNN integrates diverse cell-boundary CNN models into MorphoGraphX, providing one environment for segmentation and curation. The workflow also supports quantitative tissue analysis, including cell-size measurements.",
+  "summary": "Cellpose4 improves generalization to unseen biological images by adapting pretrained transformer backbones.",
+  "synthesis": "Cellpose4 adapts pretrained transformer backbones from SAM v1 and DINO v3 within the Cellpose framework. The reported improvement concerns generalization to biological images not seen during model development, rather than segmentation of a single specified tissue.\n\nTARDIS-EM uses an open-source transformer framework to automatically segment membranes and filaments in electron micrographs and tomograms. Its scope is structural segmentation in electron microscopy, distinct from cell-boundary segmentation in tissue analysis.\n\nMX-CNN brings diverse CNN cell-boundary models into MorphoGraphX, combining segmentation and curation with quantitative tissue analysis. The workflow supports measurements including cell size.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }

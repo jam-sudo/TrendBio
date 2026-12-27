@@ -772,8 +772,8 @@
   ],
   "findings": [
     {
-      "body": "UniScFlow reprocesses public scRNA-seq reads with ambient-RNA correction to construct an atlas of 1.26 million cells from the aging mouse brain. CARTA integrates 2.3 million human heart cells from 182 donors with uniform annotation, identifying disease and aging signatures. Seqout provides a separate framework for assembling cohorts across public sequencing archives using standardized metadata and read-derived attributes.",
-      "heading": "Cross-study atlases map aging brain and heart transcriptomes",
+      "body": "UniScFlow uses raw-read reprocessing and ambient-RNA correction to assemble a 1.26-million-cell aging mouse brain atlas. CARTA uniformly annotates 2.3 million human heart cells from 182 donors and identifies disease and aging signatures. Seqout separately assembles cohorts across public sequencing archives using LLM-standardized metadata and read-derived attributes.",
+      "heading": "Reprocessed data support large brain and heart atlases",
       "item_ids": [
         "biorxiv:10.64898/2026.12.16.774425",
         "biorxiv:10.64898/2026.12.18.775314",
@@ -781,23 +781,23 @@
       ]
     },
     {
-      "body": "Nanopore sequencing maps novel transcripts and isoform changes in primary human hepatocytes from healthy and MASLD/MASH samples. A separate atlas uses PacBio Kinnex and ONT R2C2 sequencing to generate high-confidence full-length isoforms across 20 human tissues.",
-      "heading": "Long-read sequencing expands tissue-level isoform resources",
+      "body": "Nanopore sequencing identifies novel transcripts and isoform changes in primary human hepatocytes from healthy and MASLD/MASH samples. A separate atlas uses PacBio Kinnex and ONT R2C2 to generate high-confidence full-length isoforms across 20 human tissues.",
+      "heading": "Long reads extend human isoform catalogs",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775329",
         "biorxiv:10.64898/2026.12.21.775895"
       ]
     },
     {
-      "body": "SenSeeQ derives cell-type-specific senescence signatures from human lung and brain single-cell and single-nucleus data. Separately, iCow integrates transcriptomics with a bovine metabolic reconstruction to produce 60 tissue and cell metabolic models.",
-      "heading": "Cell-type profiles support senescence and metabolic modeling",
+      "body": "SenSeeQ derives cell-type-specific senescence signatures from human lung and brain data, with links to lung disease. iCow integrates transcriptomics with a bovine metabolic reconstruction to produce 60 tissue and cell metabolic models.",
+      "heading": "Cell-specific signatures and models address senescence and metabolism",
       "item_ids": [
         "biorxiv:10.64898/2026.12.13.773641",
         "biorxiv:10.64898/2026.12.15.774350"
       ]
     }
   ],
-  "headline": "Transcriptome atlases resolve cell-type and isoform diversity across tissues",
+  "headline": "Cell atlases and long-read sequencing resolve tissue transcriptional diversity",
   "history": [
     {
       "attached_item_ids": [],
@@ -2509,6 +2509,44 @@
         "rise_ratio": 1.4814814814814814,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [
+        "github:COMBINE-lab/alevin-fry"
+      ],
+      "category": "single-cell",
+      "count_7d": 7,
+      "date": "2026-12-27",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.13.773641",
+        "biorxiv:10.64898/2026.12.15.774350",
+        "biorxiv:10.64898/2026.12.16.774425",
+        "biorxiv:10.64898/2026.12.18.775314",
+        "biorxiv:10.64898/2026.12.18.775329",
+        "biorxiv:10.64898/2026.12.21.775682",
+        "biorxiv:10.64898/2026.12.21.775895"
+      ],
+      "rank": 9,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.04354989060708318,
+        "rise": 1.4814814814814814,
+        "total": 0.8274479215345805,
+        "volume": 0.5288743031666463
+      },
+      "secondary_categories": [
+        "transcriptomics"
+      ],
+      "signals": {
+        "code": 1,
+        "industry": 0,
+        "preprint": 7,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.4814814814814814,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -2519,8 +2557,8 @@
     "biorxiv:10.64898/2026.12.09.772751": "HerbNetSpace embeds herbs, drugs and diseases to prioritize Cuscuta chinensis as an atezolizumab adjunct, with validation reported.",
     "biorxiv:10.64898/2026.12.13.773641": "SenSeeQ derives cell-type-specific senescence signatures from human lung and brain single-cell data and links them to lung disease.",
     "biorxiv:10.64898/2026.12.13.773755": "Learnable pseudobulking denoises scRNA-seq, approaching many-cell pseudobulk quality with fewer cells and improving enrichment.",
-    "biorxiv:10.64898/2026.12.16.774425": "UniScFlow reprocesses public scRNA-seq reads with ambient-RNA correction to build an aging mouse brain atlas of 1.26 million cells.",
-    "biorxiv:10.64898/2026.12.18.775314": "Seqout assembles cohorts across public sequencing archives using LLM-standardized metadata and read-derived attributes.",
+    "biorxiv:10.64898/2026.12.16.774425": "UniScFlow reprocesses public scRNA-seq reads with ambient-RNA correction to build a 1.26-million-cell atlas of the aging mouse brain.",
+    "biorxiv:10.64898/2026.12.18.775314": "Seqout assembles cohorts across public sequence archives using LLM-standardized metadata and read-derived attributes.",
     "biorxiv:10.64898/2026.12.21.775895": "A long-read atlas reports high-confidence full-length isoforms across 20 human tissues, with raw data and annotations released.",
     "pubmed:10.1016/j.cell.2026.11.017": "A deep learning framework measures patient similarity from tumor genomic profiles in breast and pan-cancer cohorts.",
     "pubmed:10.1016/j.celrep.2026.118487": "Single-cell transcriptome and snATAC-seq profiling maps airway epithelial regulatory networks and responses to IFNβ.",
@@ -2537,7 +2575,7 @@
     "pubmed:10.1093/nargab/lqag144": "KITE uses reference-free k-mers, gradient boosting and SHAP for RNA-seq biomarker discovery, including NPM1 mutation prediction in 1,298 AML samples.",
     "pubmed:10.1101/gr.281694.125": "AdaPro adaptively reweights diverse base predictors to improve RNA-to-protein prediction in transcriptome-only single-cell data."
   },
-  "label": "Cellular And Isoform Atlases",
+  "label": "Cell And Isoform Atlases",
   "related": [
     "benchmarking-structured-variant-7130",
     "graph-spatially-resolved-transcriptional-1f48",
@@ -2547,8 +2585,8 @@
     "transcriptomics"
   ],
   "slug": "bifurcation-topic-8fba",
-  "summary": "Read reprocessing and harmonized annotation address inconsistencies in cross-study single-cell atlases of the mouse brain and human heart.",
-  "synthesis": "UniScFlow reprocesses public scRNA-seq reads with ambient-RNA correction to construct an atlas of 1.26 million cells from the aging mouse brain. CARTA integrates 2.3 million human heart cells from 182 donors with uniform annotation, identifying disease and aging signatures. Seqout provides a separate framework for assembling cohorts across public sequencing archives using standardized metadata and read-derived attributes.\n\nNanopore sequencing maps novel transcripts and isoform changes in primary human hepatocytes from healthy and MASLD/MASH samples. A separate atlas uses PacBio Kinnex and ONT R2C2 sequencing to generate high-confidence full-length isoforms across 20 human tissues.\n\nSenSeeQ derives cell-type-specific senescence signatures from human lung and brain single-cell and single-nucleus data. Separately, iCow integrates transcriptomics with a bovine metabolic reconstruction to produce 60 tissue and cell metabolic models.",
+  "summary": "Uniform annotation and ambient-RNA correction address consistency in large atlases of the human heart and aging mouse brain.",
+  "synthesis": "UniScFlow uses raw-read reprocessing and ambient-RNA correction to assemble a 1.26-million-cell aging mouse brain atlas. CARTA uniformly annotates 2.3 million human heart cells from 182 donors and identifies disease and aging signatures. Seqout separately assembles cohorts across public sequencing archives using LLM-standardized metadata and read-derived attributes.\n\nNanopore sequencing identifies novel transcripts and isoform changes in primary human hepatocytes from healthy and MASLD/MASH samples. A separate atlas uses PacBio Kinnex and ONT R2C2 to generate high-confidence full-length isoforms across 20 human tissues.\n\nSenSeeQ derives cell-type-specific senescence signatures from human lung and brain data, with links to lung disease. iCow integrates transcriptomics with a bovine metabolic reconstruction to produce 60 tissue and cell metabolic models.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2026-12-26"
+  "synthesized_on": "2026-12-27"
 }
