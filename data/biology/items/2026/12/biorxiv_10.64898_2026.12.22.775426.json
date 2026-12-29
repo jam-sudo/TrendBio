@@ -1,0 +1,44 @@
+{
+  "abstract": "Phylogenetic trees record population and evolutionary dynamics across scales, from B-cell affinity maturation to viral transmission and macroevolutionary diversification. Traditional likelihood-based models face a tradeoff between biological realism and tractability: simple models are too restrictive for complex dynamics, whereas richer models often have intractable likelihoods. Simulation-based inference bypasses analytical likelihoods, yet existing approaches rely on non-sufficient summary statistics or discriminative tree encoders and do not define a normalized, generative probability distribution over the space of unlabeled timetrees. We introduce TimetreeLM, an autoregressive probabilistic language model over unlabeled ranked tree shapes and timetrees. Representing an n-leaf tree bijectively as a forward-in-time sequence of O(n) evolutionary events scales subquadratically to thousands of leaves while extracting training signal from every event in each simulated tree. TimetreeLM models lineage attachment as a residual from the universal neutral law shared by homogeneous branching and coalescent processes. A shape-time factorization separates clock-free branching topology from continuous waiting times inside a single differentiable neural likelihood. We prove that this architecture universally approximates any continuous conditional distribution over unlabeled ranked timetrees. Trained once on forward simulations, TimetreeLM turns any phylogenetic simulator into a fast, differentiable timetree likelihood supporting Bayesian posterior inference, exact Bayes factors, multi-tree likelihood pooling, and likelihood-based diagnostics. On held-out constant-rate birth-death trees, TimetreeLM reproduces exact analytical tree densities to 0.0006 nats per event and approaches the Neyman-Pearson likelihood-ratio ceiling. On viral phylodynamic benchmarks (including a Zurich HIV-1 cluster), it matches fixed-tree Bayesian MCMC while surpassing deep networks trained on 133x more simulations in model selection and across most parameter estimates. Across empirical macroevolutionary radiations, TimetreeLM matches published lineage-heterogeneous MCMC estimates and enables full-tree Bayesian comparison and power analysis for likelihood-free age-dependent speciation models. Heritable rate variation decisively outperforms species-age dependence across 42 bird radiations (both timed and clock-free) and across cetaceans, conifers, and eucalypts in clock-free tree shape. Together, the trained likelihood and its clock-free shape marginal recover non-identifiability ridges via Fisher information analysis, flag clock-calibration artifacts, and map where misspecified branching models fail across tree depth.",
+  "authors": [
+    "Jennings-Shaffer, C.",
+    "Chen, Z.",
+    "Sung, K.",
+    "Palacios, J. A.",
+    "Matsen, F. A."
+  ],
+  "doi": "10.64898/2026.12.22.775426",
+  "first_seen": "2026-12-29",
+  "id": "biorxiv:10.64898/2026.12.22.775426",
+  "metadata": {
+    "abstract": "Phylogenetic trees record population and evolutionary dynamics across scales, from B-cell affinity maturation to viral transmission and macroevolutionary diversification. Traditional likelihood-based models face a tradeoff between biological realism and tractability: simple models are too restrictive for complex dynamics, whereas richer models often have intractable likelihoods. Simulation-based inference bypasses analytical likelihoods, yet existing approaches rely on non-sufficient summary statistics or discriminative tree encoders and do not define a normalized, generative probability distribution over the space of unlabeled timetrees. We introduce TimetreeLM, an autoregressive probabilistic language model over unlabeled ranked tree shapes and timetrees. Representing an n-leaf tree bijectively as a forward-in-time sequence of O(n) evolutionary events scales subquadratically to thousands of leaves while extracting training signal from every event in each simulated tree. TimetreeLM models lineage attachment as a residual from the universal neutral law shared by homogeneous branching and coalescent processes. A shape-time factorization separates clock-free branching topology from continuous waiting times inside a single differentiable neural likelihood. We prove that this architecture universally approximates any continuous conditional distribution over unlabeled ranked timetrees. Trained once on forward simulations, TimetreeLM turns any phylogenetic simulator into a fast, differentiable timetree likelihood supporting Bayesian posterior inference, exact Bayes factors, multi-tree likelihood pooling, and likelihood-based diagnostics. On held-out constant-rate birth-death trees, TimetreeLM reproduces exact analytical tree densities to 0.0006 nats per event and approaches the Neyman-Pearson likelihood-ratio ceiling. On viral phylodynamic benchmarks (including a Zurich HIV-1 cluster), it matches fixed-tree Bayesian MCMC while surpassing deep networks trained on 133x more simulations in model selection and across most parameter estimates. Across empirical macroevolutionary radiations, TimetreeLM matches published lineage-heterogeneous MCMC estimates and enables full-tree Bayesian comparison and power analysis for likelihood-free age-dependent speciation models. Heritable rate variation decisively outperforms species-age dependence across 42 bird radiations (both timed and clock-free) and across cetaceans, conifers, and eucalypts in clock-free tree shape. Together, the trained likelihood and its clock-free shape marginal recover non-identifiability ridges via Fisher information analysis, flag clock-calibration artifacts, and map where misspecified branching models fail across tree depth.",
+    "author_corresponding": "Frederick A Matsen IV",
+    "author_corresponding_institution": "Fred Hutchinson Cancer Center, Seattle, Washington, USA",
+    "authors": "Jennings-Shaffer, C.; Chen, Z.; Sung, K.; Palacios, J. A.; Matsen, F. A.",
+    "biorxiv_category": "evolutionary biology",
+    "category": "evolutionary biology",
+    "date": "2026-12-28",
+    "doi": "10.64898/2026.12.22.775426",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/28/2026.12.22.775426.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "A probabilistic language model for phylogenetic timetrees",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Fred Hutchinson Cancer Center, Seattle, Washington, USA",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-28",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "evolution"
+  ],
+  "source": "biorxiv",
+  "summary": "TimetreeLM, a neural autoregressive language model, gives a differentiable generative likelihood over unlabeled timetrees for phylogenetic Bayesian inference…",
+  "title": "A probabilistic language model for phylogenetic timetrees",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.22.775426"
+}

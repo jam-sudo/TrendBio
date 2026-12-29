@@ -1,0 +1,41 @@
+{
+  "abstract": "Chemical perturbation foundation models such as CellGemma (google/cellgemma-e4b) aim to predict transcriptional responses from molecular structure, yet training on micromolar oncology screens conflates biochemical mechanism generalization with potent-drug memorization. Gut microbial short-chain fatty acids (SCFAs) such as butyrate and propionate share Class I histone deacetylase (HDAC) inhibition with in-distribution oncology drugs, providing a mechanistically matched stress test across potency regimes. Across 2,560 GPU inferences spanning six open human RNA-seq cohorts (21 contrasts, 58 disjoint Split-Control partitions) and non-inferred temporal grounding in 95 primary colon organoid microarrays (GSE123553), strict zero-shot metabolite predictions failed to outperform structure-shuffled or static mean-shift baselines (16 contrasts; SignAcc@50 = 0.468-0.472; W-Spearman = -0.024 to -0.040), revealing three generalizable diagnostic findings. First, in-distribution carboxylic HDAC inhibitors in LINCS L1000 and SciPlex 3 collapsed alongside unseen SCFAs (valproic acid W-Spearman = +0.177; sodium phenylbutyrate = +0.056), refuting simple non-oncology domain mismatch and supporting a <=10 uM screening potency-regime hypothesis confounded with corpus memorization. Second, an experimenter-selected Vorinostat oracle probe recovered positive epithelial concordance across 10/10 butyrate and propionate contrasts (butyrate W-Spearman = +0.501 versus +0.059), outperforming 4/4-corpus non-HDACi anticancer negative controls on matched split_0 contrasts (n = 9; Vorinostat +0.377 versus Trametinib +0.139 and 5-Fluorouracil +0.224, while 5-Fluorouracil also shifted non-HDACi acetate to +0.340 versus Vorinostat -0.208), demonstrating HDACi-enriched functional output recovery above a generic cytostatic prior alongside subword SMILES fragility: 5 uM butyrate Drug SMILES: substitution reduced W-Spearman by 0.463, and non-canonical butyrate SMILES collapsed active-gene overlap to Jaccard = 0.016 and 0.061. Third, multi-seed concordance (Kendall's W) was higher on failed Caco-2 butyrate (0.818) than on accurate Entinostat (0.482-0.613), masking conserved ribosomal (RPL*/RPS*) downregulation (35.1%-42.5% and 45.8%-50.9% despite cohort-inverted top-200 baseline collapse), while unsigned metrics rewarded sign-inverted predictions. These diagnostics establish mechanism-matched stress tests for perturbation foundation models while motivating future physiological metabolite screens.",
+  "authors": [
+    "Kato, S.",
+    "Nishimura, S."
+  ],
+  "doi": "10.64898/2026.12.28.777077",
+  "first_seen": "2026-12-29",
+  "id": "biorxiv:10.64898/2026.12.28.777077",
+  "metadata": {
+    "abstract": "Chemical perturbation foundation models such as CellGemma (google/cellgemma-e4b) aim to predict transcriptional responses from molecular structure, yet training on micromolar oncology screens conflates biochemical mechanism generalization with potent-drug memorization. Gut microbial short-chain fatty acids (SCFAs) such as butyrate and propionate share Class I histone deacetylase (HDAC) inhibition with in-distribution oncology drugs, providing a mechanistically matched stress test across potency regimes. Across 2,560 GPU inferences spanning six open human RNA-seq cohorts (21 contrasts, 58 disjoint Split-Control partitions) and non-inferred temporal grounding in 95 primary colon organoid microarrays (GSE123553), strict zero-shot metabolite predictions failed to outperform structure-shuffled or static mean-shift baselines (16 contrasts; SignAcc@50 = 0.468-0.472; W-Spearman = -0.024 to -0.040), revealing three generalizable diagnostic findings. First, in-distribution carboxylic HDAC inhibitors in LINCS L1000 and SciPlex 3 collapsed alongside unseen SCFAs (valproic acid W-Spearman = +0.177; sodium phenylbutyrate = +0.056), refuting simple non-oncology domain mismatch and supporting a <=10 uM screening potency-regime hypothesis confounded with corpus memorization. Second, an experimenter-selected Vorinostat oracle probe recovered positive epithelial concordance across 10/10 butyrate and propionate contrasts (butyrate W-Spearman = +0.501 versus +0.059), outperforming 4/4-corpus non-HDACi anticancer negative controls on matched split_0 contrasts (n = 9; Vorinostat +0.377 versus Trametinib +0.139 and 5-Fluorouracil +0.224, while 5-Fluorouracil also shifted non-HDACi acetate to +0.340 versus Vorinostat -0.208), demonstrating HDACi-enriched functional output recovery above a generic cytostatic prior alongside subword SMILES fragility: 5 uM butyrate Drug SMILES: substitution reduced W-Spearman by 0.463, and non-canonical butyrate SMILES collapsed active-gene overlap to Jaccard = 0.016 and 0.061. Third, multi-seed concordance (Kendall's W) was higher on failed Caco-2 butyrate (0.818) than on accurate Entinostat (0.482-0.613), masking conserved ribosomal (RPL*/RPS*) downregulation (35.1%-42.5% and 45.8%-50.9% despite cohort-inverted top-200 baseline collapse), while unsigned metrics rewarded sign-inverted predictions. These diagnostics establish mechanism-matched stress tests for perturbation foundation models while motivating future physiological metabolite screens.",
+    "author_corresponding": "Shoji Nishimura",
+    "author_corresponding_institution": "Waseda University",
+    "authors": "Kato, S.; Nishimura, S.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-28",
+    "doi": "10.64898/2026.12.28.777077",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/28/2026.12.28.777077.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "Chemical Input Decoupling and Zero-Shot Collapse in CellGemma: A Leakage-Aware Diagnostic Benchmark of Gut Microbial Metabolites",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Waseda University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-28",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "Benchmarks CellGemma transcriptional predictions for gut microbial SCFAs (butyrate, propionate) acting as HDAC inhibitors; zero-shot predictions failed versus…",
+  "title": "Chemical Input Decoupling and Zero-Shot Collapse in CellGemma: A Leakage-Aware Diagnostic Benchmark of Gut Microbial Metabolites",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.28.777077"
+}
