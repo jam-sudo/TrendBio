@@ -8,7 +8,7 @@ or a success created today (UTC). Enable it with one GitHub token secret using
 the linked setup instructions; keep GitHub's `schedule` as backup because its
 runs can arrive hours late.
 
-GitHub Actions runs the computational biology, Physics and All Biology editions daily at 05:23 UTC with fallbacks at 08:41 and 12:17 UTC.
+GitHub Actions runs the computational biology, Physics and All Biology editions daily at 05:23 UTC with fallbacks at 08:41, 12:17 and 19:43 UTC.
 Each workflow uses its creation date in UTC for every field, including GitHub reruns. A manual dispatch can specify a different edition date. Collection, coverage checks and the data commit use that same date across midnight. Each scheduled fallback checks the stored edition for that field and retries missing editions and failed paper sources.
 Each successful field commits under `data/<domain>/`. Failed runs leave the last published edition available.
 GitHub Actions builds and deploys the Astro site to Cloudflare Pages on pushes to `main` and after Daily pipeline, Backfill, Resynthesize or Maintenance completes via `.github/workflows/deploy.yml`.

@@ -25,7 +25,8 @@ class BiorxivAdapter:
         filtered = {category.casefold() for category in cfg['keyword_filtered_categories']}
         items, cursor = [], 0
         while True:
-            data = request(client, f"{cfg['endpoint']}/{start}/{end}/{cursor}").json()
+            data = request(client, f"{cfg['endpoint']}/{start}/{end}/{cursor}",
+                           attempts=5, backoff=5.0, expect_json=True).json()
             message = data['messages'][0]
             if message.get('status') == 'no posts found':
                 break

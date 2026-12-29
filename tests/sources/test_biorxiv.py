@@ -50,6 +50,24 @@ def test_retry_exhaustion_and_nonretryable(respx_mock):
         assert route.call_count == 1
 
 
+@pytest.mark.parametrize('bad', [
+    httpx.Response(200, html='<html>Service unavailable</html>'), httpx.Response(200), httpx.Response(503)])
+def test_biorxiv_waits_out_a_bad_response(source_config, fixture_json, respx_mock, caplog, bad):
+    respx_mock.get(url__startswith=source_config['biorxiv']['endpoint']).mock(
+        side_effect=[bad] * 4 + [httpx.Response(200, json=fixture_json('biorxiv.json'))])
+    with patch('pipeline.sources.base.time.sleep') as sleep, httpx.Client() as client:
+        assert BiorxivAdapter(source_config).fetch(DAY, DAY, client)
+    assert [call.args[0] for call in sleep.call_args_list] == [5, 10, 20, 40]
+    assert f'host=api.biorxiv.org attempt=1/5 status={bad.status_code}' in caplog.text
+
+
+def test_biorxiv_still_fails_when_every_response_is_bad(source_config, respx_mock):
+    route = respx_mock.get(url__startswith=source_config['biorxiv']['endpoint']).respond(html='<html></html>')
+    with httpx.Client() as client, pytest.raises(ValueError):
+        BiorxivAdapter(source_config).fetch(DAY, DAY, client)
+    assert route.call_count == 5
+
+
 def test_biorxiv_pagination(source_config, fixture_json, respx_mock):
     data = fixture_json('biorxiv.json')
     data['collection'][1]['version'] = '1'

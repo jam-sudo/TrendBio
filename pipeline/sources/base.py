@@ -1,5 +1,6 @@
 """Source contract and shared HTTP policy; callers own the HTTP client."""
 
+import json
 import logging
 from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -27,9 +28,15 @@ def load_config(domain: str = 'computational') -> dict:
     return yaml.safe_load(path.read_text(encoding='utf-8'))
 
 
+def _log_failure(response: httpx.Response, attempt: int, attempts: int) -> None:
+    logger.warning('host=%s attempt=%d/%d status=%d content_type=%s bytes=%d', response.request.url.host, attempt + 1,
+                   attempts, response.status_code, response.headers.get('Content-Type'), len(response.content))
+
+
 def request(client: httpx.Client, url: str, *, method: str = 'GET',
-            attempts: int = 3, backoff: float = 1.0, **kwargs) -> httpx.Response:
-    """Retry transient HTTP and transport failures without logging secrets."""
+            attempts: int = 3, backoff: float = 1.0, expect_json: bool = False,
+            **kwargs) -> httpx.Response:
+    """Retry transient HTTP, transport and (with expect_json) unreadable JSON failures without logging secrets."""
     if attempts < 1 or backoff < 0:
         raise ValueError('attempts must be positive and backoff nonnegative')
     for attempt in range(attempts):
@@ -37,10 +44,13 @@ def request(client: httpx.Client, url: str, *, method: str = 'GET',
         try:
             response = client.request(method, url, follow_redirects=True, **kwargs)
             response.raise_for_status()
+            if expect_json:
+                response.json()
             return response
         except httpx.HTTPStatusError as exc:
             if exc.response.status_code != 429 and exc.response.status_code < 500:
                 raise
+            _log_failure(exc.response, attempt, attempts)
             if attempt == attempts - 1:
                 raise
             retry_after = exc.response.headers.get('Retry-After')
@@ -54,6 +64,10 @@ def request(client: httpx.Client, url: str, *, method: str = 'GET',
                         seconds = 0
                 delay = max(delay, seconds)
         except httpx.TransportError:
+            if attempt == attempts - 1:
+                raise
+        except json.JSONDecodeError:
+            _log_failure(response, attempt, attempts)
             if attempt == attempts - 1:
                 raise
         time.sleep(delay)
