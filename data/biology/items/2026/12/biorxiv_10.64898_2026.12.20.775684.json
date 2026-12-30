@@ -1,0 +1,41 @@
+{
+  "abstract": "FASTQ quality control and adapter trimming are performed on essentially every sequencing dataset; fastp is the most widely used tool for this step and is highly optimized, especially for speed. We asked how much of its remaining computational cost is intrinsic to the task and how much represents overhead in the data path. We present xfastp, a reimplementation of fastp that follows fastps options, filters, and algorithms, produces the same statistics and reports, and reorganizes both the processing pipeline and the per-read operators. For 100 million human read pairs (151 bp paired-end), xfastp is 3.8-fold faster than fastp 1.4.0 on plain gzip input and 7.1-fold faster on BGZF input, with identical FASTQ output across all 45 tested option combinations; with a single processing thread, total CPU per 20 million read pairs decreases from 244 s to 51 s. By demonstrating how these gains were achieved in an already optimized and widely used tool, this study may inform the optimization of other bioinformatics software.\n\nHighlightsO_LIxfastp accepts fastps options and writes the same statistics, filters and reports.\nC_LIO_LIFor 100 million human read pairs it is 3.8- to 7.1-fold faster than fastp 1.4.0.\nC_LIO_LIThe speedup comes from optimizing the pipeline, the per-read operators and their implementation.\nC_LI",
+  "authors": [
+    "Li, Q.",
+    "Zhang, Y.-M."
+  ],
+  "doi": "10.64898/2026.12.20.775684",
+  "first_seen": "2026-12-30",
+  "id": "biorxiv:10.64898/2026.12.20.775684",
+  "metadata": {
+    "abstract": "FASTQ quality control and adapter trimming are performed on essentially every sequencing dataset; fastp is the most widely used tool for this step and is highly optimized, especially for speed. We asked how much of its remaining computational cost is intrinsic to the task and how much represents overhead in the data path. We present xfastp, a reimplementation of fastp that follows fastps options, filters, and algorithms, produces the same statistics and reports, and reorganizes both the processing pipeline and the per-read operators. For 100 million human read pairs (151 bp paired-end), xfastp is 3.8-fold faster than fastp 1.4.0 on plain gzip input and 7.1-fold faster on BGZF input, with identical FASTQ output across all 45 tested option combinations; with a single processing thread, total CPU per 20 million read pairs decreases from 244 s to 51 s. By demonstrating how these gains were achieved in an already optimized and widely used tool, this study may inform the optimization of other bioinformatics software.\n\nHighlightsO_LIxfastp accepts fastps options and writes the same statistics, filters and reports.\nC_LIO_LIFor 100 million human read pairs it is 3.8- to 7.1-fold faster than fastp 1.4.0.\nC_LIO_LIThe speedup comes from optimizing the pipeline, the per-read operators and their implementation.\nC_LI",
+    "author_corresponding": "Yuan-Ming Zhang",
+    "author_corresponding_institution": "Huazhong Agricultural University",
+    "authors": "Li, Q.; Zhang, Y.-M.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-29",
+    "doi": "10.64898/2026.12.20.775684",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/29/2026.12.20.775684.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "xfastp: up to 7-fold faster than fastp",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Huazhong Agricultural University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-29",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "xfastp reimplements fastp for FASTQ quality control and adapter trimming, matching its outputs while running 3.8- to 7.1-fold faster on 100 million human read…",
+  "title": "xfastp: up to 7-fold faster than fastp",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.20.775684"
+}
