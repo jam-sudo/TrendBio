@@ -1,0 +1,31 @@
+{
+  "abstract": "Benchmarks for open-system quantum simulation need a reference that is exact and a score that asks whether a physical prediction came out right. The radical pair of spin chemistry provides both. Two electron spins coupled to spin-1/2 nuclei and recombining through Haberkorn's non-Hermitian generator fit on four qubits; the singlet yield against field angle solves a linear-algebra problem exactly and is mirror-symmetric. We score a device by the anisotropy visibility V of the singlet yield, obtained from a fit, and by the sign of its angular shape, and implement the recombination in three ways: unitary circuits with a classical decay kernel, a quantum-jump unravelling, and a post-selected non-Hermitian route. All three converge to the exact solution, the first within 16 Trotter steps (about 200 two-qubit gates) in a scaled regime far from biological conditions. Under simulated gate noise V keeps about 80% of its value where the fidelity of the deepest circuits has halved. On IBM Heron processors the first route passed on ibm_kingston (shape correlation 0.98; V = 0.063 +/- 0.003, 64% of the 0.098 that the same circuits give without noise; the exact value is 0.067) and on ibm_marrakesh (0.97). It failed on ibm_fez with an inverted curve, traced to a faulty hub qubit that neither the calibration data nor the yield level flagged; a rerun without that qubit passed. The post-selected route first failed on ibm_kingston, also inverted; same-day controls show that idle time alone inverts the curve, and with dynamical decoupling and half the checks it passes (V = 0.073 +/- 0.013 against 0.094 without noise, correlation 0.69). Simulated circuits also converge at 8 and 12 qubits, where the exact reference takes 0.14 s and 87 s per angle; memory limits our dense solver to about 16 qubits.",
+  "authors": [
+    "Chi-Sheng Chen"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-30",
+  "id": "arxiv:2612.43852",
+  "metadata": {
+    "arxiv_primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "q-bio.BM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.43852v1</ns0:id>\n    <ns0:title>Radical-pair spin dynamics as an exactly verifiable hardware benchmark for open-system quantum simulation</ns0:title>\n    <ns0:updated>2026-12-27T18:12:21Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.43852v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.43852v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Benchmarks for open-system quantum simulation need a reference that is exact and a score that asks whether a physical prediction came out right. The radical pair of spin chemistry provides both. Two electron spins coupled to spin-1/2 nuclei and recombining through Haberkorn's non-Hermitian generator fit on four qubits; the singlet yield against field angle solves a linear-algebra problem exactly and is mirror-symmetric. We score a device by the anisotropy visibility V of the singlet yield, obtained from a fit, and by the sign of its angular shape, and implement the recombination in three ways: unitary circuits with a classical decay kernel, a quantum-jump unravelling, and a post-selected non-Hermitian route. All three converge to the exact solution, the first within 16 Trotter steps (about 200 two-qubit gates) in a scaled regime far from biological conditions. Under simulated gate noise V keeps about 80% of its value where the fidelity of the deepest circuits has halved. On IBM Heron processors the first route passed on ibm_kingston (shape correlation 0.98; V = 0.063 +/- 0.003, 64% of the 0.098 that the same circuits give without noise; the exact value is 0.067) and on ibm_marrakesh (0.97). It failed on ibm_fez with an inverted curve, traced to a faulty hub qubit that neither the calibration data nor the yield level flagged; a rerun without that qubit passed. The post-selected route first failed on ibm_kingston, also inverted; same-day controls show that idle time alone inverts the curve, and with dynamical decoupling and half the checks it passes (V = 0.073 +/- 0.013 against 0.094 without noise, correlation 0.69). Simulated circuits also converge at 8 and 12 qubits, where the exact reference takes 0.14 s and 87 s per angle; memory limits our dense solver to about 16 qubits.</ns0:summary>\n    <ns0:category term=\"quant-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.BM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-27T18:12:21Z</ns0:published>\n    <ns1:primary_category term=\"quant-ph\" />\n    <ns0:author>\n      <ns0:name>Chi-Sheng Chen</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "tools-infra",
+  "published_at": "2026-12-27",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "Four-qubit radical-pair spin dynamics serve as an exactly solvable benchmark for open-system quantum simulation on IBM Heron hardware, scored by anisotropy…",
+  "title": "Radical-pair spin dynamics as an exactly verifiable hardware benchmark for open-system quantum simulation",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.43852v1"
+}
