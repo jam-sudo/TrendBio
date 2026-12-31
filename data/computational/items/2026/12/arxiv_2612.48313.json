@@ -1,0 +1,31 @@
+{
+  "abstract": "Predicting how genetic knockdowns and small-molecule drugs remodel cellular transcription is a central challenge for virtual cell modeling. Existing expression-space models rely on measured baseline profiles ($μ_0$) for each query cell line, limiting use on unprofiled lineages and often blurring gene-level specificity on unseen targets. Frontier large language models (LLMs) carry extensive biological knowledge for perturbation reasoning, yet direct prompting still yields low whole-transcriptome differential expression accuracy. Here we present CellCodex, a training-free virtual cell built on a frozen LLM that predicts directional differential expression for genetic and chemical perturbations without task-specific training or baseline profiles for unseen cell lines. Offline, CellCodex organizes training screens into a quantitative experimental database and compiles a hierarchical reference handbook via iterative prediction-error reflection followed by full-corpus synthesis across pathways, assay platforms, and training cell lines. At inference time, frozen GPT-6.3-Astra queries both resources over up to three rounds of tool use and outputs ranked upregulated and downregulated gene lists. Across 960 held-out perturbations spanning 560 CRISPRi knockdowns and 400 Tahoe-100M drug treatments, CellCodex raises directional F1 2.45-fold over direct prompting on genetics (16.53 vs. 6.76) and 17.6-fold on drugs (27.53 vs. 1.57). It ranks first on all twelve genetic metrics against nine task-specific baselines, achieves the highest within-cell-line discrimination on held-out compounds (0.610) while outperforming all neural and bio-embedding baselines in directional F1 on seven of eight training cancer lines, and autonomously selects biologically homologous training cell lines for unprofiled lineages.",
+  "authors": [
+    "Mutian Hong"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-31",
+  "id": "arxiv:2612.48313",
+  "metadata": {
+    "arxiv_primary_category": "q-bio.GN",
+    "categories": [
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.48313v1</ns0:id>\n    <ns0:title>CellCodex: An LLM-Based Virtual Cell for Genetic and Pharmacological Perturbations</ns0:title>\n    <ns0:updated>2026-12-30T12:02:11Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.48313v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.48313v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Predicting how genetic knockdowns and small-molecule drugs remodel cellular transcription is a central challenge for virtual cell modeling. Existing expression-space models rely on measured baseline profiles ($μ_0$) for each query cell line, limiting use on unprofiled lineages and often blurring gene-level specificity on unseen targets. Frontier large language models (LLMs) carry extensive biological knowledge for perturbation reasoning, yet direct prompting still yields low whole-transcriptome differential expression accuracy. Here we present CellCodex, a training-free virtual cell built on a frozen LLM that predicts directional differential expression for genetic and chemical perturbations without task-specific training or baseline profiles for unseen cell lines. Offline, CellCodex organizes training screens into a quantitative experimental database and compiles a hierarchical reference handbook via iterative prediction-error reflection followed by full-corpus synthesis across pathways, assay platforms, and training cell lines. At inference time, frozen GPT-6.3-Astra queries both resources over up to three rounds of tool use and outputs ranked upregulated and downregulated gene lists. Across 960 held-out perturbations spanning 560 CRISPRi knockdowns and 400 Tahoe-100M drug treatments, CellCodex raises directional F1 2.45-fold over direct prompting on genetics (16.53 vs. 6.76) and 17.6-fold on drugs (27.53 vs. 1.57). It ranks first on all twelve genetic metrics against nine task-specific baselines, achieves the highest within-cell-line discrimination on held-out compounds (0.610) while outperforming all neural and bio-embedding baselines in directional F1 on seven of eight training cancer lines, and autonomously selects biologically homologous training cell lines for unprofiled lineages.</ns0:summary>\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-30T12:02:11Z</ns0:published>\n    <ns1:comment>21 pages, 5 figures, 8 tables. Code, handbooks, databases, and 960 evaluation trajectories are available at https://github.com/Ori-Replication/cellcodex</ns1:comment>\n    <ns1:primary_category term=\"q-bio.GN\" />\n    <ns0:author>\n      <ns0:name>Mutian Hong</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "systems"
+  ],
+  "source": "arxiv",
+  "summary": "CellCodex: training-free virtual cell using a frozen LLM with tool-use over perturbation databases to predict differential expression for CRISPRi and drug…",
+  "title": "CellCodex: An LLM-Based Virtual Cell for Genetic and Pharmacological Perturbations",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.48313v1"
+}

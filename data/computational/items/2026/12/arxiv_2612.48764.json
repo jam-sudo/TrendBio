@@ -1,0 +1,34 @@
+{
+  "abstract": "Generative models and language-model agents now propose molecular structures directly from one-dimensional NMR spectra. When several candidates showing slightly different connectivity or stereochemistry fit the same spectra, more computation cannot supply the missing evidence. So we ask: What experiment can decide among the candidates in the shortest time? For every candidate, spin-dynamics simulations predict what a certain menu of short selective pulse sequences would show experimentally. The most informative one per spectrometer time is selected and run, and the results update the probability of each candidate by Bayes' rule. To demonstrate this principle, we simulate the chosen experiments and return their outcomes to the loop, which then selects the next experiment and repeats until one structure exceeds 99% probability. Both simulations and experiments are fast and focused on separating the candidates that remain. Furthermore, every change in confidence traces to a specific signal in a spectrum, thus preserving human interpretability. We tested this approach on ten ambiguous outputs of ChefNMR2, with follow-up spectra simulated at single-scan signal-to-noise ratios of 1000, 100, and 30. With the 1H assignment known, the loop found the correct species in 98%, 93%, and 85% of samples, in a median of about 0.7, 2, and 7 min, and a wrong one in at most 0.5%. With the assignment unknown, as is often the case for real samples, it was still correct in 93%, 87%, and 80% and wrong in at most 1.6%. The remaining samples stayed undecided. Importantly, the correct structure must be among the candidates, because the loop can choose from a list but not repair it. Each settled case also leaves a structure with the spectra that decided it, which can feed back into the AI model providing a new training data stream, and a clear strategy for disambiguating and verifying data.",
+  "authors": [
+    "Florin Teleanu",
+    "Kushal Seetharam",
+    "Haribabu Arthanari",
+    "Alexej Jerschow"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-31",
+  "id": "arxiv:2612.48764",
+  "metadata": {
+    "arxiv_primary_category": "physics.chem-ph",
+    "categories": [
+      "physics.chem-ph",
+      "q-bio.BM"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.48764v1</ns0:id>\n    <ns0:title>Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments</ns0:title>\n    <ns0:updated>2026-12-30T16:17:21Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.48764v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.48764v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Generative models and language-model agents now propose molecular structures directly from one-dimensional NMR spectra. When several candidates showing slightly different connectivity or stereochemistry fit the same spectra, more computation cannot supply the missing evidence. So we ask: What experiment can decide among the candidates in the shortest time? For every candidate, spin-dynamics simulations predict what a certain menu of short selective pulse sequences would show experimentally. The most informative one per spectrometer time is selected and run, and the results update the probability of each candidate by Bayes' rule. To demonstrate this principle, we simulate the chosen experiments and return their outcomes to the loop, which then selects the next experiment and repeats until one structure exceeds 99% probability. Both simulations and experiments are fast and focused on separating the candidates that remain. Furthermore, every change in confidence traces to a specific signal in a spectrum, thus preserving human interpretability. We tested this approach on ten ambiguous outputs of ChefNMR2, with follow-up spectra simulated at single-scan signal-to-noise ratios of 1000, 100, and 30. With the 1H assignment known, the loop found the correct species in 98%, 93%, and 85% of samples, in a median of about 0.7, 2, and 7 min, and a wrong one in at most 0.5%. With the assignment unknown, as is often the case for real samples, it was still correct in 93%, 87%, and 80% and wrong in at most 1.6%. The remaining samples stayed undecided. Importantly, the correct structure must be among the candidates, because the loop can choose from a list but not repair it. Each settled case also leaves a structure with the spectra that decided it, which can feed back into the AI model providing a new training data stream, and a clear strategy for disambiguating and verifying data.</ns0:summary>\n    <ns0:category term=\"physics.chem-ph\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.BM\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-30T16:17:21Z</ns0:published>\n    <ns1:comment>12 pages, 5 figures, 2 tables; Supplementary Information (40 pages, 16 figures, 18 tables) included. Code: https://github.com/teleanuflorin/closed-loop-nmr</ns1:comment>\n    <ns1:primary_category term=\"physics.chem-ph\" />\n    <ns0:author>\n      <ns0:name>Florin Teleanu</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Kushal Seetharam</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Haribabu Arthanari</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alexej Jerschow</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "structural",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai"
+  ],
+  "source": "arxiv",
+  "summary": "Adaptive Bayesian loop selects NMR experiments via spin-dynamics simulations to resolve ambiguous candidate structures; tested on ChefNMR2 outputs with high…",
+  "title": "Beyond AI structure prediction: Resolving ambiguity with an adaptive Bayesian loop of NMR experiments",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.48764v1"
+}

@@ -1,0 +1,43 @@
+{
+  "abstract": "Motivation: Large language model (LLM) tools such as GPTCelltype annotate single-cell clusters accurately from marker genes, but return natural-language labels requiring post hoc Cell Ontology (CL) mapping. Moving from raw counts to reviewed annotations also requires separate preprocessing code and manual assessment of uncertain calls. Results: AnnoTuneAgent (ATA, v0.2.8) addresses these steps in a three-call Python workflow (read_10x/read_geo [-&gt;] prepare [-&gt;] run) built for users with limited coding experience. A locally fine-tuned Qwen3.5-4B cell-type annotation model (Q6_K via llama.cpp) constrained by GBNF grammar decoding over [&le;]12 candidates selects a dictionary label, which the pipeline reports directly with its associated CL identifier. A validation-selected action-margin threshold (0.75) and deterministic marker-based checks decide whether to name, abstain, or escalate, logging the evidence and reason for every cluster. Even offline, flagged clusters include generated prompts for manual LLM-assisted review alongside editable Scanpy code for relabeling and reordering. Across 16 held-out human and mouse scRNA-seq/snRNA-seq datasets (249 clusters; 235 judged), offline 4B (0% API) assigned labels to 66.3% of all clusters (68.9% judged coverage) at 90.1% ontology-compatible precision among named clusters (62.1% overall CL-DAG accuracy [CL-Right]; 44.3% Exact), cutting incorrect assignments nearly in half versus marker scoring with the same deterministic marker-based checks (16 vs 29 at comparable coverage, adj. p = 0.014). Selective escalation to gpt-5.2 was applied to 84/249 clusters (33.7%) and yielded 75.7% CL-Right (178/235), with fewer incorrect assignments than marker scoring plus gpt-5.2 (29 vs 39, adj. p = 0.047). GPTCelltype served as a reference comparator, with its free-text labels mapped to CL post hoc.",
+  "authors": [
+    "Li, Z.",
+    "James, A.",
+    "Li, S."
+  ],
+  "doi": "10.64898/2026.12.29.777346",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.29.777346",
+  "metadata": {
+    "abstract": "Motivation: Large language model (LLM) tools such as GPTCelltype annotate single-cell clusters accurately from marker genes, but return natural-language labels requiring post hoc Cell Ontology (CL) mapping. Moving from raw counts to reviewed annotations also requires separate preprocessing code and manual assessment of uncertain calls. Results: AnnoTuneAgent (ATA, v0.2.8) addresses these steps in a three-call Python workflow (read_10x/read_geo [-&gt;] prepare [-&gt;] run) built for users with limited coding experience. A locally fine-tuned Qwen3.5-4B cell-type annotation model (Q6_K via llama.cpp) constrained by GBNF grammar decoding over [&le;]12 candidates selects a dictionary label, which the pipeline reports directly with its associated CL identifier. A validation-selected action-margin threshold (0.75) and deterministic marker-based checks decide whether to name, abstain, or escalate, logging the evidence and reason for every cluster. Even offline, flagged clusters include generated prompts for manual LLM-assisted review alongside editable Scanpy code for relabeling and reordering. Across 16 held-out human and mouse scRNA-seq/snRNA-seq datasets (249 clusters; 235 judged), offline 4B (0% API) assigned labels to 66.3% of all clusters (68.9% judged coverage) at 90.1% ontology-compatible precision among named clusters (62.1% overall CL-DAG accuracy [CL-Right]; 44.3% Exact), cutting incorrect assignments nearly in half versus marker scoring with the same deterministic marker-based checks (16 vs 29 at comparable coverage, adj. p = 0.014). Selective escalation to gpt-5.2 was applied to 84/249 clusters (33.7%) and yielded 75.7% CL-Right (178/235), with fewer incorrect assignments than marker scoring plus gpt-5.2 (29 vs 39, adj. p = 0.047). GPTCelltype served as a reference comparator, with its free-text labels mapped to CL post hoc.",
+    "author_corresponding": "Zhao Li",
+    "author_corresponding_institution": "Department of Pathology, Johns Hopkins University",
+    "authors": "Li, Z.; James, A.; Li, S.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.29.777346",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.29.777346.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "AnnoTuneAgent: reliable local-first cell-type annotation with selective cloud escalation",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Department of Pathology, Johns Hopkins University",
+  "preprint_id": null,
+  "primary_category": "single-cell",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "tools-infra"
+  ],
+  "source": "biorxiv",
+  "summary": "AnnoTuneAgent: local-first LLM workflow for single-cell cluster annotation with CL mapping, selective cloud escalation, and evidence logging across 16…",
+  "title": "AnnoTuneAgent: reliable local-first cell-type annotation with selective cloud escalation",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.29.777346"
+}
