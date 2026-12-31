@@ -1,0 +1,31 @@
+{
+  "abstract": "KwantGPU accelerates quantum transport calculations on GPUs while preserving the Kwant 1.5 interface. Replacing import kwant with import kwantgpu as kwant lets existing scripts keep their device definitions, smatrix calls and analysis. Parameter sweeps, disorder averages, and the generation of training data for neural networks need many independent calculations, which we solve together in batches. On nine standard quantum transport devices, one NVIDIA H100 runs batches of disordered devices more than 1,000 times faster in double precision than stock Kwant on one CPU core, and up to 150,000 times faster for 65,536 100-site wires. Even sweeps of a single device are 90-550 times faster, including the lead calculation. Generating 512 conductance maps of disordered Majorana nanowires takes 2.9 s on the H100 and 2.8 hours on one CPU core. The chain and quadtree solvers eliminate the device interior in slices for wires and in tiles for planar devices. The general solver uses cuDSS for sparse factorization, with an estimated speedup of up to 420 for batches of cubes with $32^3$ sites. The double-precision transmissions typically agree with Kwant to a few $10^{-12}$ or better.",
+  "authors": [
+    "Jacob R. Taylor",
+    "Sankar Das Sarma"
+  ],
+  "doi": null,
+  "first_seen": "2026-12-31",
+  "id": "arxiv:2612.48903",
+  "metadata": {
+    "arxiv_primary_category": "cond-mat.mes-hall",
+    "categories": [
+      "cond-mat.mes-hall"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.48903v1</ns0:id>\n    <ns0:title>KwantGPU: Drop-in GPU acceleration of Kwant for quantum-transport parameter sweeps and disorder ensembles</ns0:title>\n    <ns0:updated>2026-12-30T17:20:22Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.48903v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.48903v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>KwantGPU accelerates quantum transport calculations on GPUs while preserving the Kwant 1.5 interface. Replacing import kwant with import kwantgpu as kwant lets existing scripts keep their device definitions, smatrix calls and analysis. Parameter sweeps, disorder averages, and the generation of training data for neural networks need many independent calculations, which we solve together in batches. On nine standard quantum transport devices, one NVIDIA H100 runs batches of disordered devices more than 1,000 times faster in double precision than stock Kwant on one CPU core, and up to 150,000 times faster for 65,536 100-site wires. Even sweeps of a single device are 90-550 times faster, including the lead calculation. Generating 512 conductance maps of disordered Majorana nanowires takes 2.9 s on the H100 and 2.8 hours on one CPU core. The chain and quadtree solvers eliminate the device interior in slices for wires and in tiles for planar devices. The general solver uses cuDSS for sparse factorization, with an estimated speedup of up to 420 for batches of cubes with $32^3$ sites. The double-precision transmissions typically agree with Kwant to a few $10^{-12}$ or better.</ns0:summary>\n    <ns0:category term=\"cond-mat.mes-hall\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-30T17:20:22Z</ns0:published>\n    <ns1:primary_category term=\"cond-mat.mes-hall\" />\n    <ns0:author>\n      <ns0:name>Jacob R. Taylor</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Sankar Das Sarma</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n"
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "condensed-matter",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantum"
+  ],
+  "source": "arxiv",
+  "summary": "KwantGPU provides GPU-batched quantum transport calculations compatible with Kwant 1.5, speeding disorder ensembles and parameter sweeps by up to 150,000 times…",
+  "title": "KwantGPU: Drop-in GPU acceleration of Kwant for quantum-transport parameter sweeps and disorder ensembles",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.48903v1"
+}
