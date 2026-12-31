@@ -1,0 +1,45 @@
+{
+  "abstract": "Motivation: Predicting spatially resolved gene expression directly from routine hematoxylin and eosin (H&E) histology images, known as virtual spatial transcriptomics (vST), enables scalable molecular mapping across archived clinical tissue. However, two structural barriers limit quantitative reliability. At training time, information-theoretic diagnostics via the Expression Predictability Score (EPS) have shown that many transcripts lack morphological predictability from H&E staining, yet multi-task predictors uniformly fit thousands of genes through shared encoders, inducing cross-gene negative transfer. At inference time, recent benchmarking demonstrated that conventional probabilistic uncertainty estimators (Gaussian NLL, MC dropout, deep ensembles) are largely redundant with predicted mean expression and fail under domain shift. Results: We introduce PA-ConST, a closed-loop framework combining leak-free training-fold GMRF-EPS estimation, straight-through EPS gradient gating (Module A), unified detached-aleatoric and pathology-manifold out-of-distribution (OOD) risk scoring (Module B), and morphology-localized weighted conformal calibration (Module C). Evaluated across 61 whole-slide H&E-ST sections from 25 cancer patients (48,436 spatial spots) spanning three organs and two platforms (HER2ST breast ST, 8 patients/36 slides; cSCC skin ST, 4 patients/12 slides; Wu2021 breast 10x Visium, 6 patients/6 slides; and Valdeolivas2024 primary colorectal cancer [CRC] 10x Visium, 7 patients/7 slides) under strict patient-level Leave-One-Patient-Out cross-validation with disjoint calibration patients: (i) scaling from ResNet50 to the 460M-tile pathology foundation model Phikon-v2 elevates high-EPS quartile (Q4) cross-patient Pearson r across all cohorts (reaching Top-50 r = 0.406 on CRC Visium) while low-EPS (Q1) genes saturate; (ii) shared-encoder Q4-vs-Q1 gradient cosine similarity turns negative across all three organs (-0.185 HER2ST, -0.465 cSCC, -0.146 CRC Visium), and PA-ConST gating acts as a general plug-in delivering statistically significant Q4 gains across 3 random seeds at 3,000 HVGs (p = 4.1 x 10^-4 to 3.7 x 10^-25 over uniform SpatialGAT, including CRC Top-50 +0.022 and p = 2.6 x 10^-7; p = 2.4 x 10^-8 to 2.7 x 10^-62 on BLEEP; and p = 1.4 x 10^-6 to 3.1 x 10^-15 on HisToGene-style Spatial Transformer); (iii) PA-ConST achieves the lowest Winkler interval score across all four cohorts at 90% target coverage (HER2ST 4.053, cSCC 4.681, Visium BRCA 3.184, Visium CRC 3.268), top CRC unexpected-error AUROC (0.656), and safe coverage across three severe domain shifts: Breast->Skin ST (x2.29 OOD: 95.1% vs. 88.3% NLL), ST->Visium Breast (x2.39 OOD: 96.3% vs. 84.5% NLL), and Breast->CRC Visium (x3.74 OOD: 98.1% coverage and 0.653 AUROC vs. 83.4% and 0.549 for NLL); (iv) filtering unreliable predictions across pathologist-annotated breast and colorectal slides reduces tumor-vs-non-tumor DE FDR from 68.2% to 44.1%-46.7% (HER2ST) and from 49.3% to 41.5%-41.9% (CRC Visium, lifting DE F1 from 0.570 to 0.623-0.631), running in < 10 s and < 0.28 GB GPU VRAM per fold. Availability and implementation: The pa_const Python package, unit tests, and quickstart tutorial are openly available at https://github.com/Jiangchen001/PA-ConST and permanently archived on Zenodo (https://doi.org/10.5281/zenodo.25609453).",
+  "authors": [
+    "Cao, Y.",
+    "Chen, X.",
+    "Yan, Y.",
+    "Tao, H.",
+    "Wei, J.",
+    "Wang, F."
+  ],
+  "doi": "10.64898/2026.12.25.776771",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.25.776771",
+  "metadata": {
+    "abstract": "Motivation: Predicting spatially resolved gene expression directly from routine hematoxylin and eosin (H&E) histology images, known as virtual spatial transcriptomics (vST), enables scalable molecular mapping across archived clinical tissue. However, two structural barriers limit quantitative reliability. At training time, information-theoretic diagnostics via the Expression Predictability Score (EPS) have shown that many transcripts lack morphological predictability from H&E staining, yet multi-task predictors uniformly fit thousands of genes through shared encoders, inducing cross-gene negative transfer. At inference time, recent benchmarking demonstrated that conventional probabilistic uncertainty estimators (Gaussian NLL, MC dropout, deep ensembles) are largely redundant with predicted mean expression and fail under domain shift. Results: We introduce PA-ConST, a closed-loop framework combining leak-free training-fold GMRF-EPS estimation, straight-through EPS gradient gating (Module A), unified detached-aleatoric and pathology-manifold out-of-distribution (OOD) risk scoring (Module B), and morphology-localized weighted conformal calibration (Module C). Evaluated across 61 whole-slide H&E-ST sections from 25 cancer patients (48,436 spatial spots) spanning three organs and two platforms (HER2ST breast ST, 8 patients/36 slides; cSCC skin ST, 4 patients/12 slides; Wu2021 breast 10x Visium, 6 patients/6 slides; and Valdeolivas2024 primary colorectal cancer [CRC] 10x Visium, 7 patients/7 slides) under strict patient-level Leave-One-Patient-Out cross-validation with disjoint calibration patients: (i) scaling from ResNet50 to the 460M-tile pathology foundation model Phikon-v2 elevates high-EPS quartile (Q4) cross-patient Pearson r across all cohorts (reaching Top-50 r = 0.406 on CRC Visium) while low-EPS (Q1) genes saturate; (ii) shared-encoder Q4-vs-Q1 gradient cosine similarity turns negative across all three organs (-0.185 HER2ST, -0.465 cSCC, -0.146 CRC Visium), and PA-ConST gating acts as a general plug-in delivering statistically significant Q4 gains across 3 random seeds at 3,000 HVGs (p = 4.1 x 10^-4 to 3.7 x 10^-25 over uniform SpatialGAT, including CRC Top-50 +0.022 and p = 2.6 x 10^-7; p = 2.4 x 10^-8 to 2.7 x 10^-62 on BLEEP; and p = 1.4 x 10^-6 to 3.1 x 10^-15 on HisToGene-style Spatial Transformer); (iii) PA-ConST achieves the lowest Winkler interval score across all four cohorts at 90% target coverage (HER2ST 4.053, cSCC 4.681, Visium BRCA 3.184, Visium CRC 3.268), top CRC unexpected-error AUROC (0.656), and safe coverage across three severe domain shifts: Breast->Skin ST (x2.29 OOD: 95.1% vs. 88.3% NLL), ST->Visium Breast (x2.39 OOD: 96.3% vs. 84.5% NLL), and Breast->CRC Visium (x3.74 OOD: 98.1% coverage and 0.653 AUROC vs. 83.4% and 0.549 for NLL); (iv) filtering unreliable predictions across pathologist-annotated breast and colorectal slides reduces tumor-vs-non-tumor DE FDR from 68.2% to 44.1%-46.7% (HER2ST) and from 49.3% to 41.5%-41.9% (CRC Visium, lifting DE F1 from 0.570 to 0.623-0.631), running in < 10 s and < 0.28 GB GPU VRAM per fold. Availability and implementation: The pa_const Python package, unit tests, and quickstart tutorial are openly available at https://github.com/Jiangchen001/PA-ConST and permanently archived on Zenodo (https://doi.org/10.5281/zenodo.25609453).",
+    "author_corresponding": "Fangyu Wang",
+    "author_corresponding_institution": "Jinling Hospital, Affiliated Hospital of Nanjing University",
+    "authors": "Cao, Y.; Chen, X.; Yan, Y.; Tao, H.; Wei, J.; Wang, F.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.25.776771",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.25.776771.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "PA-ConST: Predictability-Aware Gradient Gating and Mean-Decorrelated Localized Conformal Calibration for Virtual Spatial Transcriptomics",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Jinling Hospital, Affiliated Hospital of Nanjing University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "PA-ConST predicts spatial gene expression from H&E histology with predictability-aware gating and localized conformal calibration, improving reliability across…",
+  "title": "PA-ConST: Predictability-Aware Gradient Gating and Mean-Decorrelated Localized Conformal Calibration for Virtual Spatial Transcriptomics",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.25.776771"
+}

@@ -1,0 +1,42 @@
+{
+  "abstract": "Evaluating cellular perturbation prediction models on held-out human cells requires separating genuine target-specific biology from mean-shift inheritance, gene-level heteroscedasticity, output defects, differential-expression (DE) pseudoreplication, and vocabulary limits. We present CellPerturb-Audit (v2.2.1), an MIT-licensed Python toolkit and command-line interface implementing a four-layer evaluation framework validated by six positive and negative controls (C1-C6). We audit 249 held-out targets (596 perturbation-context pairs) across three non-cancer human Perturb-seq cohorts absent from documented perturbation fine-tuning lists: EndoC-{beta}H1 beta cells (GSE273677, CRISPRi), four-donor leave-one-donor-out primary CD4+ T cells (GSE314342, CRISPRi), and resting or LPS-stimulated primary macrophages (GSE327644, CRISPR-Cas9 knockout). On decoder-independent signed precision at top 50 (SP@50), CellGemma-E4B trailed context-trained Ridge (0.91% vs 10.64% beta, 0.32% vs 6.10% T, 1.67% vs 8.75% pooled macrophages; permutation p = 0.0002). However, mechanism controls showed unweighted Ridge SP@50 is perturbation-independent: test shuffling retained 65.8% in beta cells and 96.7%-103.4% in primary T cells and macrophages, training-outcome shuffling retained 6.09%-9.21%, a zero-feature top-50 highly variable coin-flip prior reached 12.05%-17.15%, and zero of five cross-cohort linear transfers reached significance. Under development-SD z-scoring, Ridge (0.10%- 0.20%) and CellGemma (0.04%-0.27%) collapsed to shuffled controls (0.06%-0.21%). None of the 13 Stage-2 decoders improved Pearson r over context R5, and matched full-8,192-token dual-T4 runs (n = 24 paired sealed R5 cases) showed greedy decoding (T = 0.0) failed to resolve truncation (54.2%), contradictions (50.0%), looping (25.0%), or low SP@50 (1.08% vs 1.33% sampled, p = 0.447; z-scored 0.08%). For zero-shot PIE, four-donor moderated-t DE (n = 3,157) preserved 3.49x |{Delta}p| enrichment (AUPRC 0.01033) while collapsing conditional log2FC {rho} from +0.550 (Wilcoxon, 30.6% sparse) to -0.053 (86.5% overall predicted down). Systema perturbation-centered centroid accuracy stayed near chance across full-cohort pseudobulk models, yet revealed bounded discrimination inside STATEs 24 stronger Replogle-covered macrophage targets (28/249 [11.2%] overall coverage; stronger macrophage L2 shift, p = 0.0032) for STATE ST-SE (raw 0.665/0.643, p [&le;] 0.018; LPS z = 0.676, p = 0.025; despite ~11.4x RMS over-dispersion, wR2 {approx} -19) and PIE (raw 0.638/0.594; wR2 = -3.4 to -3.7). Code, frozen predictions, tests, and derived summaries support full offline CPU reproduction.",
+  "authors": [
+    "Kadayil, R.",
+    "Chanemougame, S."
+  ],
+  "doi": "10.64898/2026.12.21.775835",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.21.775835",
+  "metadata": {
+    "abstract": "Evaluating cellular perturbation prediction models on held-out human cells requires separating genuine target-specific biology from mean-shift inheritance, gene-level heteroscedasticity, output defects, differential-expression (DE) pseudoreplication, and vocabulary limits. We present CellPerturb-Audit (v2.2.1), an MIT-licensed Python toolkit and command-line interface implementing a four-layer evaluation framework validated by six positive and negative controls (C1-C6). We audit 249 held-out targets (596 perturbation-context pairs) across three non-cancer human Perturb-seq cohorts absent from documented perturbation fine-tuning lists: EndoC-{beta}H1 beta cells (GSE273677, CRISPRi), four-donor leave-one-donor-out primary CD4+ T cells (GSE314342, CRISPRi), and resting or LPS-stimulated primary macrophages (GSE327644, CRISPR-Cas9 knockout). On decoder-independent signed precision at top 50 (SP@50), CellGemma-E4B trailed context-trained Ridge (0.91% vs 10.64% beta, 0.32% vs 6.10% T, 1.67% vs 8.75% pooled macrophages; permutation p = 0.0002). However, mechanism controls showed unweighted Ridge SP@50 is perturbation-independent: test shuffling retained 65.8% in beta cells and 96.7%-103.4% in primary T cells and macrophages, training-outcome shuffling retained 6.09%-9.21%, a zero-feature top-50 highly variable coin-flip prior reached 12.05%-17.15%, and zero of five cross-cohort linear transfers reached significance. Under development-SD z-scoring, Ridge (0.10%- 0.20%) and CellGemma (0.04%-0.27%) collapsed to shuffled controls (0.06%-0.21%). None of the 13 Stage-2 decoders improved Pearson r over context R5, and matched full-8,192-token dual-T4 runs (n = 24 paired sealed R5 cases) showed greedy decoding (T = 0.0) failed to resolve truncation (54.2%), contradictions (50.0%), looping (25.0%), or low SP@50 (1.08% vs 1.33% sampled, p = 0.447; z-scored 0.08%). For zero-shot PIE, four-donor moderated-t DE (n = 3,157) preserved 3.49x |{Delta}p| enrichment (AUPRC 0.01033) while collapsing conditional log2FC {rho} from +0.550 (Wilcoxon, 30.6% sparse) to -0.053 (86.5% overall predicted down). Systema perturbation-centered centroid accuracy stayed near chance across full-cohort pseudobulk models, yet revealed bounded discrimination inside STATEs 24 stronger Replogle-covered macrophage targets (28/249 [11.2%] overall coverage; stronger macrophage L2 shift, p = 0.0032) for STATE ST-SE (raw 0.665/0.643, p [&le;] 0.018; LPS z = 0.676, p = 0.025; despite ~11.4x RMS over-dispersion, wR2 {approx} -19) and PIE (raw 0.638/0.594; wR2 = -3.4 to -3.7). Code, frozen predictions, tests, and derived summaries support full offline CPU reproduction.",
+    "author_corresponding": "Rashid Kadayil",
+    "author_corresponding_institution": "Department of Biotechnology, Pondicherry University, Puducherry, 605014, India",
+    "authors": "Kadayil, R.; Chanemougame, S.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.21.775835",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.21.775835.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "CellPerturb-Audit: A Validated Four-Layer Framework and Reliability Audit of Cellular Perturbation Models Across External Human Perturb-seq Cohorts",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Department of Biotechnology, Pondicherry University, Puducherry, 605014, India",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "genetics",
+    "immunity"
+  ],
+  "source": "biorxiv",
+  "summary": "Audits cellular perturbation prediction models on held-out human Perturb-seq cohorts, finding Ridge and LLM baselines largely reflect mean-shift inheritance…",
+  "title": "CellPerturb-Audit: A Validated Four-Layer Framework and Reliability Audit of Cellular Perturbation Models Across External Human Perturb-seq Cohorts",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.21.775835"
+}

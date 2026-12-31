@@ -1,0 +1,43 @@
+{
+  "abstract": "Cell segmentation assigns transcripts to individual cells, so errors at this stage propagate into downstream analyses of cell state. Direct inspection of native-resolution expression alongside stain images and cell outlines is a straightforward way to spot these artefacts, yet remains difficult in practice because platforms use incompatible file formats, individual chips can contain hundreds of millions of expression records and existing viewers are often tied to a single platform. Here we present iSOV, an out-of-core, cross-platform file format, desktop viewer and command-line interface for inspecting cell outlines against native-resolution expression and stain images. iSOV stores native-resolution records in standard HDF5, sorted by gene and then along a space-filling curve, allowing any gene within a spatial quadtree node to be read as a single contiguous range and aggregated on the fly at coarser zoom levels. On simulated 1 cm2 chips containing 31-958 million expression records, expression-only import used 0.60-0.62 GB of peak memory (0.82 GB when importing a 20,000 x 20,000 stain image and one million outlines alongside 303 million records), and the viewer rendered its initial complete view of the 303-million-record chip in 92 ms using 0.19-0.23 GB of working memory. On a 7.876 GB real Stereo-seq GEF dataset (143.7 million records), iSOV completed import in 22.12 s with 399.7 MB of working memory, producing a 0.372 GB file in which all 48 indexed region queries matched a direct GEF reader. A companion command-line tool exposes the same indexed access with structured JSON output for scripted workflows and automated agents. Across both simulated and vendor datasets, these benchmarks confirm exact count preservation and bounded out-of-core memory usage for interactive visual quality control.",
+  "authors": [
+    "Xu, Z.-G.",
+    "Qin, G.",
+    "Gao, J.",
+    "Guo, S."
+  ],
+  "doi": "10.64898/2026.12.21.775700",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.21.775700",
+  "metadata": {
+    "abstract": "Cell segmentation assigns transcripts to individual cells, so errors at this stage propagate into downstream analyses of cell state. Direct inspection of native-resolution expression alongside stain images and cell outlines is a straightforward way to spot these artefacts, yet remains difficult in practice because platforms use incompatible file formats, individual chips can contain hundreds of millions of expression records and existing viewers are often tied to a single platform. Here we present iSOV, an out-of-core, cross-platform file format, desktop viewer and command-line interface for inspecting cell outlines against native-resolution expression and stain images. iSOV stores native-resolution records in standard HDF5, sorted by gene and then along a space-filling curve, allowing any gene within a spatial quadtree node to be read as a single contiguous range and aggregated on the fly at coarser zoom levels. On simulated 1 cm2 chips containing 31-958 million expression records, expression-only import used 0.60-0.62 GB of peak memory (0.82 GB when importing a 20,000 x 20,000 stain image and one million outlines alongside 303 million records), and the viewer rendered its initial complete view of the 303-million-record chip in 92 ms using 0.19-0.23 GB of working memory. On a 7.876 GB real Stereo-seq GEF dataset (143.7 million records), iSOV completed import in 22.12 s with 399.7 MB of working memory, producing a 0.372 GB file in which all 48 indexed region queries matched a direct GEF reader. A companion command-line tool exposes the same indexed access with structured JSON output for scripted workflows and automated agents. Across both simulated and vendor datasets, these benchmarks confirm exact count preservation and bounded out-of-core memory usage for interactive visual quality control.",
+    "author_corresponding": "Jianing Gao",
+    "author_corresponding_institution": "School of Life Sciences, Westlake University",
+    "authors": "Xu, Z.-G.; Qin, G.; Gao, J.; Guo, S.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.21.775700",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.21.775700.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "iSOV: an out-of-core format and viewer for cross-platform inspection of cell segmentation in high-resolution spatial transcriptomics",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "School of Life Sciences, Westlake University",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": false,
+  "secondary_categories": [
+    "genetics"
+  ],
+  "source": "biorxiv",
+  "summary": "iSOV is an out-of-core HDF5 format, viewer and CLI for cross-platform inspection of cell segmentation against native-resolution spatial transcriptomics…",
+  "title": "iSOV: an out-of-core format and viewer for cross-platform inspection of cell segmentation in high-resolution spatial transcriptomics",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.21.775700"
+}

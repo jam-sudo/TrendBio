@@ -1,0 +1,44 @@
+{
+  "abstract": "Objective. Electroencephalography (EEG) foundation models learn strong representations from large corpora but read EEG alone, whereas hybrid EEG and functional near-infrared spectroscopy (fNIRS) networks fuse both signals but are trained from scratch and usually evaluated within subjects. We asked whether a small graph model of the whole sensor array of one subject adds information to a fine-tuned EEG foundation model when task conditions that differ in social setting are classified in subjects that the model has never seen. Approach. We propose GeoFusion, which averages the class probabilities of a fine-tuned EEG foundation model, LaBraM, and two graph networks. The graphs represent 21 EEG electrodes, 20 fNIRS channels, skin conductance, and heart rate. Attention between sensor pairs depends on the signals, the sensor types, and the scalp distance between scalp nodes. Then, its probabilistic form gives every edge a learned uncertainty and a geodesic prior. A matched comparison of the graph operators used in EEG graph models (graph convolution, a learned adjacency and graph attention) inside the same framework led to a second model, GeoFusion-GAT, selected post hoc, with deterministic attention in both graph branches. We used repeated team-grouped cross-validation on recordings from 40 ToMCAT sessions and compared both models with EEG foundation models (LaBraM and REVE), EEG-fNIRS fusion networks (DAMFNet, TSFNet, and BiSTF-Net), an EEG graph network (RGNN), alternative graph operators, and ablations of modality, cross-modal edges and geometry. Offline normalization used unlabeled data from held-out subjects. Main results. On held-out teams, GeoFusion achieved 77.3% balanced accuracy for six-task classification, compared with 71.3% for fine-tuned LaBraM. The difference was +6.0 percentage points (95% team-bootstrap confidence interval [CI], 4.5 to 7.5). GeoFusion improved balanced accuracy over LaBraM on four of five classification problems after Holm correction. For alone versus team finger tapping, the difference was -0.8 percentage points (95% CI, -4.5 to 2.8). Also, adding the same graph branches to REVE increased balanced accuracy over REVE alone on four of five problems (significantly on three). Meanwhile, GeoFusion-GAT achieved 78.8% balanced accuracy on the six-task problem after its graph operators were selected post hoc using the same held-out results. Significance. This work showed that a compact multimodal sensor graph could complement different EEG foundation models for offline classification of task conditions from single-subject recordings across held-out teams. Because the conditions also differed in stimuli, game rules and timing, the classification cannot be attributed to the social setting alone. After eye and muscle components were removed with independent component analysis, LaBraM lost up to 31.5 percentage points and the advantage of GeoFusion over it grew, so EEG-based classification of these conditions relied substantially on non-cortical activity. Comparing graph operators within the same fusion framework also showed that the accuracy gains from deterministic attention varied across tasks.",
+  "authors": [
+    "Mercado Diaz, L. R.",
+    "Li, Z.",
+    "Mahapatra, S.",
+    "Gupta, M.",
+    "Yu, K."
+  ],
+  "doi": "10.64898/2026.12.29.777347",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.29.777347",
+  "metadata": {
+    "abstract": "Objective. Electroencephalography (EEG) foundation models learn strong representations from large corpora but read EEG alone, whereas hybrid EEG and functional near-infrared spectroscopy (fNIRS) networks fuse both signals but are trained from scratch and usually evaluated within subjects. We asked whether a small graph model of the whole sensor array of one subject adds information to a fine-tuned EEG foundation model when task conditions that differ in social setting are classified in subjects that the model has never seen. Approach. We propose GeoFusion, which averages the class probabilities of a fine-tuned EEG foundation model, LaBraM, and two graph networks. The graphs represent 21 EEG electrodes, 20 fNIRS channels, skin conductance, and heart rate. Attention between sensor pairs depends on the signals, the sensor types, and the scalp distance between scalp nodes. Then, its probabilistic form gives every edge a learned uncertainty and a geodesic prior. A matched comparison of the graph operators used in EEG graph models (graph convolution, a learned adjacency and graph attention) inside the same framework led to a second model, GeoFusion-GAT, selected post hoc, with deterministic attention in both graph branches. We used repeated team-grouped cross-validation on recordings from 40 ToMCAT sessions and compared both models with EEG foundation models (LaBraM and REVE), EEG-fNIRS fusion networks (DAMFNet, TSFNet, and BiSTF-Net), an EEG graph network (RGNN), alternative graph operators, and ablations of modality, cross-modal edges and geometry. Offline normalization used unlabeled data from held-out subjects. Main results. On held-out teams, GeoFusion achieved 77.3% balanced accuracy for six-task classification, compared with 71.3% for fine-tuned LaBraM. The difference was +6.0 percentage points (95% team-bootstrap confidence interval [CI], 4.5 to 7.5). GeoFusion improved balanced accuracy over LaBraM on four of five classification problems after Holm correction. For alone versus team finger tapping, the difference was -0.8 percentage points (95% CI, -4.5 to 2.8). Also, adding the same graph branches to REVE increased balanced accuracy over REVE alone on four of five problems (significantly on three). Meanwhile, GeoFusion-GAT achieved 78.8% balanced accuracy on the six-task problem after its graph operators were selected post hoc using the same held-out results. Significance. This work showed that a compact multimodal sensor graph could complement different EEG foundation models for offline classification of task conditions from single-subject recordings across held-out teams. Because the conditions also differed in stimuli, game rules and timing, the classification cannot be attributed to the social setting alone. After eye and muscle components were removed with independent component analysis, LaBraM lost up to 31.5 percentage points and the advantage of GeoFusion over it grew, so EEG-based classification of these conditions relied substantially on non-cortical activity. Comparing graph operators within the same fusion framework also showed that the accuracy gains from deterministic attention varied across tasks.",
+    "author_corresponding": "Kai Yu",
+    "author_corresponding_institution": "University of Connecticut",
+    "authors": "Mercado Diaz, L. R.; Li, Z.; Mahapatra, S.; Gupta, M.; Yu, K.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.29.777347",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.29.777347.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "GeoFusion: Fusing a sensor-level EEG, fNIRS and physiology graph with EEG foundation models to classify task conditions across held-out teams",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "University of Connecticut",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "GeoFusion fuses a sensor-level EEG, fNIRS and physiology graph with a fine-tuned EEG foundation model to classify task conditions in held-out subjects and…",
+  "title": "GeoFusion: Fusing a sensor-level EEG, fNIRS and physiology graph with EEG foundation models to classify task conditions across held-out teams",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.29.777347"
+}

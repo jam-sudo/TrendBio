@@ -1,0 +1,41 @@
+{
+  "abstract": "Large-scale electroencephalography foundation models (EEG-FMs) promise cross-dataset transfer across heterogeneous clinical and wearable recordings--settings where preprocessing pipelines routinely differ by fractions of a hertz in high-pass filter (HPF) cutoff (0.1, 0.5, vs. 1.0 Hz) or filter phase response (online causal firmware vs. offline zero-phase archives). We introduce EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG-FMs (spanning up to 800,000 pretraining hours: Meta UBM, MIND-EEG, CBraMod, LaBraM, LUNA, BrainOmni, BIOT, and EEGPT), a from-scratch supervised CNN (EEGNet), and two classical baselines (log-bandpower+LR, Riemannian Tangent Space) across five public cross-session/cross-night datasets (n=73 analyzed subjects across 2-64 channels and three paradigms: motor imagery, ErrP, and sleep staging). We uncover four findings. First, pretraining scale does not confer invariance: even inside Meta's official 0.1-75 Hz + notch processor, Meta UBM (113k h) jumps from 0.512 to 0.921 on EEGMMIDB (n=30) and 0.644 to 0.964 on BCI IV 2a, while MIND-EEG (800k h) inverts reversed-skew AUROC down to 0.016 completely frozen. Second, identical-passband causal vs. zero-phase filtering (0.5-40 Hz sosfilt vs. sosfiltfilt) hijacks all eight EEG-FMs (delta = +0.14 to +0.45) and EEGNet (0.995 to 0.013). Third, shortcut vulnerability is SNR-gated and tokenizer-specific: on high-SNR Sleep-EDF (Wake vs. N2/N3, AUROC 0.95-0.99), models barely shift (delta <= 0.03), creating a false sense of security; at realistic partial confounding (p=0.70-0.80) on moderate-SNR motor imagery, major FMs flip 1.8x-2.5x faster than from-scratch EEGNet. Sharp spectral cuts (20 Hz notch, 40/35 Hz LPF) selectively disrupt STFT-tokenized BIOT (+0.30 / +0.41) while gain shifts (1.08x) hit Meta UBM (+0.15) and leave z-scored models untouched (0.00). Fourth, randomized HPF augmentation works--provided cutoffs stay >= max(f_train): 0.3-1.5 Hz cuts the fine-tuned flip gap 4.6x-6.8x on CBraMod and LaBraM while raising clean AUROC +5-8 pts, whereas LUNA requires 1.0-2.5 Hz (5.0x reduction; fixed 1.5 Hz hits 0.000).",
+  "authors": [
+    "Shah, F.",
+    "Karnani, D."
+  ],
+  "doi": "10.64898/2026.12.26.776872",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.26.776872",
+  "metadata": {
+    "abstract": "Large-scale electroencephalography foundation models (EEG-FMs) promise cross-dataset transfer across heterogeneous clinical and wearable recordings--settings where preprocessing pipelines routinely differ by fractions of a hertz in high-pass filter (HPF) cutoff (0.1, 0.5, vs. 1.0 Hz) or filter phase response (online causal firmware vs. offline zero-phase archives). We introduce EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG-FMs (spanning up to 800,000 pretraining hours: Meta UBM, MIND-EEG, CBraMod, LaBraM, LUNA, BrainOmni, BIOT, and EEGPT), a from-scratch supervised CNN (EEGNet), and two classical baselines (log-bandpower+LR, Riemannian Tangent Space) across five public cross-session/cross-night datasets (n=73 analyzed subjects across 2-64 channels and three paradigms: motor imagery, ErrP, and sleep staging). We uncover four findings. First, pretraining scale does not confer invariance: even inside Meta's official 0.1-75 Hz + notch processor, Meta UBM (113k h) jumps from 0.512 to 0.921 on EEGMMIDB (n=30) and 0.644 to 0.964 on BCI IV 2a, while MIND-EEG (800k h) inverts reversed-skew AUROC down to 0.016 completely frozen. Second, identical-passband causal vs. zero-phase filtering (0.5-40 Hz sosfilt vs. sosfiltfilt) hijacks all eight EEG-FMs (delta = +0.14 to +0.45) and EEGNet (0.995 to 0.013). Third, shortcut vulnerability is SNR-gated and tokenizer-specific: on high-SNR Sleep-EDF (Wake vs. N2/N3, AUROC 0.95-0.99), models barely shift (delta <= 0.03), creating a false sense of security; at realistic partial confounding (p=0.70-0.80) on moderate-SNR motor imagery, major FMs flip 1.8x-2.5x faster than from-scratch EEGNet. Sharp spectral cuts (20 Hz notch, 40/35 Hz LPF) selectively disrupt STFT-tokenized BIOT (+0.30 / +0.41) while gain shifts (1.08x) hit Meta UBM (+0.15) and leave z-scored models untouched (0.00). Fourth, randomized HPF augmentation works--provided cutoffs stay >= max(f_train): 0.3-1.5 Hz cuts the fine-tuned flip gap 4.6x-6.8x on CBraMod and LaBraM while raising clean AUROC +5-8 pts, whereas LUNA requires 1.0-2.5 Hz (5.0x reduction; fixed 1.5 Hz hits 0.000).",
+    "author_corresponding": "Foram Shah",
+    "author_corresponding_institution": "Mind Matter Labs",
+    "authors": "Shah, F.; Karnani, D.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.26.776872",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.26.776872.source.xml",
+    "license": "cc_by",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "EEG-FilterCheck: Sub-Hertz and Phase-Response Shortcuts Hijack Modern EEG Foundation Models",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Mind Matter Labs",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "Benchmarks EEG foundation models for sensitivity to filter cutoff and phase response, finding shortcut vulnerabilities and that randomized high-pass…",
+  "title": "EEG-FilterCheck: Sub-Hertz and Phase-Response Shortcuts Hijack Modern EEG Foundation Models",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.26.776872"
+}

@@ -1,0 +1,45 @@
+{
+  "abstract": "Models that predict the blood-oxygen-level-dependent (BOLD) signal of functional magnetic resonance imaging (fMRI) from simultaneous electroencephalography (EEG) transfer poorly to subjects outside their training set. We compared two neural-network models with a linear one. The networks were Neu-roBOLT, which is built on an EEG foundation model, and a reimplementation of the first version of MEL. The linear model, CABLE (Causal Alignment of Band-Limited EEG), is an ensemble of ridge regressions on lagged spectral and covariance features. Within each frequency band, CABLE whitens a subjects EEG by a running spatial covariance estimated only from that subjects earlier samples. A new subject therefore supplies no fMRI, labels or separate calibration recording. In a prespecified evaluation on identical subject-disjoint splits of the public NeuroBOLT dataset (22 subjects, eyes-closed rest), CA-BLE reached r = 0.41, against 0.30 for NeuroBOLT and 0.35 for MEL. With each subject held out in turn it reached 0.44, against 0.33 and 0.37, and was ahead of NeuroBOLT in all 22 subjects. In a post hoc control with training subjects matched, its leads were 0.096 and 0.052. On a resting-state dataset from another site, scanner and cap (33 subjects), CABLE again led (0.38 vs. 0.28 and 0.33). Trained only on the NeuroBOLT dataset, it was at least as accurate there as NeuroBOLT trained on the external data. On a task dataset (17 subjects), CABLE stayed ahead of NeuroBOLT (0.20 vs. 0.15) but did not differ from either MEL readout. On the NeuroBOLT dataset, on which CABLE was designed, four ridge models without covariance alignment already exceeded both networks with each subject held out (0.41). Alignment added 0.027 to the ensemble and 0.043 to a matched single model. With about 20 training subjects, no nonlinear readout we tried on CABLEs features improved on ridge by more than 0.01 in development. CABLE needs about a minute and a half of a subjects EEG as warm-up; its lead over Neu-roBOLT appeared from 2.4 min into a recording and its lead over MEL from 4.4 min. Cardiac, ocular and muscle channels alone reached 0.31, 0.126 below CABLE. What CABLE predicts mostly reflects a subjects fluctuating arousal state, and in four further cohorts its accuracy ranged from 0.01 to 0.39. A ridge model of the same design, fitted separately from fMRI to EEG, predicted held-out subjects slow EEG band-power fluctuations (r = 0.34; 0.45 for alpha power), although nonlinear networks were more accurate there. New EEG-to-fMRI models should be compared with linear baselines such as this one on subject-disjoint data.",
+  "authors": [
+    "Venkat, G.",
+    "Bharadwaj, T.",
+    "Parsana, U.",
+    "Sarda, A.",
+    "Shringi, V.",
+    "Kim, R. Y."
+  ],
+  "doi": "10.64898/2026.12.21.775936",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.21.775936",
+  "metadata": {
+    "abstract": "Models that predict the blood-oxygen-level-dependent (BOLD) signal of functional magnetic resonance imaging (fMRI) from simultaneous electroencephalography (EEG) transfer poorly to subjects outside their training set. We compared two neural-network models with a linear one. The networks were Neu-roBOLT, which is built on an EEG foundation model, and a reimplementation of the first version of MEL. The linear model, CABLE (Causal Alignment of Band-Limited EEG), is an ensemble of ridge regressions on lagged spectral and covariance features. Within each frequency band, CABLE whitens a subjects EEG by a running spatial covariance estimated only from that subjects earlier samples. A new subject therefore supplies no fMRI, labels or separate calibration recording. In a prespecified evaluation on identical subject-disjoint splits of the public NeuroBOLT dataset (22 subjects, eyes-closed rest), CA-BLE reached r = 0.41, against 0.30 for NeuroBOLT and 0.35 for MEL. With each subject held out in turn it reached 0.44, against 0.33 and 0.37, and was ahead of NeuroBOLT in all 22 subjects. In a post hoc control with training subjects matched, its leads were 0.096 and 0.052. On a resting-state dataset from another site, scanner and cap (33 subjects), CABLE again led (0.38 vs. 0.28 and 0.33). Trained only on the NeuroBOLT dataset, it was at least as accurate there as NeuroBOLT trained on the external data. On a task dataset (17 subjects), CABLE stayed ahead of NeuroBOLT (0.20 vs. 0.15) but did not differ from either MEL readout. On the NeuroBOLT dataset, on which CABLE was designed, four ridge models without covariance alignment already exceeded both networks with each subject held out (0.41). Alignment added 0.027 to the ensemble and 0.043 to a matched single model. With about 20 training subjects, no nonlinear readout we tried on CABLEs features improved on ridge by more than 0.01 in development. CABLE needs about a minute and a half of a subjects EEG as warm-up; its lead over Neu-roBOLT appeared from 2.4 min into a recording and its lead over MEL from 4.4 min. Cardiac, ocular and muscle channels alone reached 0.31, 0.126 below CABLE. What CABLE predicts mostly reflects a subjects fluctuating arousal state, and in four further cohorts its accuracy ranged from 0.01 to 0.39. A ridge model of the same design, fitted separately from fMRI to EEG, predicted held-out subjects slow EEG band-power fluctuations (r = 0.34; 0.45 for alpha power), although nonlinear networks were more accurate there. New EEG-to-fMRI models should be compared with linear baselines such as this one on subject-disjoint data.",
+    "author_corresponding": "Tejas Bharadwaj",
+    "author_corresponding_institution": "Presonance",
+    "authors": "Venkat, G.; Bharadwaj, T.; Parsana, U.; Sarda, A.; Shringi, V.; Kim, R. Y.",
+    "biorxiv_category": "neuroscience",
+    "category": "neuroscience",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.21.775936",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.21.775936.source.xml",
+    "license": "cc_by_nc_nd",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "CABLE: ridge regression on subject-aligned EEG outperforms two neural-network EEG-to-fMRI models in unseen subjects",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "Presonance",
+  "preprint_id": null,
+  "primary_category": "neuroscience",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "quantitative"
+  ],
+  "source": "biorxiv",
+  "summary": "CABLE, a linear ridge model with subject-aligned EEG features, predicts fMRI BOLD signal in unseen subjects better than two neural-network EEG-to-fMRI models…",
+  "title": "CABLE: ridge regression on subject-aligned EEG outperforms two neural-network EEG-to-fMRI models in unseen subjects",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.21.775936"
+}

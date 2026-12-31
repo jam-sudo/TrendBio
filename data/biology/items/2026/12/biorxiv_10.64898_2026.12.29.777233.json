@@ -1,0 +1,44 @@
+{
+  "abstract": "Efficiently enriching active ligands across chemical spaces of tens of millions of compounds and beyond is a central challenge in virtual screening. Conventional structure-based approaches are constrained by the computational cost and cascading errors of three-dimensional (3D) receptor structures, binding-pocket localization, and pairwise conformer sampling; although existing sequence-based interaction models remove structural prerequisites, they still require pairwise joint computation and cannot reuse ligand representations across targets. Here, we present ProSift (Protein-sequence-guided ligand Sifting), a sequence-guided dual-encoder virtual screening framework trained via target-anchored contrastive learning. ProSift pairs a frozen ESM-2 protein tower with a ligand tower that fuses ChemBERTa representations and Morgan fingerprints through a gating mechanism, independently mapping protein sequences and small molecules into a shared space (~2.64 M trainable parameters) to enable cross-target reuse of ligand embeddings. By forcing each known active ligand to compete under the same protein query against chemically similar neighbors, cross-target active molecules, and random background compounds, ProSift effectively mitigates ligand bias. Across DUD-E, DUD-AD, DEKOIS 2.0, and LIT-PCBA, ProSift achieves EF1% values of 52.81, 19.02, 24.03, and 9.06, ranking first among compared methods on the first three benchmarks and retaining robust enrichment after stringent similarity-filtered retraining. On a single NVIDIA A100 GPU, scoring ~99.5 billion protein-ligand pairs across 10,000 human proteins and nearly 10 million ligands takes 18.99 min from a cold start and only 2.39 min from a warm start reusing precomputed ligand vectors (693.7 million pairs/s, ~7.9-fold speedup). ProSift provides a fast, scalable first-stage retrieval pathway for structure-free targets and proteome-scale virtual screening.",
+  "authors": [
+    "Zhang, Z.",
+    "Wang, Z.",
+    "Liu, Y.",
+    "Qu, Y.",
+    "Li, W."
+  ],
+  "doi": "10.64898/2026.12.29.777233",
+  "first_seen": "2026-12-31",
+  "id": "biorxiv:10.64898/2026.12.29.777233",
+  "metadata": {
+    "abstract": "Efficiently enriching active ligands across chemical spaces of tens of millions of compounds and beyond is a central challenge in virtual screening. Conventional structure-based approaches are constrained by the computational cost and cascading errors of three-dimensional (3D) receptor structures, binding-pocket localization, and pairwise conformer sampling; although existing sequence-based interaction models remove structural prerequisites, they still require pairwise joint computation and cannot reuse ligand representations across targets. Here, we present ProSift (Protein-sequence-guided ligand Sifting), a sequence-guided dual-encoder virtual screening framework trained via target-anchored contrastive learning. ProSift pairs a frozen ESM-2 protein tower with a ligand tower that fuses ChemBERTa representations and Morgan fingerprints through a gating mechanism, independently mapping protein sequences and small molecules into a shared space (~2.64 M trainable parameters) to enable cross-target reuse of ligand embeddings. By forcing each known active ligand to compete under the same protein query against chemically similar neighbors, cross-target active molecules, and random background compounds, ProSift effectively mitigates ligand bias. Across DUD-E, DUD-AD, DEKOIS 2.0, and LIT-PCBA, ProSift achieves EF1% values of 52.81, 19.02, 24.03, and 9.06, ranking first among compared methods on the first three benchmarks and retaining robust enrichment after stringent similarity-filtered retraining. On a single NVIDIA A100 GPU, scoring ~99.5 billion protein-ligand pairs across 10,000 human proteins and nearly 10 million ligands takes 18.99 min from a cold start and only 2.39 min from a warm start reusing precomputed ligand vectors (693.7 million pairs/s, ~7.9-fold speedup). ProSift provides a fast, scalable first-stage retrieval pathway for structure-free targets and proteome-scale virtual screening.",
+    "author_corresponding": "Weifeng Li Sr.",
+    "author_corresponding_institution": "School of Physics, Shandong University, Jinan 250100, China",
+    "authors": "Zhang, Z.; Wang, Z.; Liu, Y.; Qu, Y.; Li, W.",
+    "biorxiv_category": "bioinformatics",
+    "category": "bioinformatics",
+    "date": "2026-12-30",
+    "doi": "10.64898/2026.12.29.777233",
+    "jatsxml": "https://www.biorxiv.org/content/early/2026/12/30/2026.12.29.777233.source.xml",
+    "license": "cc_by_nc",
+    "published": "NA",
+    "server": "bioRxiv",
+    "title": "ProSift: Ultrafast sequence-based contrastive learning for billion-scale virtual screening",
+    "type": "new results",
+    "version": "1"
+  },
+  "org": "School of Physics, Shandong University, Jinan 250100, China",
+  "preprint_id": null,
+  "primary_category": "quantitative",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "molecular-cell"
+  ],
+  "source": "biorxiv",
+  "summary": "ProSift is a sequence-guided dual-encoder virtual screening framework using contrastive learning, enabling fast, structure-free proteome-scale ligand retrieval…",
+  "title": "ProSift: Ultrafast sequence-based contrastive learning for billion-scale virtual screening",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.12.29.777233"
+}
