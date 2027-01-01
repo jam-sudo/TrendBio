@@ -106,51 +106,51 @@
       "category": "structural",
       "findings": [
         {
-          "body": "A membrane-aware extension of FTMap recovered 24 of 25 allosteric sites in the GPCR evaluation and guided ligand design. At residue resolution, DynaAllo combines protein language model embeddings, structure, and normal-mode dynamics to predict allosteric sites.",
+          "body": "FTMap recovered 24 of 25 GPCR allosteric sites after membrane-aware energy terms were added to its fragment-mapping procedure. The study also used the resulting maps to guide ligand design.",
           "heading": "Membrane-aware mapping recovers 24 of 25 GPCR allosteric sites",
           "item_ids": [
-            "pubmed:10.1021/acs.jcim.6c03230",
-            "pubmed:10.1021/acs.jcim.6c02299"
+            "pubmed:10.1021/acs.jcim.6c03230"
           ]
         },
         {
-          "body": "Matcha reports an approximately 28-fold speedup over co-folding models in its docking comparison. Its pipeline uses multistage Riemannian flow matching to generate poses, then applies GNINA minimization and physical-validity filters.",
-          "heading": "Matcha reports about 28-fold faster docking than co-folding",
+          "body": "Matcha reported an approximately 28-fold speedup over co-folding models in its docking evaluation. It combines multistage Riemannian flow matching with GNINA minimization and physical-validity filters. DESPOT addresses pose scoring separately, using an all-atom potential based on direction-dependent occupancy.",
+          "heading": "Matcha reports an approximately 28-fold docking speedup over co-folding",
           "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag960"
+            "pubmed:10.1093/bioinformatics/btag960",
+            "pubmed:10.1021/acs.jcim.6c02173"
           ]
         },
         {
-          "body": "3Fmol generates 3D ligands from a specified binding pocket using a molecular representation that encodes force-field atom types. MolLift addresses a different task: generating target-state conformers of a molecule whose connectivity is specified, using partial atom-aligned 2D projections as constraints.",
-          "heading": "Binding pockets and partial projections constrain 3D generation",
+          "body": "3Fmol generates ligands conditioned on a binding pocket and encodes force-field atom types in its molecular representation. MolLift instead generates target-state conformers from molecular connectivity and partial, atom-aligned 2D projections.",
+          "heading": "3D generation uses pocket or projection constraints",
           "item_ids": [
             "biorxiv:10.64898/2026.12.27.776721",
             "biorxiv:10.64898/2026.12.29.777243"
           ]
         }
       ],
-      "headline": "Docking gains speed and membrane-aware mapping recovers GPCR allosteric sites",
+      "headline": "Docking models enforce pose validity while membrane-aware mapping locates GPCR sites",
       "rank": 3,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
-        "penalty": 0.05935695440764084,
-        "rise": 2.142857142857143,
-        "total": 1.1277821337451759,
-        "volume": 0.6523558257806837
+        "penalty": 0.055989986361118654,
+        "rise": 2.0,
+        "total": 1.0638097408612543,
+        "volume": 0.6319981814824864
       },
       "signals": {
         "code": 0,
         "industry": 0,
         "preprint": 7,
-        "published": 5,
+        "published": 4,
         "rise_baseline": "field_median",
-        "rise_ratio": 2.142857142857143,
+        "rise_ratio": 2.0,
         "star_gain_7d": 0
       },
       "slug": "structure-structural-4eb2",
-      "summary": "Membrane-aware fragment mapping recovered 24 of 25 GPCR allosteric sites in the study, addressing where to search for ligands beyond the primary binding site.",
-      "synthesis": "A membrane-aware extension of FTMap recovered 24 of 25 allosteric sites in the GPCR evaluation and guided ligand design. At residue resolution, DynaAllo combines protein language model embeddings, structure, and normal-mode dynamics to predict allosteric sites.\n\nMatcha reports an approximately 28-fold speedup over co-folding models in its docking comparison. Its pipeline uses multistage Riemannian flow matching to generate poses, then applies GNINA minimization and physical-validity filters.\n\n3Fmol generates 3D ligands from a specified binding pocket using a molecular representation that encodes force-field atom types. MolLift addresses a different task: generating target-state conformers of a molecule whose connectivity is specified, using partial atom-aligned 2D projections as constraints."
+      "summary": "Membrane-aware fragment mapping recovered 24 of 25 GPCR allosteric sites, supporting its use in identifying pockets for ligand design.",
+      "synthesis": "FTMap recovered 24 of 25 GPCR allosteric sites after membrane-aware energy terms were added to its fragment-mapping procedure. The study also used the resulting maps to guide ligand design.\n\nMatcha reported an approximately 28-fold speedup over co-folding models in its docking evaluation. It combines multistage Riemannian flow matching with GNINA minimization and physical-validity filters. DESPOT addresses pose scoring separately, using an all-atom potential based on direction-dependent occupancy.\n\n3Fmol generates ligands conditioned on a binding pocket and encodes force-field atom types in its molecular representation. MolLift instead generates target-state conformers from molecular connectivity and partial, atom-aligned 2D projections."
     },
     {
       "category": "transcriptomics",
@@ -204,6 +204,57 @@
       "synthesis": "stGDA combines graph Fourier enhancement with dual attention and reports competitive clustering results on DLPFC and HBC datasets. GRACE uses a 3D expression-gradient graph and continual learning to identify domains across serial sections, while SEMGC refines neighborhoods for domain identification in spot-based data.\n\nGeneField represents shared expression gradients through regions, gene groups and spatially varying direction fields, with validation in simulations and tumor spatial data. HistoRange uses H&E histology to model anisotropic ligand diffusion and infer effective cell–cell signaling ranges.\n\ntissueGenerator constructs replicate tissue architectures from cell positions in multiplexed imaging. These ensembles initialize tumor–immune agent-based models, enabling assessment of how uncertainty in spatial architecture affects their predictions."
     },
     {
+      "category": "ml-ai",
+      "findings": [
+        {
+          "body": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval with a graph neural network. For a different association task, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH to predict microbe–disease links.",
+          "heading": "Association models incorporate similarity and semantic knowledge",
+          "item_ids": [
+            "arxiv:2612.45780",
+            "pubmed:10.1093/bioinformatics/btag975"
+          ]
+        },
+        {
+          "body": "DuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS uses virtual nodes and dual-space equivariant graph learning for protein–protein interaction site prediction, while DynaAllo combines protein language model embeddings, structure and normal-mode dynamics for allosteric site prediction.",
+          "heading": "Residue-level models address contacts and functional sites",
+          "item_ids": [
+            "biorxiv:10.64898/2026.12.27.776990",
+            "pubmed:10.1021/acs.jcim.6c02299",
+            "pubmed:10.1021/acs.jcim.6c03228"
+          ]
+        },
+        {
+          "body": "OrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network, outperforming baselines in the reported evaluations.",
+          "heading": "Graph-hypergraph learning supports antibody co-design",
+          "item_ids": [
+            "pubmed:10.1093/bioinformatics/btag972"
+          ]
+        }
+      ],
+      "headline": "Graph and deep learning models target molecular associations and protein interfaces",
+      "rank": 5,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0,
+        "rise": 1.5,
+        "total": 0.8742368939072336,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 4,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.5,
+        "star_gain_7d": 0
+      },
+      "slug": "computationally-control-enabled-2116",
+      "summary": "Similarity-guided retrieval improves protein–protein interaction prediction in the cold-start setting.",
+      "synthesis": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval with a graph neural network. For a different association task, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH to predict microbe–disease links.\n\nDuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS uses virtual nodes and dual-space equivariant graph learning for protein–protein interaction site prediction, while DynaAllo combines protein language model embeddings, structure and normal-mode dynamics for allosteric site prediction.\n\nOrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network, outperforming baselines in the reported evaluations."
+    },
+    {
       "category": "systems",
       "findings": [
         {
@@ -229,7 +280,7 @@
         }
       ],
       "headline": "Population feedback and gain-drive compensation support control across biological systems",
-      "rank": 5,
+      "rank": 6,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -277,7 +328,7 @@
         }
       ],
       "headline": "Image models infer cellular forces and vessels but can fill in unmeasured structure",
-      "rank": 6,
+      "rank": 7,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -328,7 +379,7 @@
         }
       ],
       "headline": "Proteomics studies address protein attribution and cross-study consistency",
-      "rank": 7,
+      "rank": 8,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -377,7 +428,7 @@
         }
       ],
       "headline": "New workflows integrate conformational ensembles and analyze molecular interactions",
-      "rank": 8,
+      "rank": 9,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -425,7 +476,7 @@
         }
       ],
       "headline": "Interactive tools support segmentation proofreading and plot data extraction",
-      "rank": 9,
+      "rank": 10,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -476,7 +527,7 @@
         }
       ],
       "headline": "Architecture and pretraining adaptations improve molecular model predictions",
-      "rank": 10,
+      "rank": 11,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.25,
@@ -527,7 +578,7 @@
         }
       ],
       "headline": "Protein and molecular design studies sharpen generative model evaluation",
-      "rank": 11,
+      "rank": 12,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -578,7 +629,7 @@
         }
       ],
       "headline": "New tools streamline genomic analysis and benchmark bioinformatics agents",
-      "rank": 12,
+      "rank": 13,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -627,7 +678,7 @@
         }
       ],
       "headline": "Polymer models link genome folding to oncogene contacts and regulatory search",
-      "rank": 13,
+      "rank": 14,
       "scores": {
         "code_velocity": 0.0,
         "diversity": 0.5,
@@ -648,55 +699,6 @@
       "slug": "genome-nuclear-4f5c",
       "summary": "Modeling links domain boundaries and size to enhancer–promoter search space, addressing how genome organization constrains regulatory communication.",
       "synthesis": "A molecular dynamics model resolves the 3D organization of heterogeneous ecDNA condensates and their I-TAD oncogene contacts in SNU16 gastric cancer cells. Separately, a polymer framework links TAD boundary strength and domain size to enhancer–promoter search space, with validation integrating Hi-C data.\n\nMiChroM learns a consistent Hamiltonian from Hi-C data at resolutions from 100 kb to 10 kb. Sliced-map training enables fast, stable high-resolution polymer models, with the study addressing genome architecture across cell types.\n\nA nuclear basket architecture model combines crosslinking data with single-nuclear-pore-complex cryo-electron tomography. The resulting model identifies deformation modes and new Cmi7/Pml39-Mlp features."
-    },
-    {
-      "category": "ml-ai",
-      "findings": [
-        {
-          "body": "SALF combines graph neural networks with similarity-guided association retrieval for protein–protein interaction prediction in a cold-start setting. At residue resolution, DuoPro uses patch-based sampling and curriculum learning to predict inter-protein contact maps, outperforming baselines.",
-          "heading": "Protein interaction models address cold starts and residue contacts",
-          "item_ids": [
-            "arxiv:2612.45780",
-            "biorxiv:10.64898/2026.12.27.776990"
-          ]
-        },
-        {
-          "body": "OrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network. It outperforms baselines in the reported evaluations.",
-          "heading": "Graph-hypergraph learning supports antibody co-design",
-          "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag972"
-          ]
-        },
-        {
-          "body": "SSRA-MDA aligns heterogeneous network structure with semantic knowledge from NCBI Taxonomy and MeSH in a multi-view framework for predicting microbe–disease associations.",
-          "heading": "Semantic alignment informs microbe–disease association prediction",
-          "item_ids": [
-            "pubmed:10.1093/bioinformatics/btag975"
-          ]
-        }
-      ],
-      "headline": "Deep models target molecular interactions, antibody design and disease associations",
-      "rank": 14,
-      "scores": {
-        "code_velocity": 0.0,
-        "diversity": 0.5,
-        "penalty": 0.0,
-        "rise": 1.1666666666666667,
-        "total": 0.7114004051593307,
-        "volume": 0.4093360343955374
-      },
-      "signals": {
-        "code": 0,
-        "industry": 0,
-        "preprint": 2,
-        "published": 2,
-        "rise_baseline": "four_week_mean",
-        "rise_ratio": 1.1666666666666667,
-        "star_gain_7d": 0
-      },
-      "slug": "computationally-control-enabled-2116",
-      "summary": "Similarity-guided retrieval addresses cold-start protein–protein interaction prediction, where proteins have limited known associations.",
-      "synthesis": "SALF combines graph neural networks with similarity-guided association retrieval for protein–protein interaction prediction in a cold-start setting. At residue resolution, DuoPro uses patch-based sampling and curriculum learning to predict inter-protein contact maps, outperforming baselines.\n\nOrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network. It outperforms baselines in the reported evaluations.\n\nSSRA-MDA aligns heterogeneous network structure with semantic knowledge from NCBI Taxonomy and MeSH in a multi-view framework for predicting microbe–disease associations."
     },
     {
       "category": "structural",
@@ -1978,7 +1980,7 @@
     ],
     "backfilled": false,
     "finished": "2027-01-01T05:37:07.993615Z",
-    "model_cost_usd": 0.28485539999999787,
+    "model_cost_usd": 0.30051110000000136,
     "notes": [],
     "source_status": {
       "arxiv": "ok",
