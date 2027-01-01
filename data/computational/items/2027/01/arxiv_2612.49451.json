@@ -1,0 +1,35 @@
+{
+  "abstract": "Structural variants (SVs) are biologically important, yet their imputation from genotyping arrays remains less developed than that of single-nucleotide polymorphisms. Standard imputation tools are hidden Markov models that need the individual-level genotypes of the reference panel at every run. We formulate SV imputation as supervised learning from the surrounding short variants and implement it in SNP2SV. We trained one convolutional neural network (CNN) per chromosome and, as a simpler alternative, one LightGBM model per SV. Once trained, the models impute a new cohort without access to the reference panel. We compared both with Beagle 5.4, Minimac4 4.1.6, STICI 1.1 and a best-tag-SNP baseline by cross-validation on an 888-sample multi-ancestry long-read SV panel. For common SVs (minor allele frequency of 5% or more), both trained models were more accurate than Beagle 5.4 and Minimac4 4.1.6. Per-SV LightGBM with hyperparameter tuning had the highest mean r^2 (0.612 and 0.617 on chromosomes 1 and 2), followed by the CNN (0.600 and 0.603), compared with 0.577 and 0.579 for Beagle 5.4 and 0.537 and 0.539 for Minimac4 4.1.6. Tuned LightGBM was more accurate than Beagle 5.4 for 82% and 83% of SVs, and the CNN for 69% and 71%. Both models lost no accuracy when the target samples were phased separately from the training samples, as a new cohort would be. Beagle 5.4 remained more accurate for rare and low-frequency SVs. Supervised models trained once on a reference panel can therefore impute common SVs from array data, either with one model per SV for the highest accuracy or with one CNN of about 2.9 million parameters per chromosome for the simplest deployment.",
+  "authors": [
+    "Dat Thanh Nguyen",
+    "Alexey A. Shadrin",
+    "Ole A. Andreassen",
+    "Oleksandr Frei"
+  ],
+  "doi": null,
+  "first_seen": "2027-01-01",
+  "id": "arxiv:2612.49451",
+  "metadata": {
+    "arxiv_primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "q-bio.GN"
+    ],
+    "xml": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\" xmlns:ns1=\"http://arxiv.org/schemas/atom\">\n    <ns0:id>http://arxiv.org/abs/2612.49451v1</ns0:id>\n    <ns0:title>Supervised Machine Learning Enables Portable, Reference-Free Imputation of Common Structural Variants</ns0:title>\n    <ns0:updated>2026-12-30T22:56:44Z</ns0:updated>\n    <ns0:link href=\"https://arxiv.org/abs/2612.49451v1\" rel=\"alternate\" type=\"text/html\" />\n    <ns0:link href=\"https://arxiv.org/pdf/2612.49451v1\" rel=\"related\" type=\"application/pdf\" title=\"pdf\" />\n    <ns0:summary>Structural variants (SVs) are biologically important, yet their imputation from genotyping arrays remains less developed than that of single-nucleotide polymorphisms. Standard imputation tools are hidden Markov models that need the individual-level genotypes of the reference panel at every run. We formulate SV imputation as supervised learning from the surrounding short variants and implement it in SNP2SV. We trained one convolutional neural network (CNN) per chromosome and, as a simpler alternative, one LightGBM model per SV. Once trained, the models impute a new cohort without access to the reference panel. We compared both with Beagle 5.4, Minimac4 4.1.6, STICI 1.1 and a best-tag-SNP baseline by cross-validation on an 888-sample multi-ancestry long-read SV panel. For common SVs (minor allele frequency of 5% or more), both trained models were more accurate than Beagle 5.4 and Minimac4 4.1.6. Per-SV LightGBM with hyperparameter tuning had the highest mean r^2 (0.612 and 0.617 on chromosomes 1 and 2), followed by the CNN (0.600 and 0.603), compared with 0.577 and 0.579 for Beagle 5.4 and 0.537 and 0.539 for Minimac4 4.1.6. Tuned LightGBM was more accurate than Beagle 5.4 for 82% and 83% of SVs, and the CNN for 69% and 71%. Both models lost no accuracy when the target samples were phased separately from the training samples, as a new cohort would be. Beagle 5.4 remained more accurate for rare and low-frequency SVs. Supervised models trained once on a reference panel can therefore impute common SVs from array data, either with one model per SV for the highest accuracy or with one CNN of about 2.9 million parameters per chromosome for the simplest deployment.</ns0:summary>\n    <ns0:category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:category term=\"q-bio.GN\" scheme=\"http://arxiv.org/schemas/atom\" />\n    <ns0:published>2026-12-30T22:56:44Z</ns0:published>\n    <ns1:comment>29 pages, 4 figures, 2 tables; supplementary material with 3 tables and 3 figures included</ns1:comment>\n    <ns1:primary_category term=\"cs.LG\" />\n    <ns0:author>\n      <ns0:name>Dat Thanh Nguyen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Alexey A. Shadrin</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Ole A. Andreassen</ns0:name>\n    </ns0:author>\n    <ns0:author>\n      <ns0:name>Oleksandr Frei</ns0:name>\n    </ns0:author>\n  </ns0:entry>\n  "
+  },
+  "org": null,
+  "preprint_id": null,
+  "primary_category": "genomics",
+  "published_at": "2026-12-30",
+  "published_doi": null,
+  "relevant": true,
+  "secondary_categories": [
+    "ml-ai",
+    "tools-infra"
+  ],
+  "source": "arxiv",
+  "summary": "Supervised CNN and LightGBM models (SNP2SV) impute common structural variants from array data without the reference panel, outperforming Beagle 5.4 and…",
+  "title": "Supervised Machine Learning Enables Portable, Reference-Free Imputation of Common Structural Variants",
+  "type": "preprint",
+  "url": "http://arxiv.org/abs/2612.49451v1"
+}
