@@ -772,8 +772,8 @@
   ],
   "findings": [
     {
-      "body": "stGDA combines graph Fourier enhancement with dual attention and reports competitive clustering results on DLPFC and HBC datasets. GRACE uses a 3D expression-gradient graph and continual learning to identify domains across serial sections, while SEMGC refines neighborhoods for domain identification in spot-based data.",
-      "heading": "Spatial domain methods incorporate graph structure",
+      "body": "GRACE identifies domains across serial sections using a 3D expression-gradient graph and continual learning. SEMGC instead refines spatial neighborhoods and uses multi-group consistency for spot-based domain identification. stGDA combines graph Fourier enhancement with dual attention and reports competitive clustering on DLPFC and HBC datasets.",
+      "heading": "Domain identification uses different graph structures for spots and serial sections",
       "item_ids": [
         "arxiv:2612.43254",
         "biorxiv:10.64898/2026.12.28.777211",
@@ -781,22 +781,22 @@
       ]
     },
     {
-      "body": "GeneField represents shared expression gradients through regions, gene groups and spatially varying direction fields, with validation in simulations and tumor spatial data. HistoRange uses H&E histology to model anisotropic ligand diffusion and infer effective cell–cell signaling ranges.",
-      "heading": "Models capture directional expression and diffusion",
+      "body": "GeneField identifies gene groups with shared expression gradients whose direction varies within a region, with evaluation in simulations and tumor spatial data. HistoRange estimates a different quantity: effective cell–cell signaling range from anisotropic ligand diffusion modeled using H&E histology.",
+      "heading": "Directional models distinguish expression gradients from ligand spread",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775199",
         "biorxiv:10.64898/2026.12.27.777020"
       ]
     },
     {
-      "body": "tissueGenerator constructs replicate tissue architectures from cell positions in multiplexed imaging. These ensembles initialize tumor–immune agent-based models, enabling assessment of how uncertainty in spatial architecture affects their predictions.",
-      "heading": "Tissue ensembles expose architectural uncertainty",
+      "body": "tissueGenerator constructs replicate architectures from cell positions measured by multiplexed imaging. Using these replicates rather than a single architecture to initialize tumor–immune agent-based models lets researchers assess prediction sensitivity to spatial organization.",
+      "heading": "Tissue ensembles expose tumor model predictions to architectural uncertainty",
       "item_ids": [
         "biorxiv:10.64898/2026.12.22.776253"
       ]
     }
   ],
-  "headline": "Spatial models map tissue domains, expression gradients and communication ranges",
+  "headline": "Spatial models resolve tissue domains and estimate cell communication ranges",
   "history": [
     {
       "attached_item_ids": [],
@@ -2548,6 +2548,42 @@
         "rise_ratio": 1.9259259259259258,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "transcriptomics",
+      "count_7d": 10,
+      "date": "2027-01-02",
+      "item_ids": [
+        "arxiv:2612.43254",
+        "biorxiv:10.64898/2026.12.18.775199",
+        "biorxiv:10.64898/2026.12.20.775671",
+        "biorxiv:10.64898/2026.12.22.776253",
+        "biorxiv:10.64898/2026.12.24.776624",
+        "biorxiv:10.64898/2026.12.27.777020",
+        "biorxiv:10.64898/2026.12.28.777043",
+        "biorxiv:10.64898/2026.12.28.777128",
+        "biorxiv:10.64898/2026.12.28.777211",
+        "pubmed:10.1093/bioinformatics/btag967"
+      ],
+      "rank": 1,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.06653829693093437,
+        "rise": 2.4761904761904763,
+        "total": 1.2642276416877531,
+        "volume": 0.6098681622198213
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 9,
+        "published": 1,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 2.4761904761904763,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -2561,20 +2597,20 @@
     "biorxiv:10.64898/2026.12.15.774208": "DRAM2 annotates microbial genomes, infers 28 metabolic traits and profiles community metabolic functions across ecosystems.",
     "biorxiv:10.64898/2026.12.16.774511": "Chicken-dGTEx maps developmental genetic regulation using 14,659 RNA-seq datasets, matched whole-genome sequencing from 942 broilers, and a single-nucleus atlas.",
     "biorxiv:10.64898/2026.12.17.774977": "A matroid-theoretic framework identifies sparse steady-state invariants and concentration robustness in E. coli reaction networks.",
-    "biorxiv:10.64898/2026.12.18.775199": "HistoRange uses H&E histology to model anisotropic ligand diffusion and infer effective signaling ranges.",
+    "biorxiv:10.64898/2026.12.18.775199": "HistoRange uses H&E histology to model anisotropic ligand diffusion and estimate effective cell–cell signaling ranges.",
     "biorxiv:10.64898/2026.12.18.775202": "SEAReg jointly embeds tissue spots, chromatin peaks and transcription factor motifs in a heterogeneous graph to model spatial chromatin regulation.",
     "biorxiv:10.64898/2026.12.18.775275": "ComFlow links spatial ligand–receptor communication to receiver-cell transcription factors and targets in 2D and 3D tissues.",
-    "biorxiv:10.64898/2026.12.20.775671": "CoProjNet integrates co-projection relationships to improve inference of multi-target neuronal projections from spatial transcriptomics.",
+    "biorxiv:10.64898/2026.12.20.775671": "CoProjNet improves prediction of multi-target neuronal projections from spatial transcriptomics by modeling co-projection relationships.",
     "biorxiv:10.64898/2026.12.21.775554": "Epione unifies 24 chromatin tools; ACESO is a sequence model that uses RNA data to infer chromatin accessibility and variant effects.",
-    "biorxiv:10.64898/2026.12.22.776253": "tissueGenerator creates tissue ensembles from multiplexed imaging positions to assess spatial uncertainty in tumor–immune agent-based models.",
-    "biorxiv:10.64898/2026.12.24.776624": "GeneField identifies shared expression gradients as region, gene-group and direction-field triplets, validated in simulations and tumor spatial data.",
-    "biorxiv:10.64898/2026.12.27.777020": "GeneField identifies shared spatial expression gradients as region, gene group and direction-field triplets, validated in simulations and tumor data.",
-    "biorxiv:10.64898/2026.12.28.777043": "Vermeer uses autoregressive microscopy image modeling to learn sequence determinants of protein localization.",
-    "biorxiv:10.64898/2026.12.28.777128": "scPRIME jointly embeds cells, peaks and TF motifs for scATAC-seq using a heterogeneous graph and path-based regulatory inference.",
-    "biorxiv:10.64898/2026.12.28.777211": "GRACE identifies spatial domains across serial sections using a 3D expression-gradient graph and continual learning.",
+    "biorxiv:10.64898/2026.12.22.776253": "tissueGenerator builds replicate tissue architectures from multiplexed imaging to test how spatial uncertainty affects tumor–immune model predictions.",
+    "biorxiv:10.64898/2026.12.24.776624": "OBiWalk learns edge weights by linear programming in a biased random walk with restart to infer condition-specific SRC networks from phosphoproteomics.",
+    "biorxiv:10.64898/2026.12.27.777020": "GeneField represents shared expression gradients as region, gene group and direction-field triplets and is evaluated in simulations and tumor spatial data.",
+    "biorxiv:10.64898/2026.12.28.777043": "Vermeer uses autoregressive microscopy image generation to nominate sequence determinants of protein localization.",
+    "biorxiv:10.64898/2026.12.28.777128": "scPRIME jointly embeds cells, peaks and TF motifs from scATAC-seq with adaptive negative sampling and uses graph paths for regulatory inference.",
+    "biorxiv:10.64898/2026.12.28.777211": "GRACE combines a 3D expression-gradient graph with continual learning to identify spatial domains across serial tissue sections.",
     "pubmed:10.1038/s41592-026-03322-4": "FuseMap learns a shared representation from seven mouse brain spatial transcriptomics atlases comprising 18.6 million cells and 26,665 genes.",
     "pubmed:10.1093/bioinformatics/btag947": "accumap reconstructs bead positions in optics-free spatial transcriptomics with a physically constrained Poisson transfer model, outperforming UMAP.",
-    "pubmed:10.1093/bioinformatics/btag967": "SEMGC identifies domains in spot-based spatial transcriptomics by refining spatial neighborhoods and using multi-group consistency.",
+    "pubmed:10.1093/bioinformatics/btag967": "SEMGC refines spatial neighborhoods and uses multi-group consistency to identify domains in spot-based spatial transcriptomics.",
     "pubmed:10.1093/nar/gkag1196": "PigBiobank 2.0 links pig genotypes to 617 traits, molecular QTLs across 66 tissues, and human trait associations.",
     "pubmed:10.1371/journal.pcbi.1015020": "Comp2GPR reconstructs gene-protein-reaction rules using curated protein-complex data and sequence similarity.",
     "pubmed:10.1371/journal.pcbi.1015021": "SPFmix predicts protein localization from spatial proteomics using semi-supervised functional mixture modeling."
@@ -2587,8 +2623,8 @@
   ],
   "secondary_categories": [],
   "slug": "expanding-glycomics-0644",
-  "summary": "Modeling tissue geometry addresses how spatial context affects inferred communication ranges and tumor–immune simulations.",
-  "synthesis": "stGDA combines graph Fourier enhancement with dual attention and reports competitive clustering results on DLPFC and HBC datasets. GRACE uses a 3D expression-gradient graph and continual learning to identify domains across serial sections, while SEMGC refines neighborhoods for domain identification in spot-based data.\n\nGeneField represents shared expression gradients through regions, gene groups and spatially varying direction fields, with validation in simulations and tumor spatial data. HistoRange uses H&E histology to model anisotropic ligand diffusion and infer effective cell–cell signaling ranges.\n\ntissueGenerator constructs replicate tissue architectures from cell positions in multiplexed imaging. These ensembles initialize tumor–immune agent-based models, enabling assessment of how uncertainty in spatial architecture affects their predictions.",
-  "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2027-01-01"
+  "summary": "Replicate tumor architectures reconstructed from imaging let researchers test how spatial uncertainty affects tumor–immune model predictions.",
+  "synthesis": "GRACE identifies domains across serial sections using a 3D expression-gradient graph and continual learning. SEMGC instead refines spatial neighborhoods and uses multi-group consistency for spot-based domain identification. stGDA combines graph Fourier enhancement with dual attention and reports competitive clustering on DLPFC and HBC datasets.\n\nGeneField identifies gene groups with shared expression gradients whose direction varies within a region, with evaluation in simulations and tumor spatial data. HistoRange estimates a different quantity: effective cell–cell signaling range from anisotropic ligand diffusion modeled using H&E histology.\n\ntissueGenerator constructs replicate architectures from cell positions measured by multiplexed imaging. Using these replicates rather than a single architecture to initialize tumor–immune agent-based models lets researchers assess prediction sensitivity to spatial organization.",
+  "synthesis_model": "gpt-6.2-sol",
+  "synthesized_on": "2027-01-02"
 }

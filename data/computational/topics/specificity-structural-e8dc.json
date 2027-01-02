@@ -772,29 +772,29 @@
   ],
   "findings": [
     {
-      "body": "The best model on DNA-1000 identifies species from raw coding DNA with 84.1% accuracy. Codar-DNA-Bench addresses a different evaluation setting: 555 human genomic examples testing paralog discrimination, copy localization and repeats. Together, the benchmarks assess distinct uses of sequence information rather than the same prediction task.",
-      "heading": "DNA benchmarks test species identification and genomic discrimination",
+      "body": "The best model on DNA-1000 identifies species from raw coding DNA with 84.1% accuracy. Codar-DNA-Bench instead uses 555 human genomic examples to test paralog discrimination, copy localization and repeat handling. These evaluations address distinct uses of sequence information rather than directly comparable prediction tasks.",
+      "heading": "DNA benchmarks test species identification and genomic copy discrimination",
       "item_ids": [
         "arxiv:2612.44391",
         "biorxiv:10.64898/2026.12.28.777121"
       ]
     },
     {
-      "body": "RawSci-Bench spans 61 benchmarks in six fields, using raw scientific records that include sequences and spectra. Its scope extends beyond DNA-specific models and tasks.",
-      "heading": "RawSci-Bench evaluates general language models on scientific records",
+      "body": "RawSci-Bench tests general language models across 61 benchmarks in six fields. Its raw-record inputs include sequences and spectra, extending the evaluation beyond DNA-specific tasks.",
+      "heading": "RawSci-Bench extends evaluation to other scientific records",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775015"
       ]
     },
     {
-      "body": "triMGE classifies sequences as phages, plasmids or phage-plasmids and assigns subtypes. Its support vector machine reaches 91.4% accuracy.",
-      "heading": "triMGE classifies mobile genetic elements from k-mer composition",
+      "body": "Using k-mer composition, triMGE classifies sequences as phages, plasmids or phage-plasmids and assigns subtypes. Its support vector machine reaches 91.4% classification accuracy.",
+      "heading": "triMGE classifies mobile genetic elements",
       "item_ids": [
         "biorxiv:10.64898/2026.12.18.775205"
       ]
     }
   ],
-  "headline": "Benchmarks probe DNA language models and genetic element classification",
+  "headline": "Benchmarks test language models on species identification and repetitive DNA",
   "history": [
     {
       "attached_item_ids": [],
@@ -1632,6 +1632,39 @@
         "rise_ratio": 1.2727272727272727,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 4,
+      "date": "2027-01-02",
+      "item_ids": [
+        "arxiv:2612.44391",
+        "biorxiv:10.64898/2026.12.18.775015",
+        "biorxiv:10.64898/2026.12.18.775205",
+        "biorxiv:10.64898/2026.12.28.777121"
+      ],
+      "rank": 23,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.03483138389433017,
+        "rise": 1.2727272727272727,
+        "total": 0.6617962939922732,
+        "volume": 0.4093360343955374
+      },
+      "secondary_categories": [
+        "genomics"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 4,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2727272727272727,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1649,9 +1682,9 @@
     "biorxiv:10.64898/2026.12.11.773477": "Classifiers test whether ProtGPT2 and EvoDiff sequences can be distinguished from SwissProt using physicochemical features and ESM-2 embeddings.",
     "biorxiv:10.64898/2026.12.14.774073": "A standardized CRBN ternary-complex MD atlas covers 48 full-length and two isolated complexes across 150 trajectories totaling 75 µs.",
     "biorxiv:10.64898/2026.12.15.774151": "Intermediate protein language model layers and dynamic time warping improve homology-search sensitivity on SCOPe40.",
-    "biorxiv:10.64898/2026.12.18.775015": "RawSci-Bench evaluates general language models on raw scientific records across 61 benchmarks in six fields.",
+    "biorxiv:10.64898/2026.12.18.775015": "RawSci-Bench evaluates general language models on raw scientific records across 61 benchmarks in six fields, including sequences and spectra.",
     "biorxiv:10.64898/2026.12.18.775061": "Benchmarks LLM-guided protein model edits by separating edit location from the parameter-update protocol.",
-    "biorxiv:10.64898/2026.12.18.775205": "triMGE classifies phages, plasmids and phage-plasmids using k-mers and assigns subtypes; its SVM reaches 91.4% accuracy.",
+    "biorxiv:10.64898/2026.12.18.775205": "triMGE classifies phages, plasmids and phage-plasmids and assigns subtypes; its support vector machine reaches 91.4% classification accuracy.",
     "biorxiv:10.64898/2026.12.21.775736": "Presents OmegaRNA for microRNA precursor recognition across species and families, addressing the burden of screening candidate hairpins.",
     "pubmed:10.1021/acs.jcim.6c03068": "Among eight ML docking tools and AutoDock Vina tested on 210 enzyme-substrate complexes, co-folding models localize active sites but lack geometric accuracy.",
     "pubmed:10.1021/acs.jcim.6c03223": "dMaSIF surface fingerprints identify subtype-divergent protein-lipid interface hotspots across 163 class A GPCR pairs.",
@@ -1659,7 +1692,7 @@
     "pubmed:10.1371/journal.pcbi.1014350": "Single-protein models of Klebsiella phage adsorption primarily capture host range.",
     "pubmed:10.1371/journal.pcbi.1015019": "Betlas geometric descriptors outperform ESM-C and Foldseek on CATH β-domain architecture."
   },
-  "label": "Biomolecular Model Evaluation",
+  "label": "Genomic Sequence Model Evaluation",
   "related": [
     "single-brings-9b39",
     "prediction-drug-0697",
@@ -1669,8 +1702,8 @@
     "genomics"
   ],
   "slug": "specificity-structural-e8dc",
-  "summary": "DNA benchmarks test species identification and discrimination among homologous and repetitive human genomic regions.",
-  "synthesis": "The best model on DNA-1000 identifies species from raw coding DNA with 84.1% accuracy. Codar-DNA-Bench addresses a different evaluation setting: 555 human genomic examples testing paralog discrimination, copy localization and repeats. Together, the benchmarks assess distinct uses of sequence information rather than the same prediction task.\n\nRawSci-Bench spans 61 benchmarks in six fields, using raw scientific records that include sequences and spectra. Its scope extends beyond DNA-specific models and tasks.\n\ntriMGE classifies sequences as phages, plasmids or phage-plasmids and assigns subtypes. Its support vector machine reaches 91.4% accuracy.",
+  "summary": "New benchmarks probe whether models can identify species from coding DNA and distinguish homologous or repetitive human genomic regions.",
+  "synthesis": "The best model on DNA-1000 identifies species from raw coding DNA with 84.1% accuracy. Codar-DNA-Bench instead uses 555 human genomic examples to test paralog discrimination, copy localization and repeat handling. These evaluations address distinct uses of sequence information rather than directly comparable prediction tasks.\n\nRawSci-Bench tests general language models across 61 benchmarks in six fields. Its raw-record inputs include sequences and spectra, extending the evaluation beyond DNA-specific tasks.\n\nUsing k-mer composition, triMGE classifies sequences as phages, plasmids or phage-plasmids and assigns subtypes. Its support vector machine reaches 91.4% classification accuracy.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2027-01-01"
+  "synthesized_on": "2027-01-02"
 }

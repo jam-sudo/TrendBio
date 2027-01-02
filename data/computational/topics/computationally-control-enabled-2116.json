@@ -772,15 +772,15 @@
   ],
   "findings": [
     {
-      "body": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval with a graph neural network. For a different association task, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH to predict microbe–disease links.",
-      "heading": "Association models incorporate similarity and semantic knowledge",
+      "body": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval and a graph neural network. For microbe–disease association prediction, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH.",
+      "heading": "Association models target cold-start proteins and microbe–disease links",
       "item_ids": [
         "arxiv:2612.45780",
         "pubmed:10.1093/bioinformatics/btag975"
       ]
     },
     {
-      "body": "DuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS uses virtual nodes and dual-space equivariant graph learning for protein–protein interaction site prediction, while DynaAllo combines protein language model embeddings, structure and normal-mode dynamics for allosteric site prediction.",
+      "body": "DuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS predicts protein interaction sites with a virtual-node-enhanced, dual-space equivariant graph network and a meta-classifier. DynaAllo instead targets allosteric sites, combining protein language model embeddings and structure with normal-mode dynamics.",
       "heading": "Residue-level models address contacts and functional sites",
       "item_ids": [
         "biorxiv:10.64898/2026.12.27.776990",
@@ -790,13 +790,13 @@
     },
     {
       "body": "OrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network, outperforming baselines in the reported evaluations.",
-      "heading": "Graph-hypergraph learning supports antibody co-design",
+      "heading": "Antibody design couples CDR sequences and structures",
       "item_ids": [
         "pubmed:10.1093/bioinformatics/btag972"
       ]
     }
   ],
-  "headline": "Graph and deep learning models target molecular associations and protein interfaces",
+  "headline": "Graph and patch models predict molecular associations and protein interfaces",
   "history": [
     {
       "attached_item_ids": [],
@@ -1693,29 +1693,64 @@
         "rise_ratio": 1.5,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "ml-ai",
+      "count_7d": 6,
+      "date": "2027-01-02",
+      "item_ids": [
+        "arxiv:2612.45780",
+        "biorxiv:10.64898/2026.12.27.776990",
+        "pubmed:10.1021/acs.jcim.6c02299",
+        "pubmed:10.1021/acs.jcim.6c03228",
+        "pubmed:10.1093/bioinformatics/btag972",
+        "pubmed:10.1093/bioinformatics/btag975"
+      ],
+      "rank": 16,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.0378928791781203,
+        "rise": 1.2413793103448276,
+        "total": 0.7199647043842856,
+        "volume": 0.49491262604822334
+      },
+      "secondary_categories": [
+        "structural"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 2,
+        "published": 4,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.2413793103448276,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
     "arxiv:2612.24693": "Persistent local path Laplacians encode directed molecular graphs for protein–ligand binding affinity prediction.",
     "arxiv:2612.35110": "A post-fitting Lasso and uniLasso method identifies sparse surrogate biomarkers intended to preserve prediction, with selective inference.",
     "arxiv:2612.39413": "Multiparameter persistent topological Laplacian fingerprints are evaluated on CASF affinity prediction and OGB drug-discovery classification.",
-    "arxiv:2612.45780": "SALF combines graph learning with similarity-guided retrieval for cold-start protein–protein interaction prediction, outperforming baselines.",
+    "arxiv:2612.45780": "SALF combines similarity-guided association retrieval with a graph neural network for cold-start protein–protein interaction prediction.",
     "biorxiv:10.64898/2026.12.09.771118": "MaSIF-mimicry uses recurring geometric and physicochemical interface patterns to discover and model interactions beyond coevolution.",
     "biorxiv:10.64898/2026.12.09.772751": "HerbNetSpace embeds herbs, drugs and diseases to prioritize Cuscuta chinensis as a potential atezolizumab adjunct.",
     "biorxiv:10.64898/2026.12.10.772902": "An integrative framework combines interaction, expression, network and structural data to map CAM-mediated cell-cell interactions.",
     "biorxiv:10.64898/2026.12.16.774470": "MScore predicts correct small-molecule tandem mass spectral annotation with 72% balanced accuracy.",
     "biorxiv:10.64898/2026.12.19.775433": "A hybrid pipeline combines feature selection, SHAP, Transformer embeddings, spectral clustering and ensemble classification for transcriptomic cancer data.",
-    "biorxiv:10.64898/2026.12.27.776990": "DuoPro uses patch-based sampling and curriculum learning to predict inter-protein residue contacts, outperforming baselines.",
+    "biorxiv:10.64898/2026.12.27.776990": "DuoPro uses patch-based sampling and curriculum learning to predict inter-protein residue contact maps.",
     "pubmed:10.1021/acs.jcim.6c02299": "DynaAllo combines protein language model embeddings, structure and normal-mode dynamics to predict residue-level allosteric sites.",
     "pubmed:10.1021/acs.jcim.6c02622": "MILSyn fuses molecular, 3D, omics and language-model features in a hybrid graph architecture to predict drug-combination synergy.",
     "pubmed:10.1021/acs.jcim.6c02867": "VorRel-Net uses Voronoi contact areas and multirelational graph learning to predict protein–ligand interaction sites.",
     "pubmed:10.1021/acs.jcim.6c03105": "FUSED combines structural and elemental features across distances for alignment-free protein–ligand binding-site analysis.",
     "pubmed:10.1021/acs.jcim.6c03128": "A 100-classifier LightGBM ensemble predicts miRNA–mRNA binding using sequence features and pseudonegative sampling.",
-    "pubmed:10.1021/acs.jcim.6c03228": "VDG-PPIS uses a virtual-node dual-space equivariant graph network and meta-classifier to predict protein interaction sites.",
+    "pubmed:10.1021/acs.jcim.6c03228": "VDG-PPIS uses virtual nodes, dual-space equivariant graph learning and a meta-classifier to predict protein interaction sites.",
     "pubmed:10.1093/bioinformatics/btag951": "MechaGRN combines self-attention, direction-aware propagation and higher-order information to infer gene regulatory networks.",
     "pubmed:10.1093/bioinformatics/btag957": "FusStatGRA-MLoc fuses heterogeneous miRNA networks and statistical features in a multi-label graph attention model for subcellular localization.",
-    "pubmed:10.1093/bioinformatics/btag972": "OrigoAb-CoDesign uses a graph-hypergraph network for joint antibody CDR sequence and structure design, outperforming baselines.",
-    "pubmed:10.1093/bioinformatics/btag975": "SSRA-MDA aligns semantic knowledge with heterogeneous network structure to predict microbe–disease associations."
+    "pubmed:10.1093/bioinformatics/btag972": "OrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network.",
+    "pubmed:10.1093/bioinformatics/btag975": "SSRA-MDA aligns semantic knowledge from NCBI Taxonomy and MeSH with heterogeneous network structure to predict microbe–disease associations."
   },
   "label": "Molecular Association And Interface Prediction",
   "related": [
@@ -1727,8 +1762,8 @@
     "structural"
   ],
   "slug": "computationally-control-enabled-2116",
-  "summary": "Similarity-guided retrieval improves protein–protein interaction prediction in the cold-start setting.",
-  "synthesis": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval with a graph neural network. For a different association task, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH to predict microbe–disease links.\n\nDuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS uses virtual nodes and dual-space equivariant graph learning for protein–protein interaction site prediction, while DynaAllo combines protein language model embeddings, structure and normal-mode dynamics for allosteric site prediction.\n\nOrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network, outperforming baselines in the reported evaluations.",
+  "summary": "Cold-start protein interaction prediction and residue-level interface mapping remain distinct challenges for molecular association models.",
+  "synthesis": "SALF outperforms baselines in cold-start protein–protein interaction prediction using similarity-guided association retrieval and a graph neural network. For microbe–disease association prediction, SSRA-MDA aligns heterogeneous network structure with semantic information from NCBI Taxonomy and MeSH.\n\nDuoPro outperforms baselines on inter-protein contact prediction using patch-based sampling and curriculum learning. VDG-PPIS predicts protein interaction sites with a virtual-node-enhanced, dual-space equivariant graph network and a meta-classifier. DynaAllo instead targets allosteric sites, combining protein language model embeddings and structure with normal-mode dynamics.\n\nOrigoAb-CoDesign jointly designs antibody CDR sequences and structures using a relation-aware graph-hypergraph network, outperforming baselines in the reported evaluations.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2027-01-01"
+  "synthesized_on": "2027-01-02"
 }

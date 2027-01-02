@@ -773,30 +773,30 @@
   "findings": [
     {
       "body": "CryoEmu generates all-atom conformational ensembles directly from raw particle images using mixtures of pretrained diffusion models. TandEM instead uses density maps to steer AlphaFold 3, docking chain parts into the map to model large assemblies without retraining.",
-      "heading": "Cryo-EM guides ensemble and assembly modeling",
+      "heading": "Cryo-EM data guide ensembles and assembly models",
       "item_ids": [
         "arxiv:2612.44996",
         "biorxiv:10.64898/2026.12.25.776787"
       ]
     },
     {
-      "body": "Rifit uses Riemannian diffusion bridges to predict bound protein–ligand complexes from unbound structures without known binding sites. A separate benchmark evaluates five open-source co-folding checkpoints on 105 molecular glue ternary complexes, distinguishing interface sampling, ranking and ligand placement.",
-      "heading": "Ligand-bound modeling separates induced fit from ternary-complex evaluation",
+      "body": "Rifit predicts bound protein–ligand complexes from unbound structures without requiring known binding sites. A benchmark of five open-source co-folding checkpoints on 105 molecular glue ternary complexes separates interface sampling, ranking and ligand placement. DUET applies training-free projection to enforce geometric and stereochemical constraints on co-folding predictions.",
+      "heading": "Complex modeling separates induced fit, selection and geometric validity",
       "item_ids": [
         "arxiv:2612.49822",
-        "biorxiv:10.64898/2026.12.26.776929"
+        "biorxiv:10.64898/2026.12.26.776929",
+        "biorxiv:10.64898/2026.12.28.774136"
       ]
     },
     {
-      "body": "DUET applies training-free projection to enforce geometric and stereochemical constraints on co-folding predictions. TANGOFold forecasts protein contact and displacement over time and temperature from a folded structure using a structure-derived mobility prior.",
-      "heading": "Projection and displacement models address distinct limits of static predictions",
+      "body": "TANGOFold forecasts protein contact and displacement across time and temperature from a single folded structure, using a structure-derived mobility prior.",
+      "heading": "A conditional displacement model forecasts protein dynamics",
       "item_ids": [
-        "biorxiv:10.64898/2026.12.28.774136",
         "biorxiv:10.64898/2026.12.29.777258"
       ]
     }
   ],
-  "headline": "Cryo-EM and generative models extend structural prediction to ensembles and complexes",
+  "headline": "Structural models incorporate cryo-EM data, induced fit and protein dynamics",
   "history": [
     {
       "attached_item_ids": [],
@@ -3066,6 +3066,38 @@
         "rise_ratio": 1.2,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "structural",
+      "count_7d": 6,
+      "date": "2027-01-02",
+      "item_ids": [
+        "arxiv:2612.44996",
+        "arxiv:2612.49822",
+        "biorxiv:10.64898/2026.12.25.776787",
+        "biorxiv:10.64898/2026.12.26.776929",
+        "biorxiv:10.64898/2026.12.28.774136",
+        "biorxiv:10.64898/2026.12.29.777258"
+      ],
+      "rank": 17,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.03683684469536168,
+        "rise": 1.3333333333333333,
+        "total": 0.6999000492118719,
+        "volume": 0.49491262604822334
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 6,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.3333333333333333,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -3077,7 +3109,7 @@
     "arxiv:2612.35243": "Split-half ceilings overstate perturbation-response accuracy relative to ceilings based on real experimental repeats.",
     "arxiv:2612.40659": "Biological AI benchmark rankings shift with experimental design and scoring choices, motivating reporting recommendations.",
     "arxiv:2612.44996": "CryoEmu generates all-atom ensembles from raw cryo-EM particles using mixtures of pretrained diffusion models.",
-    "arxiv:2612.49822": "Rifit predicts protein–ligand bound complexes from unbound structures without known binding sites, using Riemannian diffusion bridges.",
+    "arxiv:2612.49822": "Rifit predicts bound protein–ligand complexes from unbound structures without requiring a known binding site.",
     "biorxiv:10.64898/2026.12.09.772267": "A multi-task TabPFN-2.5 adaptation incorporates antibody similarity to predict HIV neutralization by broadly neutralizing antibodies.",
     "biorxiv:10.64898/2026.12.09.772584": "DrugZip compresses 3,200-dimensional Chemical Checker bioactivity profiles into task-agnostic drug embeddings.",
     "biorxiv:10.64898/2026.12.11.773280": "SMITEpro uses regularized dynamic-margin ranking to adapt protein language models for low-data protein engineering.",
@@ -3091,7 +3123,7 @@
     "biorxiv:10.64898/2026.12.26.776929": "A benchmark of five open-source co-folding checkpoints separates interface sampling, ranking and ligand placement in 105 molecular glue complexes.",
     "biorxiv:10.64898/2026.12.27.777055": "ResponseNet predicts temperature-dependent compaction of disordered proteins using sequence-derived solvation terms and simulated ensembles.",
     "biorxiv:10.64898/2026.12.28.774136": "DUET applies training-free projection to enforce geometric, stereochemical and interatomic distance constraints on co-folding predictions.",
-    "biorxiv:10.64898/2026.12.29.777258": "TANGOFold forecasts protein contact and displacement across time and temperature from one folded structure and a structure-derived mobility prior.",
+    "biorxiv:10.64898/2026.12.29.777258": "TANGOFold forecasts protein contact and displacement across time and temperature from a folded structure using a structure-derived mobility prior.",
     "pubmed:10.1021/acs.jcim.6c01971": "A benchmark evaluates aptamer–protein interaction models on 3,003 pairs using k-mer and physicochemical descriptors.",
     "pubmed:10.1021/acs.jcim.6c02123": "ScentOR distills a gradient boosting teacher into a neural model for odorant–receptor prediction, reporting AUROC 0.954 on M2OR data.",
     "pubmed:10.1021/acs.jcim.6c02673": "DeepChem-DEL provides reproducible DNA-encoded library modeling, including denoising, enrichment prediction and KinDEL benchmarking.",
@@ -3107,12 +3139,12 @@
   "related": [
     "execution-topic-7655",
     "stochastic-models-0b34",
-    "structure-structural-4eb2"
+    "diffusion-models-biomolecular-60b0"
   ],
   "secondary_categories": [],
   "slug": "ai-topic-c4ec",
-  "summary": "New methods address conformational heterogeneity, large-assembly reconstruction and ligand-induced fit in biomolecular structure modeling.",
-  "synthesis": "CryoEmu generates all-atom conformational ensembles directly from raw particle images using mixtures of pretrained diffusion models. TandEM instead uses density maps to steer AlphaFold 3, docking chain parts into the map to model large assemblies without retraining.\n\nRifit uses Riemannian diffusion bridges to predict bound protein–ligand complexes from unbound structures without known binding sites. A separate benchmark evaluates five open-source co-folding checkpoints on 105 molecular glue ternary complexes, distinguishing interface sampling, ranking and ligand placement.\n\nDUET applies training-free projection to enforce geometric and stereochemical constraints on co-folding predictions. TANGOFold forecasts protein contact and displacement over time and temperature from a folded structure using a structure-derived mobility prior.",
+  "summary": "Cryo-EM-guided methods target ensemble reconstruction from particles and modeling of large assemblies from density maps.",
+  "synthesis": "CryoEmu generates all-atom conformational ensembles directly from raw particle images using mixtures of pretrained diffusion models. TandEM instead uses density maps to steer AlphaFold 3, docking chain parts into the map to model large assemblies without retraining.\n\nRifit predicts bound protein–ligand complexes from unbound structures without requiring known binding sites. A benchmark of five open-source co-folding checkpoints on 105 molecular glue ternary complexes separates interface sampling, ranking and ligand placement. DUET applies training-free projection to enforce geometric and stereochemical constraints on co-folding predictions.\n\nTANGOFold forecasts protein contact and displacement across time and temperature from a single folded structure, using a structure-derived mobility prior.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2027-01-01"
+  "synthesized_on": "2027-01-02"
 }

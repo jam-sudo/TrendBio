@@ -772,30 +772,30 @@
   ],
   "findings": [
     {
-      "body": "PRIMOL reports improved drug-discovery generalization using substructure-guided contrastive learning with chemical priors and LLM-derived annotations. ReCITE-EC addresses a different prediction task: it combines multi-view reaction retrieval with substructure learning to assign third-level enzyme EC numbers from chemical reactions.",
-      "heading": "Chemical priors and reaction retrieval inform molecular predictions",
-      "item_ids": [
-        "biorxiv:10.64898/2026.12.23.776306",
-        "biorxiv:10.64898/2026.12.27.776963"
-      ]
-    },
-    {
-      "body": "ProSift uses a sequence-guided dual encoder for structure-free virtual screening, scoring billions of protein–ligand pairs on one GPU. Its contrastive formulation targets screening throughput without requiring protein structures.",
-      "heading": "Sequence-based screening targets billion-scale throughput",
+      "body": "ProSift uses a sequence-guided contrastive dual encoder for structure-free virtual screening. It scores billions of protein–ligand pairs on one GPU, targeting screening throughput without requiring protein structures.",
+      "heading": "Sequence-based screening scales without protein structures",
       "item_ids": [
         "biorxiv:10.64898/2026.12.29.777233"
       ]
     },
     {
-      "body": "ViroBind predicts compound–protein interactions for antiviral candidate prioritization under cold-protein splits. Few-VS instead adapts pocket and ligand representations with learnable prompts and a gated adapter for screening a specific protein target from few examples.",
-      "heading": "Target-aware models address cold-protein and few-shot settings",
+      "body": "ViroBind predicts compound–protein interactions under cold-protein splits to prioritize antiviral candidates. Few-VS instead uses learnable prompts and a gated adapter to align pocket and ligand representations for few-shot screening against a specific target.",
+      "heading": "Interaction models address cold proteins and target-specific screening",
       "item_ids": [
         "pubmed:10.1021/acs.jcim.6c03280",
         "pubmed:10.1021/acs.jcim.6c03354"
       ]
+    },
+    {
+      "body": "PRIMOL incorporates chemical priors and language-model-derived annotations through substructure-guided contrastive learning, reporting improved drug-discovery generalization. ReCITE-EC combines multi-view reaction retrieval with substructure learning to predict third-level enzyme EC numbers from chemical reactions.",
+      "heading": "Chemical priors and reaction retrieval support distinct prediction tasks",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.23.776306",
+        "biorxiv:10.64898/2026.12.27.776963"
+      ]
     }
   ],
-  "headline": "Learned representations support reaction annotation and target-focused screening",
+  "headline": "Representation learning targets generalization and throughput in molecular prediction",
   "history": [
     {
       "attached_item_ids": [],
@@ -1238,6 +1238,40 @@
         "rise_ratio": 1.1428571428571428,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "structural",
+      "count_7d": 5,
+      "date": "2027-01-02",
+      "item_ids": [
+        "biorxiv:10.64898/2026.12.23.776306",
+        "biorxiv:10.64898/2026.12.27.776963",
+        "biorxiv:10.64898/2026.12.29.777233",
+        "pubmed:10.1021/acs.jcim.6c03280",
+        "pubmed:10.1021/acs.jcim.6c03354"
+      ],
+      "rank": 20,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.5,
+        "penalty": 0.035382086317487745,
+        "rise": 1.1428571428571428,
+        "total": 0.6722596400322671,
+        "volume": 0.4557067470936043
+      },
+      "secondary_categories": [
+        "ml-ai"
+      ],
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 3,
+        "published": 2,
+        "rise_baseline": "field_median",
+        "rise_ratio": 1.1428571428571428,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1258,7 +1292,7 @@
     "arxiv:2612.42104": "SPIN-BO uses Bayesian optimization to transfer prior protein interaction landscapes and search for high-response variants for new partners.",
     "biorxiv:10.64898/2026.12.16.774698": "Nucleic2smol transfers protein–ligand knowledge to RNA and DNA pockets using a Bayesian flow model for structure-based small-molecule design.",
     "biorxiv:10.64898/2026.12.17.774749": "The study evaluates YaRN, DRoPE, and SparsePT for extending the context length of genomic foundation models.",
-    "biorxiv:10.64898/2026.12.23.776306": "PRIMOL combines chemical priors and LLM-derived annotations through substructure-guided contrastive learning for drug discovery.",
+    "biorxiv:10.64898/2026.12.23.776306": "PRIMOL combines chemical priors and LLM-derived annotations with substructure-guided contrastive learning for drug discovery.",
     "biorxiv:10.64898/2026.12.27.776963": "ReCITE-EC combines reaction retrieval and substructure learning to predict third-level enzyme EC numbers from reactions.",
     "pubmed:10.1021/acs.jcim.6c01407": "GSGE uses fragment graphs to predict cyclic peptide permeability; its GCN fusion model reaches 0.329 MAE on a PAMPA benchmark.",
     "pubmed:10.1021/acs.jcim.6c02746": "LigQ2 retrieves and prioritizes ZINC ligands from protein FASTA queries using sequence, neighbor, and domain strategies.",
@@ -1266,16 +1300,16 @@
     "pubmed:10.1021/acs.jcim.6c03101": "MAPLE-Drug combines docking and implicit-solvent free-energy scoring in a model-agnostic active-learning framework for drug discovery.",
     "pubmed:10.1021/acs.jcim.6c03124": "A graph convolutional network combines SILCS functional-group free energies to score ligand–protein affinity and specificity.",
     "pubmed:10.1021/acs.jcim.6c03227": "QSARmil is a Python package for molecular multi-instance learning with conformer generation and 2D and 3D descriptors.",
-    "pubmed:10.1021/acs.jcim.6c03280": "ViroBind predicts antiviral compound–protein interactions under cold-protein splits and provides a web server for candidate prioritization.",
+    "pubmed:10.1021/acs.jcim.6c03280": "ViroBind predicts compound–protein interactions under cold-protein splits to prioritize antiviral candidates and provides a web server.",
     "pubmed:10.1021/acs.jcim.6c03292": "Benchmarks eight existing drug–target interaction models and BioCMB-DTI across random, cold-drug, cold-protein, and radial splits and a natural-product set.",
-    "pubmed:10.1021/acs.jcim.6c03354": "Few-VS uses learnable prompt tokens and a gated adapter to align pocket and ligand representations for target-specific few-shot screening.",
+    "pubmed:10.1021/acs.jcim.6c03354": "Few-VS adapts pocket and ligand representations using learnable prompts and a gated adapter for target-specific few-shot screening.",
     "pubmed:10.1021/acs.jcim.6c03555": "GRACE predicts ion mobility collision cross sections with a 3D residual model that incorporates adduct identity through early fusion.",
     "pubmed:10.1021/acs.jcim.6c03704": "HarmoGATE uses multimodal gated attention to jointly predict drug–target interactions and binding affinity.",
     "pubmed:10.1093/bioinformatics/btag931": "Trimole-Hybrid selects among SMILES, graph, 3D, and descriptor predictors per ADMET task, matching or exceeding the top TDC result on 10 tasks.",
     "pubmed:10.1371/journal.pcbi.1015003": "MuLAN learns from mutation-induced binding-affinity changes to predict interaction sites from single protein sequences at proteome scale.",
     "pubmed:10.1371/journal.pcbi.1015027": "scHLC compresses scGPT and scFoundation to about 21–24% of their original parameter counts while retaining most downstream performance."
   },
-  "label": "Chemical And Protein Representation Learning",
+  "label": "Molecular Representation And Screening",
   "related": [
     "colored-indexes-832d",
     "untitled-topic-0775",
@@ -1285,8 +1319,8 @@
     "ml-ai"
   ],
   "slug": "mutation-learning-d69a",
-  "summary": "Chemical priors and target-aware representations address generalization and limited target-specific data in drug discovery.",
-  "synthesis": "PRIMOL reports improved drug-discovery generalization using substructure-guided contrastive learning with chemical priors and LLM-derived annotations. ReCITE-EC addresses a different prediction task: it combines multi-view reaction retrieval with substructure learning to assign third-level enzyme EC numbers from chemical reactions.\n\nProSift uses a sequence-guided dual encoder for structure-free virtual screening, scoring billions of protein–ligand pairs on one GPU. Its contrastive formulation targets screening throughput without requiring protein structures.\n\nViroBind predicts compound–protein interactions for antiviral candidate prioritization under cold-protein splits. Few-VS instead adapts pocket and ligand representations with learnable prompts and a gated adapter for screening a specific protein target from few examples.",
+  "summary": "Sequence-based screening addresses the need to score protein–ligand pairs without requiring protein structures.",
+  "synthesis": "ProSift uses a sequence-guided contrastive dual encoder for structure-free virtual screening. It scores billions of protein–ligand pairs on one GPU, targeting screening throughput without requiring protein structures.\n\nViroBind predicts compound–protein interactions under cold-protein splits to prioritize antiviral candidates. Few-VS instead uses learnable prompts and a gated adapter to align pocket and ligand representations for few-shot screening against a specific target.\n\nPRIMOL incorporates chemical priors and language-model-derived annotations through substructure-guided contrastive learning, reporting improved drug-discovery generalization. ReCITE-EC combines multi-view reaction retrieval with substructure learning to predict third-level enzyme EC numbers from chemical reactions.",
   "synthesis_model": "gpt-6.1-terra",
-  "synthesized_on": "2027-01-01"
+  "synthesized_on": "2027-01-02"
 }
