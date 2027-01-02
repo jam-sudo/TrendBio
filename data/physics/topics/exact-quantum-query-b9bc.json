@@ -772,8 +772,8 @@
   ],
   "findings": [
     {
-      "body": "Exact sequential inversion of an unknown d-dimensional unitary requires d²+1 queries for d≥3, increasing to d²+d−1 when the memory must be reset. Exact deterministic sequential transposition instead requires asymptotically (d ln d)/4 forward queries, or (d ln d)/2 with register reset.",
-      "heading": "Exact transposition takes fewer queries than inversion",
+      "body": "Exact sequential inversion of an unknown d-dimensional unitary requires d²+1 queries for d≥3, or d²+d−1 with memory reset. Exact deterministic sequential transposition instead requires asymptotically (d ln d)/4 forward queries without reset and (d ln d)/2 with reset.",
+      "heading": "Exact sequential inversion costs more queries than transposition",
       "item_ids": [
         "arxiv:2612.48615",
         "arxiv:2612.48792",
@@ -782,8 +782,8 @@
       ]
     },
     {
-      "body": "One additional feed-forward round of single-qubit measurements changes parity readout on separable states from near-random guessing to perfect recovery. In distributed readout of a joint observable, classical feedback reduces quantum communication from Θ(nN) qubits in the one-way setting to Θ(n√N).",
-      "heading": "Classical feedback improves parity readout and cuts communication",
+      "body": "One additional feed-forward round between single-qubit measurements changes parity readout on separable states from near-random guessing to perfect recovery. For distributed readout of a joint observable, classical feedback reduces quantum communication from Θ(nN) qubits in the one-way setting to Θ(n√N).",
+      "heading": "Classical feedback improves readout in two settings",
       "item_ids": [
         "arxiv:2612.44697",
         "arxiv:2612.45976"
@@ -791,13 +791,13 @@
     },
     {
       "body": "With at least three input letters, a (k+1)-dimensional quantum memory can achieve a strictly higher value of I(F;Y)−I(F;Z) than any k-dimensional memory.",
-      "heading": "Quantum memory dimension gives a strict information hierarchy",
+      "heading": "Larger quantum memories strictly improve the information objective",
       "item_ids": [
         "arxiv:2612.44483"
       ]
     }
   ],
-  "headline": "Exact unitary inversion takes quadratically many queries, unlike transposition",
+  "headline": "Exact unitary inversion requires more queries than transposition",
   "history": [
     {
       "attached_item_ids": [],
@@ -1473,6 +1473,41 @@
         "rise_ratio": 1.92,
         "star_gain_7d": 0
       }
+    },
+    {
+      "attached_item_ids": [],
+      "category": "quantum",
+      "count_7d": 9,
+      "date": "2027-01-02",
+      "item_ids": [
+        "arxiv:2612.44117",
+        "arxiv:2612.44483",
+        "arxiv:2612.44697",
+        "arxiv:2612.45976",
+        "arxiv:2612.48615",
+        "arxiv:2612.48678",
+        "arxiv:2612.48792",
+        "arxiv:2612.49065",
+        "arxiv:2612.51182"
+      ],
+      "rank": 3,
+      "scores": {
+        "code_velocity": 0.0,
+        "diversity": 0.25,
+        "penalty": 0.05071720601588314,
+        "rise": 1.92,
+        "total": 0.9636269143017797,
+        "volume": 0.5856274687844196
+      },
+      "signals": {
+        "code": 0,
+        "industry": 0,
+        "preprint": 9,
+        "published": 0,
+        "rise_baseline": "four_week_mean",
+        "rise_ratio": 1.92,
+        "star_gain_7d": 0
+      }
     }
   ],
   "item_one_liners": {
@@ -1481,16 +1516,19 @@
     "arxiv:2612.34989": "Noisy random circuit sampling under general nonunital single-qubit noise exhibits efficient sampling regimes and complexity transitions.",
     "arxiv:2612.36079": "Depolarizing decoherence changes minimax regret in online quantum control from logarithmic to Θ(σ0√T+log T).",
     "arxiv:2612.36447": "Precollected random Clifford shadows enable adaptive observable estimation with cubic copy scaling in 1/ε.",
-    "arxiv:2612.44117": "Exactly and deterministically inverting an unknown qubit unitary in fixed causal order requires four calls.",
-    "arxiv:2612.44483": "Establishes a strict quantum memory-dimension hierarchy for an information objective with three or more input letters.",
-    "arxiv:2612.44697": "One extra feed-forward round of single-qubit measurements turns near-random parity guessing into perfect readout on separable states.",
+    "arxiv:2612.44117": "Exact deterministic inversion of an unknown single-qubit unitary requires four queries in fixed causal order.",
+    "arxiv:2612.44483": "With at least three input letters, a (k+1)-dimensional quantum memory can achieve a strictly larger I(F;Y)−I(F;Z) than any k-dimensional memory.",
+    "arxiv:2612.44697": "One extra feed-forward round of single-qubit measurements turns near-random guessing into perfect parity readout on separable states.",
     "arxiv:2612.45418": "Percolation-driven measurement paths reduce classical communication for Bell-pair recovery from a monitored surface-code qubit.",
-    "arxiv:2612.45976": "Classical feedback reduces distributed quantum readout communication from Θ(nN) to Θ(n√N) qubits.",
+    "arxiv:2612.45976": "Classical feedback reduces the quantum communication cost of distributed joint-observable readout from Θ(nN) to Θ(n√N) qubits.",
     "arxiv:2612.47071": "A learner with q qubits achieves exponentially more correct answers on average than the best learner using 2^(q/2) classical bits.",
     "arxiv:2612.47374": "Collecting an unknown quantum state through repeated local resets can require nearly twice the memory needed to store it.",
-    "arxiv:2612.48615": "Transposing an unknown SU(d) unitary requires Θ(d log d) forward queries, and an exact ancilla-resetting circuit attains this scaling.",
+    "arxiv:2612.48615": "Exact transposition of an unknown SU(d) unitary with ancilla reset has optimal forward-query scaling Θ(d log d).",
+    "arxiv:2612.48678": "A quantum error correction lower bound of M+T = Ω(d) constrains the trade-off between binary Pauli measurements and magic gates.",
     "arxiv:2612.48722": "Establishes a tradeoff between binary Pauli measurements and magic gates in quantum error correction, with M+T=Ω(d).",
-    "arxiv:2612.48792": "Exact deterministic transposition of an unknown d-dimensional unitary needs asymptotically (d ln d)/4 queries."
+    "arxiv:2612.48792": "Exact deterministic transposition of an unknown d-dimensional unitary requires asymptotically (d ln d)/4 queries without a reset requirement.",
+    "arxiv:2612.49065": "For d≥3, exact sequential inversion of an unknown unitary requires d²+1 queries, or d²+d−1 if the memory must be reset.",
+    "arxiv:2612.51182": "Exact deterministic sequential transposition requires asymptotically (d ln d)/4 forward queries, or (d ln d)/2 with register reset."
   },
   "label": "Quantum Information Resource Hierarchies",
   "related": [
@@ -1500,8 +1538,8 @@
   ],
   "secondary_categories": [],
   "slug": "exact-quantum-query-b9bc",
-  "summary": "Exact sequential inversion of an unknown d-dimensional unitary takes d²+1 queries for d≥3, whereas transposition takes Θ(d log d).",
-  "synthesis": "Exact sequential inversion of an unknown d-dimensional unitary requires d²+1 queries for d≥3, increasing to d²+d−1 when the memory must be reset. Exact deterministic sequential transposition instead requires asymptotically (d ln d)/4 forward queries, or (d ln d)/2 with register reset.\n\nOne additional feed-forward round of single-qubit measurements changes parity readout on separable states from near-random guessing to perfect recovery. In distributed readout of a joint observable, classical feedback reduces quantum communication from Θ(nN) qubits in the one-way setting to Θ(n√N).\n\nWith at least three input letters, a (k+1)-dimensional quantum memory can achieve a strictly higher value of I(F;Y)−I(F;Z) than any k-dimensional memory.",
+  "summary": "Resetting memory doubles the leading query cost of exact sequential transposition but adds only d−2 queries to inversion for d≥3.",
+  "synthesis": "Exact sequential inversion of an unknown d-dimensional unitary requires d²+1 queries for d≥3, or d²+d−1 with memory reset. Exact deterministic sequential transposition instead requires asymptotically (d ln d)/4 forward queries without reset and (d ln d)/2 with reset.\n\nOne additional feed-forward round between single-qubit measurements changes parity readout on separable states from near-random guessing to perfect recovery. For distributed readout of a joint observable, classical feedback reduces quantum communication from Θ(nN) qubits in the one-way setting to Θ(n√N).\n\nWith at least three input letters, a (k+1)-dimensional quantum memory can achieve a strictly higher value of I(F;Y)−I(F;Z) than any k-dimensional memory.",
   "synthesis_model": "gpt-6.2-sol",
-  "synthesized_on": "2027-01-01"
+  "synthesized_on": "2027-01-02"
 }
